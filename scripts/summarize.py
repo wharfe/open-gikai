@@ -1518,12 +1518,21 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
     attempt = (sidecar.get("attempts") or [{}])[-1]
     submitted = attempt.get("submitted_at", "unknown")
     blocked = sidecar.get("blocked") or {}
-    parts = [
-        f"{date_str}: resume held — {reason}",
-        f"meeting={diagnostic.get('meeting_id')} custom_id={diagnostic.get('custom_id')}",
-        f"batch={attempt.get('batch_id')} submitted={submitted}",
-        f"sidecar=data/pending-batches/{date_str}.json",
-    ]
+    if reason == "sidecar_unreadable":
+        # Nothing was parsed, so there is no batch id to print. "batch=None"
+        # would read as "nothing in flight" — the opposite of the message.
+        parts = [
+            f"{date_str}: resume held — {reason}",
+            "batch=unknown (the sidecar that records it could not be read)",
+            f"sidecar=data/pending-batches/{date_str}.json",
+        ]
+    else:
+        parts = [
+            f"{date_str}: resume held — {reason}",
+            f"meeting={diagnostic.get('meeting_id')} custom_id={diagnostic.get('custom_id')}",
+            f"batch={attempt.get('batch_id')} submitted={submitted}",
+            f"sidecar=data/pending-batches/{date_str}.json",
+        ]
     if reason == "retry_exhausted":
         parts.append(
             f"three resubmits have failed ({sidecar.get('retry_count')} retries "
@@ -1535,6 +1544,12 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
         parts.append(
             "NOT resubmitted and no retry spent: this reason IS retryable, but "
             "the requests could not be rebuilt from the raw on disk this run")
+    elif reason == "sidecar_unreadable":
+        # Neither generic line applies: nothing was rebuilt and raw was never
+        # looked at. The batch itself may be perfectly collectable.
+        parts.append(
+            "NOT resubmitted and no retry spent: the sidecar file itself could "
+            "not be read, so neither the batch nor the raw was looked at")
     elif reason == "threads_file_unreadable":
         # The generic line below would be false here in a way that matters: raw
         # is fine and so is the batch, and sending the reader to look at raw
@@ -1583,6 +1598,18 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
             "file (it is committed — `git checkout` recovers it) lets the next "
             "run collect these same results. They expire ~29 days after "
             "submission, so this one has a deadline")
+        if detail:
+            parts.append(f"unreadable: {detail}")
+    elif reason == "sidecar_unreadable":
+        parts.append(
+            "the sidecar is committed, so `git log -p` on it usually recovers "
+            "the last good version; restoring it lets the next run try to "
+            "collect this date again (its batch results expire ~29 days after "
+            "submission). This date was skipped and Collect moved on to the "
+            "remaining sidecars. Do not "
+            "delete the file to clear the red: it is the only record of which "
+            "batch this date is waiting on, and outside the lookback window the "
+            "date is not re-summarised")
         if detail:
             parts.append(f"unreadable: {detail}")
     elif reason == "raw_unreadable":
@@ -2061,7 +2088,23 @@ def collect_pending_batches(
     deadline = time.time() + budget_seconds
 
     for path in paths:
-        sidecar = bs.load_sidecar(path)
+        try:
+            sidecar = bs.load_sidecar(path)
+        except bs.SidecarUnreadable as exc:
+            # #76: held, not raised. Raising aborted Collect under set -e and
+            # took every OTHER date's publish with it. What is actually lost is
+            # this one date's in-flight batch, and only until the file is
+            # repaired — so the file is left exactly as it is (no abandon gate:
+            # nothing in it can be judged, and fail-closed means keep), the date
+            # is reported red, and the loop moves on. The daily workflow's
+            # per-date gate keys on the file's existence, so Summarize keeps
+            # skipping the date while it is held, as for every other hold.
+            # The filename is the only identifier left; it labels the report
+            # and never authorizes a delete.
+            _record_held_sidecar(_date_from_sidecar_path(path), {},
+                                 _diagnostic("sidecar_unreadable"),
+                                 held_dates, diagnostics, detail=str(exc))
+            continue
         if sidecar is None:
             continue
 
