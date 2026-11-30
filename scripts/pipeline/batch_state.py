@@ -84,12 +84,45 @@ def new_sidecar(date_str: str, model: str) -> dict:
     }
 
 
+class SidecarUnreadable(ValueError):
+    """A sidecar exists but could not be read as a sidecar (#76).
+
+    Raised for a parse failure AND for a file that parses into anything other
+    than a JSON object: every consumer indexes the result as a dict, so a list
+    or a null that slipped through here would crash one line later instead —
+    and a null used to come back as None, i.e. "no sidecar", and be skipped in
+    silence. The message names the file, because the operator needs the
+    instance, not the class of problem.
+
+    A ValueError subclass so callers that already treat a corrupt read as a
+    ValueError (check_stuck_batches degrades any exception into a visible line)
+    keep working unchanged.
+    """
+
+
 def load_sidecar(path: str) -> Optional[dict]:
+    """The sidecar at ``path``, or None if there is no file.
+
+    Unreadable is not absent: a file that is there but cannot be read raises
+    ``SidecarUnreadable`` rather than returning None, so a caller cannot
+    mistake it for "nothing in flight" and lose the batch it records.
+    """
     try:
         with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
     except FileNotFoundError:
         return None
+    # RecursionError: json.load on a deeply nested corrupt file raises it, and it
+    # is a RuntimeError, not a ValueError — same reason it is in summarize.py's
+    # _RAW_READ_ERRORS. OSError: permissions, a directory named *.json, EIO.
+    except (OSError, ValueError, RecursionError) as exc:
+        raise SidecarUnreadable(
+            f"{os.path.basename(path)}: {exc.__class__.__name__}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise SidecarUnreadable(
+            f"{os.path.basename(path)}: top level is {type(data).__name__}, "
+            f"expected an object")
+    return data
 
 
 def is_current_schema(sidecar: dict) -> bool:
@@ -294,6 +327,12 @@ FAILURE_POLICY = {
     # would not fix a local file, and keeping the sidecar is what lets the same
     # results be collected once a human restores it.
     "threads_file_unreadable": HOLD,
+    # The sidecar file itself could not be read (#76). HOLD: the batch may be
+    # fine, a resubmit is impossible (the manifest is what is unreadable), and
+    # the file is left untouched so restoring it lets the next run collect.
+    # Collect records this hold directly; it never reaches _apply_failure_policy,
+    # which needs a parsed sidecar to act on.
+    "sidecar_unreadable":  HOLD,
     "raw_date_missing":    HOLD,
     "speech_gap":          HOLD,
     # The request we would build today is not the request we submitted, so a
