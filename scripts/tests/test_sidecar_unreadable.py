@@ -90,15 +90,19 @@ def test_an_unreadable_sidecar_holds_its_date_and_the_rest_still_publish(
     assert "2026-05-13.json" in err[0]
     assert "rebuilding from today's raw" not in err[0]
     assert "git rm" not in err[0]
+    # Nothing was parsed: "batch=None" would read as "nothing in flight".
+    assert "batch=None" not in err[0]
 
 
-def test_collect_still_raises_on_a_genuine_crash_elsewhere(
+def test_the_guard_catches_only_an_unreadable_sidecar(
         fake_client, tmp_path, monkeypatch):
-    """The guard covers reading the sidecar, nothing wider: a bug after a
-    successful load must still crash loudly rather than be filed as a hold."""
-    def boom(*a, **kw):
+    """The guard covers "this file cannot be read as a sidecar", nothing wider:
+    any other exception out of load_sidecar is a bug of ours and must still
+    crash loudly rather than be filed as a hold. Raised from load_sidecar
+    itself, so widening the except clause around it turns this red."""
+    def boom(path):
         raise RuntimeError("bug")
-    monkeypatch.setattr(summarize.bs, "is_current_schema", boom)
+    monkeypatch.setattr(summarize.bs, "load_sidecar", boom)
     with pytest.raises(RuntimeError):
         _run_collect(fake_client, tmp_path, monkeypatch,
                      sidecars=[_sidecar_with_one_thread(_correct_hash())],

@@ -1518,12 +1518,21 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
     attempt = (sidecar.get("attempts") or [{}])[-1]
     submitted = attempt.get("submitted_at", "unknown")
     blocked = sidecar.get("blocked") or {}
-    parts = [
-        f"{date_str}: resume held — {reason}",
-        f"meeting={diagnostic.get('meeting_id')} custom_id={diagnostic.get('custom_id')}",
-        f"batch={attempt.get('batch_id')} submitted={submitted}",
-        f"sidecar=data/pending-batches/{date_str}.json",
-    ]
+    if reason == "sidecar_unreadable":
+        # Nothing was parsed, so there is no batch id to print. "batch=None"
+        # would read as "nothing in flight" — the opposite of the message.
+        parts = [
+            f"{date_str}: resume held — {reason}",
+            "batch=unknown (the sidecar that records it could not be read)",
+            f"sidecar=data/pending-batches/{date_str}.json",
+        ]
+    else:
+        parts = [
+            f"{date_str}: resume held — {reason}",
+            f"meeting={diagnostic.get('meeting_id')} custom_id={diagnostic.get('custom_id')}",
+            f"batch={attempt.get('batch_id')} submitted={submitted}",
+            f"sidecar=data/pending-batches/{date_str}.json",
+        ]
     if reason == "retry_exhausted":
         parts.append(
             f"three resubmits have failed ({sidecar.get('retry_count')} retries "
@@ -1594,8 +1603,10 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
     elif reason == "sidecar_unreadable":
         parts.append(
             "the sidecar is committed, so `git log -p` on it usually recovers "
-            "the last good version; restoring it lets the next run collect this "
-            "date normally. Every other date was collected as usual. Do not "
+            "the last good version; restoring it lets the next run try to "
+            "collect this date again (its batch results expire ~29 days after "
+            "submission). This date was skipped and Collect moved on to the "
+            "remaining sidecars. Do not "
             "delete the file to clear the red: it is the only record of which "
             "batch this date is waiting on, and outside the lookback window the "
             "date is not re-summarised")
