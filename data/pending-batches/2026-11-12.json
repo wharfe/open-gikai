@@ -1,0 +1,121 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-12",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01Jd14TFyecTdraRDs3JiBPh",
+      "submitted_at": "2026-12-01T10:04:55Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_経済産業委員会_2026-11-12_第3号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_94b62848a2b6_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "指定水路利用合理化法案と特定貨物保険特別措置法案の提案理由説明",
+            "topicTag": "法案説明",
+            "topicColor": "#3b82f6",
+            "summary": "中東情勢悪化を受け原油輸送路の多角化を図る法案の趣旨を大臣が説明",
+            "contextDescription": "原油等輸送の特定経路依存リスクに対応し、輸送路多角化や保険契約履行確保を図る法案。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案及び特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案",
+            "speechOrders": [
+              4
+            ]
+          },
+          "speechOrders": [
+            4
+          ],
+          "input_hash": "sha256:0bb3d7373eebab7eddfeef7639ff51e1e8fdc9f6376554d9156e7fbc85654275"
+        }
+      ]
+    },
+    {
+      "meeting_id": "衆議院_憲法審査会_2026-11-12_第4号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_6af6a2435c86_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "九条及び自衛隊の位置づけに関する各会派意見表明",
+            "topicTag": "九条表明",
+            "topicColor": "#ef4444",
+            "summary": "各会派が九条改正や自衛隊明記について立場を表明し、与党内の改憲像の違いが浮上",
+            "contextDescription": "憲法九条の解釈と自衛隊の憲法上の位置づけをめぐる各党の基本的立場表明の場。",
+            "legislationName": null,
+            "speechOrders": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              11,
+              12,
+              14,
+              16,
+              18
+            ]
+          },
+          "speechOrders": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            16,
+            18
+          ],
+          "input_hash": "sha256:7b7c944166cfeb1466c0b603858e3ba8b8853491c21549d569451dc4374ef87d"
+        },
+        {
+          "custom_id": "s_6af6a2435c86_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "九条解釈と自衛隊の行動範囲に関する自由討議",
+            "topicTag": "自由討議",
+            "topicColor": "#ef4444",
+            "summary": "九条解釈の変遷や自衛隊の行動範囲、改正の趣旨目的を委員が自由に討議",
+            "contextDescription": "各会派一巡後、委員が自席から自由に意見表明・質疑を行う審査会の討議形式。",
+            "legislationName": null,
+            "speechOrders": [
+              20,
+              21,
+              22,
+              23,
+              25,
+              26
+            ]
+          },
+          "speechOrders": [
+            20,
+            21,
+            22,
+            23,
+            25,
+            26
+          ],
+          "input_hash": "sha256:364a71e8e63967e42b9d9fc13bdb3a1d14451b33ca66e198ff4a49628a1a11ef"
+        }
+      ]
+    }
+  ]
+}
