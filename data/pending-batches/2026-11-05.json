@@ -1,0 +1,910 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-05",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01BqL1NSYoq4a3HLugBwLAbV",
+      "submitted_at": "2026-12-01T09:50:49Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_農林水産委員会_2026-11-05_第2号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_6381d44bdda7_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "武部農水大臣の政治資金問題",
+            "topicTag": "政治資金",
+            "topicColor": "#6366f1",
+            "summary": "大臣の寄附や収支報告書の二重計上疑惑への説明責任と資料提出、進退を巡る追及",
+            "contextDescription": "武部農水大臣の政治活動を巡る週刊誌報道・献金疑惑について、事実関係と説明責任が問われている。",
+            "legislationName": null,
+            "speechOrders": [
+              3,
+              7,
+              8,
+              9,
+              22,
+              24,
+              25,
+              26,
+              53,
+              54,
+              116,
+              117,
+              118,
+              120,
+              214,
+              215,
+              216,
+              217
+            ]
+          },
+          "speechOrders": [
+            3,
+            7,
+            8,
+            9,
+            22,
+            24,
+            25,
+            26,
+            53,
+            54,
+            116,
+            117,
+            118,
+            120,
+            214,
+            215,
+            216,
+            217
+          ],
+          "input_hash": "sha256:093eddf07a39bff02ce48426b0aee15b89e994748dbe950a7a8dc3ad589a4269"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "米の需給見通しと備蓄米政策",
+            "topicTag": "米需給",
+            "topicColor": "#3b82f6",
+            "summary": "民間在庫過去最高の中での需給見通し設定と備蓄米放出・買戻しのタイミングを議論",
+            "contextDescription": "米の供給過剰と価格下落を受け、今後の生産見通しや備蓄米運用の在り方が焦点となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "speechOrders": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "input_hash": "sha256:1485744de89d01f76dadc0d2b98867e8dd8b038be75a525b88327c2f04fd1fb9"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "中山間地域対策の拡充",
+            "topicTag": "中山間",
+            "topicColor": "#3b82f6",
+            "summary": "中山間地域直接支払交付金の見直しと市町村・都道府県の負担軽減策を議論",
+            "contextDescription": "中山間地域等直接支払制度は条件不利地域の農業継続を支援する制度で、令和9年度に向け見直しが進む。",
+            "legislationName": null,
+            "speechOrders": [
+              16,
+              17
+            ]
+          },
+          "speechOrders": [
+            16,
+            17
+          ],
+          "input_hash": "sha256:99dd6e8099bc83ed2ce284c01ec183900f3373708dced6ef21d165969a0875e3"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "地域計画と農地集約化",
+            "topicTag": "農地集約",
+            "topicColor": "#3b82f6",
+            "summary": "農業者減少を見据えた地域計画に基づく農地集約・担い手への引継ぎの推進策",
+            "contextDescription": "農業者の急速な減少に対応し、地域計画を通じて農地を担い手に集約する取組が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              18,
+              19
+            ]
+          },
+          "speechOrders": [
+            18,
+            19
+          ],
+          "input_hash": "sha256:1c3a6a61a55988442889d56f306c6018fed2995021e51f8a6cf82c77cf966fc3"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "フードテック産業の振興",
+            "topicTag": "フード技",
+            "topicColor": "#3b82f6",
+            "summary": "気候変動に対応する成長投資としてフードテック産業化への支援策を議論",
+            "contextDescription": "フードテックは食料生産の不安定性に対応する新技術分野で、スタートアップ支援等が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              20,
+              21
+            ]
+          },
+          "speechOrders": [
+            20,
+            21
+          ],
+          "input_hash": "sha256:8759c00d1d0a549ad83a78ebf3118d36d1e71134b98385f1ac93e595e4a0e941"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "米価下落と政治の責任",
+            "topicTag": "米価下落",
+            "topicColor": "#3b82f6",
+            "summary": "米価急落・民間在庫積み上がりに対する政治の責任と適正価格の在り方を追及",
+            "contextDescription": "米の店頭価格が11週連続下落するなど急落しており、その要因と政府の責任が問われている。",
+            "legislationName": "食料システム法",
+            "speechOrders": [
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40
+            ]
+          },
+          "speechOrders": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "input_hash": "sha256:45449430d33309ef4a2f84cc69607fc3175db54ef134107dc92f303f81548932"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "新たな水田政策の制度設計",
+            "topicTag": "水田政策",
+            "topicColor": "#3b82f6",
+            "summary": "令和9年度以降の水田政策における単価・要件の検討状況と中山間地配慮を議論",
+            "contextDescription": "水田活用の直接支払交付金を含む新たな水田政策の制度設計が検討されており、単価や要件が焦点。",
+            "legislationName": null,
+            "speechOrders": [
+              41,
+              42
+            ]
+          },
+          "speechOrders": [
+            41,
+            42
+          ],
+          "input_hash": "sha256:5165b52c372f126220e2ba4da6cb9065bec71f158fe6eaa1229672c767584882"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "肥料価格高騰と生産コスト上昇",
+            "topicTag": "肥料高騰",
+            "topicColor": "#3b82f6",
+            "summary": "春肥の値上げなど生産資材高騰による農業経営への影響とコスト転嫁を議論",
+            "contextDescription": "肥料など生産資材の価格高騰が農業経営を圧迫しており、適正な価格転嫁が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              43,
+              44
+            ]
+          },
+          "speechOrders": [
+            43,
+            44
+          ],
+          "input_hash": "sha256:90ed5b3477942dfbcd966d761e95e2a5403dabb8f9b0b60ad366d767dd1cbe06"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "米国産バレイショ輸入検疫協議",
+            "topicTag": "芋輸入",
+            "topicColor": "#06b6d4",
+            "summary": "米国産生鮮バレイショ輸入解禁協議の進め方と国内種芋産業保護・病害虫リスクを巡る議論",
+            "contextDescription": "米国産生鮮バレイショの輸入解禁についてSPS協定に基づく検疫協議が進行中で、国内生産者への影響が懸念される。",
+            "legislationName": null,
+            "speechOrders": [
+              45,
+              46,
+              47,
+              48,
+              49,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209
+            ]
+          },
+          "speechOrders": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209
+          ],
+          "input_hash": "sha256:5699519b636079f8231213f672fb0f7858db0926faafe7e492820a483a7b379a"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "熊本地震の農林水産業復旧復興",
+            "topicTag": "熊本地震",
+            "topicColor": "#dc2626",
+            "summary": "熊本地震被災農家への資金繰り支援、農地復旧、災害関連資金の償還猶予を議論",
+            "contextDescription": "令和8年熊本地震により農業施設・農地に甚大な被害が発生し、営農再開への支援策が議論されている。",
+            "legislationName": null,
+            "speechOrders": [
+              52,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              121,
+              122,
+              123
+            ]
+          },
+          "speechOrders": [
+            52,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            121,
+            122,
+            123
+          ],
+          "input_hash": "sha256:85e9a1e095e73b8c729a925673424e4344d6a3df46662ebb584ffb7f284e1643"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "食料システム法と価格転嫁の拡大",
+            "topicTag": "価格転嫁",
+            "topicColor": "#3b82f6",
+            "summary": "食料システム法に基づくコスト指標の品目拡大と価格転嫁の環境整備を議論",
+            "contextDescription": "食料システム法は農産物取引の価格適正化を目的とした法律。コスト指標の対象品目拡大が課題。",
+            "legislationName": "食料システム法",
+            "speechOrders": [
+              68,
+              69,
+              70,
+              71
+            ]
+          },
+          "speechOrders": [
+            68,
+            69,
+            70,
+            71
+          ],
+          "input_hash": "sha256:7f8e3870265b5e9ede3b56adeb6bfba7accf026a457e8daa2cb441dfcbf2e138"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "国産飼料・飼料用米の安定供給",
+            "topicTag": "国産飼料",
+            "topicColor": "#3b82f6",
+            "summary": "配合飼料高止まりの中、飼料用米等国産飼料の長期安定的な生産支援策を議論",
+            "contextDescription": "輸入飼料への依存度低減のため、飼料用米など国産飼料の生産拡大が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              72,
+              73,
+              74
+            ]
+          },
+          "speechOrders": [
+            72,
+            73,
+            74
+          ],
+          "input_hash": "sha256:2fb629e307c1e6152be713240e5d0060c4049bd6fbc0ce2b17407924dfda0786"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "農業法人の経営基盤強化策",
+            "topicTag": "農業法人",
+            "topicColor": "#3b82f6",
+            "summary": "最低賃金引上げや耕作放棄地引受けに伴う農業法人への財政支援の在り方を議論",
+            "contextDescription": "食料・農業・農村基本法に基づき農業法人の役割拡大が期待される中、経営支援策が問われている。",
+            "legislationName": "食料・農業・農村基本法",
+            "speechOrders": [
+              75,
+              76,
+              77,
+              78,
+              79,
+              80
+            ]
+          },
+          "speechOrders": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "input_hash": "sha256:525577d4160f00bda35b22445a28e2fad98beb0fc95094021200c2079568fcc0"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "食料安全保障と中山間地域の役割",
+            "topicTag": "食料安保",
+            "topicColor": "#3b82f6",
+            "summary": "中山間地域が食料生産の4割を担う実態と多面的機能支払の目的規定見直しを議論",
+            "contextDescription": "中山間地域は耕地面積の約4割を占め、食料安全保障上の役割の法的位置付けが論点となっている。",
+            "legislationName": "農業の有する多面的機能の発揮の促進に関する法律",
+            "speechOrders": [
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98
+            ]
+          },
+          "speechOrders": [
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98
+          ],
+          "input_hash": "sha256:8616b3058f737ef27697659863802a34d7894aa9170eef3f3f89304d86766cf9"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "収入保険の気象災害特例の課題",
+            "topicTag": "収入保険",
+            "topicColor": "#3b82f6",
+            "summary": "収入保険の基準収入算定における気象災害特例の限界と再建困難な農家への対応を議論",
+            "contextDescription": "収入保険は過去5年の平均収入を基準とする制度で、被災農家救済のための特例の実効性が問われている。",
+            "legislationName": null,
+            "speechOrders": [
+              99,
+              100,
+              101,
+              102,
+              103,
+              104
+            ]
+          },
+          "speechOrders": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "input_hash": "sha256:a516788fb556146c02bc71bb7433e52410f5633166c6416ec2560e6e9ba94f0a"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "農産物流通の取引条件と独禁法",
+            "topicTag": "流通取引",
+            "topicColor": "#3b82f6",
+            "summary": "通いコンテナ等の流通条件を巡る農家の負担と独占禁止法上の取扱いを議論",
+            "contextDescription": "農産物流通における取引条件（コンテナレンタル等）の適正化と農家保護が論点となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              105,
+              106,
+              107,
+              108
+            ]
+          },
+          "speechOrders": [
+            105,
+            106,
+            107,
+            108
+          ],
+          "input_hash": "sha256:449a6864ed43f23e73fabba300f8952af5c15b03238b3e45b7e982df7a8a86a2"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "食料品消費税減税の農家への影響",
+            "topicTag": "消費税減",
+            "topicColor": "#3b82f6",
+            "summary": "食料品消費税率引下げに伴う簡易課税・免税農家への影響と支援策を議論",
+            "contextDescription": "政府方針として食料品の消費税率引下げが検討されており、農家の資金繰り等への影響が懸念されている。",
+            "legislationName": null,
+            "speechOrders": [
+              109,
+              110,
+              111,
+              112,
+              113,
+              115
+            ]
+          },
+          "speechOrders": [
+            109,
+            110,
+            111,
+            112,
+            113,
+            115
+          ],
+          "input_hash": "sha256:7de0fbb73cf38d267509c0863223b5eceb04994b2f19bbbb6a8f8caae6e79813"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "大雨・熊本地震被災農家への追加支援",
+            "topicTag": "大雨被災",
+            "topicColor": "#dc2626",
+            "summary": "千葉・福井等の大雨被害農家への営農継続支援と国の責任ある支援体制を議論",
+            "contextDescription": "令和8年の豪雨災害で千葉県等の農家が被災し、既存制度では救済できない農家への追加支援が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              210,
+              211,
+              212,
+              213
+            ]
+          },
+          "speechOrders": [
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            210,
+            211,
+            212,
+            213
+          ],
+          "input_hash": "sha256:39cd4a3c84af06a961cb75c93a5e87c8b6ae3f54cfeace6f9f88050d2812fdda"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "新たな水田政策の単価と中山間配慮",
+            "topicTag": "水田単価",
+            "topicColor": "#3b82f6",
+            "summary": "水田政策詳細設計の公表時期と中山間地域を取り残さない単価設定を要望",
+            "contextDescription": "令和9年度からの新たな水田政策の制度詳細が11月中に示される予定で、単価設定が焦点。",
+            "legislationName": null,
+            "speechOrders": [
+              130,
+              131,
+              132,
+              133,
+              134,
+              135
+            ]
+          },
+          "speechOrders": [
+            130,
+            131,
+            132,
+            133,
+            134,
+            135
+          ],
+          "input_hash": "sha256:2a61526fa391f39b8f646eef60ae745795df4f8e972a411432bda5c8846e9e65"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "種子生産者の高齢化対策",
+            "topicTag": "種子生産",
+            "topicColor": "#f59e0b",
+            "summary": "水稲種子生産者の高齢化による将来の種子安定供給への懸念と新規参入支援を議論",
+            "contextDescription": "種子生産は高齢農家が担う労働集約的な作業で、担い手不足による安定供給への影響が懸念されている。",
+            "legislationName": null,
+            "speechOrders": [
+              136
+            ]
+          },
+          "speechOrders": [
+            136
+          ],
+          "input_hash": "sha256:84b35b6f076a262c97fdebf88778ce7f6d07b22760e39aa95acd55472368d2f2"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "米の需給予測の精度と販売契約の推進",
+            "topicTag": "需給予測",
+            "topicColor": "#3b82f6",
+            "summary": "需給予測の算定方式見直しと播種前・複数年契約推進によるリスク回避策を議論",
+            "contextDescription": "米の需給見通しの算定精度向上と、実需者との事前契約による価格安定化策が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              143,
+              144,
+              145,
+              146
+            ]
+          },
+          "speechOrders": [
+            143,
+            144,
+            145,
+            146
+          ],
+          "input_hash": "sha256:f6fca23ca69e4811b6ff0ed542ca5bf8fd73e2216731adad8c14690396e6cdcd"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_21",
+          "thread_idx": 21,
+          "thread_info": {
+            "topic": "水田活用交付金の事務デジタル化",
+            "topicTag": "事務DX",
+            "topicColor": "#f97316",
+            "summary": "作付け確認事務のAI・衛星画像活用による農家・自治体の負担軽減を議論",
+            "contextDescription": "水田活用の直接支払交付金の作付け確認は紙・現地確認中心で、デジタル化による効率化が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              147,
+              148,
+              149
+            ]
+          },
+          "speechOrders": [
+            147,
+            148,
+            149
+          ],
+          "input_hash": "sha256:bc05b3be7bd5f26f087964ca6dfc86548d0f9c6b8bb20a0b32989e0e22aabc4d"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_22",
+          "thread_idx": 22,
+          "thread_info": {
+            "topic": "農産物輸出とブランド力強化",
+            "topicTag": "農産輸出",
+            "topicColor": "#3b82f6",
+            "summary": "米輸出目標達成に向けた海外需要開拓と産地収益力・語学力支援を議論",
+            "contextDescription": "食料・農業・農村基本計画では米等の2030年輸出目標を定めており、輸出拡大が農家所得向上の鍵とされる。",
+            "legislationName": "食料・農業・農村基本計画",
+            "speechOrders": [
+              150,
+              151,
+              152,
+              153
+            ]
+          },
+          "speechOrders": [
+            150,
+            151,
+            152,
+            153
+          ],
+          "input_hash": "sha256:aae1edd29c562956b1844fc9568e668fe4e9819e48dc7a20ce6b7b36fb8d13d9"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_23",
+          "thread_idx": 23,
+          "thread_info": {
+            "topic": "SAF（持続可能な航空燃料）の国産原料確保",
+            "topicTag": "SAF",
+            "topicColor": "#22c55e",
+            "summary": "廃食用油を原料とするSAFの国産化とエネルギー安全保障への貢献を議論",
+            "contextDescription": "SAFは脱炭素とエネルギー安全保障に資する航空燃料で、国産原料確保が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              154,
+              155
+            ]
+          },
+          "speechOrders": [
+            154,
+            155
+          ],
+          "input_hash": "sha256:e1d1d9db74381ec140f60ab112744aaef1646dc4eff2b81975c1d5074e3ca1ca"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_24",
+          "thread_idx": 24,
+          "thread_info": {
+            "topic": "食料自給率目標の達成可能性",
+            "topicTag": "自給率",
+            "topicColor": "#3b82f6",
+            "summary": "2030年度食料自給率45%目標の算定根拠と達成に向けた具体策の妥当性を議論",
+            "contextDescription": "食料・農業・農村基本計画は2030年度カロリーベース食料自給率45%を目標に掲げている。",
+            "legislationName": "食料・農業・農村基本計画",
+            "speechOrders": [
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              179,
+              180
+            ]
+          },
+          "speechOrders": [
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            179,
+            180
+          ],
+          "input_hash": "sha256:a1a82dd5f85b3d4589607677c580c5a515f3fb50f1e044c21312bf7374105970"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_25",
+          "thread_idx": 25,
+          "thread_info": {
+            "topic": "飼料用米の増産と食料安全保障",
+            "topicTag": "飼料用米",
+            "topicColor": "#3b82f6",
+            "summary": "飼料自給率目標達成に向けた飼料用米増産の位置づけと緊急時転換の考え方を議論",
+            "contextDescription": "飼料自給率28%目標の達成には国産飼料拡大が必要で、飼料用米の役割と食料安全保障上の意義が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              173,
+              174,
+              175,
+              176,
+              177,
+              178
+            ]
+          },
+          "speechOrders": [
+            173,
+            174,
+            175,
+            176,
+            177,
+            178
+          ],
+          "input_hash": "sha256:7963329b32cc3e3156753290e18de0dbd3eb1814a802e605b9af0c647730dcb9"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_26",
+          "thread_idx": 26,
+          "thread_info": {
+            "topic": "新水田政策下での単収格差と離農リスク",
+            "topicTag": "単収格差",
+            "topicColor": "#3b82f6",
+            "summary": "単収基準の補助金設計が地域間競争を招き離農・耕作放棄を助長する懸念を追及",
+            "contextDescription": "新たな水田政策における単価設定が、不利な土質の農地や地域間格差を拡大する恐れがあると指摘されている。",
+            "legislationName": null,
+            "speechOrders": [
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192
+            ]
+          },
+          "speechOrders": [
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192
+          ],
+          "input_hash": "sha256:852dc9d10dadc7bc2915588d141faebf2e44fb59bd563d42635a33a69e88ad88"
+        },
+        {
+          "custom_id": "s_6381d44bdda7_27",
+          "thread_idx": 27,
+          "thread_info": {
+            "topic": "中山間地直接支払と緊急支援の必要性",
+            "topicTag": "緊急支援",
+            "topicColor": "#3b82f6",
+            "summary": "コスト割れが続く中山間地農業への単価据置き批判と資材費等緊急支援の要求",
+            "contextDescription": "中山間地域等直接支払の単価据置きに対し、現場からは資材高騰への緊急支援が求められている。",
+            "legislationName": null,
+            "speechOrders": [
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199
+            ]
+          },
+          "speechOrders": [
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            199
+          ],
+          "input_hash": "sha256:42ed1191862d0a7652c5d7c9bfd5506da271a6dbf738f64679ec26fad4f91174"
+        }
+      ]
+    }
+  ]
+}
