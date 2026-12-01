@@ -1,0 +1,783 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-11",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01W4ftZtruntEeYAdb6uNFVd",
+      "submitted_at": "2026-12-01T09:58:02Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_厚生労働委員会_2026-11-11_第5号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_c5c43d4200f8_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "難病患者の医療提供体制と医療費負担",
+            "topicTag": "難病医療",
+            "topicColor": "#8b5cf6",
+            "summary": "難病の早期診断体制整備と高額療養費見直しによる患者負担への影響を議論",
+            "contextDescription": "指定難病の診断・治療体制や、令和8・9年の高額療養費制度見直しが患者負担に与える影響が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "speechOrders": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "input_hash": "sha256:1e59e0113fadb5e45240264b6b6197f2599d3c3f3cfe71dbc3aec2b36e728aa5"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "治療と仕事の両立支援・出産費用と周産期医療",
+            "topicTag": "両立支援",
+            "topicColor": "#8b5cf6",
+            "summary": "難病治療と就労の両立支援や出産費用負担、育児休業と離職防止策を議論",
+            "contextDescription": "病気治療や出産・育児と就労の両立を支える制度の整備状況や課題について議論。",
+            "legislationName": null,
+            "speechOrders": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "speechOrders": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_hash": "sha256:036d75e015d02ec3491be36ab9b0925bfef480835c5c91701661c714b04856be"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "医療DX推進に伴う医療機関の費用負担",
+            "topicTag": "医療DX",
+            "topicColor": "#3b82f6",
+            "summary": "顔認証カードリーダー更新や電子カルテ導入費用の医療機関負担軽減を求める",
+            "contextDescription": "医療DX推進のため導入される顔認証付きカードリーダーや電子カルテの費用負担を巡る議論。",
+            "legislationName": null,
+            "speechOrders": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          "speechOrders": [
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "input_hash": "sha256:7dc06727cb78b47639d9439e6c2db1b8b007cc24948801b22bbb062e49340afe"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "障害児者の歯科医療と強度行動障害支援",
+            "topicTag": "障害歯科",
+            "topicColor": "#8b5cf6",
+            "summary": "医療的ケア児・障害児者の歯科医療提供体制の地域格差解消を求める",
+            "contextDescription": "障害児者が専門的な歯科医療を受けにくい地域格差や、強度行動障害者への医療的対応が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ]
+          },
+          "speechOrders": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "input_hash": "sha256:a787c7e9050f4fb06676e87daa50346b0f9307d7b8152fb7b73975fce944c6fc"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "就労継続支援A型事業所の経営と制度設計",
+            "topicTag": "A型就労",
+            "topicColor": "#8b5cf6",
+            "summary": "一般就労移行が事業所経営の不利益とならない制度設計を求める",
+            "contextDescription": "就労継続支援A型事業所が利用者の一般就労移行を進めつつ安定経営できる仕組みが課題。",
+            "legislationName": null,
+            "speechOrders": [
+              27,
+              28
+            ]
+          },
+          "speechOrders": [
+            27,
+            28
+          ],
+          "input_hash": "sha256:841864ff32906a57e0b977b48554c958d6ae5d0d74b3e36b05e42b1d82c8066a"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "歯科再生医療の安全性確保とフッ化物応用",
+            "topicTag": "歯科再生",
+            "topicColor": "#8b5cf6",
+            "summary": "診療所での歯科再生医療の安全管理体制とフッ化洗口液の医薬部外品化を議論",
+            "contextDescription": "再生医療等安全性確保法に基づくリスク分類と、歯科領域での普及実態や安全性確保策、フッ素洗口液の規制区分が論点。",
+            "legislationName": "再生医療等の安全性の確保等に関する法律",
+            "speechOrders": [
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ]
+          },
+          "speechOrders": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "input_hash": "sha256:89decce9da39c81d72dda63eff618a0a3658b47a4af981aa7e818cbe1b642dd8"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "放課後等デイサービスと十八歳の壁",
+            "topicTag": "放デイ",
+            "topicColor": "#8b5cf6",
+            "summary": "重度障害児の受入れ加算や十八歳到達後の支援の谷間解消を議論",
+            "contextDescription": "放課後等デイサービスにおける重度障害児受入れや、18歳で生活介護等に移行する際の支援の切れ目が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          },
+          "speechOrders": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48
+          ],
+          "input_hash": "sha256:ec59385f1d43bab9534346fc28cce38d7bb25107a8f98ba14ab5907109c6d9a2"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "介護保険利用者負担2割の対象拡大",
+            "topicTag": "介護2割",
+            "topicColor": "#8b5cf6",
+            "summary": "介護保険の2割負担対象拡大による利用控えや重度化リスクへの懸念",
+            "contextDescription": "介護保険制度の持続可能性のため利用者負担2割の対象範囲拡大が検討されているが、利用控え等への懸念がある。",
+            "legislationName": null,
+            "speechOrders": [
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58
+            ]
+          },
+          "speechOrders": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ],
+          "input_hash": "sha256:e28b69e5e7a86c4cbfad8eb0591ed75a4e5b9ad29c955d8c8a4a481b64dc91ce"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "障害者グループホームの大規模住居減算見直し",
+            "topicTag": "GH減算",
+            "topicColor": "#8b5cf6",
+            "summary": "大規模グループホームへの減算拡大が重度障害者の住まいを失わせる懸念",
+            "contextDescription": "令和9年度報酬改定で大規模住居減算の対象拡大が検討されており、強度行動障害者等の受け皿確保が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              59,
+              60,
+              61,
+              62
+            ]
+          },
+          "speechOrders": [
+            59,
+            60,
+            61,
+            62
+          ],
+          "input_hash": "sha256:f9838f40cd9ce42c56841c8f402ef1a65274b97f72303d35229adc0945e85a9d"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "不登校の若者の健康状態把握",
+            "topicTag": "若者健診",
+            "topicColor": "#8b5cf6",
+            "summary": "就学・就労していない若者の健康診断の機会確保を求める",
+            "contextDescription": "学校健診や職場健診の対象外となる不登校・無業の若者の健康状態把握が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              63,
+              64,
+              65
+            ]
+          },
+          "speechOrders": [
+            63,
+            64,
+            65
+          ],
+          "input_hash": "sha256:5d5abd1e277ec8afb6a7c1584940a445cf9d09d42b9e72262273bac389b8c6b2"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "有料老人ホーム紹介事業者の優良認定制度",
+            "topicTag": "老人ホーム",
+            "topicColor": "#8b5cf6",
+            "summary": "入居紹介事業者の優良認定制度における手数料・入居支援金の論点整理",
+            "contextDescription": "社会福祉法等改正で創設される入居紹介事業者の優良認定制度を巡り、手数料設定や不服申立て対応が議論されている。",
+            "legislationName": "社会福祉法等の一部を改正する法律",
+            "speechOrders": [
+              67,
+              68,
+              69,
+              70,
+              71
+            ]
+          },
+          "speechOrders": [
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          "input_hash": "sha256:b5e1bbdf7a715500aa5167786d8e1d1ee32fdcf2b1ceae8c5338563b429a0b2b"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "特定健診情報の電子化と対象年齢の見直し",
+            "topicTag": "特定健診",
+            "topicColor": "#3b82f6",
+            "summary": "健診情報の電子カルテ共有の改善と特定健診対象年齢縮小案を議論",
+            "contextDescription": "特定健診情報の医療機関での閲覧性向上や、65歳以上を対象外とする改革提言の是非が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ]
+          },
+          "speechOrders": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "input_hash": "sha256:4440f29f0324fb4a5414c63f7e085194b5099bfa9aa762a698f8f1e23c663081"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "戦没者の叙位叙勲と慰霊・追悼・顕彰の整理",
+            "topicTag": "戦没者",
+            "topicColor": "#6b7280",
+            "summary": "戦没者叙勲の未手続事案や慰霊・追悼・顕彰の用語整理を巡る議論",
+            "contextDescription": "昭和39年閣議決定に基づく戦没者叙勲の未完了手続や、慰霊式典での用語・対象範囲の曖昧さが論点。",
+            "legislationName": null,
+            "speechOrders": [
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              110,
+              111,
+              112
+            ]
+          },
+          "speechOrders": [
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            110,
+            111,
+            112
+          ],
+          "input_hash": "sha256:bed534729020af17b2177835b2b4c830cc4af2462ae3c4abd2a9517890f3149c"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "薬害被害者の高齢化対応",
+            "topicTag": "薬害支援",
+            "topicColor": "#8b5cf6",
+            "summary": "サリドマイド・B型肝炎被害者の高齢化に伴う二次障害支援の充実を求める",
+            "contextDescription": "薬害・予防接種被害者が高齢化する中での二次障害や未請求者への対応が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120
+            ]
+          },
+          "speechOrders": [
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120
+          ],
+          "input_hash": "sha256:044c35239397b47db99ca7e192d8e06d88c17cc1164c2c0d8ad69e6a8b78ccc5"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "障害者手帳のデジタル化推進",
+            "topicTag": "手帳DX",
+            "topicColor": "#f97316",
+            "summary": "障害者手帳のマイナンバー連携による利便性向上と自治体普及の遅れ",
+            "contextDescription": "障害者手帳情報のデジタル化・マイナンバー連携が進むが、自治体や施設での対応にばらつきがある。",
+            "legislationName": null,
+            "speechOrders": [
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129
+            ]
+          },
+          "speechOrders": [
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129
+          ],
+          "input_hash": "sha256:2bb4e5768defb680c57b0fa00ca7cbeb6dacfd13f97348cfff8fa9aa3550a187"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "障害児手当の所得制限と障害者雇用率算定",
+            "topicTag": "障害手当",
+            "topicColor": "#8b5cf6",
+            "summary": "特別児童扶養手当の所得制限と短時間労働者の雇用率算定見直しを議論",
+            "contextDescription": "障害児福祉手当の所得制限や、短時間労働の障害者を雇用率に算入する仕組みの在り方が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              130,
+              131,
+              132,
+              133
+            ]
+          },
+          "speechOrders": [
+            130,
+            131,
+            132,
+            133
+          ],
+          "input_hash": "sha256:814de86f35f45f0e33e4b3977b11a2a0e15a8c6d2cb861fe13ac15779429fd35"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "相談支援事業所の経営悪化とセルフプラン問題",
+            "topicTag": "相談支援",
+            "topicColor": "#8b5cf6",
+            "summary": "相談支援事業所の赤字経営と望まないセルフプラン増加の実態を追及",
+            "contextDescription": "障害福祉サービス利用計画を作る相談支援事業所の人手不足・経営難により、望まないセルフプランが増加している。",
+            "legislationName": null,
+            "speechOrders": [
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153
+            ]
+          },
+          "speechOrders": [
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153
+          ],
+          "input_hash": "sha256:dbde65dcb968b7a77c2f92f6037281a5d29c1a0c557e2e2f32c616af6e3b6169"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "医療の控除対象外消費税問題",
+            "topicTag": "医療消費税",
+            "topicColor": "#3b82f6",
+            "summary": "保険診療非課税による医療機関の控除対象外消費税負担の補填不足を追及",
+            "contextDescription": "保険診療は消費税非課税だが、医療機関が仕入れで負担する消費税が診療報酬で十分補填されていない問題。",
+            "legislationName": null,
+            "speechOrders": [
+              156,
+              157,
+              158,
+              159
+            ]
+          },
+          "speechOrders": [
+            156,
+            157,
+            158,
+            159
+          ],
+          "input_hash": "sha256:ee3df4b933652ffa2ce1c83c9e27b3c2342267889393ab67844b363916f6d56a"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "医療機関へのサイバー攻撃対策",
+            "topicTag": "医療サイバー",
+            "topicColor": "#3b82f6",
+            "summary": "医療分野のサイバーセキュリティ対策強化と事業者責任の明確化",
+            "contextDescription": "医療機関への不正アクセス増加を受け、国としてのサイバーセキュリティ支援体制整備が求められている。",
+            "legislationName": null,
+            "speechOrders": [
+              160,
+              161,
+              162
+            ]
+          },
+          "speechOrders": [
+            160,
+            161,
+            162
+          ],
+          "input_hash": "sha256:9694dabde4eabb01631dfcea5762d7accd79a503201752f8a3eb1a6eebb674a6"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "介護報酬改定と訪問介護の経営実態",
+            "topicTag": "介護報酬",
+            "topicColor": "#8b5cf6",
+            "summary": "令和9年度介護報酬改定に向けた賃上げ状況や訪問介護の移動コスト評価",
+            "contextDescription": "介護分野の賃上げ効果や物価上昇を踏まえた令和9年度介護報酬改定、訪問介護の移動コスト等の評価が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              163,
+              164,
+              165,
+              166,
+              167,
+              168
+            ]
+          },
+          "speechOrders": [
+            163,
+            164,
+            165,
+            166,
+            167,
+            168
+          ],
+          "input_hash": "sha256:99e039909cdbec794a515bbaa23939d31018308ca69f6cb2ac178e3f879f0aec"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "海外派遣労働者の過労死等労災補償",
+            "topicTag": "海外労災",
+            "topicColor": "#3b82f6",
+            "summary": "海外派遣者の労災特別加入制度の実態把握と補償制度の改善を求める",
+            "contextDescription": "海外で働く日本人の過労死等について、労災特別加入制度の請求・不支給実態の把握が不十分な点が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180
+            ]
+          },
+          "speechOrders": [
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180
+          ],
+          "input_hash": "sha256:11e347b867ef7b2f4d966bec3406817f979852dfc58f454e4c432fb1dc8dafc4"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_21",
+          "thread_idx": 21,
+          "thread_info": {
+            "topic": "医療・介護分野のサイバーセキュリティ対策",
+            "topicTag": "医介サイバー",
+            "topicColor": "#3b82f6",
+            "summary": "医療情報システムの被害実態把握や二要素認証導入による対策強化",
+            "contextDescription": "医療機関のサイバー攻撃被害の実態把握手法や、情報システムの認証強化策について議論。",
+            "legislationName": null,
+            "speechOrders": [
+              181,
+              182,
+              183,
+              184,
+              185,
+              186
+            ]
+          },
+          "speechOrders": [
+            181,
+            182,
+            183,
+            184,
+            185,
+            186
+          ],
+          "input_hash": "sha256:374f85567d2d2da01cbb4f0f5a3b281d8d8018216e02b3ca9f544242c6acb39d"
+        },
+        {
+          "custom_id": "s_c5c43d4200f8_22",
+          "thread_idx": 22,
+          "thread_info": {
+            "topic": "生活保護における一人親世帯の自動車保有要件",
+            "topicTag": "生保自動車",
+            "topicColor": "#8b5cf6",
+            "summary": "一人親世帯の通勤・送迎用自動車保有要件緩和の自治体意見と対象拡大を議論",
+            "contextDescription": "生活保護受給者の自動車保有は原則認められないが、一人親世帯の通勤・送迎用途での緩和が検討されている。",
+            "legislationName": null,
+            "speechOrders": [
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198
+            ]
+          },
+          "speechOrders": [
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198
+          ],
+          "input_hash": "sha256:02ed9775e2388762c892eda3287eb95e64b8b94a2c831ea70e34c4355696b804"
+        }
+      ]
+    }
+  ]
+}
