@@ -33270,5 +33270,118 @@
         "url": "https://www.google.com/search?q=%E4%BA%95%E5%8E%9F%E9%9A%86+site%3Ax.com+OR+site%3Atwitter.com"
       }
     ]
+  },
+  "m_3b08a7f7": {
+    "id": "m_3b08a7f7",
+    "name": "木村隆",
+    "party": null,
+    "role": "内閣府地域経済活性化支援機構担当室室長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "内閣府の発言者一覧",
+        "url": "/gov/cao"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%9C%A8%E6%9D%91%E9%9A%86+%E5%86%85%E9%96%A3%E5%BA%9C"
+      }
+    ]
+  },
+  "m_871ac4e0": {
+    "id": "m_871ac4e0",
+    "name": "大胡勝",
+    "party": null,
+    "role": "公正取引委員会事務総局経済取引局長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "公正取引委員会の発言者一覧",
+        "url": "/gov/jftc"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%A4%A7%E8%83%A1%E5%8B%9D+%E5%85%AC%E6%AD%A3%E5%8F%96%E5%BC%95%E5%A7%94%E5%93%A1%E4%BC%9A"
+      }
+    ]
+  },
+  "iwasakihina": {
+    "id": "iwasakihina",
+    "name": "岩崎比菜",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E5%B2%A9%E5%B4%8E%E6%AF%94%E8%8F%9C"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E5%B2%A9%E5%B4%8E%E6%AF%94%E8%8F%9C+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E5%B2%A9%E5%B4%8E%E6%AF%94%E8%8F%9C+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "okamotoyasuhiro": {
+    "id": "okamotoyasuhiro",
+    "name": "岡本康宏",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E5%B2%A1%E6%9C%AC%E5%BA%B7%E5%AE%8F"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E5%B2%A1%E6%9C%AC%E5%BA%B7%E5%AE%8F+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E5%B2%A1%E6%9C%AC%E5%BA%B7%E5%AE%8F+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "m_53906ecd": {
+    "id": "m_53906ecd",
+    "name": "相川哲也",
+    "party": null,
+    "role": "内閣府賞勲局長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "内閣府の発言者一覧",
+        "url": "/gov/cao"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E7%9B%B8%E5%B7%9D%E5%93%B2%E4%B9%9F+%E5%86%85%E9%96%A3%E5%BA%9C"
+      }
+    ]
   }
 }
