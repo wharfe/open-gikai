@@ -17,10 +17,11 @@ from pipeline.linker import link_threads  # noqa: E402
 
 
 def _thread(tid, keywords, committee="国民生活・経済に関する調査会",
-            date="2026-03-04", topic=None):
+            date="2026-03-04", topic=None, house="参議院"):
     return {
         "id": tid,
         "date": date,
+        "house": house,
         "committee": committee,
         "topic": topic or f"topic {tid}",
         "speeches": [{"keywords": list(keywords)}],
@@ -99,3 +100,11 @@ def test_same_committee_name_in_the_other_house_is_not_the_same_meeting():
     a["house"], b["house"] = "衆議院", "参議院"
     link_threads([a, b])
     assert "relatedThreads" not in a
+
+
+def test_missing_house_is_not_treated_as_the_same_meeting():
+    for house in ["", None]:
+        a = _thread("a", ["人口減少", "L字カーブ"], house=house)
+        b = _thread("b", ["人口減少", "介護人材"], house=house)
+        link_threads([a, b])
+        assert "relatedThreads" not in a, repr(house)

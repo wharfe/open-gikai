@@ -112,11 +112,12 @@ def _determine_relationship(
     if shared_keywords >= MIN_SHARED_KEYWORDS:
         return "関連議論"
 
-    # A missing committee or date is not evidence of the same meeting, and
+    # A missing house, committee or date is not evidence of the same meeting, and
     # 衆議院 and 参議院 share committee names (予算委員会) and can sit the same day.
     same_house = thread_a.get("house") == thread_b.get("house")
     if (same_committee and same_date and same_house
             and thread_a.get("committee") and thread_a.get("date")
+            and thread_a.get("house")
             and shared_topical_keywords >= MIN_SHARED_KEYWORDS_SAME_MEETING):
         return "関連議論"
 
