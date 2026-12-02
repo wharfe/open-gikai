@@ -15,6 +15,7 @@ import { readFileSync, readdirSync, existsSync } from "fs";
 import { join } from "path";
 import { execSync } from "child_process";
 import { writeJsonAtomic } from "./lib/jsonio.mjs";
+import { isThreadFile } from "../src/lib/thread-files.mjs";
 
 const FIX = process.argv.includes("--fix");
 const DATA_DIR = "data";
@@ -61,10 +62,8 @@ function fix(msg) {
 // only deletes it when the date completes with no failures. It is an object, not
 // a thread array, so on any failed run it used to crash this script — taking
 // feeds, sitemap, the commit and IndexNow down with it and turning "some
-// meetings failed" into "nothing was published at all" (#52).
-function isThreadFile(file) {
-  return file.endsWith(".json") && !file.endsWith(".progress.json");
-}
+// meetings failed" into "nothing was published at all" (#52). The predicate
+// lives in src/lib/thread-files.mjs (#53).
 
 function loadAllThreads() {
   const threads = [];

@@ -50,6 +50,8 @@ function loadThreads(): Thread[] {
 
   const files = fs
     .readdirSync(THREADS_DIR)
+    // Own copy of src/lib/thread-files.mjs#isThreadFile: `vercel deploy`
+    // uploads apps/mcp alone, so it cannot import from the repo root (#53).
     .filter((f) => f.endsWith(".json") && !f.endsWith(".progress.json"))
     .sort();
 

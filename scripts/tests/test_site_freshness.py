@@ -257,9 +257,10 @@ def test_site_reads_the_files_committed_index_reads():
     """
     with open(os.path.join(REPO_ROOT, "src", "lib", "data.ts"), encoding="utf-8") as f:
         src = f.read()
-    assert re.search(
-        r'\.filter\(\(f\) => f\.endsWith\("\.json"\) && !f\.endsWith\("\.progress\.json"\)\)',
-        src)
+    # Since #53 the predicate lives in src/lib/thread-files.mjs (its behaviour
+    # is pinned by test_thread_files.py); here, pin that loadThreads uses it.
+    assert '.filter(isThreadFile)' in src
+    assert 'import { isThreadFile } from "@/lib/thread-files.mjs";' in src
     assert 'path.join(process.cwd(), "data", "threads")' in src
 
 
