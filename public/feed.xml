@@ -5,39 +5,47 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 01 Dec 2026 10:19:21 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 17:09:33 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>2026-W48 国会まとめ — 2件の議論</title>
+      <title>2026-W48 国会まとめ — 3件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W48</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W48</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>2件のスレッド、1委員会の議論をまとめました。議院運営委員会ほか。</description>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>3件のスレッド、1委員会の議論をまとめました。議院運営委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W47 国会まとめ — 5件の議論</title>
+      <title>2026-W47 国会まとめ — 27件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W47</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W47</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
-      <description>5件のスレッド、3委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、トランプ米国大統領との電話会談等についての会見、ＡＳＥＡＮ関連首脳会議出席等についての会見ほか。</description>
+      <description>27件のスレッド、6委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、トランプ米国大統領との電話会談等についての会見ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W46 国会まとめ — 84件の議論</title>
+      <title>2026-W46 国会まとめ — 126件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W46</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W46</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-      <description>84件のスレッド、8委員会の議論をまとめました。議院運営委員会、経済産業委員会、憲法審査会ほか。</description>
+      <description>126件のスレッド、9委員会の議論をまとめました。議院運営委員会、経済産業委員会、憲法審査会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W45 国会まとめ — 209件の議論</title>
+      <title>2026-W45 国会まとめ — 235件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W45</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W45</guid>
       <pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate>
-      <description>209件のスレッド、15委員会の議論をまとめました。議院運営委員会、災害対策及び東日本大震災復興特別委員会、北朝鮮による拉致問題等に関する特別委員会ほか。</description>
+      <description>235件のスレッド、16委員会の議論をまとめました。議院運営委員会、災害対策及び東日本大震災復興特別委員会、北朝鮮による拉致問題等に関する特別委員会ほか。</description>
       <category>週次ダイジェスト</category>
+    </item>
+    <item>
+      <title>文部科学大臣問責決議案の取扱い — 議院運営委員会</title>
+      <link>https://open-gikai.net/t/t_20261127_72bf34_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261127_72bf34_01</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>文部科学大臣への問責決議案の委員会審査省略と本会議審議の進行方法を協議（国会会議録・2026.11.27・2発言）</description>
+      <category>議院運営委員会</category>
     </item>
     <item>
       <title>本会議日程・議事運営の確認 — 議院運営委員会</title>
@@ -72,6 +80,14 @@
       <category>議院運営委員会国会法改正等及び国会改革に関する小委員会</category>
     </item>
     <item>
+      <title>拉致問題をめぐる現状報告と関係閣僚・副大臣等の挨拶 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261120_22415f_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261120_22415f_03</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+      <description>拉致問題担当大臣・外務大臣・国家公安委員長らが現状報告と解決への決意を表明（国会会議録・2026.11.20・7発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
       <title>米中露首脳会談の平和宣言とICC管轄権条項 — トランプ米国大統領との電話会談等についての会見</title>
       <link>https://open-gikai.net/t/t_20261119_80bfb1_01</link>
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_80bfb1_01</guid>
@@ -86,6 +102,174 @@
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
       <description>高市首相がトランプ氏と電話会談し米中露首脳会談等について意見交換（首相記者会見・2026.11.19・1発言）</description>
       <category>トランプ米国大統領との電話会談等についての会見</category>
+    </item>
+    <item>
+      <title>復興大臣所信表明 — 東日本大震災復興及び原子力問題調査特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_7fe5d3_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_7fe5d3_03</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>東日本大震災復興と福島原発事故からの再生に向けた復興大臣の基本方針表明（国会会議録・2026.11.19・2発言）</description>
+      <category>東日本大震災復興及び原子力問題調査特別委員会</category>
+    </item>
+    <item>
+      <title>復興副大臣・政務官の挨拶 — 東日本大震災復興及び原子力問題調査特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_7fe5d3_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_7fe5d3_04</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>復興副大臣2名及び大臣政務官が担当業務を説明し就任挨拶を行った（国会会議録・2026.11.19・3発言）</description>
+      <category>東日本大震災復興及び原子力問題調査特別委員会</category>
+    </item>
+    <item>
+      <title>原子力規制委員会の業務報告 — 東日本大震災復興及び原子力問題調査特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_7fe5d3_05</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_7fe5d3_05</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>原子力規制委員会委員長が原子炉の新規制基準適合性審査状況等を報告（国会会議録・2026.11.19・1発言）</description>
+      <category>東日本大震災復興及び原子力問題調査特別委員会</category>
+    </item>
+    <item>
+      <title>災害時の住家被害認定基準・応急修理制度の運用見直し — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_06</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_06</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>半壊判定基準や応急修理の運用が実態に合わず、柔軟な制度運用と原則見直しが求められた（国会会議録・2026.11.19・9発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>災害ごみ処理・公費解体と農業被害への支援 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_07</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_07</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>中小企業の災害廃棄物処理の国庫補助や農業者への機械・種子再取得支援の拡充を要望（国会会議録・2026.11.19・4発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>印旛沼の治水対策と大臣への制度見直し要請 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_08</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_08</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>台風被害を受けた印旛沼の治水体制と、被災者支援法・救助法の抜本見直しを大臣に要望（国会会議録・2026.11.19・4発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>応急住宅間の住み替えと農地の一時転用の柔軟運用 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_09</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_09</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>賃貸から建設型応急住宅への住み替えや被災農地の一時転用許可の柔軟な運用を求めた（国会会議録・2026.11.19・7発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>能登の復興基金・交付金の柔軟活用と長期避難世帯支援 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_10</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_10</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>復興交付金・基金の使途制限緩和と長期避難世帯の住宅再建支援の在り方を議論（国会会議録・2026.11.19・3発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>地震保険の在り方と雑損控除の期限・手続柔軟化 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_11</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_11</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>地震保険の加入促進策と雑損控除の支出期限・証明手続の柔軟な運用を議論（国会会議録・2026.11.19・6発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>都市型水害でのマンション被災者支援と浸水対策 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_12</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_12</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>都市型水害でのマンション応急仮設入居の遅れや復旧未完了棟への支援、浸水対策事業の活用促進（国会会議録・2026.11.19・10発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>農林水産業の被害状況と被災者生活再建支援金の適用拡大 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_13</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_13</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>連続災害による農林水産業被害の実態と、半壊世帯への被災者生活再建支援金適用拡大を要望（国会会議録・2026.11.19・7発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>防災庁の緊急要請と現地対策本部によるプッシュ型支援の強化 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_14</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_14</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>防災庁発足後の緊急要請の実効性と、要請を待たないプッシュ型支援・現地統括機能の強化を議論（国会会議録・2026.11.19・9発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>避難所の伴走支援・情報システム標準化とふるさと防災職員 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_15</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_15</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>避難所の個別支援やAI活用の被災者支援アプリの標準化、ふるさと防災職員の役割拡充を議論（国会会議録・2026.11.19・10発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>防災庁発足による自治体支援体制と復興事前準備 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_16</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_16</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>防災庁発足に伴う緊急要請のフォローアップ体制と、仮設住宅候補地など復興の事前準備の必要性（国会会議録・2026.11.19・8発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>防災人材育成と防災大学校構想 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_17</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_17</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>自治体職員・民間人材を対象にした防災大学校での研修内容充実の方向性を議論（国会会議録・2026.11.19・3発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>被害認定の迅速化と被災者生活再建支援金・応急修理費の見直し — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_18</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_18</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>半壊判定の迅速化や応急修理費の増額など、被災者生活再建支援制度の金額・運用見直しを議論（国会会議録・2026.11.19・5発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>停電防止のための事前伐採の推進 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_19</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_19</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>倒木による停電を防ぐ事前伐採の自治体への周知徹底と電力事業者との連携強化を要望（国会会議録・2026.11.19・5発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>再エネ発電設備（太陽光・風力）の土砂災害リスクと被災者救済 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_20</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_20</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>太陽光・風力発電の山林開発による土砂災害リスクと被災者救済制度の不備を指摘（国会会議録・2026.11.19・11発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>寺社仏閣など宗教施設の災害復旧支援 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_21</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_21</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>地域コミュニティの核である寺社仏閣の災害復旧支援メニューの充実を求めた（国会会議録・2026.11.19・2発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>夏の災害検証体制と国難級災害への備え — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_22</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_22</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>熊本地震・千葉豪雨の検証体制を整理し、南海トラフ等国難級災害への教訓反映の仕組み化を求めた（国会会議録・2026.11.19・5発言）</description>
+      <category>災害対策特別委員会</category>
+    </item>
+    <item>
+      <title>避難所の物資配分と備蓄量の把握・標準化 — 災害対策特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_69a236_23</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_69a236_23</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>要配慮者への優先配分や簡易ベッド等の備蓄量把握・ガイドライン整備の必要性を議論（国会会議録・2026.11.19・5発言）</description>
+      <category>災害対策特別委員会</category>
     </item>
     <item>
       <title>ASEAN関連首脳会議・APEC出席の意義と外交方針 — ＡＳＥＡＮ関連首脳会議出席等についての会見</title>
@@ -136,307 +320,123 @@
       <category>憲法審査会</category>
     </item>
     <item>
-      <title>タブレット端末使用と質疑時間モニター化 — 議院運営委員会国会法改正等及び国会改革に関する小委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_391911_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_391911_01</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>委員会でのタブレット端末使用や質疑時間管理のモニター化について懇談形式で協議した（国会会議録・2026.11.11・2発言）</description>
-      <category>議院運営委員会国会法改正等及び国会改革に関する小委員会</category>
-    </item>
-    <item>
-      <title>委員会配付資料の公開等 — 議院運営委員会国会法改正等及び国会改革に関する小委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_391911_02</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_391911_02</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>委員会で配付される資料の公開方法について各会派で検討し次回協議することとした（国会会議録・2026.11.11・1発言）</description>
-      <category>議院運営委員会国会法改正等及び国会改革に関する小委員会</category>
-    </item>
-    <item>
-      <title>各種委員の選任 — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_b04a8a_03</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_b04a8a_03</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>裁判官訴追委員等の各種委員について会派申出どおり選任を行うことを決定（国会会議録・2026.11.11・1発言）</description>
-      <category>議院運営委員会</category>
-    </item>
-    <item>
-      <title>議員秘書給与の改定 — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_b04a8a_04</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_b04a8a_04</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>政府職員の給与改定に伴い議員秘書の給料月額・勤勉手当を改定する議案（国会会議録・2026.11.11・1発言）</description>
-      <category>議院運営委員会</category>
-    </item>
-    <item>
-      <title>国会職員の給与・勤務時間等の改定 — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_b04a8a_05</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_b04a8a_05</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>政府職員の給与・勤務時間改定に準じ国会職員にも同様の措置を講じる件（国会会議録・2026.11.11・1発言）</description>
-      <category>議院運営委員会</category>
-    </item>
-    <item>
-      <title>消費税率引下げ法案の本会議審議手続 — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_b04a8a_06</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_b04a8a_06</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>飲食料品の消費税臨時引下げ法案の本会議趣旨説明・質疑の会派配分を決定（国会会議録・2026.11.11・1発言）</description>
-      <category>議院運営委員会</category>
-    </item>
-    <item>
-      <title>本会議議事運営（辞任・委員選挙等） — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_b04a8a_07</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_b04a8a_07</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>裁判官訴追委員等の辞任許可と後任選挙の手続を本会議で進めることを確認（国会会議録・2026.11.11・1発言）</description>
-      <category>議院運営委員会</category>
-    </item>
-    <item>
-      <title>理系人材育成と経済的・学修時間的負担 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_08</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_08</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>理系人材不足の背景にある経済的負担や学修時間の文理格差、処遇改善の必要性を議論（国会会議録・2026.11.11・9発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>国立大学施設の老朽化対策 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_09</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_09</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>老朽化が進む国立大学施設の更新・整備予算の拡充を求める議論（国会会議録・2026.11.11・2発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>理系人材の処遇改善 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_10</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_10</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>理系出身者や博士課程修了者の所得水準の国際比較と処遇向上の必要性（国会会議録・2026.11.11・2発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>不登校児童への学校健診の機会確保 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_11</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_11</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>不登校の子供が学校健診を受けられない現状と福祉部局・教育委員会の連携強化を求める（国会会議録・2026.11.11・7発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>校外活動事故を受けた私立学校への指導体制 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_12</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_12</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>校外活動中の死亡事故を受け、私立学校への国の指導権限強化や再発防止策を議論（国会会議録・2026.11.11・4発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>冬期・降雪時の通学路安全確保 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_13</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_13</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>積雪地域での除雪体制整備とオンライン授業・休校判断など通学路安全対策（国会会議録・2026.11.11・6発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>セーフティープロモーションスクールの推進 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_14</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_14</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>学校安全のPDCAを継続実践するセーフティープロモーションスクールの普及状況（国会会議録・2026.11.11・2発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>部活動の地域展開と参加費・財源 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_15</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_15</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>部活動の地域クラブ移行に伴う参加費負担、認定制度、財源措置の在り方（国会会議録・2026.11.11・19発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>学校給食と食育・価格形成教育 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_16</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_16</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>食育基本法改正を踏まえた学校給食での合理的価格形成の教育的意義（国会会議録・2026.11.11・4発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>教員研修制度と免許更新制廃止後の対応 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_17</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_17</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>免許更新制廃止後の研修履歴活用と教員の資質向上の取組（国会会議録・2026.11.11・2発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>次期学習指導要領と家庭科・ライフプラン教育 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_18</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_18</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>インターネット依存や将来設計力育成のための家庭科教育・ライフプラン作成の取組（国会会議録・2026.11.11・5発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>教員のメンタルヘルス対策 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_19</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_19</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>教員の精神疾患増加を受けた予防的取組と復職支援策の強化（国会会議録・2026.11.11・2発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>国宝・重要文化財制度の歴史と再評価 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_20</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_20</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>旧国宝と現行国宝制度の違い、再調査による国宝格上げの可能性を議論（国会会議録・2026.11.11・8発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>養護教諭の複数配置基準と業務負担 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_21</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_21</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>児童生徒の健康課題多様化に対応する養護教諭の複数配置基準引下げと勤務環境改善（国会会議録・2026.11.11・6発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>教員定数（基礎定数）の改善 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_22</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_22</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>給特法改正議論を踏まえた教員の基礎定数引き上げと学級編制の改善（国会会議録・2026.11.11・3発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>若手研究者の処遇と研究費配分 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_23</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_23</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>博士課程進学者支援、若手研究者の処遇改善、競争的資金偏重の是正を議論（国会会議録・2026.11.11・9発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>子供の自殺防止と命の教育 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_24</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_24</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>児童生徒の自殺者数増加を受け、動物飼育やスクールドッグを通じた命の教育の充実を議論（国会会議録・2026.11.11・13発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>学校給食費の公会計化 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_25</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_25</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>給食費等の私費補填問題を受け、学校徴収金の公会計化による透明性向上を議論（国会会議録・2026.11.11・3発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>全国学力・学習状況調査のCBT化 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_26</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_26</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>端末上でのCBT方式移行に伴う調査目的や問題公開の在り方を議論（国会会議録・2026.11.11・5発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>国立大学のガバナンス改革 — 文部科学委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_bb04a2_27</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_bb04a2_27</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>東京大学総長選考問題を契機とした国立大学法人のガバナンス体制見直し（国会会議録・2026.11.11・3発言）</description>
-      <category>文部科学委員会</category>
-    </item>
-    <item>
-      <title>難病患者の医療提供体制と医療費負担 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_28</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_28</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>難病の早期診断体制整備と高額療養費見直しによる患者負担への影響を議論（国会会議録・2026.11.11・5発言）</description>
+      <title>Ｂ型肝炎被害者の救済アーカイブと除斥期間による給付格差 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_04</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>被害体験の記録化と除斥期間経過による給付減額の是正を求める質疑（国会会議録・2026.11.12・12発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>治療と仕事の両立支援・出産費用と周産期医療 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_29</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_29</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>難病治療と就労の両立支援や出産費用負担、育児休業と離職防止策を議論（国会会議録・2026.11.11・6発言）</description>
+      <title>提訴手続の簡素化と訴訟によらない救済方法 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_05</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_05</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>高齢化する被害者の負担軽減のため提訴以外の救済手続の検討を求めた（国会会議録・2026.11.12・5発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>医療DX推進に伴う医療機関の費用負担 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_30</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_30</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>顔認証カードリーダー更新や電子カルテ導入費用の医療機関負担軽減を求める（国会会議録・2026.11.11・5発言）</description>
+      <title>新薬ヒブサーゴの医療費助成と地域間格差防止 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_06</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_06</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>新治療薬の医療費助成開始に伴う都道府県間の手続格差是正を求めた（国会会議録・2026.11.12・4発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>障害児者の歯科医療と強度行動障害支援 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_31</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_31</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>医療的ケア児・障害児者の歯科医療提供体制の地域格差解消を求める（国会会議録・2026.11.11・6発言）</description>
+      <title>肝がん・重度肝硬変医療費助成制度の利用低迷と月数要件 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_07</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_07</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>肝がん等医療費助成が見込みを大幅に下回る原因分析と月数要件緩和を議論（国会会議録・2026.11.12・6発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>就労継続支援A型事業所の経営と制度設計 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_32</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_32</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>一般就労移行が事業所経営の不利益とならない制度設計を求める（国会会議録・2026.11.11・2発言）</description>
+      <title>受給者証更新手続の負担軽減 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_08</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_08</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>毎年必要な受給者証更新手続について高齢者の負担軽減を要望（国会会議録・2026.11.12・4発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>歯科再生医療の安全性確保とフッ化物応用 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_33</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_33</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>診療所での歯科再生医療の安全管理体制とフッ化洗口液の医薬部外品化を議論（国会会議録・2026.11.11・10発言）</description>
+      <title>Ｂ型肝炎ウイルスによる肝臓以外の疾患への影響調査 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_09</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_09</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Ｂ型肝炎が肝臓以外の疾患に与える影響の調査研究の必要性を指摘（国会会議録・2026.11.12・2発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>放課後等デイサービスと十八歳の壁 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_34</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_34</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>重度障害児の受入れ加算や十八歳到達後の支援の谷間解消を議論（国会会議録・2026.11.11・9発言）</description>
+      <title>基本合意と除斥期間問題への政治判断の要請 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_10</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_10</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>2011年の国と被害者の基本合意を踏まえ除斥期間問題の政治的解決を求めた（国会会議録・2026.11.12・4発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>介護保険利用者負担2割の対象拡大 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_35</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_35</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>介護保険の2割負担対象拡大による利用控えや重度化リスクへの懸念（国会会議録・2026.11.11・9発言）</description>
+      <title>提訴者数の推移と和解に至らなかった事例への対応 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_11</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_11</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>過去最多の提訴数の背景と因果関係が認められなかった事例への対応を確認（国会会議録・2026.11.12・5発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>障害者グループホームの大規模住居減算見直し — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_36</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_36</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>大規模グループホームへの減算拡大が重度障害者の住まいを失わせる懸念（国会会議録・2026.11.11・4発言）</description>
+      <title>肝炎ウイルス検査の受診率向上と職域検査の促進 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_12</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_12</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>職場健診を活用した肝炎ウイルス検査の受診率向上策と実態把握を求めた（国会会議録・2026.11.12・9発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>不登校の若者の健康状態把握 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_37</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_37</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>就学・就労していない若者の健康診断の機会確保を求める（国会会議録・2026.11.11・3発言）</description>
+      <title>肝炎患者への医療費助成と治療薬開発支援 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_13</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_13</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>肝がん・肝硬変医療費助成の拡充と治療薬開発加速を求める附帯決議の進捗確認（国会会議録・2026.11.12・3発言）</description>
       <category>厚生労働委員会</category>
     </item>
     <item>
-      <title>有料老人ホーム紹介事業者の優良認定制度 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261111_c5c43d_38</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261111_c5c43d_38</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
-      <description>入居紹介事業者の優良認定制度における手数料・入居支援金の論点整理（国会会議録・2026.11.11・5発言）</description>
+      <title>肝炎医療コーディネーターの役割強化 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_14</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_14</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>肝炎医療コーディネーターが適切な受診につなげる役割を担うための支援を要望（国会会議録・2026.11.12・2発言）</description>
+      <category>厚生労働委員会</category>
+    </item>
+    <item>
+      <title>肝炎対策基本指針の見直しと経済的負担軽減 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_15</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_15</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>肝炎対策基本方針の見直し内容とスケジュール、経済的負担軽減策を確認（国会会議録・2026.11.12・6発言）</description>
+      <category>厚生労働委員会</category>
+    </item>
+    <item>
+      <title>世代間の感染リスクと新規感染防止策 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_16</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_16</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>一次感染者の高齢化と若年層の二次・三次感染への対応、新規感染防止策を議論（国会会議録・2026.11.12・2発言）</description>
+      <category>厚生労働委員会</category>
+    </item>
+    <item>
+      <title>自治体検査の受検環境整備とプライバシー保護 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_17</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_17</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>職場健診等を活用した検査受検環境の整備とプライバシー保護の両立を議論（国会会議録・2026.11.12・5発言）</description>
+      <category>厚生労働委員会</category>
+    </item>
+    <item>
+      <title>給付金制度周知リーフレットの改善 — 厚生労働委員会</title>
+      <link>https://open-gikai.net/t/t_20261112_fd2522_18</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_18</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>無症候性キャリア向け周知リーフレットの改善と医療機関での感染判明時対応を議論（国会会議録・2026.11.12・5発言）</description>
       <category>厚生労働委員会</category>
     </item>
   </channel>

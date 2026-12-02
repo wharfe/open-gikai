@@ -1,6 +1,6 @@
 {
   "2023-03-31": {
-    "updatedAt": "2026-12-01T10:19:20.683718Z",
+    "updatedAt": "2026-12-02T17:09:32.106944Z",
     "phase": "completed",
     "committees": [
       {
@@ -17,7 +17,7 @@
     }
   },
   "2023-06-02": {
-    "updatedAt": "2026-12-01T10:19:20.684082Z",
+    "updatedAt": "2026-12-02T17:09:32.107430Z",
     "phase": "completed",
     "committees": [
       {
@@ -34,7 +34,7 @@
     }
   },
   "2023-07-03": {
-    "updatedAt": "2026-12-01T10:19:20.684412Z",
+    "updatedAt": "2026-12-02T17:09:32.107860Z",
     "phase": "completed",
     "committees": [
       {
@@ -51,7 +51,7 @@
     }
   },
   "2023-08-01": {
-    "updatedAt": "2026-12-01T10:19:20.685013Z",
+    "updatedAt": "2026-12-02T17:09:32.108649Z",
     "phase": "completed",
     "committees": [
       {
@@ -68,7 +68,7 @@
     }
   },
   "2023-08-03": {
-    "updatedAt": "2026-12-01T10:19:20.685352Z",
+    "updatedAt": "2026-12-02T17:09:32.109099Z",
     "phase": "completed",
     "committees": [
       {
@@ -85,7 +85,7 @@
     }
   },
   "2023-08-28": {
-    "updatedAt": "2026-12-01T10:19:20.685978Z",
+    "updatedAt": "2026-12-02T17:09:32.109902Z",
     "phase": "completed",
     "committees": [
       {
@@ -102,7 +102,7 @@
     }
   },
   "2023-09-21": {
-    "updatedAt": "2026-12-01T10:19:20.686721Z",
+    "updatedAt": "2026-12-02T17:09:32.110866Z",
     "phase": "completed",
     "committees": [
       {
@@ -119,7 +119,7 @@
     }
   },
   "2023-10-06": {
-    "updatedAt": "2026-12-01T10:19:20.687095Z",
+    "updatedAt": "2026-12-02T17:09:32.111379Z",
     "phase": "completed",
     "committees": [
       {
@@ -136,7 +136,7 @@
     }
   },
   "2023-10-19": {
-    "updatedAt": "2026-12-01T10:19:20.687408Z",
+    "updatedAt": "2026-12-02T17:09:32.111810Z",
     "phase": "completed",
     "committees": [
       {
@@ -153,7 +153,7 @@
     }
   },
   "2023-11-22": {
-    "updatedAt": "2026-12-01T10:19:20.687461Z",
+    "updatedAt": "2026-12-02T17:09:32.111887Z",
     "phase": "completed",
     "committees": [
       {
@@ -170,7 +170,7 @@
     }
   },
   "2023-12-05": {
-    "updatedAt": "2026-12-01T10:19:20.688324Z",
+    "updatedAt": "2026-12-02T17:09:32.112997Z",
     "phase": "completed",
     "committees": [
       {
@@ -187,7 +187,7 @@
     }
   },
   "2023-12-12": {
-    "updatedAt": "2026-12-01T10:19:20.688431Z",
+    "updatedAt": "2026-12-02T17:09:32.113147Z",
     "phase": "completed",
     "committees": [
       {
@@ -204,7 +204,7 @@
     }
   },
   "2023-12-14": {
-    "updatedAt": "2026-12-01T10:19:20.688687Z",
+    "updatedAt": "2026-12-02T17:09:32.113507Z",
     "phase": "completed",
     "committees": [
       {
@@ -221,7 +221,7 @@
     }
   },
   "2024-01-19": {
-    "updatedAt": "2026-12-01T10:19:20.688906Z",
+    "updatedAt": "2026-12-02T17:09:32.113807Z",
     "phase": "completed",
     "committees": [
       {
@@ -238,7 +238,7 @@
     }
   },
   "2024-06-10": {
-    "updatedAt": "2026-12-01T10:19:20.689123Z",
+    "updatedAt": "2026-12-02T17:09:32.114114Z",
     "phase": "completed",
     "committees": [
       {
@@ -255,7 +255,7 @@
     }
   },
   "2024-09-03": {
-    "updatedAt": "2026-12-01T10:19:20.689596Z",
+    "updatedAt": "2026-12-02T17:09:32.114739Z",
     "phase": "completed",
     "committees": [
       {
@@ -272,7 +272,7 @@
     }
   },
   "2024-11-29": {
-    "updatedAt": "2026-12-01T10:19:20.689974Z",
+    "updatedAt": "2026-12-02T17:09:32.115284Z",
     "phase": "completed",
     "committees": [
       {
@@ -289,7 +289,7 @@
     }
   },
   "2024-12-11": {
-    "updatedAt": "2026-12-01T10:19:20.690091Z",
+    "updatedAt": "2026-12-02T17:09:32.115479Z",
     "phase": "completed",
     "committees": [
       {
@@ -306,7 +306,7 @@
     }
   },
   "2025-01-22": {
-    "updatedAt": "2026-12-01T10:19:20.690191Z",
+    "updatedAt": "2026-12-02T17:09:32.115625Z",
     "phase": "completed",
     "committees": [
       {
@@ -335,7 +335,7 @@
     }
   },
   "2025-01-23": {
-    "updatedAt": "2026-12-01T10:19:20.691990Z",
+    "updatedAt": "2026-12-02T17:09:32.117763Z",
     "phase": "completed",
     "committees": [
       {
@@ -358,7 +358,7 @@
     }
   },
   "2025-01-24": {
-    "updatedAt": "2026-12-01T10:19:20.692981Z",
+    "updatedAt": "2026-12-02T17:09:32.118993Z",
     "phase": "completed",
     "committees": [
       {
@@ -411,7 +411,7 @@
     }
   },
   "2025-01-25": {
-    "updatedAt": "2026-12-01T10:19:20.693476Z",
+    "updatedAt": "2026-12-02T17:09:32.119681Z",
     "phase": "completed",
     "committees": [
       {
@@ -428,7 +428,7 @@
     }
   },
   "2025-01-27": {
-    "updatedAt": "2026-12-01T10:19:20.694044Z",
+    "updatedAt": "2026-12-02T17:09:32.120428Z",
     "phase": "completed",
     "committees": [
       {
@@ -451,7 +451,7 @@
     }
   },
   "2025-01-28": {
-    "updatedAt": "2026-12-01T10:19:20.694826Z",
+    "updatedAt": "2026-12-02T17:09:32.121453Z",
     "phase": "completed",
     "committees": [
       {
@@ -486,7 +486,7 @@
     }
   },
   "2025-01-29": {
-    "updatedAt": "2026-12-01T10:19:20.695518Z",
+    "updatedAt": "2026-12-02T17:09:32.122377Z",
     "phase": "completed",
     "committees": [
       {
@@ -509,7 +509,7 @@
     }
   },
   "2025-01-30": {
-    "updatedAt": "2026-12-01T10:19:20.695648Z",
+    "updatedAt": "2026-12-02T17:09:32.122540Z",
     "phase": "completed",
     "committees": [
       {
@@ -526,7 +526,7 @@
     }
   },
   "2025-02-05": {
-    "updatedAt": "2026-12-01T10:19:20.696096Z",
+    "updatedAt": "2026-12-02T17:09:32.123138Z",
     "phase": "completed",
     "committees": [
       {
@@ -543,7 +543,7 @@
     }
   },
   "2025-02-22": {
-    "updatedAt": "2026-12-01T10:19:20.696777Z",
+    "updatedAt": "2026-12-02T17:09:32.124071Z",
     "phase": "completed",
     "committees": [
       {
@@ -560,7 +560,7 @@
     }
   },
   "2025-03-15": {
-    "updatedAt": "2026-12-01T10:19:20.697306Z",
+    "updatedAt": "2026-12-02T17:09:32.124802Z",
     "phase": "completed",
     "committees": [
       {
@@ -577,7 +577,7 @@
     }
   },
   "2025-03-19": {
-    "updatedAt": "2026-12-01T10:19:20.697677Z",
+    "updatedAt": "2026-12-02T17:09:32.125310Z",
     "phase": "completed",
     "committees": [
       {
@@ -594,7 +594,7 @@
     }
   },
   "2025-04-12": {
-    "updatedAt": "2026-12-01T10:19:20.698046Z",
+    "updatedAt": "2026-12-02T17:09:32.125844Z",
     "phase": "completed",
     "committees": [
       {
@@ -611,7 +611,7 @@
     }
   },
   "2025-04-18": {
-    "updatedAt": "2026-12-01T10:19:20.698412Z",
+    "updatedAt": "2026-12-02T17:09:32.126370Z",
     "phase": "completed",
     "committees": [
       {
@@ -628,7 +628,7 @@
     }
   },
   "2025-05-13": {
-    "updatedAt": "2026-12-01T10:19:20.698923Z",
+    "updatedAt": "2026-12-02T17:09:32.127067Z",
     "phase": "completed",
     "committees": [
       {
@@ -645,7 +645,7 @@
     }
   },
   "2025-05-22": {
-    "updatedAt": "2026-12-01T10:19:20.699558Z",
+    "updatedAt": "2026-12-02T17:09:32.127966Z",
     "phase": "completed",
     "committees": [
       {
@@ -662,7 +662,7 @@
     }
   },
   "2025-05-28": {
-    "updatedAt": "2026-12-01T10:19:20.699958Z",
+    "updatedAt": "2026-12-02T17:09:32.128551Z",
     "phase": "completed",
     "committees": [
       {
@@ -679,7 +679,7 @@
     }
   },
   "2025-06-03": {
-    "updatedAt": "2026-12-01T10:19:20.700317Z",
+    "updatedAt": "2026-12-02T17:09:32.129059Z",
     "phase": "completed",
     "committees": [
       {
@@ -696,7 +696,7 @@
     }
   },
   "2025-06-13": {
-    "updatedAt": "2026-12-01T10:19:20.700693Z",
+    "updatedAt": "2026-12-02T17:09:32.129600Z",
     "phase": "completed",
     "committees": [
       {
@@ -713,7 +713,7 @@
     }
   },
   "2025-08-01": {
-    "updatedAt": "2026-12-01T10:19:20.701039Z",
+    "updatedAt": "2026-12-02T17:09:32.130114Z",
     "phase": "completed",
     "committees": [
       {
@@ -760,7 +760,7 @@
     }
   },
   "2025-08-04": {
-    "updatedAt": "2026-12-01T10:19:20.702051Z",
+    "updatedAt": "2026-12-02T17:09:32.131290Z",
     "phase": "completed",
     "committees": [
       {
@@ -777,7 +777,7 @@
     }
   },
   "2025-08-05": {
-    "updatedAt": "2026-12-01T10:19:20.703299Z",
+    "updatedAt": "2026-12-02T17:09:32.132877Z",
     "phase": "completed",
     "committees": [
       {
@@ -902,7 +902,7 @@
     }
   },
   "2025-09-12": {
-    "updatedAt": "2026-12-01T10:19:20.704455Z",
+    "updatedAt": "2026-12-02T17:09:32.134281Z",
     "phase": "completed",
     "committees": [
       {
@@ -919,7 +919,7 @@
     }
   },
   "2025-09-19": {
-    "updatedAt": "2026-12-01T10:19:20.704884Z",
+    "updatedAt": "2026-12-02T17:09:32.134847Z",
     "phase": "completed",
     "committees": [
       {
@@ -936,7 +936,7 @@
     }
   },
   "2025-10-03": {
-    "updatedAt": "2026-12-01T10:19:20.705056Z",
+    "updatedAt": "2026-12-02T17:09:32.135096Z",
     "phase": "completed",
     "committees": [
       {
@@ -953,7 +953,7 @@
     }
   },
   "2025-10-21": {
-    "updatedAt": "2026-12-01T10:19:20.705631Z",
+    "updatedAt": "2026-12-02T17:09:32.135890Z",
     "phase": "completed",
     "committees": [
       {
@@ -1018,7 +1018,7 @@
     }
   },
   "2025-10-24": {
-    "updatedAt": "2026-12-01T10:19:20.705910Z",
+    "updatedAt": "2026-12-02T17:09:32.136294Z",
     "phase": "completed",
     "committees": [
       {
@@ -1065,7 +1065,7 @@
     }
   },
   "2025-11-04": {
-    "updatedAt": "2026-12-01T10:19:20.706239Z",
+    "updatedAt": "2026-12-02T17:09:32.136790Z",
     "phase": "completed",
     "committees": [
       {
@@ -1088,7 +1088,7 @@
     }
   },
   "2025-11-05": {
-    "updatedAt": "2026-12-01T10:19:20.706879Z",
+    "updatedAt": "2026-12-02T17:09:32.137670Z",
     "phase": "completed",
     "committees": [
       {
@@ -1123,7 +1123,7 @@
     }
   },
   "2025-11-06": {
-    "updatedAt": "2026-12-01T10:19:20.707247Z",
+    "updatedAt": "2026-12-02T17:09:32.138166Z",
     "phase": "completed",
     "committees": [
       {
@@ -1140,7 +1140,7 @@
     }
   },
   "2025-11-11": {
-    "updatedAt": "2026-12-01T10:19:20.709209Z",
+    "updatedAt": "2026-12-02T17:09:32.140654Z",
     "phase": "completed",
     "committees": [
       {
@@ -1157,7 +1157,7 @@
     }
   },
   "2025-11-13": {
-    "updatedAt": "2026-12-01T10:19:20.711340Z",
+    "updatedAt": "2026-12-02T17:09:32.143175Z",
     "phase": "completed",
     "committees": [
       {
@@ -1174,7 +1174,7 @@
     }
   },
   "2025-11-14": {
-    "updatedAt": "2026-12-01T10:19:20.713983Z",
+    "updatedAt": "2026-12-02T17:09:32.146341Z",
     "phase": "completed",
     "committees": [
       {
@@ -1215,7 +1215,7 @@
     }
   },
   "2025-11-18": {
-    "updatedAt": "2026-12-01T10:19:20.716796Z",
+    "updatedAt": "2026-12-02T17:09:32.149729Z",
     "phase": "completed",
     "committees": [
       {
@@ -1298,7 +1298,7 @@
     }
   },
   "2025-11-19": {
-    "updatedAt": "2026-12-01T10:19:20.724166Z",
+    "updatedAt": "2026-12-02T17:09:32.158379Z",
     "phase": "completed",
     "committees": [
       {
@@ -1375,7 +1375,7 @@
     }
   },
   "2025-11-20": {
-    "updatedAt": "2026-12-01T10:19:20.742702Z",
+    "updatedAt": "2026-12-02T17:09:32.181894Z",
     "phase": "completed",
     "committees": [
       {
@@ -1458,7 +1458,7 @@
     }
   },
   "2025-11-21": {
-    "updatedAt": "2026-12-01T10:19:20.756707Z",
+    "updatedAt": "2026-12-02T17:09:32.197734Z",
     "phase": "completed",
     "committees": [
       {
@@ -1535,7 +1535,7 @@
     }
   },
   "2025-11-25": {
-    "updatedAt": "2026-12-01T10:19:20.763764Z",
+    "updatedAt": "2026-12-02T17:09:32.204275Z",
     "phase": "completed",
     "committees": [
       {
@@ -1582,7 +1582,7 @@
     }
   },
   "2025-11-26": {
-    "updatedAt": "2026-12-01T10:19:20.770206Z",
+    "updatedAt": "2026-12-02T17:09:32.212439Z",
     "phase": "completed",
     "committees": [
       {
@@ -1641,7 +1641,7 @@
     }
   },
   "2025-11-27": {
-    "updatedAt": "2026-12-01T10:19:20.775661Z",
+    "updatedAt": "2026-12-02T17:09:32.218496Z",
     "phase": "completed",
     "committees": [
       {
@@ -1718,7 +1718,7 @@
     }
   },
   "2025-11-28": {
-    "updatedAt": "2026-12-01T10:19:20.782317Z",
+    "updatedAt": "2026-12-02T17:09:32.226794Z",
     "phase": "completed",
     "committees": [
       {
@@ -1777,7 +1777,7 @@
     }
   },
   "2025-12-01": {
-    "updatedAt": "2026-12-01T10:19:20.783298Z",
+    "updatedAt": "2026-12-02T17:09:32.227769Z",
     "phase": "completed",
     "committees": [
       {
@@ -1800,7 +1800,7 @@
     }
   },
   "2025-12-02": {
-    "updatedAt": "2026-12-01T10:19:20.788315Z",
+    "updatedAt": "2026-12-02T17:09:32.234716Z",
     "phase": "completed",
     "committees": [
       {
@@ -1865,7 +1865,7 @@
     }
   },
   "2025-12-03": {
-    "updatedAt": "2026-12-01T10:19:20.791526Z",
+    "updatedAt": "2026-12-02T17:09:32.238236Z",
     "phase": "completed",
     "committees": [
       {
@@ -1912,7 +1912,7 @@
     }
   },
   "2025-12-04": {
-    "updatedAt": "2026-12-01T10:19:20.800486Z",
+    "updatedAt": "2026-12-02T17:09:32.249142Z",
     "phase": "completed",
     "committees": [
       {
@@ -1983,7 +1983,7 @@
     }
   },
   "2025-12-05": {
-    "updatedAt": "2026-12-01T10:19:20.807077Z",
+    "updatedAt": "2026-12-02T17:09:32.256712Z",
     "phase": "completed",
     "committees": [
       {
@@ -2048,7 +2048,7 @@
     }
   },
   "2025-12-08": {
-    "updatedAt": "2026-12-01T10:19:20.810059Z",
+    "updatedAt": "2026-12-02T17:09:32.260092Z",
     "phase": "completed",
     "committees": [
       {
@@ -2101,7 +2101,7 @@
     }
   },
   "2025-12-09": {
-    "updatedAt": "2026-12-01T10:19:20.812815Z",
+    "updatedAt": "2026-12-02T17:09:32.263472Z",
     "phase": "completed",
     "committees": [
       {
@@ -2130,7 +2130,7 @@
     }
   },
   "2025-12-10": {
-    "updatedAt": "2026-12-01T10:19:20.815632Z",
+    "updatedAt": "2026-12-02T17:09:32.266848Z",
     "phase": "completed",
     "committees": [
       {
@@ -2165,7 +2165,7 @@
     }
   },
   "2025-12-11": {
-    "updatedAt": "2026-12-01T10:19:20.820533Z",
+    "updatedAt": "2026-12-02T17:09:32.272745Z",
     "phase": "completed",
     "committees": [
       {
@@ -2218,7 +2218,7 @@
     }
   },
   "2025-12-15": {
-    "updatedAt": "2026-12-01T10:19:20.821455Z",
+    "updatedAt": "2026-12-02T17:09:32.273720Z",
     "phase": "completed",
     "committees": [
       {
@@ -2235,7 +2235,7 @@
     }
   },
   "2025-12-16": {
-    "updatedAt": "2026-12-01T10:19:20.824455Z",
+    "updatedAt": "2026-12-02T17:09:32.277656Z",
     "phase": "completed",
     "committees": [
       {
@@ -2288,7 +2288,7 @@
     }
   },
   "2025-12-17": {
-    "updatedAt": "2026-12-01T10:19:20.825427Z",
+    "updatedAt": "2026-12-02T17:09:32.278887Z",
     "phase": "completed",
     "committees": [
       {
@@ -2437,7 +2437,7 @@
     }
   },
   "2025-12-18": {
-    "updatedAt": "2026-12-01T10:19:20.827945Z",
+    "updatedAt": "2026-12-02T17:09:32.282590Z",
     "phase": "completed",
     "committees": [
       {
@@ -2466,7 +2466,7 @@
     }
   },
   "2025-12-24": {
-    "updatedAt": "2026-12-01T10:19:20.828293Z",
+    "updatedAt": "2026-12-02T17:09:32.283014Z",
     "phase": "completed",
     "committees": [
       {
@@ -2483,7 +2483,7 @@
     }
   },
   "2026-01-09": {
-    "updatedAt": "2026-12-01T10:19:20.828488Z",
+    "updatedAt": "2026-12-02T17:09:32.283265Z",
     "phase": "completed",
     "committees": [
       {
@@ -2500,7 +2500,7 @@
     }
   },
   "2026-01-23": {
-    "updatedAt": "2026-12-01T10:19:20.828746Z",
+    "updatedAt": "2026-12-02T17:09:32.283619Z",
     "phase": "completed",
     "committees": [
       {
@@ -2541,7 +2541,7 @@
     }
   },
   "2026-02-03": {
-    "updatedAt": "2026-12-01T10:19:20.829114Z",
+    "updatedAt": "2026-12-02T17:09:32.284138Z",
     "phase": "completed",
     "committees": [
       {
@@ -2558,7 +2558,7 @@
     }
   },
   "2026-02-18": {
-    "updatedAt": "2026-12-01T10:19:20.829763Z",
+    "updatedAt": "2026-12-02T17:09:32.285049Z",
     "phase": "completed",
     "committees": [
       {
@@ -2599,7 +2599,7 @@
     }
   },
   "2026-02-19": {
-    "updatedAt": "2026-12-01T10:19:20.829960Z",
+    "updatedAt": "2026-12-02T17:09:32.285336Z",
     "phase": "completed",
     "committees": [
       {
@@ -2634,7 +2634,7 @@
     }
   },
   "2026-02-20": {
-    "updatedAt": "2026-12-01T10:19:20.830191Z",
+    "updatedAt": "2026-12-02T17:09:32.285667Z",
     "phase": "completed",
     "committees": [
       {
@@ -2693,7 +2693,7 @@
     }
   },
   "2026-02-24": {
-    "updatedAt": "2026-12-01T10:19:20.830230Z",
+    "updatedAt": "2026-12-02T17:09:32.285727Z",
     "phase": "completed",
     "committees": [
       {
@@ -2710,7 +2710,7 @@
     }
   },
   "2026-02-25": {
-    "updatedAt": "2026-12-01T10:19:20.830270Z",
+    "updatedAt": "2026-12-02T17:09:32.285785Z",
     "phase": "completed",
     "committees": [
       {
@@ -2733,7 +2733,7 @@
     }
   },
   "2026-02-26": {
-    "updatedAt": "2026-12-01T10:19:20.830345Z",
+    "updatedAt": "2026-12-02T17:09:32.285900Z",
     "phase": "completed",
     "committees": [
       {
@@ -2756,7 +2756,7 @@
     }
   },
   "2026-02-28": {
-    "updatedAt": "2026-12-01T10:19:20.830374Z",
+    "updatedAt": "2026-12-02T17:09:32.285940Z",
     "phase": "completed",
     "committees": [
       {
@@ -2773,7 +2773,7 @@
     }
   },
   "2026-03-03": {
-    "updatedAt": "2026-12-01T10:19:20.830890Z",
+    "updatedAt": "2026-12-02T17:09:32.286557Z",
     "phase": "completed",
     "committees": [
       {
@@ -2802,7 +2802,7 @@
     }
   },
   "2026-03-04": {
-    "updatedAt": "2026-12-01T10:19:20.832134Z",
+    "updatedAt": "2026-12-02T17:09:32.288225Z",
     "phase": "completed",
     "committees": [
       {
@@ -2831,7 +2831,7 @@
     }
   },
   "2026-03-05": {
-    "updatedAt": "2026-12-01T10:19:20.832231Z",
+    "updatedAt": "2026-12-02T17:09:32.288371Z",
     "phase": "completed",
     "committees": [
       {
@@ -2848,7 +2848,7 @@
     }
   },
   "2026-03-10": {
-    "updatedAt": "2026-12-01T10:19:20.832297Z",
+    "updatedAt": "2026-12-02T17:09:32.288466Z",
     "phase": "completed",
     "committees": [
       {
@@ -2865,7 +2865,7 @@
     }
   },
   "2026-03-11": {
-    "updatedAt": "2026-12-01T10:19:20.832337Z",
+    "updatedAt": "2026-12-02T17:09:32.288522Z",
     "phase": "completed",
     "committees": [
       {
@@ -2882,7 +2882,7 @@
     }
   },
   "2026-03-12": {
-    "updatedAt": "2026-12-01T10:19:20.832969Z",
+    "updatedAt": "2026-12-02T17:09:32.289420Z",
     "phase": "completed",
     "committees": [
       {
@@ -2899,7 +2899,7 @@
     }
   },
   "2026-03-13": {
-    "updatedAt": "2026-12-01T10:19:20.833105Z",
+    "updatedAt": "2026-12-02T17:09:32.289620Z",
     "phase": "completed",
     "committees": [
       {
@@ -2916,7 +2916,7 @@
     }
   },
   "2026-03-19": {
-    "updatedAt": "2026-12-01T10:19:20.833179Z",
+    "updatedAt": "2026-12-02T17:09:32.289728Z",
     "phase": "completed",
     "committees": [
       {
@@ -2933,7 +2933,7 @@
     }
   },
   "2026-03-26": {
-    "updatedAt": "2026-12-01T10:19:20.833222Z",
+    "updatedAt": "2026-12-02T17:09:32.289790Z",
     "phase": "completed",
     "committees": [
       {
@@ -2950,7 +2950,7 @@
     }
   },
   "2026-03-30": {
-    "updatedAt": "2026-12-01T10:19:20.833244Z",
+    "updatedAt": "2026-12-02T17:09:32.289820Z",
     "phase": "completed",
     "committees": [
       {
@@ -2967,7 +2967,7 @@
     }
   },
   "2026-04-02": {
-    "updatedAt": "2026-12-01T10:19:20.833281Z",
+    "updatedAt": "2026-12-02T17:09:32.289870Z",
     "phase": "completed",
     "committees": [
       {
@@ -2984,7 +2984,7 @@
     }
   },
   "2026-04-07": {
-    "updatedAt": "2026-12-01T10:19:20.833347Z",
+    "updatedAt": "2026-12-02T17:09:32.289973Z",
     "phase": "completed",
     "committees": [
       {
@@ -3001,7 +3001,7 @@
     }
   },
   "2026-04-08": {
-    "updatedAt": "2026-12-01T10:19:20.833380Z",
+    "updatedAt": "2026-12-02T17:09:32.290021Z",
     "phase": "completed",
     "committees": [
       {
@@ -3018,7 +3018,7 @@
     }
   },
   "2026-04-13": {
-    "updatedAt": "2026-12-01T10:19:20.833423Z",
+    "updatedAt": "2026-12-02T17:09:32.290084Z",
     "phase": "completed",
     "committees": [
       {
@@ -3035,7 +3035,7 @@
     }
   },
   "2026-04-14": {
-    "updatedAt": "2026-12-01T10:19:20.833472Z",
+    "updatedAt": "2026-12-02T17:09:32.290157Z",
     "phase": "completed",
     "committees": [
       {
@@ -3052,7 +3052,7 @@
     }
   },
   "2026-04-15": {
-    "updatedAt": "2026-12-01T10:19:20.833520Z",
+    "updatedAt": "2026-12-02T17:09:32.290211Z",
     "phase": "completed",
     "committees": [
       {
@@ -3069,7 +3069,7 @@
     }
   },
   "2026-04-20": {
-    "updatedAt": "2026-12-01T10:19:20.833545Z",
+    "updatedAt": "2026-12-02T17:09:32.290258Z",
     "phase": "completed",
     "committees": [
       {
@@ -3086,7 +3086,7 @@
     }
   },
   "2026-04-21": {
-    "updatedAt": "2026-12-01T10:19:20.833634Z",
+    "updatedAt": "2026-12-02T17:09:32.290479Z",
     "phase": "completed",
     "committees": [
       {
@@ -3109,7 +3109,7 @@
     }
   },
   "2026-04-22": {
-    "updatedAt": "2026-12-01T10:19:20.835047Z",
+    "updatedAt": "2026-12-02T17:09:32.292465Z",
     "phase": "completed",
     "committees": [
       {
@@ -3132,7 +3132,7 @@
     }
   },
   "2026-04-23": {
-    "updatedAt": "2026-12-01T10:19:20.837556Z",
+    "updatedAt": "2026-12-02T17:09:32.295490Z",
     "phase": "completed",
     "committees": [
       {
@@ -3167,7 +3167,7 @@
     }
   },
   "2026-04-24": {
-    "updatedAt": "2026-12-01T10:19:20.837830Z",
+    "updatedAt": "2026-12-02T17:09:32.295683Z",
     "phase": "completed",
     "committees": [
       {
@@ -3184,7 +3184,7 @@
     }
   },
   "2026-04-28": {
-    "updatedAt": "2026-12-01T10:19:20.839654Z",
+    "updatedAt": "2026-12-02T17:09:32.298091Z",
     "phase": "completed",
     "committees": [
       {
@@ -3213,7 +3213,7 @@
     }
   },
   "2026-04-30": {
-    "updatedAt": "2026-12-01T10:19:20.839806Z",
+    "updatedAt": "2026-12-02T17:09:32.298270Z",
     "phase": "completed",
     "committees": [
       {
@@ -3230,7 +3230,7 @@
     }
   },
   "2026-05-01": {
-    "updatedAt": "2026-12-01T10:19:20.839882Z",
+    "updatedAt": "2026-12-02T17:09:32.298389Z",
     "phase": "completed",
     "committees": [
       {
@@ -3247,7 +3247,7 @@
     }
   },
   "2026-05-04": {
-    "updatedAt": "2026-12-01T10:19:20.839969Z",
+    "updatedAt": "2026-12-02T17:09:32.298514Z",
     "phase": "completed",
     "committees": [
       {
@@ -3264,7 +3264,7 @@
     }
   },
   "2026-05-08": {
-    "updatedAt": "2026-12-01T10:19:20.841390Z",
+    "updatedAt": "2026-12-02T17:09:32.300414Z",
     "phase": "completed",
     "committees": [
       {
@@ -3293,7 +3293,7 @@
     }
   },
   "2026-05-12": {
-    "updatedAt": "2026-12-01T10:19:20.850346Z",
+    "updatedAt": "2026-12-02T17:09:32.311028Z",
     "phase": "completed",
     "committees": [
       {
@@ -3352,7 +3352,7 @@
     }
   },
   "2026-05-13": {
-    "updatedAt": "2026-12-01T10:19:20.852749Z",
+    "updatedAt": "2026-12-02T17:09:32.313564Z",
     "phase": "completed",
     "committees": [
       {
@@ -3381,7 +3381,7 @@
     }
   },
   "2026-05-14": {
-    "updatedAt": "2026-12-01T10:19:20.853978Z",
+    "updatedAt": "2026-12-02T17:09:32.314978Z",
     "phase": "completed",
     "committees": [
       {
@@ -3416,7 +3416,7 @@
     }
   },
   "2026-05-15": {
-    "updatedAt": "2026-12-01T10:19:20.854138Z",
+    "updatedAt": "2026-12-02T17:09:32.315117Z",
     "phase": "completed",
     "committees": [
       {
@@ -3433,7 +3433,7 @@
     }
   },
   "2026-05-19": {
-    "updatedAt": "2026-12-01T10:19:20.854227Z",
+    "updatedAt": "2026-12-02T17:09:32.315237Z",
     "phase": "completed",
     "committees": [
       {
@@ -3456,7 +3456,7 @@
     }
   },
   "2026-05-20": {
-    "updatedAt": "2026-12-01T10:19:20.854730Z",
+    "updatedAt": "2026-12-02T17:09:32.315823Z",
     "phase": "completed",
     "committees": [
       {
@@ -3479,7 +3479,7 @@
     }
   },
   "2026-05-21": {
-    "updatedAt": "2026-12-01T10:19:20.855039Z",
+    "updatedAt": "2026-12-02T17:09:32.316222Z",
     "phase": "completed",
     "committees": [
       {
@@ -3496,7 +3496,7 @@
     }
   },
   "2026-05-22": {
-    "updatedAt": "2026-12-01T10:19:20.855104Z",
+    "updatedAt": "2026-12-02T17:09:32.316307Z",
     "phase": "completed",
     "committees": [
       {
@@ -3513,7 +3513,7 @@
     }
   },
   "2026-05-25": {
-    "updatedAt": "2026-12-01T10:19:20.855176Z",
+    "updatedAt": "2026-12-02T17:09:32.316422Z",
     "phase": "completed",
     "committees": [
       {
@@ -3530,7 +3530,7 @@
     }
   },
   "2026-05-26": {
-    "updatedAt": "2026-12-01T10:19:20.855253Z",
+    "updatedAt": "2026-12-02T17:09:32.316532Z",
     "phase": "completed",
     "committees": [
       {
@@ -3547,7 +3547,7 @@
     }
   },
   "2026-05-27": {
-    "updatedAt": "2026-12-01T10:19:20.855333Z",
+    "updatedAt": "2026-12-02T17:09:32.316646Z",
     "phase": "completed",
     "committees": [
       {
@@ -3570,7 +3570,7 @@
     }
   },
   "2026-05-28": {
-    "updatedAt": "2026-12-01T10:19:20.855702Z",
+    "updatedAt": "2026-12-02T17:09:32.317165Z",
     "phase": "completed",
     "committees": [
       {
@@ -3593,7 +3593,7 @@
     }
   },
   "2026-06-01": {
-    "updatedAt": "2026-12-01T10:19:20.855761Z",
+    "updatedAt": "2026-12-02T17:09:32.317245Z",
     "phase": "completed",
     "committees": [
       {
@@ -3610,7 +3610,7 @@
     }
   },
   "2026-06-02": {
-    "updatedAt": "2026-12-01T10:19:20.855811Z",
+    "updatedAt": "2026-12-02T17:09:32.317316Z",
     "phase": "completed",
     "committees": [
       {
@@ -3633,7 +3633,7 @@
     }
   },
   "2026-06-03": {
-    "updatedAt": "2026-12-01T10:19:20.855872Z",
+    "updatedAt": "2026-12-02T17:09:32.317419Z",
     "phase": "completed",
     "committees": [
       {
@@ -3656,7 +3656,7 @@
     }
   },
   "2026-06-04": {
-    "updatedAt": "2026-12-01T10:19:20.855915Z",
+    "updatedAt": "2026-12-02T17:09:32.317483Z",
     "phase": "completed",
     "committees": [
       {
@@ -3673,7 +3673,7 @@
     }
   },
   "2026-06-16": {
-    "updatedAt": "2026-12-01T10:19:20.860768Z",
+    "updatedAt": "2026-12-02T17:09:32.323172Z",
     "phase": "completed",
     "committees": [
       {
@@ -3726,7 +3726,7 @@
     }
   },
   "2026-07-07": {
-    "updatedAt": "2026-12-01T10:19:20.863253Z",
+    "updatedAt": "2026-12-02T17:09:32.325608Z",
     "phase": "completed",
     "committees": [
       {
@@ -3749,7 +3749,7 @@
     }
   },
   "2026-07-08": {
-    "updatedAt": "2026-12-01T10:19:20.863615Z",
+    "updatedAt": "2026-12-02T17:09:32.325798Z",
     "phase": "completed",
     "committees": [
       {
@@ -3766,7 +3766,7 @@
     }
   },
   "2026-07-09": {
-    "updatedAt": "2026-12-01T10:19:20.866400Z",
+    "updatedAt": "2026-12-02T17:09:32.329135Z",
     "phase": "completed",
     "committees": [
       {
@@ -3801,7 +3801,7 @@
     }
   },
   "2026-07-10": {
-    "updatedAt": "2026-12-01T10:19:20.868784Z",
+    "updatedAt": "2026-12-02T17:09:32.331900Z",
     "phase": "completed",
     "committees": [
       {
@@ -3836,7 +3836,7 @@
     }
   },
   "2026-07-13": {
-    "updatedAt": "2026-12-01T10:19:20.869804Z",
+    "updatedAt": "2026-12-02T17:09:32.332986Z",
     "phase": "completed",
     "committees": [
       {
@@ -3853,7 +3853,7 @@
     }
   },
   "2026-07-14": {
-    "updatedAt": "2026-12-01T10:19:20.886681Z",
+    "updatedAt": "2026-12-02T17:09:32.353123Z",
     "phase": "completed",
     "committees": [
       {
@@ -3942,7 +3942,7 @@
     }
   },
   "2026-07-15": {
-    "updatedAt": "2026-12-01T10:19:20.896832Z",
+    "updatedAt": "2026-12-02T17:09:32.363992Z",
     "phase": "completed",
     "committees": [
       {
@@ -4001,7 +4001,7 @@
     }
   },
   "2026-07-16": {
-    "updatedAt": "2026-12-01T10:19:20.910627Z",
+    "updatedAt": "2026-12-02T17:09:32.379295Z",
     "phase": "completed",
     "committees": [
       {
@@ -4060,7 +4060,7 @@
     }
   },
   "2026-07-17": {
-    "updatedAt": "2026-12-01T10:19:20.912362Z",
+    "updatedAt": "2026-12-02T17:09:32.380447Z",
     "phase": "completed",
     "committees": [
       {
@@ -4083,7 +4083,7 @@
     }
   },
   "2026-07-22": {
-    "updatedAt": "2026-12-01T10:19:20.913942Z",
+    "updatedAt": "2026-12-02T17:09:32.382102Z",
     "phase": "completed",
     "committees": [
       {
@@ -4118,7 +4118,7 @@
     }
   },
   "2026-07-23": {
-    "updatedAt": "2026-12-01T10:19:20.914119Z",
+    "updatedAt": "2026-12-02T17:09:32.382229Z",
     "phase": "completed",
     "committees": [
       {
@@ -4135,7 +4135,7 @@
     }
   },
   "2026-07-24": {
-    "updatedAt": "2026-12-01T10:19:20.914371Z",
+    "updatedAt": "2026-12-02T17:09:32.382604Z",
     "phase": "completed",
     "committees": [
       {
@@ -4182,7 +4182,7 @@
     }
   },
   "2026-07-27": {
-    "updatedAt": "2026-12-01T10:19:20.916564Z",
+    "updatedAt": "2026-12-02T17:09:32.385046Z",
     "phase": "completed",
     "committees": [
       {
@@ -4205,7 +4205,7 @@
     }
   },
   "2026-07-28": {
-    "updatedAt": "2026-12-01T10:19:20.916788Z",
+    "updatedAt": "2026-12-02T17:09:32.385217Z",
     "phase": "completed",
     "committees": [
       {
@@ -4222,7 +4222,7 @@
     }
   },
   "2026-07-29": {
-    "updatedAt": "2026-12-01T10:19:20.916840Z",
+    "updatedAt": "2026-12-02T17:09:32.385284Z",
     "phase": "completed",
     "committees": [
       {
@@ -4239,7 +4239,7 @@
     }
   },
   "2026-07-30": {
-    "updatedAt": "2026-12-01T10:19:20.917001Z",
+    "updatedAt": "2026-12-02T17:09:32.385520Z",
     "phase": "completed",
     "committees": [
       {
@@ -4256,7 +4256,7 @@
     }
   },
   "2026-08-03": {
-    "updatedAt": "2026-12-01T10:19:20.917085Z",
+    "updatedAt": "2026-12-02T17:09:32.385641Z",
     "phase": "completed",
     "committees": [
       {
@@ -4273,7 +4273,7 @@
     }
   },
   "2026-08-05": {
-    "updatedAt": "2026-12-01T10:19:20.917129Z",
+    "updatedAt": "2026-12-02T17:09:32.385706Z",
     "phase": "completed",
     "committees": [
       {
@@ -4290,7 +4290,7 @@
     }
   },
   "2026-08-06": {
-    "updatedAt": "2026-12-01T10:19:20.917244Z",
+    "updatedAt": "2026-12-02T17:09:32.385870Z",
     "phase": "completed",
     "committees": [
       {
@@ -4307,7 +4307,7 @@
     }
   },
   "2026-08-09": {
-    "updatedAt": "2026-12-01T10:19:20.917311Z",
+    "updatedAt": "2026-12-02T17:09:32.385964Z",
     "phase": "completed",
     "committees": [
       {
@@ -4324,7 +4324,7 @@
     }
   },
   "2026-08-10": {
-    "updatedAt": "2026-12-01T10:19:20.917353Z",
+    "updatedAt": "2026-12-02T17:09:32.386023Z",
     "phase": "completed",
     "committees": [
       {
@@ -4341,7 +4341,7 @@
     }
   },
   "2026-08-12": {
-    "updatedAt": "2026-12-01T10:19:20.917397Z",
+    "updatedAt": "2026-12-02T17:09:32.386086Z",
     "phase": "completed",
     "committees": [
       {
@@ -4358,7 +4358,7 @@
     }
   },
   "2026-08-13": {
-    "updatedAt": "2026-12-01T10:19:20.917443Z",
+    "updatedAt": "2026-12-02T17:09:32.386153Z",
     "phase": "completed",
     "committees": [
       {
@@ -4375,7 +4375,7 @@
     }
   },
   "2026-08-19": {
-    "updatedAt": "2026-12-01T10:19:20.917512Z",
+    "updatedAt": "2026-12-02T17:09:32.386239Z",
     "phase": "completed",
     "committees": [
       {
@@ -4392,7 +4392,7 @@
     }
   },
   "2026-08-20": {
-    "updatedAt": "2026-12-01T10:19:20.917549Z",
+    "updatedAt": "2026-12-02T17:09:32.386291Z",
     "phase": "completed",
     "committees": [
       {
@@ -4409,7 +4409,7 @@
     }
   },
   "2026-08-25": {
-    "updatedAt": "2026-12-01T10:19:20.917639Z",
+    "updatedAt": "2026-12-02T17:09:32.386429Z",
     "phase": "completed",
     "committees": [
       {
@@ -4426,7 +4426,7 @@
     }
   },
   "2026-08-26": {
-    "updatedAt": "2026-12-01T10:19:20.917693Z",
+    "updatedAt": "2026-12-02T17:09:32.386510Z",
     "phase": "completed",
     "committees": [
       {
@@ -4449,7 +4449,7 @@
     }
   },
   "2026-09-01": {
-    "updatedAt": "2026-12-01T10:19:20.917754Z",
+    "updatedAt": "2026-12-02T17:09:32.386598Z",
     "phase": "completed",
     "committees": [
       {
@@ -4466,7 +4466,7 @@
     }
   },
   "2026-09-17": {
-    "updatedAt": "2026-12-01T10:19:20.917941Z",
+    "updatedAt": "2026-12-02T17:09:32.386857Z",
     "phase": "completed",
     "committees": [
       {
@@ -4483,7 +4483,7 @@
     }
   },
   "2026-09-21": {
-    "updatedAt": "2026-12-01T10:19:20.918008Z",
+    "updatedAt": "2026-12-02T17:09:32.386954Z",
     "phase": "completed",
     "committees": [
       {
@@ -4500,7 +4500,7 @@
     }
   },
   "2026-09-25": {
-    "updatedAt": "2026-12-01T10:19:20.918068Z",
+    "updatedAt": "2026-12-02T17:09:32.387040Z",
     "phase": "completed",
     "committees": [
       {
@@ -4517,7 +4517,7 @@
     }
   },
   "2026-09-26": {
-    "updatedAt": "2026-12-01T10:19:20.918106Z",
+    "updatedAt": "2026-12-02T17:09:32.387094Z",
     "phase": "completed",
     "committees": [
       {
@@ -4534,7 +4534,7 @@
     }
   },
   "2026-10-05": {
-    "updatedAt": "2026-12-01T10:19:20.918701Z",
+    "updatedAt": "2026-12-02T17:09:32.387863Z",
     "phase": "completed",
     "committees": [
       {
@@ -4593,7 +4593,7 @@
     }
   },
   "2026-10-07": {
-    "updatedAt": "2026-12-01T10:19:20.918774Z",
+    "updatedAt": "2026-12-02T17:09:32.387952Z",
     "phase": "completed",
     "committees": [
       {
@@ -4610,7 +4610,7 @@
     }
   },
   "2026-10-08": {
-    "updatedAt": "2026-12-01T10:19:20.918810Z",
+    "updatedAt": "2026-12-02T17:09:32.388003Z",
     "phase": "completed",
     "committees": [
       {
@@ -4627,7 +4627,7 @@
     }
   },
   "2026-10-09": {
-    "updatedAt": "2026-12-01T10:19:20.918851Z",
+    "updatedAt": "2026-12-02T17:09:32.388060Z",
     "phase": "completed",
     "committees": [
       {
@@ -4644,7 +4644,7 @@
     }
   },
   "2026-10-13": {
-    "updatedAt": "2026-12-01T10:19:20.921296Z",
+    "updatedAt": "2026-12-02T17:09:32.390971Z",
     "phase": "completed",
     "committees": [
       {
@@ -4661,7 +4661,7 @@
     }
   },
   "2026-10-14": {
-    "updatedAt": "2026-12-01T10:19:20.925618Z",
+    "updatedAt": "2026-12-02T17:09:32.395570Z",
     "phase": "completed",
     "committees": [
       {
@@ -4684,7 +4684,7 @@
     }
   },
   "2026-10-15": {
-    "updatedAt": "2026-12-01T10:19:20.926229Z",
+    "updatedAt": "2026-12-02T17:09:32.395885Z",
     "phase": "completed",
     "committees": [
       {
@@ -4701,7 +4701,7 @@
     }
   },
   "2026-10-16": {
-    "updatedAt": "2026-12-01T10:19:20.930130Z",
+    "updatedAt": "2026-12-02T17:09:32.400106Z",
     "phase": "completed",
     "committees": [
       {
@@ -4724,7 +4724,7 @@
     }
   },
   "2026-10-20": {
-    "updatedAt": "2026-12-01T10:19:20.931094Z",
+    "updatedAt": "2026-12-02T17:09:32.400908Z",
     "phase": "completed",
     "committees": [
       {
@@ -4753,7 +4753,7 @@
     }
   },
   "2026-10-21": {
-    "updatedAt": "2026-12-01T10:19:20.933759Z",
+    "updatedAt": "2026-12-02T17:09:32.404991Z",
     "phase": "completed",
     "committees": [
       {
@@ -4818,7 +4818,7 @@
     }
   },
   "2026-10-22": {
-    "updatedAt": "2026-12-01T10:19:20.935698Z",
+    "updatedAt": "2026-12-02T17:09:32.407294Z",
     "phase": "completed",
     "committees": [
       {
@@ -4907,7 +4907,7 @@
     }
   },
   "2026-10-23": {
-    "updatedAt": "2026-12-01T10:19:20.940073Z",
+    "updatedAt": "2026-12-02T17:09:32.412434Z",
     "phase": "completed",
     "committees": [
       {
@@ -4984,7 +4984,7 @@
     }
   },
   "2026-10-26": {
-    "updatedAt": "2026-12-01T10:19:20.941783Z",
+    "updatedAt": "2026-12-02T17:09:32.414011Z",
     "phase": "completed",
     "committees": [
       {
@@ -5007,7 +5007,7 @@
     }
   },
   "2026-10-27": {
-    "updatedAt": "2026-12-01T10:19:20.966681Z",
+    "updatedAt": "2026-12-02T17:09:32.442462Z",
     "phase": "completed",
     "committees": [
       {
@@ -5090,7 +5090,7 @@
     }
   },
   "2026-10-28": {
-    "updatedAt": "2026-12-01T10:19:20.979884Z",
+    "updatedAt": "2026-12-02T17:09:32.456328Z",
     "phase": "completed",
     "committees": [
       {
@@ -5143,7 +5143,7 @@
     }
   },
   "2026-10-29": {
-    "updatedAt": "2026-12-01T10:19:20.981403Z",
+    "updatedAt": "2026-12-02T17:09:32.457351Z",
     "phase": "completed",
     "committees": [
       {
@@ -5172,7 +5172,7 @@
     }
   },
   "2026-10-30": {
-    "updatedAt": "2026-12-01T10:19:20.986372Z",
+    "updatedAt": "2026-12-02T17:09:32.462312Z",
     "phase": "completed",
     "committees": [
       {
@@ -5225,7 +5225,7 @@
     }
   },
   "2026-11-04": {
-    "updatedAt": "2026-12-01T10:19:20.988623Z",
+    "updatedAt": "2026-12-02T17:09:32.464411Z",
     "phase": "completed",
     "committees": [
       {
@@ -5254,7 +5254,7 @@
     }
   },
   "2026-11-05": {
-    "updatedAt": "2026-12-01T10:19:21.000946Z",
+    "updatedAt": "2026-12-02T17:09:32.482410Z",
     "phase": "completed",
     "committees": [
       {
@@ -5310,16 +5310,22 @@
         "house": "参議院",
         "status": "completed",
         "threads": 28
+      },
+      {
+        "name": "総務委員会",
+        "house": "参議院",
+        "status": "completed",
+        "threads": 26
       }
     ],
     "stats": {
-      "threads": 121,
-      "speeches": 1051,
-      "committees": 9
+      "threads": 147,
+      "speeches": 1234,
+      "committees": 10
     }
   },
   "2026-11-06": {
-    "updatedAt": "2026-12-01T10:19:21.006378Z",
+    "updatedAt": "2026-12-02T17:09:32.489954Z",
     "phase": "completed",
     "committees": [
       {
@@ -5360,7 +5366,7 @@
     }
   },
   "2026-11-10": {
-    "updatedAt": "2026-12-01T10:19:21.009032Z",
+    "updatedAt": "2026-12-02T17:09:32.492666Z",
     "phase": "completed",
     "committees": [
       {
@@ -5395,7 +5401,7 @@
     }
   },
   "2026-11-11": {
-    "updatedAt": "2026-12-01T10:19:21.012202Z",
+    "updatedAt": "2026-12-02T17:09:32.497488Z",
     "phase": "completed",
     "committees": [
       {
@@ -5421,16 +5427,22 @@
         "house": "衆議院",
         "status": "completed",
         "threads": 23
+      },
+      {
+        "name": "消費者問題に関する特別委員会",
+        "house": "参議院",
+        "status": "completed",
+        "threads": 18
       }
     ],
     "stats": {
-      "threads": 50,
-      "speeches": 305,
-      "committees": 4
+      "threads": 68,
+      "speeches": 423,
+      "committees": 5
     }
   },
   "2026-11-12": {
-    "updatedAt": "2026-12-01T10:19:21.012824Z",
+    "updatedAt": "2026-12-02T17:09:32.499569Z",
     "phase": "completed",
     "committees": [
       {
@@ -5444,16 +5456,22 @@
         "house": "衆議院",
         "status": "completed",
         "threads": 2
+      },
+      {
+        "name": "厚生労働委員会",
+        "house": "参議院",
+        "status": "completed",
+        "threads": 24
       }
     ],
     "stats": {
-      "threads": 3,
-      "speeches": 17,
-      "committees": 2
+      "threads": 27,
+      "speeches": 147,
+      "committees": 3
     }
   },
   "2026-11-13": {
-    "updatedAt": "2026-12-01T10:19:21.012935Z",
+    "updatedAt": "2026-12-02T17:09:32.499747Z",
     "phase": "completed",
     "committees": [
       {
@@ -5470,7 +5488,7 @@
     }
   },
   "2026-11-16": {
-    "updatedAt": "2026-12-01T10:19:21.012976Z",
+    "updatedAt": "2026-12-02T17:09:32.499810Z",
     "phase": "completed",
     "committees": [
       {
@@ -5487,7 +5505,7 @@
     }
   },
   "2026-11-19": {
-    "updatedAt": "2026-12-01T10:19:21.013030Z",
+    "updatedAt": "2026-12-02T17:09:32.501461Z",
     "phase": "completed",
     "committees": [
       {
@@ -5495,16 +5513,28 @@
         "house": "内閣",
         "status": "completed",
         "threads": 2
+      },
+      {
+        "name": "東日本大震災復興及び原子力問題調査特別委員会",
+        "house": "衆議院",
+        "status": "completed",
+        "threads": 3
+      },
+      {
+        "name": "災害対策特別委員会",
+        "house": "衆議院",
+        "status": "completed",
+        "threads": 18
       }
     ],
     "stats": {
-      "threads": 2,
-      "speeches": 2,
-      "committees": 1
+      "threads": 23,
+      "speeches": 121,
+      "committees": 3
     }
   },
   "2026-11-20": {
-    "updatedAt": "2026-12-01T10:19:21.013084Z",
+    "updatedAt": "2026-12-02T17:09:32.501710Z",
     "phase": "completed",
     "committees": [
       {
@@ -5512,16 +5542,22 @@
         "house": "衆議院",
         "status": "completed",
         "threads": 2
+      },
+      {
+        "name": "北朝鮮による拉致問題等に関する特別委員会",
+        "house": "衆議院",
+        "status": "completed",
+        "threads": 1
       }
     ],
     "stats": {
-      "threads": 2,
-      "speeches": 4,
-      "committees": 1
+      "threads": 3,
+      "speeches": 11,
+      "committees": 2
     }
   },
   "2026-11-24": {
-    "updatedAt": "2026-12-01T10:19:21.013116Z",
+    "updatedAt": "2026-12-02T17:09:32.501767Z",
     "phase": "completed",
     "committees": [
       {
@@ -5538,7 +5574,7 @@
     }
   },
   "2026-11-26": {
-    "updatedAt": "2026-12-01T10:19:21.013139Z",
+    "updatedAt": "2026-12-02T17:09:32.501810Z",
     "phase": "completed",
     "committees": [
       {
@@ -5554,12 +5590,29 @@
       "committees": 1
     }
   },
+  "2026-11-27": {
+    "updatedAt": "2026-12-02T17:09:32.501855Z",
+    "phase": "completed",
+    "committees": [
+      {
+        "name": "議院運営委員会",
+        "house": "参議院",
+        "status": "completed",
+        "threads": 1
+      }
+    ],
+    "stats": {
+      "threads": 1,
+      "speeches": 2,
+      "committees": 1
+    }
+  },
   "_summary": {
-    "totalDates": 187,
-    "totalThreads": 4541,
-    "totalSpeeches": 29497,
+    "totalDates": 188,
+    "totalThreads": 4632,
+    "totalSpeeches": 30056,
     "totalCommittees": 114,
-    "totalMembers": 1466,
-    "generatedAt": "2026-12-01T10:19:21.020179Z"
+    "totalMembers": 1478,
+    "generatedAt": "2026-12-02T17:09:32.508638Z"
   }
 }

@@ -391,9 +391,51 @@
         "date": "2026.11.10"
       },
       {
+        "threadId": "t_20261110_1bcf1c_07",
+        "relationship": "関連議論",
+        "topic": "公務員の魅力向上と人材確保・離職防止",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_09",
+        "relationship": "関連議論",
+        "topic": "無給休暇制度の新設と日数設定の根拠",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_11",
         "relationship": "関連議論",
         "topic": "大臣の所属政党（維新）の公務員給与引下げ方針との整合性",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_12",
+        "relationship": "関連議論",
+        "topic": "中途採用・官民人材交流の推進",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_15",
+        "relationship": "関連議論",
+        "topic": "業績評価における非定量的貢献の評価と離職防止",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_17",
+        "relationship": "関連議論",
+        "topic": "国家公務員の定員合理化と業務量増大のギャップ",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_18",
+        "relationship": "関連議論",
+        "topic": "官民給与比較の対象企業規模とILO基準",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       },
@@ -714,9 +756,37 @@
         "date": "2026.11.10"
       },
       {
+        "threadId": "t_20261110_1bcf1c_05",
+        "relationship": "関連議論",
+        "topic": "特別職給与と国会議員歳費との均衡",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_06",
+        "relationship": "関連議論",
+        "topic": "幹部職員の勤務時間にとらわれない働き方制度",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_09",
+        "relationship": "関連議論",
+        "topic": "無給休暇制度の新設と日数設定の根拠",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_11",
         "relationship": "関連議論",
         "topic": "大臣の所属政党（維新）の公務員給与引下げ方針との整合性",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_15",
+        "relationship": "関連議論",
+        "topic": "業績評価における非定量的貢献の評価と離職防止",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       },
@@ -1060,6 +1130,27 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_1bcf1c_04",
+        "relationship": "関連議論",
+        "topic": "幹部職員給与の官民比較と水準引上げ",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_13",
+        "relationship": "関連議論",
+        "topic": "転居手当の創設と転勤負担の軽減",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_18",
+        "relationship": "関連議論",
+        "topic": "官民給与比較の対象企業規模とILO基準",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20251211_0496bd_34",
         "relationship": "関連議論",
         "topic": "特別職給与の自主返納から不支給への変更",
@@ -1253,7 +1344,30 @@
       "resolution": null,
       "commitments": [],
       "status": "ongoing"
-    }
+    },
+    "relatedThreads": [
+      {
+        "threadId": "t_20261110_1bcf1c_04",
+        "relationship": "関連議論",
+        "topic": "幹部職員給与の官民比較と水準引上げ",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_09",
+        "relationship": "関連議論",
+        "topic": "無給休暇制度の新設と日数設定の根拠",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_17",
+        "relationship": "関連議論",
+        "topic": "国家公務員の定員合理化と業務量増大のギャップ",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      }
+    ]
   },
   {
     "id": "t_20261110_1bcf1c_07",
@@ -1458,9 +1572,51 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_1bcf1c_03",
+        "relationship": "関連議論",
+        "topic": "優秀な人材の定義と幹部職員人事制度の見直し",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_08",
+        "relationship": "関連議論",
+        "topic": "超過勤務と国会答弁作成業務の負担",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_09",
         "relationship": "関連議論",
         "topic": "無給休暇制度の新設と日数設定の根拠",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_11",
+        "relationship": "関連議論",
+        "topic": "大臣の所属政党（維新）の公務員給与引下げ方針との整合性",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_12",
+        "relationship": "関連議論",
+        "topic": "中途採用・官民人材交流の推進",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_15",
+        "relationship": "関連議論",
+        "topic": "業績評価における非定量的貢献の評価と離職防止",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_17",
+        "relationship": "関連議論",
+        "topic": "国家公務員の定員合理化と業務量増大のギャップ",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       },
@@ -1638,6 +1794,13 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_1bcf1c_07",
+        "relationship": "関連議論",
+        "topic": "公務員の魅力向上と人材確保・離職防止",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20251003_441b9a_02",
         "relationship": "関連議論",
         "topic": "各ワーキンググループの活動報告と課題",
@@ -1771,9 +1934,51 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_1bcf1c_03",
+        "relationship": "関連議論",
+        "topic": "優秀な人材の定義と幹部職員人事制度の見直し",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_04",
+        "relationship": "関連議論",
+        "topic": "幹部職員給与の官民比較と水準引上げ",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_06",
+        "relationship": "関連議論",
+        "topic": "幹部職員の勤務時間にとらわれない働き方制度",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_07",
         "relationship": "関連議論",
         "topic": "公務員の魅力向上と人材確保・離職防止",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_11",
+        "relationship": "関連議論",
+        "topic": "大臣の所属政党（維新）の公務員給与引下げ方針との整合性",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_12",
+        "relationship": "関連議論",
+        "topic": "中途採用・官民人材交流の推進",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_17",
+        "relationship": "関連議論",
+        "topic": "国家公務員の定員合理化と業務量増大のギャップ",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       },
@@ -1886,9 +2091,23 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_1bcf1c_11",
+        "relationship": "関連議論",
+        "topic": "大臣の所属政党（維新）の公務員給与引下げ方針との整合性",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_12",
         "relationship": "関連議論",
         "topic": "中途採用・官民人材交流の推進",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_13",
+        "relationship": "関連議論",
+        "topic": "転居手当の創設と転勤負担の軽減",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       },
@@ -2170,9 +2389,44 @@
         "date": "2026.11.10"
       },
       {
+        "threadId": "t_20261110_1bcf1c_07",
+        "relationship": "関連議論",
+        "topic": "公務員の魅力向上と人材確保・離職防止",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_09",
+        "relationship": "関連議論",
+        "topic": "無給休暇制度の新設と日数設定の根拠",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_10",
+        "relationship": "関連議論",
+        "topic": "広域異動手当と地域手当の併給調整",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_12",
         "relationship": "関連議論",
         "topic": "中途採用・官民人材交流の推進",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_14",
+        "relationship": "関連議論",
+        "topic": "人事評価制度の運用改善と技術系人材確保",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_15",
+        "relationship": "関連議論",
+        "topic": "業績評価における非定量的貢献の評価と離職防止",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       },
@@ -2329,6 +2583,27 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_1bcf1c_03",
+        "relationship": "関連議論",
+        "topic": "優秀な人材の定義と幹部職員人事制度の見直し",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_07",
+        "relationship": "関連議論",
+        "topic": "公務員の魅力向上と人材確保・離職防止",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_09",
+        "relationship": "関連議論",
+        "topic": "無給休暇制度の新設と日数設定の根拠",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_10",
         "relationship": "関連議論",
         "topic": "広域異動手当と地域手当の併給調整",
@@ -2346,6 +2621,13 @@
         "threadId": "t_20261110_1bcf1c_13",
         "relationship": "関連議論",
         "topic": "転居手当の創設と転勤負担の軽減",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_17",
+        "relationship": "関連議論",
+        "topic": "国家公務員の定員合理化と業務量増大のギャップ",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       },
@@ -2554,9 +2836,30 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_1bcf1c_05",
+        "relationship": "関連議論",
+        "topic": "特別職給与と国会議員歳費との均衡",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_10",
+        "relationship": "関連議論",
+        "topic": "広域異動手当と地域手当の併給調整",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_12",
         "relationship": "関連議論",
         "topic": "中途採用・官民人材交流の推進",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_18",
+        "relationship": "関連議論",
+        "topic": "官民給与比較の対象企業規模とILO基準",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       }
@@ -2714,6 +3017,13 @@
       "status": "ongoing"
     },
     "relatedThreads": [
+      {
+        "threadId": "t_20261110_1bcf1c_11",
+        "relationship": "関連議論",
+        "topic": "大臣の所属政党（維新）の公務員給与引下げ方針との整合性",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
       {
         "threadId": "t_20261110_1bcf1c_17",
         "relationship": "関連議論",
@@ -2879,6 +3189,41 @@
       "status": "ongoing"
     },
     "relatedThreads": [
+      {
+        "threadId": "t_20261110_1bcf1c_03",
+        "relationship": "関連議論",
+        "topic": "優秀な人材の定義と幹部職員人事制度の見直し",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_04",
+        "relationship": "関連議論",
+        "topic": "幹部職員給与の官民比較と水準引上げ",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_07",
+        "relationship": "関連議論",
+        "topic": "公務員の魅力向上と人材確保・離職防止",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_11",
+        "relationship": "関連議論",
+        "topic": "大臣の所属政党（維新）の公務員給与引下げ方針との整合性",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_18",
+        "relationship": "関連議論",
+        "topic": "官民給与比較の対象企業規模とILO基準",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
       {
         "threadId": "t_20251211_0496bd_35",
         "relationship": "関連議論",
@@ -3104,9 +3449,44 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_1bcf1c_03",
+        "relationship": "関連議論",
+        "topic": "優秀な人材の定義と幹部職員人事制度の見直し",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_06",
+        "relationship": "関連議論",
+        "topic": "幹部職員の勤務時間にとらわれない働き方制度",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_07",
+        "relationship": "関連議論",
+        "topic": "公務員の魅力向上と人材確保・離職防止",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_09",
+        "relationship": "関連議論",
+        "topic": "無給休暇制度の新設と日数設定の根拠",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_11",
         "relationship": "関連議論",
         "topic": "大臣の所属政党（維新）の公務員給与引下げ方針との整合性",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_12",
+        "relationship": "関連議論",
+        "topic": "中途採用・官民人材交流の推進",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       },
@@ -3346,6 +3726,13 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_1bcf1c_03",
+        "relationship": "関連議論",
+        "topic": "優秀な人材の定義と幹部職員人事制度の見直し",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_04",
         "relationship": "関連議論",
         "topic": "幹部職員給与の官民比較と水準引上げ",
@@ -3353,9 +3740,30 @@
         "date": "2026.11.10"
       },
       {
+        "threadId": "t_20261110_1bcf1c_05",
+        "relationship": "関連議論",
+        "topic": "特別職給与と国会議員歳費との均衡",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_1bcf1c_11",
         "relationship": "関連議論",
         "topic": "大臣の所属政党（維新）の公務員給与引下げ方針との整合性",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_13",
+        "relationship": "関連議論",
+        "topic": "転居手当の創設と転勤負担の軽減",
+        "committee": "内閣委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_1bcf1c_15",
+        "relationship": "関連議論",
+        "topic": "業績評価における非定量的貢献の評価と離職防止",
         "committee": "内閣委員会",
         "date": "2026.11.10"
       },
@@ -3731,6 +4139,13 @@
         "threadId": "t_20261110_663c5f_22",
         "relationship": "関連議論",
         "topic": "裁判官・検察官の地域手当格差",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_663c5f_24",
+        "relationship": "関連議論",
+        "topic": "国際機関派遣と裁判官・検察官の人材確保",
         "committee": "法務委員会",
         "date": "2026.11.10"
       },
@@ -4145,6 +4560,13 @@
         "date": "2026.11.10"
       },
       {
+        "threadId": "t_20261110_663c5f_23",
+        "relationship": "関連議論",
+        "topic": "家裁人材の増強と死者の名誉毀損",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_663c5f_24",
         "relationship": "関連議論",
         "topic": "国際機関派遣と裁判官・検察官の人材確保",
@@ -4337,6 +4759,27 @@
       "status": "ongoing"
     },
     "relatedThreads": [
+      {
+        "threadId": "t_20261110_663c5f_22",
+        "relationship": "関連議論",
+        "topic": "裁判官・検察官の地域手当格差",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_663c5f_24",
+        "relationship": "関連議論",
+        "topic": "国際機関派遣と裁判官・検察官の人材確保",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_663c5f_26",
+        "relationship": "関連議論",
+        "topic": "裁判所職員の出張旅費と弁護士偏在対策",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
       {
         "threadId": "t_20261023_57f5e8_55",
         "relationship": "続き",
@@ -4653,9 +5096,30 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_663c5f_21",
+        "relationship": "関連議論",
+        "topic": "裁判官・検察官の給与水準と人事院勧告",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20261110_663c5f_22",
         "relationship": "関連議論",
         "topic": "裁判官・検察官の地域手当格差",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_663c5f_23",
+        "relationship": "関連議論",
+        "topic": "家裁人材の増強と死者の名誉毀損",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_663c5f_25",
+        "relationship": "関連議論",
+        "topic": "児童相談所の一時保護司法審査制度",
         "committee": "法務委員会",
         "date": "2026.11.10"
       },
@@ -5389,6 +5853,20 @@
     },
     "relatedThreads": [
       {
+        "threadId": "t_20261110_663c5f_24",
+        "relationship": "関連議論",
+        "topic": "国際機関派遣と裁判官・検察官の人材確保",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261110_663c5f_29",
+        "relationship": "関連議論",
+        "topic": "共同親権制度と家裁の対応",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
+      {
         "threadId": "t_20251120_3a857d_05",
         "relationship": "同一法案",
         "topic": "性的搾取・人身取引事件への対応",
@@ -5649,6 +6127,13 @@
       "status": "ongoing"
     },
     "relatedThreads": [
+      {
+        "threadId": "t_20261110_663c5f_23",
+        "relationship": "関連議論",
+        "topic": "家裁人材の増強と死者の名誉毀損",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
       {
         "threadId": "t_20251120_c711f4_132",
         "relationship": "関連議論",
@@ -6480,6 +6965,13 @@
       "status": "ongoing"
     },
     "relatedThreads": [
+      {
+        "threadId": "t_20261110_663c5f_25",
+        "relationship": "関連議論",
+        "topic": "児童相談所の一時保護司法審査制度",
+        "committee": "法務委員会",
+        "date": "2026.11.10"
+      },
       {
         "threadId": "t_20251209_36ec3b_08",
         "relationship": "関連議論",
