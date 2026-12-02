@@ -22,6 +22,7 @@ from datetime import date, datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from pipeline.jsonio import write_json_atomic  # noqa: E402
+from pipeline.thread_files import is_thread_file  # noqa: E402
 
 from sources.ndl import NDLAdapter
 from sources.base import _meeting_to_dict
@@ -38,7 +39,7 @@ def existing_thread_dates() -> set[str]:
     if not os.path.isdir(THREADS_DIR):
         return dates
     for f in os.listdir(THREADS_DIR):
-        if f.endswith(".json") and not f.endswith(".progress.json"):
+        if is_thread_file(f):
             dates.add(f.replace(".json", ""))
     return dates
 

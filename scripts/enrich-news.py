@@ -38,6 +38,7 @@ from urllib.error import URLError
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from pipeline.jsonio import write_json_atomic  # noqa: E402
+from pipeline.thread_files import is_thread_file  # noqa: E402
 
 log = logging.getLogger("enrich-news")
 
@@ -263,7 +264,7 @@ def main():
             # Skip summarize.py's resume sidecar: it is a dict, not a thread
             # array, and --all is what an operator runs to re-enrich after a
             # partial failure — i.e. exactly when the sidecar exists (#52).
-            if f.endswith(".json") and not f.endswith(".progress.json")
+            if is_thread_file(f)
         )
     elif args.date:
         files = [os.path.join(THREADS_DIR, f"{args.date}.json")]

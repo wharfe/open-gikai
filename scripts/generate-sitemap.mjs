@@ -9,6 +9,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "fs";
 import { join } from "path";
 import { getMemberMinistry } from "../src/lib/ministry.mjs";
+import { isThreadFile } from "../src/lib/thread-files.mjs";
 
 const BASE_URL = "https://open-gikai.net";
 const DATA_DIR = "data";
@@ -110,14 +111,11 @@ function collectAll() {
   let globalLatest = "";
 
   for (const file of readdirSync(threadsDir)) {
-    // Same sidecar exclusion as validate-data.mjs / generate-feeds.js /
-    // src/lib/data.ts / gen_status.py. This was the fifth independent copy of
-    // the predicate and the only one that lacked the filter, so #52's crash
-    // simply moved here: the workflow runs validate, feeds and sitemap in one
-    // `run:` block, and `npm run build` runs this script too — a sidecar left
-    // by a failed date took down the commit, IndexNow and the Vercel deploy
-    // just the same.
-    if (!file.endsWith(".json") || file.endsWith(".progress.json")) continue;
+    // Skip summarize.py's .progress.json sidecar. This used to be the fifth
+    // independent copy of the predicate and the only one that lacked the
+    // filter, so #52's crash simply moved here; the shared predicate (#53)
+    // is what keeps that from recurring.
+    if (!isThreadFile(file)) continue;
     const p = join(threadsDir, file);
     // Name the file rather than dying with a bare "parsed is not iterable", and
     // cover the parse too: summarize.py writes {date}.json non-atomically, so a

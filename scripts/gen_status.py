@@ -11,6 +11,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from pipeline.jsonio import write_json_atomic  # noqa: E402
+from pipeline.thread_files import is_thread_file  # noqa: E402
 
 THREADS_DIR = "data/threads"
 MEMBERS_PATH = "data/members.json"
@@ -24,7 +25,7 @@ def main() -> None:
     total_committees = set()
 
     for fname in sorted(os.listdir(THREADS_DIR)):
-        if not fname.endswith(".json") or fname.endswith(".progress.json"):
+        if not is_thread_file(fname):
             continue
 
         date_str = fname.replace(".json", "")

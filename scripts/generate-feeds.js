@@ -13,11 +13,11 @@ const PUBLIC = path.join(__dirname, "..", "public");
 // Load data
 // ---------------------------------------------------------------------------
 
-function loadAllThreads() {
+function loadAllThreads(isThreadFile) {
   if (!fs.existsSync(THREADS_DIR)) return [];
   const threads = [];
   for (const f of fs.readdirSync(THREADS_DIR)) {
-    if (!f.endsWith(".json") || f.endsWith(".progress.json")) continue;
+    if (!isThreadFile(f)) continue;
     const p = path.join(THREADS_DIR, f);
     // summarize.py writes {date}.json non-atomically, so a killed run leaves
     // truncated JSON. validate-data.mjs names such a file and carries on; this
@@ -158,5 +158,14 @@ ${items.join("\n")}
 // Main
 // ---------------------------------------------------------------------------
 
-const threads = loadAllThreads();
-generateRss(threads);
+// The predicate is ESM (src/lib/thread-files.mjs, #53) and this file is
+// CommonJS, so it is loaded with a dynamic import rather than require().
+import("../src/lib/thread-files.mjs")
+  .then(({ isThreadFile }) => {
+    const threads = loadAllThreads(isThreadFile);
+    generateRss(threads);
+  })
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });

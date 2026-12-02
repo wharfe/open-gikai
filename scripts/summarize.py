@@ -49,6 +49,7 @@ from pipeline.members import (MembersUnreadable, extract_member, load_members,
 from pipeline.linker import link_threads
 from pipeline import batch_state as bs
 from pipeline.jsonio import write_json_atomic
+from pipeline.thread_files import is_thread_file as _is_thread_file
 
 log = logging.getLogger("summarize")
 
@@ -1103,15 +1104,6 @@ def load_threads_from_other_dates(output_dir: str, date_str: str) -> list:
             f"while it is inside the lookback window, so fix the file rather "
             f"than waiting for its own run to report it")
     return threads
-
-
-def _is_thread_file(fname: str) -> bool:
-    """A published per-date threads file, not a sidecar of one.
-
-    ``.progress.json`` is resume bookkeeping that happens to live in the same
-    directory; treating it as threads yields a dict where a list is expected.
-    """
-    return fname.endswith(".json") and not fname.endswith(".progress.json")
 
 
 class ThreadsFileUnreadable(Exception):

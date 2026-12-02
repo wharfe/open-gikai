@@ -37,6 +37,7 @@ from pipeline.summarizer import build_summary_request
 from pipeline.members import extract_member, load_members, save_members
 from pipeline.linker import link_threads
 from pipeline.jsonio import write_json_atomic
+from pipeline.thread_files import is_thread_file
 from batch import (
     make_thread_id, build_thread_context, _safe_id,
     update_public_status, collect_batch_results,
@@ -87,7 +88,7 @@ def pending_dates() -> list[str]:
     done_dates = set()
     if os.path.isdir(THREADS_DIR):
         for f in os.listdir(THREADS_DIR):
-            if f.endswith(".json") and not f.endswith(".progress.json"):
+            if is_thread_file(f):
                 done_dates.add(f.replace(".json", ""))
 
     return sorted(raw_dates - done_dates)

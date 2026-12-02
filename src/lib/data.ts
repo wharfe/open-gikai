@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { COMMITTEE_SUFFIX_RE, TREND_ALIASES, TREND_STOPWORDS } from "@/lib/utils";
 import { getMemberMinistry } from "@/lib/ministry.mjs";
+import { isThreadFile } from "@/lib/thread-files.mjs";
 
 const THREADS_DIR = path.join(process.cwd(), "data", "threads");
 const MEMBERS_PATH = path.join(process.cwd(), "data", "members.json");
@@ -42,7 +43,7 @@ function loadThreads(): Thread[] {
 
   const files = fs
     .readdirSync(THREADS_DIR)
-    .filter((f) => f.endsWith(".json") && !f.endsWith(".progress.json"))
+    .filter(isThreadFile)
     .sort();
 
   const threads: Thread[] = [];

@@ -18,6 +18,7 @@ import { join, dirname } from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { getMemberMinistry } from "../src/lib/ministry.mjs";
 import { writeJsonAtomic } from "./lib/jsonio.mjs";
+import { isThreadFile } from "../src/lib/thread-files.mjs";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 
@@ -43,8 +44,8 @@ export function computeLiveSlugs(members, threadsDir) {
   const spoken = new Set();
   if (existsSync(threadsDir)) {
     for (const name of readdirSync(threadsDir)) {
-      // Same predicate as loadThreads: .json and not .progress.json.
-      if (!name.endsWith(".json") || name.endsWith(".progress.json")) continue;
+      // Same predicate as loadThreads (src/lib/thread-files.mjs, #53).
+      if (!isThreadFile(name)) continue;
       let threads;
       try {
         threads = JSON.parse(readFileSync(join(threadsDir, name), "utf-8"));
