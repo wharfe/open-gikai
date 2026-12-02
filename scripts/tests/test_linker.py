@@ -90,3 +90,12 @@ def test_missing_committee_is_not_treated_as_the_same_meeting():
     b = _thread("b", ["人口減少", "介護人材"], committee="")
     link_threads([a, b])
     assert "relatedThreads" not in a
+
+
+def test_same_committee_name_in_the_other_house_is_not_the_same_meeting():
+    # 衆議院 and 参議院 both have e.g. 予算委員会, and both can sit on one day.
+    a = _thread("a", ["人口減少", "L字カーブ"], committee="予算委員会")
+    b = _thread("b", ["人口減少", "介護人材"], committee="予算委員会")
+    a["house"], b["house"] = "衆議院", "参議院"
+    link_threads([a, b])
+    assert "relatedThreads" not in a

@@ -21,7 +21,7 @@ _PROCEDURAL_KEYWORDS = frozenset({
     "出席", "定足数", "議事録", "委員長", "座長", "挨拶",
 })
 
-# Threads cut from the same meeting (same committee, same date) are linked on a
+# Threads cut from the same meeting (same house, committee and date) are linked on a
 # single shared keyword (#26). The AI keywords are thread-specific enough that
 # threads on one theme often share only one, so the 2-keyword rule left most
 # of a meeting's threads unlinked. The 2-keyword rule still governs every
@@ -112,8 +112,10 @@ def _determine_relationship(
     if shared_keywords >= MIN_SHARED_KEYWORDS:
         return "関連議論"
 
-    # A missing committee or date is not evidence of the same meeting.
-    if (same_committee and same_date
+    # A missing committee or date is not evidence of the same meeting, and
+    # 衆議院 and 参議院 share committee names (予算委員会) and can sit the same day.
+    same_house = thread_a.get("house") == thread_b.get("house")
+    if (same_committee and same_date and same_house
             and thread_a.get("committee") and thread_a.get("date")
             and shared_topical_keywords >= MIN_SHARED_KEYWORDS_SAME_MEETING):
         return "関連議論"
