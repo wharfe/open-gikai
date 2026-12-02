@@ -1,0 +1,568 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-11",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01AmD3PLzwYzicXFdVuUVvri",
+      "submitted_at": "2026-12-02T16:47:20Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_消費者問題に関する特別委員会_2026-11-11_第3号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_2378799745c4_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "消費者政策の基本方針と通信販売トラブル対策",
+            "topicTag": "消費政策",
+            "topicColor": "#3b82f6",
+            "summary": "強い経済実現に向けた消費者政策の方向性と、通信販売・デジタル取引の悪質勧誘対策を議論",
+            "contextDescription": "葉梨消費者担当大臣の所信表明を受け、消費者政策全般と増加する通信販売・デジタル分野のトラブル対応を問う質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "speechOrders": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "input_hash": "sha256:adabffef3541a22f2d1445200ec7b586385ed370bfaa04f084b56ab9fb4fcce8"
+        },
+        {
+          "custom_id": "s_2378799745c4_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "サイバー攻撃による個人情報漏えいと消費者保護",
+            "topicTag": "情報漏えい",
+            "topicColor": "#6366f1",
+            "summary": "事業者への不正アクセスによる情報漏えい多発を受け、政府の注意喚起と対応状況を確認",
+            "contextDescription": "近年多発する事業者へのサイバー攻撃による個人情報漏えい事案について、政府の対応や注意喚起の在り方を問う議論。",
+            "legislationName": null,
+            "speechOrders": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "speechOrders": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "input_hash": "sha256:b0cb57e5da6cac557c983668edd89aa5013db363e66c64bb6cc4c184de5f62e1"
+        },
+        {
+          "custom_id": "s_2378799745c4_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "消費者ホットライン188の運用改善",
+            "topicTag": "188窓口",
+            "topicColor": "#8b5cf6",
+            "summary": "消費者ホットライン188の通話料負担やLINE・AIチャット等多様な相談手段の導入を求める",
+            "contextDescription": "消費者相談窓口「消費者ホットライン188」の利用者負担や相談手段の多様化について議論するテーマ。",
+            "legislationName": null,
+            "speechOrders": [
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          "speechOrders": [
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "input_hash": "sha256:5991fbe8b42e15d1c2aba519216c0730f94243e10f22040990fceea4f6d130a2"
+        },
+        {
+          "custom_id": "s_2378799745c4_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "事故情報データバンクと子供の事故防止",
+            "topicTag": "事故情報",
+            "topicColor": "#8b5cf6",
+            "summary": "事故情報データバンクの活用状況と、特に乳幼児の事故防止に向けた情報発信を議論",
+            "contextDescription": "消費者庁が運用する事故情報データバンクの目的・活用方法と、子供の事故防止に向けた啓発活動についての質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              21,
+              22,
+              23,
+              24,
+              25
+            ]
+          },
+          "speechOrders": [
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "input_hash": "sha256:2cee591555bc4cf1be2414d51489275fb1595e523586f408c6e58866cce04ba5"
+        },
+        {
+          "custom_id": "s_2378799745c4_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "食育推進とフードバンク認証制度",
+            "topicTag": "食育認証",
+            "topicColor": "#f59e0b",
+            "summary": "改正食育基本法を踏まえた成人向け食育推進と、フードバンク認証制度の信頼性確保を議論",
+            "contextDescription": "食育基本法改正を受けた成人の食育推進策と、本年度開始のフードバンク認証制度の運用状況についての質疑。",
+            "legislationName": "食育基本法",
+            "speechOrders": [
+              26,
+              27,
+              28,
+              30
+            ]
+          },
+          "speechOrders": [
+            26,
+            27,
+            28,
+            30
+          ],
+          "input_hash": "sha256:21c3f25cf4cc42285ea2b14905c4cb3ce7cd6d9792c5ae2a4765d3713375da90"
+        },
+        {
+          "custom_id": "s_2378799745c4_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "消費生活相談員の人材確保と処遇改善",
+            "topicTag": "相談員処遇",
+            "topicColor": "#8b5cf6",
+            "summary": "高齢化が進む消費生活相談員の人材確保と、会計年度任用職員としての処遇改善を求める",
+            "contextDescription": "地方消費者行政を支える消費生活相談員の高齢化・非正規雇用による処遇課題と、人材確保策についての質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ]
+          },
+          "speechOrders": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "input_hash": "sha256:c7ee3ff8b9dd5d2e2ae0b424e8f31c1f5b34282eb7ce8c4a750f32aa77b6ec3a"
+        },
+        {
+          "custom_id": "s_2378799745c4_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "チェンジ・ザ・ワールド社の預託法違反と情報開示の在り方",
+            "topicTag": "預託法違反",
+            "topicColor": "#6366f1",
+            "summary": "預託法違反が確定した事業者への調査経緯を消費者庁が開示しない姿勢を追及",
+            "contextDescription": "販売預託を原則禁止した改正預託法のもと、刑事事件化した事業者への消費者庁の調査対応と情報公開の是非を問う議論。",
+            "legislationName": "預託等取引に関する法律（預託法）",
+            "speechOrders": [
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57
+            ]
+          },
+          "speechOrders": [
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "input_hash": "sha256:c8a3d4d2fd1649e544934892c8887ca8470178d1ebf28b0d81b39791df60a73e"
+        },
+        {
+          "custom_id": "s_2378799745c4_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "公益通報者保護制度とパワハラの対象性",
+            "topicTag": "公益通報",
+            "topicColor": "#6366f1",
+            "summary": "二号通報の不作為是正権限の欠如と、パワハラ事案の公益通報該当性の明確化を求める",
+            "contextDescription": "公益通報者保護法に基づく行政機関の調査義務と、ハラスメント行為の通報対象事実該当性についての議論。",
+            "legislationName": "公益通報者保護法",
+            "speechOrders": [
+              59,
+              60,
+              61,
+              63,
+              65
+            ]
+          },
+          "speechOrders": [
+            59,
+            60,
+            61,
+            63,
+            65
+          ],
+          "input_hash": "sha256:05fd3b9223a9371300c7fe0565397aaf22278385de82fb5a2526bd9e9e001a35"
+        },
+        {
+          "custom_id": "s_2378799745c4_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "地方消費者行政強化交付金の拡充要望",
+            "topicTag": "交付金",
+            "topicColor": "#3b82f6",
+            "summary": "地方消費者行政強化交付金の補助率・期限の制約を指摘し、継続的支援の必要性を訴える",
+            "contextDescription": "地方の消費生活相談体制を支える国の交付金制度について、支援の持続性と拡充を求める議論。",
+            "legislationName": null,
+            "speechOrders": [
+              66
+            ]
+          },
+          "speechOrders": [
+            66
+          ],
+          "input_hash": "sha256:4877f9c82dd6c126e0346eaf145cdf00ecbc6dc096f353d2e0e3783de08955d1"
+        },
+        {
+          "custom_id": "s_2378799745c4_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "家電リサイクル券の電子化推進",
+            "topicTag": "リサイクル券",
+            "topicColor": "#22c55e",
+            "summary": "家電リサイクル券電子化の実証事業の進捗の遅さを指摘し、法令整備の先行実施を要請",
+            "contextDescription": "家電リサイクル制度における紙の管理券を電子化する取組の進捗と、関連省令改正の必要性についての質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              67,
+              68,
+              69,
+              70
+            ]
+          },
+          "speechOrders": [
+            67,
+            68,
+            69,
+            70
+          ],
+          "input_hash": "sha256:799a124592b1181c4337156cd3dd23a87568a0350227e5ffabeb16902cf5f7da"
+        },
+        {
+          "custom_id": "s_2378799745c4_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "リチウム電池回収とエシカル消費の啓発",
+            "topicTag": "電池回収",
+            "topicColor": "#22c55e",
+            "summary": "リチウム電池の回収費用負担とエシカル消費の啓発の必要性を議論",
+            "contextDescription": "資源循環のためのリチウム電池回収に伴う費用負担の問題と、消費者へのエシカル消費啓発についての議論。",
+            "legislationName": null,
+            "speechOrders": [
+              71,
+              72
+            ]
+          },
+          "speechOrders": [
+            71,
+            72
+          ],
+          "input_hash": "sha256:a8d61467b96ec192d63a696f971219c3d4be90052088c895ee84d98b00f70ae4"
+        },
+        {
+          "custom_id": "s_2378799745c4_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "特別用途食品の普及啓発",
+            "topicTag": "特別用途食品",
+            "topicColor": "#f59e0b",
+            "summary": "病者用等の特別用途食品の認知度向上に向けたパンフレット改訂と専門職への普及啓発を議論",
+            "contextDescription": "病者用・嚥下困難者用等の特別用途食品について、一般消費者や医療専門職への普及啓発策を問う質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              73,
+              74,
+              75,
+              76,
+              77
+            ]
+          },
+          "speechOrders": [
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "input_hash": "sha256:bcbf364899ebe914be1073b9e3bcf2da10cfa614200232fa598b499800d6d6e8"
+        },
+        {
+          "custom_id": "s_2378799745c4_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "フェーズフリーの考え方と防災教育",
+            "topicTag": "ﾌｪｰｽﾞﾌﾘｰ",
+            "topicColor": "#dc2626",
+            "summary": "平時と災害時を区別しないフェーズフリーの考え方の普及と学校防災教育への活用を議論",
+            "contextDescription": "平時の生活の充実が災害時の備えにもつながるとする「フェーズフリー」概念の消費行動・教育への応用についての議論。",
+            "legislationName": null,
+            "speechOrders": [
+              78,
+              79,
+              80,
+              81,
+              82
+            ]
+          },
+          "speechOrders": [
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "input_hash": "sha256:ecceb57c18eca42f8caa7c7b456fc59fac24fad98b23ed6d29a9ebb2d86e29a0"
+        },
+        {
+          "custom_id": "s_2378799745c4_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "食品ロス削減とフードバンク・食品寄附の出口整備",
+            "topicTag": "食品寄附",
+            "topicColor": "#f59e0b",
+            "summary": "フードバンク認証制度の伴走支援強化と、コンビニ・コミュニティフリッジ等の出口整備を議論",
+            "contextDescription": "食品ロス削減と生活困窮者支援を目的とした食品寄附の仕組みについて、認証団体支援と消費者への提供拠点整備を問う議論。",
+            "legislationName": null,
+            "speechOrders": [
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91
+            ]
+          },
+          "speechOrders": [
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91
+          ],
+          "input_hash": "sha256:2604f868f0bb8a4e528a5e116cce68ed2ca2b70af504b9597ffd6152fc33fa76"
+        },
+        {
+          "custom_id": "s_2378799745c4_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "デジタル化に伴う金融詐欺・フィッシング対策とデジタル遺品問題",
+            "topicTag": "ﾃﾞｼﾞﾀﾙ詐欺",
+            "topicColor": "#6366f1",
+            "summary": "金融デジタル化に伴うフィッシング詐欺・情報漏えいリスクと、死後のデジタル資産把握の課題を議論",
+            "contextDescription": "銀行・証券のデジタル化が進む中でのフィッシング詐欺対策や、相続時にデジタル資産を把握できない問題についての質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              100,
+              101,
+              102
+            ]
+          },
+          "speechOrders": [
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            100,
+            101,
+            102
+          ],
+          "input_hash": "sha256:aadc57f8a9b86a765be6705fe69b04adb3b9b3fd6b99c6502975128334102718"
+        },
+        {
+          "custom_id": "s_2378799745c4_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "IoT家電・インフラへのサイバー攻撃リスク",
+            "topicTag": "IoT攻撃",
+            "topicColor": "#ef4444",
+            "summary": "IoT家電やメガソーラー設備へのサイバー攻撃リスクと中国製機器の安全性を議論",
+            "contextDescription": "インターネット接続された家電製品や太陽光発電設備がサイバー攻撃の標的となるリスクについての安全保障的観点を含む議論。",
+            "legislationName": null,
+            "speechOrders": [
+              103,
+              104,
+              105,
+              106
+            ]
+          },
+          "speechOrders": [
+            103,
+            104,
+            105,
+            106
+          ],
+          "input_hash": "sha256:7fbbcbc2df780090b8b161553acf3357c99347a346ac62ebce0986f8b02b97e2"
+        },
+        {
+          "custom_id": "s_2378799745c4_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "破綻必至型悪質商法への対策パッケージと被害回復の限界",
+            "topicTag": "悪質商法",
+            "topicColor": "#6366f1",
+            "summary": "消費者庁の悪質商法対策パッケージはAI活用の未然防止に留まり、被害回復制度の限界を指摘",
+            "contextDescription": "消費者庁が2026年9月に公表した、出資金詐欺型の悪質商法対策パッケージについて、被害者救済の実効性を問う議論。",
+            "legislationName": null,
+            "speechOrders": [
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121
+            ]
+          },
+          "speechOrders": [
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121
+          ],
+          "input_hash": "sha256:eb0657da4e7317c1e371a60824e47df9ead6d12dfc530128b3feb10f5ae0fb15"
+        },
+        {
+          "custom_id": "s_2378799745c4_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "消費者庁の設立理念と業界寄り批判、公益通報の内部資料持出し問題",
+            "topicTag": "消費者庁理念",
+            "topicColor": "#6366f1",
+            "summary": "消費者庁設立の原点である消費者目線の堅持と、公益通報における内部資料持ち出しの保護範囲を議論",
+            "contextDescription": "消費者庁創設の経緯を踏まえた基本姿勢への問いと、内部告発者が証拠資料を持ち出した場合の法的保護についての議論。",
+            "legislationName": "公益通報者保護法",
+            "speechOrders": [
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128
+            ]
+          },
+          "speechOrders": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128
+          ],
+          "input_hash": "sha256:5515627e13f154b87652b791d209ac975f56492b2656cb67f14efb0db0afd25c"
+        }
+      ]
+    }
+  ]
+}
