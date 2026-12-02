@@ -21,6 +21,30 @@ _PROCEDURAL_KEYWORDS = frozenset({
     "出席", "定足数", "議事録", "委員長", "座長", "挨拶",
 })
 
+# Threads cut from the same meeting (same house, committee and date) are linked on a
+# single shared keyword (#26). The AI keywords are thread-specific enough that
+# threads on one theme often share only one, so the 2-keyword rule left most
+# of a meeting's threads unlinked. The 2-keyword rule still governs every
+# other pair.
+MIN_SHARED_KEYWORDS_SAME_MEETING = 1
+
+# Keywords that describe how a session ran rather than what it was about.
+# Harmless as one of two shared keywords, but too weak to link on their own,
+# so they are ignored only by the single-keyword same-meeting rule. Collected
+# from the single shared keywords this rule would otherwise link on in
+# data/threads/ (2026-12-02).
+_GENERIC_KEYWORDS = frozenset({
+    "質問終了", "質疑応答", "質疑日程", "質問変更", "追加質問", "終了",
+    "時間切れ", "時間制限", "発言者指名", "閉会中審査", "委員長一任", "議長",
+    "座長整理", "理事会申合せ", "議席指定", "記名投票", "投票結果",
+    "全会一致可決", "組替え動議", "緊急上程", "国会審議", "特別委員会設置",
+    "小委員会設置", "検討", "慎重検討", "再考", "確認", "調査", "実態把握",
+    "実態調査", "説明責任", "情報共有", "情報発信", "情報提供", "実効性",
+    "横展開", "見える化", "透明化", "事務局", "制度設計", "スケジュール",
+    "基本方針", "ガイドライン", "ガイドライン策定", "関係省庁連携",
+    "関係機関連携", "早期実現", "不断の見直し", "中間取りまとめ",
+})
+
 
 def _extract_keywords(thread: dict) -> Set[str]:
     """Collect substantive keywords from a thread's speeches."""
@@ -70,8 +94,13 @@ def _determine_relationship(
     thread_b: dict,
     shared_laws: Set[str],
     shared_keywords: int,
+    shared_topical_keywords: int = 0,
 ) -> Optional[str]:
-    """Determine the relationship type between two threads."""
+    """Determine the relationship type between two threads.
+
+    ``shared_topical_keywords`` is the shared count with _GENERIC_KEYWORDS
+    removed; it only feeds the same-meeting rule.
+    """
     same_committee = thread_a.get("committee") == thread_b.get("committee")
     same_date = thread_a.get("date") == thread_b.get("date")
 
@@ -81,6 +110,15 @@ def _determine_relationship(
         return "同一法案"
 
     if shared_keywords >= MIN_SHARED_KEYWORDS:
+        return "関連議論"
+
+    # A missing house, committee or date is not evidence of the same meeting, and
+    # 衆議院 and 参議院 share committee names (予算委員会) and can sit the same day.
+    same_house = thread_a.get("house") == thread_b.get("house")
+    if (same_committee and same_date and same_house
+            and thread_a.get("committee") and thread_a.get("date")
+            and thread_a.get("house")
+            and shared_topical_keywords >= MIN_SHARED_KEYWORDS_SAME_MEETING):
         return "関連議論"
 
     return None
@@ -123,10 +161,15 @@ def link_threads(threads: List[dict]) -> List[dict]:
 
             # Check keyword overlap
             shared_count, overlap_ratio = _keyword_overlap(a["keywords"], b["keywords"])
+            shared_topical = (
+                len((a["keywords"] & b["keywords"]) - _GENERIC_KEYWORDS)
+                if shared_count else 0
+            )
 
             # Determine relationship
             rel = _determine_relationship(
                 threads[i], threads[j], shared_laws, shared_count,
+                shared_topical,
             )
 
             if not rel:
