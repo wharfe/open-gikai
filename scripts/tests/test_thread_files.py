@@ -14,7 +14,6 @@ script to the next because only one copy was fixed. These tests pin:
 from __future__ import annotations
 
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -46,6 +45,16 @@ THREAD = {
 
 def test_python_predicate():
     assert {n: is_thread_file(n) for n in NAMES} == NAMES
+
+
+def test_manifest_counts_the_files_the_site_reads():
+    """The deploy manifest and verify-site count with check_mcp_freshness's
+    predicate (committed_index). It is a deliberate copy (it mirrors the MCP
+    server), so pin that it agrees with the shared one: otherwise narrowing
+    isThreadFile leaves __deployment.json counting files the site never
+    renders, with every other test green."""
+    from check_mcp_freshness import _is_a_file_the_server_reads
+    assert {n: _is_a_file_the_server_reads(n) for n in NAMES} == NAMES
 
 
 def _node() -> str:
@@ -106,10 +115,13 @@ def test_generate_sitemap_skips_the_sidecar(tmp_path):
     assert ".progress.json" not in res.stderr, res.stderr
 
 
-# Readers whose own copy of the predicate #53 removed. Two copies stay on
-# purpose: apps/mcp (`vercel deploy` uploads apps/mcp alone, so it cannot import
-# from the repo root), and check_mcp_freshness.py, which mirrors the MCP
-# server's copy rather than the site's.
+# Readers whose own copy of the predicate #53 removed. Copies that stay on
+# purpose, and why:
+# * apps/mcp/src/lib/data.ts and apps/mcp/scripts/copy-data.mjs — `vercel
+#   deploy` uploads apps/mcp alone, so they cannot import from the repo root;
+# * scripts/check_mcp_freshness.py — mirrors the MCP server's copy (its
+#   agreement is pinned by test_manifest_counts_the_files_the_site_reads);
+# * e2e/member-profile.spec.ts — an existing test, left out of #53's scope.
 CONSOLIDATED = [
     "scripts/validate-data.mjs",
     "scripts/generate-feeds.js",
@@ -129,3 +141,12 @@ def test_no_local_copy_of_the_predicate(rel):
     src = (REPO / rel).read_text(encoding="utf-8")
     for needle in ('endsWith(".progress.json")', 'endswith(".progress.json")'):
         assert needle not in src, f"{rel} defines its own copy; use the shared one"
+    # No copy is not enough: a reader that drops the filter altogether is
+    # #52's failure. Each one must still import and call the shared predicate.
+    if rel.endswith(".py"):
+        assert "from pipeline.thread_files import is_thread_file" in src, rel
+        assert "is_thread_file(" in src, f"{rel} imports but never calls it"
+    else:
+        assert "thread-files.mjs" in src, rel
+        assert "isThreadFile(" in src or "filter(isThreadFile)" in src, (
+            f"{rel} imports but never calls it")
