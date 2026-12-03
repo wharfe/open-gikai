@@ -1,0 +1,532 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-17",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_0143nmkSvLQEHxRd5rHbRiu5",
+      "submitted_at": "2026-12-03T21:01:42Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_法務委員会_2026-11-17_第5号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_825fa77ff127_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "難民認定制度の透明性とゼロプラン運用",
+            "topicTag": "難民",
+            "topicColor": "#6366f1",
+            "summary": "難民不認定運用の第三者検証欠如と判断基準の不透明さを追及",
+            "contextDescription": "日本の難民認定率の低さや手続の不透明さが国際的に批判されており、ゼロプランと呼ばれる迅速処理方針の運用実態が問題視されている。",
+            "legislationName": null,
+            "speechOrders": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          "speechOrders": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "input_hash": "sha256:78648947bc030f23c09a8a16f9b281cc027f77e1e3fa32945cc821a8489f2e3e"
+        },
+        {
+          "custom_id": "s_825fa77ff127_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "アフガニスタン元大使館職員の帰国対応問題",
+            "topicTag": "アフガン",
+            "topicColor": "#06b6d4",
+            "summary": "元現地職員への帰国意思確認時の説明が不誠実だと批判",
+            "contextDescription": "アフガニスタン情勢悪化後、日本大使館の現地職員の退避・帰国対応を巡り、外務省の説明姿勢が問題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          },
+          "speechOrders": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "input_hash": "sha256:dd34cfe92afdfe7c16ac3d5c7936f43561cd70e498ae1e09b840f6ca1e4e0eca"
+        },
+        {
+          "custom_id": "s_825fa77ff127_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "帰化許可審査の見直しと理由不開示",
+            "topicTag": "帰化",
+            "topicColor": "#6366f1",
+            "summary": "永住許可に合わせた帰化審査厳格化と不許可理由非開示を批判",
+            "contextDescription": "法務省は永住許可審査との整合性を理由に帰化許可審査を見直したが、専門家意見や法改正を経ない運用変更が問題視されている。",
+            "legislationName": null,
+            "speechOrders": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ]
+          },
+          "speechOrders": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "input_hash": "sha256:a0a869a8b9e84f62ee580e8d1d100322095da7f1f90e4df77261f5118656eddf"
+        },
+        {
+          "custom_id": "s_825fa77ff127_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "DV被害者の在留審査厳格化",
+            "topicTag": "DV在留",
+            "topicColor": "#8b5cf6",
+            "summary": "DV被害外国人女性の在留更新が厳格化しデータ把握もない実態",
+            "contextDescription": "DV被害を理由とする在留資格更新申請について、統計未整備のまま審査が厳しくなっているとの指摘がある。",
+            "legislationName": null,
+            "speechOrders": [
+              27,
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "speechOrders": [
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "input_hash": "sha256:12a7c05c357b3ea2ac477bbabd8453d85d2de2aed02c07ac7b3ca7312a70a574"
+        },
+        {
+          "custom_id": "s_825fa77ff127_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "JDMツアーに伴う白タク・無許可レンタカー問題",
+            "topicTag": "JDM車",
+            "topicColor": "#3b82f6",
+            "summary": "改造車観光ツアーの白タク・無許可営業の取締りと迷惑行為対策",
+            "contextDescription": "日本の改造スポーツカー(JDM)を使った外国人向け観光ツアーが、無許可運送や迷惑行為など法制度の隙間を突く形で問題化している。",
+            "legislationName": null,
+            "speechOrders": [
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61
+            ]
+          },
+          "speechOrders": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ],
+          "input_hash": "sha256:594c1b2106fe46dc8200e41142f7a9c0f8a81b3fb9c33adf23cecdbc2739bf70"
+        },
+        {
+          "custom_id": "s_825fa77ff127_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "一時保護時の司法審査の実態",
+            "topicTag": "一時保護",
+            "topicColor": "#8b5cf6",
+            "summary": "児童一時保護の司法審査が迅速処理優先で実質審査不十分な懸念",
+            "contextDescription": "虐待等による児童の一時保護開始時に裁判所の司法審査を導入した制度の運用実態と、子供・親の意見反映の在り方が問われている。",
+            "legislationName": null,
+            "speechOrders": [
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88
+            ]
+          },
+          "speechOrders": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88
+          ],
+          "input_hash": "sha256:717bdc871d940390cfdf067ab203c37fb63270fd356e0ded2b641219d01a47b6"
+        },
+        {
+          "custom_id": "s_825fa77ff127_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "ストーカー加害者GPS装着制度とDV対策",
+            "topicTag": "GPS対策",
+            "topicColor": "#8b5cf6",
+            "summary": "ストーカー加害者へのGPS装着制度導入検討と海外事例の比較",
+            "contextDescription": "詐欺・ストーカー被害対策として加害者にGPS機器を装着し被害者に接近通知する仕組みの導入が検討されている。",
+            "legislationName": null,
+            "speechOrders": [
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              97,
+              98
+            ]
+          },
+          "speechOrders": [
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            97,
+            98
+          ],
+          "input_hash": "sha256:f001f84e93095b72ece5d0613e3cdd50fea5bd5e34b1f3cb37c19acadc36de23"
+        },
+        {
+          "custom_id": "s_825fa77ff127_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "外国人児童生徒の日本語教育と高校受け入れ課題",
+            "topicTag": "日本語教育",
+            "topicColor": "#f59e0b",
+            "summary": "外国籍生徒急増に伴う高校現場の日本語教育体制の不足を指摘",
+            "contextDescription": "公立高校で外国籍生徒が急増し、日本語能力に応じた教育体制や入試制度の在り方が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              99,
+              100,
+              101,
+              102,
+              103,
+              104
+            ]
+          },
+          "speechOrders": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "input_hash": "sha256:6b3659e590369de016e65aa74c57065e7b3885615cce7299b15293fbed9fe5ba"
+        },
+        {
+          "custom_id": "s_825fa77ff127_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "刑事施設における外国人受刑者処遇と実質的支配者情報制度",
+            "topicTag": "刑務所等",
+            "topicColor": "#6366f1",
+            "summary": "外国人受刑者施設改修と法人実質的支配者情報の開示範囲を議論",
+            "contextDescription": "府中刑務所の外国人受刑者処遇の公平性問題と、法人の実質的支配者情報を法務局に届け出る新法案の開示範囲が論点。",
+            "legislationName": "法人等の実質的支配者に係る情報の把握等に関する法律案",
+            "speechOrders": [
+              105,
+              106,
+              107,
+              108,
+              109
+            ]
+          },
+          "speechOrders": [
+            105,
+            106,
+            107,
+            108,
+            109
+          ],
+          "input_hash": "sha256:cea3862c60b8e0ea39275e8c99292e272f60fe7e40df2774db2b7753b4e4945f"
+        },
+        {
+          "custom_id": "s_825fa77ff127_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "在留資格更新遅延に伴う口座凍結・経営管理ビザ審査厳格化",
+            "topicTag": "在留更新",
+            "topicColor": "#6366f1",
+            "summary": "在留更新の特例期間中の銀行口座凍結と経営管理ビザ審査長期化を追及",
+            "contextDescription": "在留資格更新手続の長期化により特例期間に入った外国人の銀行口座が凍結される事例が相次ぎ、審査体制が問題視されている。",
+            "legislationName": null,
+            "speechOrders": [
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              123,
+              124
+            ]
+          },
+          "speechOrders": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            123,
+            124
+          ],
+          "input_hash": "sha256:ae1ff06508fba8189ff4017be5ad3b246bd585321b5b14e7656ac33d81c808b2"
+        },
+        {
+          "custom_id": "s_825fa77ff127_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "外国人被疑者不起訴事案の検察広報の在り方",
+            "topicTag": "不起訴広報",
+            "topicColor": "#6366f1",
+            "summary": "外国人被疑者不起訴事案の説明不足が検察不信を招くと指摘",
+            "contextDescription": "外国人被疑者の不起訴処分が報道されるたびに検察への不信が広がっており、不起訴理由の説明の在り方が議論されている。",
+            "legislationName": null,
+            "speechOrders": [
+              125,
+              126,
+              127,
+              128
+            ]
+          },
+          "speechOrders": [
+            125,
+            126,
+            127,
+            128
+          ],
+          "input_hash": "sha256:4ae1207283a3b7af13ed1066f4239106d34436d880c0ffaba865f6100ac2ef47"
+        },
+        {
+          "custom_id": "s_825fa77ff127_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "偽装認知による国籍不正取得問題",
+            "topicTag": "偽装認知",
+            "topicColor": "#6366f1",
+            "summary": "血縁のない虚偽認知による国籍不正取得への対策不足を追及",
+            "contextDescription": "血縁関係のない認知届出により外国人の子に日本国籍を不正取得させる偽装認知事案が国内外で発覚し対策が議論されている。",
+            "legislationName": null,
+            "speechOrders": [
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138
+            ]
+          },
+          "speechOrders": [
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "input_hash": "sha256:d1613f0ec6db489691e5028d470c65dc673bc1659c3d854f64d7f0342d76ca50"
+        },
+        {
+          "custom_id": "s_825fa77ff127_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "不起訴外国人の退去強制事由拡大",
+            "topicTag": "退去強制",
+            "topicColor": "#6366f1",
+            "summary": "不起訴・釈放された外国人犯罪者の退去強制事由拡大を要求",
+            "contextDescription": "処分保留や不起訴となった外国人犯罪者が退去強制できない現行制度について、事由拡大の検討状況が問われている。",
+            "legislationName": null,
+            "speechOrders": [
+              139,
+              140,
+              141
+            ]
+          },
+          "speechOrders": [
+            139,
+            140,
+            141
+          ],
+          "input_hash": "sha256:12846a760b9deba241d0437837d7136d8438a25e0aa24a679d0379a08ecbd56e"
+        },
+        {
+          "custom_id": "s_825fa77ff127_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "商法・国際海上物品運送法改正案（電子船荷証券）の趣旨説明",
+            "topicTag": "電子船荷",
+            "topicColor": "#3b82f6",
+            "summary": "電子商取引拡大に対応した電子船荷証券制度創設法案の趣旨説明",
+            "contextDescription": "船荷証券等の電子化に対応するため、電子船荷証券記録等に関する制度を創設する商法・国際海上物品運送法の改正案。",
+            "legislationName": "商法及び国際海上物品運送法の一部を改正する法律案",
+            "speechOrders": [
+              144
+            ]
+          },
+          "speechOrders": [
+            144
+          ],
+          "input_hash": "sha256:4d2646b26a30b875e58723f1043fac3273c779a65e3d1c04f6f80e652ded55e0"
+        }
+      ]
+    }
+  ]
+}
