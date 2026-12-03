@@ -5,22 +5,30 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 02 Dec 2026 17:09:33 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 21:13:22 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>2026-W48 国会まとめ — 3件の議論</title>
-      <link>https://open-gikai.net/digest/weekly/2026-W48</link>
-      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W48</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>3件のスレッド、1委員会の議論をまとめました。議院運営委員会ほか。</description>
+      <title>2026-W49 国会まとめ — 2件の議論</title>
+      <link>https://open-gikai.net/digest/weekly/2026-W49</link>
+      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W49</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2件のスレッド、1委員会の議論をまとめました。議院運営委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W47 国会まとめ — 27件の議論</title>
+      <title>2026-W48 国会まとめ — 13件の議論</title>
+      <link>https://open-gikai.net/digest/weekly/2026-W48</link>
+      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W48</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>13件のスレッド、2委員会の議論をまとめました。議院運営委員会、北朝鮮による拉致問題等に関する特別委員会ほか。</description>
+      <category>週次ダイジェスト</category>
+    </item>
+    <item>
+      <title>2026-W47 国会まとめ — 41件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W47</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W47</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
-      <description>27件のスレッド、6委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、トランプ米国大統領との電話会談等についての会見ほか。</description>
+      <description>41件のスレッド、7委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、トランプ米国大統領との電話会談等についての会見ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -32,12 +40,20 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W45 国会まとめ — 235件の議論</title>
-      <link>https://open-gikai.net/digest/weekly/2026-W45</link>
-      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W45</guid>
-      <pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate>
-      <description>235件のスレッド、16委員会の議論をまとめました。議院運営委員会、災害対策及び東日本大震災復興特別委員会、北朝鮮による拉致問題等に関する特別委員会ほか。</description>
-      <category>週次ダイジェスト</category>
+      <title>政治改革特別委員会報告に対する討論 — 議院運営委員会</title>
+      <link>https://open-gikai.net/t/t_20261201_65566a_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261201_65566a_01</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>政治改革関連法案の委員会報告を受け各会派が賛否を表明し討論した（国会会議録・2026.12.01・1発言）</description>
+      <category>議院運営委員会</category>
+    </item>
+    <item>
+      <title>本日の議事日程の説明 — 議院運営委員会</title>
+      <link>https://open-gikai.net/t/t_20261201_65566a_02</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261201_65566a_02</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>事務総長が本日の議事日程と手続きの流れを説明した（国会会議録・2026.12.01・1発言）</description>
+      <category>議院運営委員会</category>
     </item>
     <item>
       <title>文部科学大臣問責決議案の取扱い — 議院運営委員会</title>
@@ -54,6 +70,86 @@
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
       <description>委員長提出議案の審査省略や趣旨弁明など本会議の進行予定を確認した（国会会議録・2026.11.26・1発言）</description>
       <category>議院運営委員会</category>
+    </item>
+    <item>
+      <title>拉致被害者の政府主体による解決への取組と国際連携 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_01</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>拉致問題解決へ日本の主体的取組と国際社会との連携強化の必要性を議論（国会会議録・2026.11.25・5発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>拉致被害者救出のための自衛権行使の可否 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_02</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_02</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>在外自国民保護の国際法上の自衛権行使要件と拉致被害者救出への適用可能性を議論（国会会議録・2026.11.25・4発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>北朝鮮への働きかけと日中・日米関係における拉致問題 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_03</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>APEC首脳会談や日中関係の緊張が拉致問題解決に及ぼす影響と国際社会との連携を議論（国会会議録・2026.11.25・9発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>特定失踪者問題と拉致被害者救出法制定の是非 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_04</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>拉致の可能性がある特定失踪者800人超の調査と議員立法による救出法制定要求を議論（国会会議録・2026.11.25・4発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>北朝鮮の国際情勢認識とストックホルム合意・平壌宣言の現状評価 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_05</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_05</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>日朝平壌宣言やストックホルム合意への北朝鮮側の対応変化と北朝鮮経済状況を分析（国会会議録・2026.11.25・12発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>拉致問題啓発に関する地方自治体条例制定への政府支援 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_06</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_06</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>拉致問題啓発条例の制定促進に向け、政府が自治体へ積極的に働きかけるべきと要求（国会会議録・2026.11.25・7発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>国家情報局創設による拉致問題解決への情報活動強化 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_07</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_07</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>新設の国家情報局が拉致問題の情報収集・分析にどう貢献するか、組織体制を問う（国会会議録・2026.11.25・6発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>田中実氏・金田龍光氏の生存情報と国会での議論の意義 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_08</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_08</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>北朝鮮側伝達の生存情報への政府対応と、国会でこの問題を議論する意義を問う（国会会議録・2026.11.25・11発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>能登半島・石川県の拉致容疑事案（寺越事件・安達俊之氏）の認定 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_09</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_09</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>石川県で発生した寺越事件や安達俊之氏失踪事案の拉致認定に向けた課題を追及（国会会議録・2026.11.25・7発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>AI活用による捜査支援と拉致問題の国際的解決への展望 — 北朝鮮による拉致問題等に関する特別委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_a22f6e_10</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_10</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>警察捜査へのAI活用や、スイス・スウェーデンなど関係国との連携強化による解決を模索（国会会議録・2026.11.25・5発言）</description>
+      <category>北朝鮮による拉致問題等に関する特別委員会</category>
     </item>
     <item>
       <title>本日の本会議の議事運営 — 議院運営委員会</title>
@@ -272,172 +368,76 @@
       <category>災害対策特別委員会</category>
     </item>
     <item>
-      <title>ASEAN関連首脳会議・APEC出席の意義と外交方針 — ＡＳＥＡＮ関連首脳会議出席等についての会見</title>
-      <link>https://open-gikai.net/t/t_20261116_c2de5c_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261116_c2de5c_01</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
-      <description>フィリピン・中国訪問でASEANとAPEC首脳会議に出席し国際秩序維持へ協力確認（首相記者会見・2026.11.16・2発言）</description>
-      <category>ＡＳＥＡＮ関連首脳会議出席等についての会見</category>
+      <title>難民認定制度の透明性とゼロプラン運用 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261117_825fa7_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_01</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>難民不認定運用の第三者検証欠如と判断基準の不透明さを追及（国会会議録・2026.11.17・7発言）</description>
+      <category>法務委員会</category>
     </item>
     <item>
-      <title>警察官職務執行法改正案の本会議審議設定 — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261113_3d6e1a_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261113_3d6e1a_01</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-      <description>警察官職務執行法改正案の趣旨説明と質疑の時間配分・順序を協議した（国会会議録・2026.11.13・1発言）</description>
-      <category>議院運営委員会</category>
+      <title>アフガニスタン元大使館職員の帰国対応問題 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261117_825fa7_02</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_02</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>元現地職員への帰国意思確認時の説明が不誠実だと批判（国会会議録・2026.11.17・6発言）</description>
+      <category>法務委員会</category>
     </item>
     <item>
-      <title>本会議の議事運営に関する事務総長説明 — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261113_3d6e1a_02</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261113_3d6e1a_02</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-      <description>本会議の議事進行手順について事務総長が詳細を説明した（国会会議録・2026.11.13・1発言）</description>
-      <category>議院運営委員会</category>
+      <title>帰化許可審査の見直しと理由不開示 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261117_825fa7_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_03</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>永住許可に合わせた帰化審査厳格化と不許可理由非開示を批判（国会会議録・2026.11.17・7発言）</description>
+      <category>法務委員会</category>
     </item>
     <item>
-      <title>指定水路利用合理化法案と特定貨物保険特別措置法案の提案理由説明 — 経済産業委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_94b628_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_94b628_01</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>中東情勢悪化を受け原油輸送路の多角化を図る法案の趣旨を大臣が説明（国会会議録・2026.11.12・1発言）</description>
-      <category>経済産業委員会</category>
+      <title>DV被害者の在留審査厳格化 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261117_825fa7_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_04</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>DV被害外国人女性の在留更新が厳格化しデータ把握もない実態（国会会議録・2026.11.17・5発言）</description>
+      <category>法務委員会</category>
     </item>
     <item>
-      <title>九条及び自衛隊の位置づけに関する各会派意見表明 — 憲法審査会</title>
-      <link>https://open-gikai.net/t/t_20261112_6af6a2_02</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_6af6a2_02</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>各会派が九条改正や自衛隊明記について立場を表明し、与党内の改憲像の違いが浮上（国会会議録・2026.11.12・10発言）</description>
-      <category>憲法審査会</category>
+      <title>JDMツアーに伴う白タク・無許可レンタカー問題 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261117_825fa7_05</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_05</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>改造車観光ツアーの白タク・無許可営業の取締りと迷惑行為対策（国会会議録・2026.11.17・30発言）</description>
+      <category>法務委員会</category>
     </item>
     <item>
-      <title>九条解釈と自衛隊の行動範囲に関する自由討議 — 憲法審査会</title>
-      <link>https://open-gikai.net/t/t_20261112_6af6a2_03</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_6af6a2_03</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>九条解釈の変遷や自衛隊の行動範囲、改正の趣旨目的を委員が自由に討議（国会会議録・2026.11.12・6発言）</description>
-      <category>憲法審査会</category>
+      <title>一時保護時の司法審査の実態 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261117_825fa7_06</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_06</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>児童一時保護の司法審査が迅速処理優先で実質審査不十分な懸念（国会会議録・2026.11.17・27発言）</description>
+      <category>法務委員会</category>
     </item>
     <item>
-      <title>Ｂ型肝炎被害者の救済アーカイブと除斥期間による給付格差 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_04</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_04</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>被害体験の記録化と除斥期間経過による給付減額の是正を求める質疑（国会会議録・2026.11.12・12発言）</description>
-      <category>厚生労働委員会</category>
+      <title>ストーカー加害者GPS装着制度とDV対策 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261117_825fa7_07</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_07</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>ストーカー加害者へのGPS装着制度導入検討と海外事例の比較（国会会議録・2026.11.17・8発言）</description>
+      <category>法務委員会</category>
     </item>
     <item>
-      <title>提訴手続の簡素化と訴訟によらない救済方法 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_05</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_05</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>高齢化する被害者の負担軽減のため提訴以外の救済手続の検討を求めた（国会会議録・2026.11.12・5発言）</description>
-      <category>厚生労働委員会</category>
+      <title>外国人児童生徒の日本語教育と高校受け入れ課題 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261117_825fa7_08</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_08</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>外国籍生徒急増に伴う高校現場の日本語教育体制の不足を指摘（国会会議録・2026.11.17・6発言）</description>
+      <category>法務委員会</category>
     </item>
     <item>
-      <title>新薬ヒブサーゴの医療費助成と地域間格差防止 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_06</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_06</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>新治療薬の医療費助成開始に伴う都道府県間の手続格差是正を求めた（国会会議録・2026.11.12・4発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>肝がん・重度肝硬変医療費助成制度の利用低迷と月数要件 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_07</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_07</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>肝がん等医療費助成が見込みを大幅に下回る原因分析と月数要件緩和を議論（国会会議録・2026.11.12・6発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>受給者証更新手続の負担軽減 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_08</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_08</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>毎年必要な受給者証更新手続について高齢者の負担軽減を要望（国会会議録・2026.11.12・4発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>Ｂ型肝炎ウイルスによる肝臓以外の疾患への影響調査 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_09</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_09</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Ｂ型肝炎が肝臓以外の疾患に与える影響の調査研究の必要性を指摘（国会会議録・2026.11.12・2発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>基本合意と除斥期間問題への政治判断の要請 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_10</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_10</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>2011年の国と被害者の基本合意を踏まえ除斥期間問題の政治的解決を求めた（国会会議録・2026.11.12・4発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>提訴者数の推移と和解に至らなかった事例への対応 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_11</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_11</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>過去最多の提訴数の背景と因果関係が認められなかった事例への対応を確認（国会会議録・2026.11.12・5発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>肝炎ウイルス検査の受診率向上と職域検査の促進 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_12</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_12</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>職場健診を活用した肝炎ウイルス検査の受診率向上策と実態把握を求めた（国会会議録・2026.11.12・9発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>肝炎患者への医療費助成と治療薬開発支援 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_13</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_13</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>肝がん・肝硬変医療費助成の拡充と治療薬開発加速を求める附帯決議の進捗確認（国会会議録・2026.11.12・3発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>肝炎医療コーディネーターの役割強化 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_14</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_14</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>肝炎医療コーディネーターが適切な受診につなげる役割を担うための支援を要望（国会会議録・2026.11.12・2発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>肝炎対策基本指針の見直しと経済的負担軽減 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_15</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_15</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>肝炎対策基本方針の見直し内容とスケジュール、経済的負担軽減策を確認（国会会議録・2026.11.12・6発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>世代間の感染リスクと新規感染防止策 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_16</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_16</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>一次感染者の高齢化と若年層の二次・三次感染への対応、新規感染防止策を議論（国会会議録・2026.11.12・2発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>自治体検査の受検環境整備とプライバシー保護 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_17</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_17</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>職場健診等を活用した検査受検環境の整備とプライバシー保護の両立を議論（国会会議録・2026.11.12・5発言）</description>
-      <category>厚生労働委員会</category>
-    </item>
-    <item>
-      <title>給付金制度周知リーフレットの改善 — 厚生労働委員会</title>
-      <link>https://open-gikai.net/t/t_20261112_fd2522_18</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261112_fd2522_18</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>無症候性キャリア向け周知リーフレットの改善と医療機関での感染判明時対応を議論（国会会議録・2026.11.12・5発言）</description>
-      <category>厚生労働委員会</category>
+      <title>刑事施設における外国人受刑者処遇と実質的支配者情報制度 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261117_825fa7_09</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_09</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
+      <description>外国人受刑者施設改修と法人実質的支配者情報の開示範囲を議論（国会会議録・2026.11.17・5発言）</description>
+      <category>法務委員会</category>
     </item>
   </channel>
 </rss>

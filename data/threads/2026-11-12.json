@@ -3308,6 +3308,28 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122214260X00520261112"
         }
+      ],
+      "news": [
+        {
+          "title": "PFAS検査「3か月に1回」義務化、自治体「大きな負担」…1検体で数万～10万円前後の費用",
+          "url": "https://www.yomiuri.co.jp/national/20260403-GYT1T00126/",
+          "source": "読売新聞",
+          "pubDate": "Fri, 03 Apr 2026 08:00:00 GMT"
+        },
+        {
+          "title": "道路補修の補助対象外工事に149億円 検査院調査、自治体2割で判明",
+          "url": "https://www.nikkei.com/article/DGXZQOUD067FM0W6A001C2000000/",
+          "source": "日本経済新聞",
+          "pubDate": "Tue, 06 Oct 2026 12:00:00 GMT",
+          "image": "https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO3690198006102026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;h=630&amp;w=1200&amp;s=547075e06bf7674dd95fbcf181ee307b"
+        },
+        {
+          "title": "シェルター整備「自治体を支援」 佐藤啓官房副長官、知事会の提言に",
+          "url": "https://www.nikkei.com/article/DGXZQOUA188M90Y6A810C2000000/",
+          "source": "日本経済新聞",
+          "pubDate": "Wed, 19 Aug 2026 06:00:00 GMT",
+          "image": "https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO3473293019082026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;fp-x=0.67&amp;fp-y=0.19&amp;h=630&amp;w=1200&amp;s=8c8a029a6a27d85126c583a6715a2e66"
+        }
       ]
     },
     "speeches": [

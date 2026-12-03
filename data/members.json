@@ -33631,5 +33631,118 @@
         "url": "https://www.google.com/search?q=%E7%94%B0%E4%B8%AD%E5%8B%87%E5%B7%B1+%E7%B5%8C%E6%B8%88%E7%94%A3%E6%A5%AD%E7%9C%81"
       }
     ]
+  },
+  "m_0b230a43": {
+    "id": "m_0b230a43",
+    "name": "大辻統",
+    "party": null,
+    "role": "国土交通省大臣官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "国土交通省の発言者一覧",
+        "url": "/gov/mlit"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%A4%A7%E8%BE%BB%E7%B5%B1+%E5%9B%BD%E5%9C%9F%E4%BA%A4%E9%80%9A%E7%9C%81"
+      }
+    ]
+  },
+  "m_f033fb59": {
+    "id": "m_f033fb59",
+    "name": "江口寛章",
+    "party": null,
+    "role": "内閣官房法人等の実質的支配者（ＢＯ）情報関係制度準備室次長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "内閣官房の発言者一覧",
+        "url": "/gov/cas"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%B1%9F%E5%8F%A3%E5%AF%9B%E7%AB%A0+%E5%86%85%E9%96%A3%E5%AE%98%E6%88%BF"
+      }
+    ]
+  },
+  "furuikousuke": {
+    "id": "furuikousuke",
+    "name": "古井康介",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E5%8F%A4%E4%BA%95%E5%BA%B7%E4%BB%8B"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E5%8F%A4%E4%BA%95%E5%BA%B7%E4%BB%8B+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E5%8F%A4%E4%BA%95%E5%BA%B7%E4%BB%8B+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "m_fb6d0214": {
+    "id": "m_fb6d0214",
+    "name": "早川剛史",
+    "party": null,
+    "role": "警察庁長官官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "警察庁の発言者一覧",
+        "url": "/gov/npa"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%97%A9%E5%B7%9D%E5%89%9B%E5%8F%B2+%E8%AD%A6%E5%AF%9F%E5%BA%81"
+      }
+    ]
+  },
+  "kawayuuichirou": {
+    "id": "kawayuuichirou",
+    "name": "川裕一郎",
+    "party": "参政党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E5%B7%9D%E8%A3%95%E4%B8%80%E9%83%8E"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E5%B7%9D%E8%A3%95%E4%B8%80%E9%83%8E+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E5%B7%9D%E8%A3%95%E4%B8%80%E9%83%8E+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
   }
 }

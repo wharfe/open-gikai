@@ -401,6 +401,28 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122205387X00220261119"
         }
+      ],
+      "news": [
+        {
+          "title": "浜岡原発耐震データ不正、4段階で「最悪レベル」の暫定評価 規制委方針 保安規定違反か",
+          "url": "https://www.sankei.com/article/20261201-RZWVGZHO6RPY5E22YQ5WWXJCFI/",
+          "source": "産経ニュース",
+          "pubDate": "Tue, 01 Dec 2026 05:52:00 GMT",
+          "image": "https://www.sankei.com/resizer/v2/GFUFVN5FSNN45F5JD3MVIOVII4.jpg?auth=1f28d908c32fe4d0d14b073fa4a2df4fefdbb73e5648eb67a1f480f88a744b41&amp;quality=50&amp;focal=1082%2C640&amp;width=1200&amp;height=675"
+        },
+        {
+          "title": "【国会質疑】浜岡原発データねつ造と隠蔽を辰巳氏追及(2026.11.24)",
+          "url": "https://note.com/natty_mint2394/n/n59ef5cd4945e",
+          "source": "note",
+          "pubDate": "Tue, 24 Nov 2026 10:46:00 GMT",
+          "image": "https://d2l930y2yx77uc.cloudfront.net/production/social_images/b368b87319f951921483ab97297ca0b1fed615d5.png"
+        },
+        {
+          "title": "浜岡原発データ不正「最も深刻なレベルの違反」、原子力規制庁が評価方針…規制委が年内にも処分決定へ",
+          "url": "https://www.msn.com/ja-jp/news/techandscience/%E6%B5%9C%E5%B2%A1%E5%8E%9F%E7%99%BA%E3%83%87%E3%83%BC%E3%82%BF%E4%B8%8D%E6%AD%A3-%E6%9C%80%E3%82%82%E6%B7%B1%E5%88%BB%E3%81%AA%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AE%E9%81%95%E5%8F%8D-%E5%8E%9F%E5%AD%90%E5%8A%9B%E8%A6%8F%E5%88%B6%E5%BA%81%E3%81%8C%E8%A9%95%E4%BE%A1%E6%96%B9%E9%87%9D-%E8%A6%8F%E5%88%B6%E5%A7%94%E3%81%8C%E5%B9%B4%E5%86%85%E3%81%AB%E3%82%82%E5%87%A6%E5%88%86%E6%B1%BA%E5%AE%9A%E3%81%B8/ar-AA2iAp6N",
+          "source": "読売新聞オンライン on MSN",
+          "pubDate": "Mon, 30 Nov 2026 20:54:00 GMT"
+        }
       ]
     },
     "speeches": [
