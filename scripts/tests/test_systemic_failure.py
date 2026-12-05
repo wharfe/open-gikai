@@ -2718,6 +2718,7 @@ def test_the_workflow_enriches_member_links_after_the_validator_adds_members():
     article must not stop the publish, and copying it here would restore the
     silent drift (nobody ran the enricher for months and nothing noticed).
     """
+    import re
     yaml = pytest.importorskip("yaml")
     wf = yaml.safe_load(
         (REPO_ROOT / ".github" / "workflows" / "daily-batch.yml").read_text(encoding="utf-8"))
@@ -2741,6 +2742,30 @@ def test_the_workflow_enriches_member_links_after_the_validator_adds_members():
     assert "|| true" not in enrich_run
     assert enrich_step.get("continue-on-error") is not True
     assert "if" not in enrich_step, "the enrich step must not be conditional"
+
+    # #99: the id is load-bearing, not decoration. The step publishes
+    # members_shape_invalid as a step output, and the last step reads it as
+    # `steps.enrich_members.outputs.members_shape_invalid`. Drop or rename the
+    # id and that expression evaluates to "" without any error, so the red for a
+    # non-object members.json dies silently. Pin the id, and trace the reference
+    # back from the consumer so a rename on either side cannot pass alone.
+    assert enrich_step.get("id") == "enrich_members", (
+        f"the enrich step's id is {enrich_step.get('id')!r}; the last step reads "
+        f"steps.enrich_members.outputs.members_shape_invalid and would get '' "
+        f"without any error (verdict.md §3 test 12)")
+    assert "members_shape_invalid=" in enrich_run and "$GITHUB_OUTPUT" in enrich_run, (
+        "the enrich step no longer writes members_shape_invalid to $GITHUB_OUTPUT")
+    ref = re.compile(r"steps\.([A-Za-z0-9_-]+)\.outputs\.members_shape_invalid")
+    consumers = [(s.get("name", ""), m.group(1))
+                 for s in steps
+                 for m in ref.finditer(json.dumps(s.get("env", {})) + (s.get("run", "") or ""))]
+    assert consumers, "no step reads members_shape_invalid any more"
+    ids = {s.get("id") for s in steps}
+    dangling = [(name, sid) for name, sid in consumers
+                if sid not in ids or sid != enrich_step.get("id")]
+    assert not dangling, (
+        f"these steps read members_shape_invalid from a step that is not the "
+        f"enrich step: {dangling}")
 
 
 def test_the_production_build_enriches_too():
