@@ -33744,5 +33744,261 @@
         "url": "https://www.google.com/search?q=%E5%B7%9D%E8%A3%95%E4%B8%80%E9%83%8E+site%3Ax.com+OR+site%3Atwitter.com"
       }
     ]
+  },
+  "m_a88c4447": {
+    "id": "m_a88c4447",
+    "name": "羽子田知子",
+    "party": null,
+    "role": "農林水産省農林水産技術会議事務局研究総務官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "農林水産省の発言者一覧",
+        "url": "/gov/maff"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E7%BE%BD%E5%AD%90%E7%94%B0%E7%9F%A5%E5%AD%90+%E8%BE%B2%E6%9E%97%E6%B0%B4%E7%94%A3%E7%9C%81"
+      }
+    ]
+  },
+  "m_479d1a96": {
+    "id": "m_479d1a96",
+    "name": "望月光顕",
+    "party": null,
+    "role": "農林水産省大臣官房参事官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "農林水産省の発言者一覧",
+        "url": "/gov/maff"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%9C%9B%E6%9C%88%E5%85%89%E9%A1%95+%E8%BE%B2%E6%9E%97%E6%B0%B4%E7%94%A3%E7%9C%81"
+      }
+    ]
+  },
+  "m_39312df4": {
+    "id": "m_39312df4",
+    "name": "黒須卓",
+    "party": null,
+    "role": "国土交通省航空局航空ネットワーク部長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "国土交通省の発言者一覧",
+        "url": "/gov/mlit"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E9%BB%92%E9%A0%88%E5%8D%93+%E5%9B%BD%E5%9C%9F%E4%BA%A4%E9%80%9A%E7%9C%81"
+      }
+    ]
+  },
+  "wakimasaaki": {
+    "id": "wakimasaaki",
+    "name": "脇雅昭",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E8%84%87%E9%9B%85%E6%98%AD"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E8%84%87%E9%9B%85%E6%98%AD+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E8%84%87%E9%9B%85%E6%98%AD+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "ozawamasahito": {
+    "id": "ozawamasahito",
+    "name": "小沢雅仁",
+    "party": "立憲民主・無所属",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E6%B2%A2%E9%9B%85%E4%BB%81"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E5%B0%8F%E6%B2%A2%E9%9B%85%E4%BB%81+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E5%B0%8F%E6%B2%A2%E9%9B%85%E4%BB%81+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "m_e4cd3f30": {
+    "id": "m_e4cd3f30",
+    "name": "藤野克",
+    "party": null,
+    "role": "内閣官房内閣審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "内閣官房の発言者一覧",
+        "url": "/gov/cas"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E8%97%A4%E9%87%8E%E5%85%8B+%E5%86%85%E9%96%A3%E5%AE%98%E6%88%BF"
+      }
+    ]
+  },
+  "m_15917a21": {
+    "id": "m_15917a21",
+    "name": "阿久津正好",
+    "party": null,
+    "role": "警察庁長官官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "警察庁の発言者一覧",
+        "url": "/gov/npa"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E9%98%BF%E4%B9%85%E6%B4%A5%E6%AD%A3%E5%A5%BD+%E8%AD%A6%E5%AF%9F%E5%BA%81"
+      }
+    ]
+  },
+  "m_7e89e196": {
+    "id": "m_7e89e196",
+    "name": "吉田昌弘",
+    "party": null,
+    "role": "独立行政法人国際協力機構理事",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%90%89%E7%94%B0%E6%98%8C%E5%BC%98+%E7%8B%AC%E7%AB%8B%E8%A1%8C%E6%94%BF%E6%B3%95%E4%BA%BA%E5%9B%BD%E9%9A%9B%E5%8D%94%E5%8A%9B%E6%A9%9F%E6%A7%8B%E7%90%86%E4%BA%8B"
+      }
+    ]
+  },
+  "m_5cf43c92": {
+    "id": "m_5cf43c92",
+    "name": "井上主勇",
+    "party": null,
+    "role": "防衛省大臣官房施設監",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "防衛省の発言者一覧",
+        "url": "/gov/mod"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E4%BA%95%E4%B8%8A%E4%B8%BB%E5%8B%87+%E9%98%B2%E8%A1%9B%E7%9C%81"
+      }
+    ]
+  },
+  "m_2d9b83e3": {
+    "id": "m_2d9b83e3",
+    "name": "坂田奈津子",
+    "party": null,
+    "role": "外務省大臣官房政策立案参事官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "外務省の発言者一覧",
+        "url": "/gov/mofa"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%9D%82%E7%94%B0%E5%A5%88%E6%B4%A5%E5%AD%90+%E5%A4%96%E5%8B%99%E7%9C%81"
+      }
+    ]
+  },
+  "m_3cbccfb8": {
+    "id": "m_3cbccfb8",
+    "name": "多田浩人",
+    "party": null,
+    "role": "国土交通省大臣官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "国土交通省の発言者一覧",
+        "url": "/gov/mlit"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%A4%9A%E7%94%B0%E6%B5%A9%E4%BA%BA+%E5%9B%BD%E5%9C%9F%E4%BA%A4%E9%80%9A%E7%9C%81"
+      }
+    ]
+  },
+  "m_b820f4d0": {
+    "id": "m_b820f4d0",
+    "name": "高田英樹",
+    "party": null,
+    "role": "財務省大臣官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "財務省の発言者一覧",
+        "url": "/gov/mof"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E9%AB%98%E7%94%B0%E8%8B%B1%E6%A8%B9+%E8%B2%A1%E5%8B%99%E7%9C%81"
+      }
+    ]
   }
 }

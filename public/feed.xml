@@ -5,7 +5,7 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 04 Dec 2026 10:41:17 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 03:09:37 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>2026-W49 国会まとめ — 2件の議論</title>
@@ -24,19 +24,19 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W47 国会まとめ — 41件の議論</title>
+      <title>2026-W47 国会まとめ — 68件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W47</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W47</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
-      <description>41件のスレッド、7委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、トランプ米国大統領との電話会談等についての会見ほか。</description>
+      <description>68件のスレッド、8委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、トランプ米国大統領との電話会談等についての会見ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W46 国会まとめ — 126件の議論</title>
+      <title>2026-W46 国会まとめ — 142件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W46</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W46</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-      <description>126件のスレッド、9委員会の議論をまとめました。議院運営委員会、経済産業委員会、憲法審査会ほか。</description>
+      <description>142件のスレッド、10委員会の議論をまとめました。議院運営委員会、経済産業委員会、憲法審査会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -368,75 +368,75 @@
       <category>災害対策特別委員会</category>
     </item>
     <item>
-      <title>難民認定制度の透明性とゼロプラン運用 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261117_825fa7_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_01</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>難民不認定運用の第三者検証欠如と判断基準の不透明さを追及（国会会議録・2026.11.17・7発言）</description>
+      <title>商法改正と危険物通知義務の周知 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_013876_24</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_24</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>電子船荷証券導入に伴う荷送人の危険物通知義務強化、周知徹底の必要性を議論（国会会議録・2026.11.19・3発言）</description>
       <category>法務委員会</category>
     </item>
     <item>
-      <title>アフガニスタン元大使館職員の帰国対応問題 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261117_825fa7_02</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_02</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>元現地職員への帰国意思確認時の説明が不誠実だと批判（国会会議録・2026.11.17・6発言）</description>
+      <title>冤罪被害の救済と再審制度 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_013876_25</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_25</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>袴田事件等を冤罪事件と認めるか、大臣の明確な認識表明を巡る応酬（国会会議録・2026.11.19・14発言）</description>
       <category>法務委員会</category>
     </item>
     <item>
-      <title>帰化許可審査の見直しと理由不開示 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261117_825fa7_03</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_03</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>永住許可に合わせた帰化審査厳格化と不許可理由非開示を批判（国会会議録・2026.11.17・7発言）</description>
+      <title>電子船荷証券導入の遅れと経済的損失 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_013876_26</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_26</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>UNCITRALのモデル法採択から国内法整備まで十年以上要した経緯と責任を追及（国会会議録・2026.11.19・20発言）</description>
       <category>法務委員会</category>
     </item>
     <item>
-      <title>DV被害者の在留審査厳格化 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261117_825fa7_04</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_04</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>DV被害外国人女性の在留更新が厳格化しデータ把握もない実態（国会会議録・2026.11.17・5発言）</description>
+      <title>電子船荷証券のセキュリティとプラットフォーム連携 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_013876_27</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_27</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>電子船荷証券のシステム堅牢性、不正アクセスリスク、サイバーポート等の連携課題（国会会議録・2026.11.19・23発言）</description>
       <category>法務委員会</category>
     </item>
     <item>
-      <title>JDMツアーに伴う白タク・無許可レンタカー問題 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261117_825fa7_05</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_05</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>改造車観光ツアーの白タク・無許可営業の取締りと迷惑行為対策（国会会議録・2026.11.17・30発言）</description>
+      <title>商法改正の必要性と対抗要件・周知広報 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_013876_28</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_28</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>国際的な準拠法の違いによる対抗要件問題や、法改正の経済効果・周知方法を検証（国会会議録・2026.11.19・29発言）</description>
       <category>法務委員会</category>
     </item>
     <item>
-      <title>一時保護時の司法審査の実態 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261117_825fa7_06</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_06</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>児童一時保護の司法審査が迅速処理優先で実質審査不十分な懸念（国会会議録・2026.11.17・27発言）</description>
+      <title>倉荷証券・複合運送証券の電子化と国際動向比較 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_013876_29</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_29</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>倉荷証券・複合運送証券の電子化の意義と、米韓など各国法制との整合性を確認（国会会議録・2026.11.19・13発言）</description>
       <category>法務委員会</category>
     </item>
     <item>
-      <title>ストーカー加害者GPS装着制度とDV対策 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261117_825fa7_07</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_07</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>ストーカー加害者へのGPS装着制度導入検討と海外事例の比較（国会会議録・2026.11.17・8発言）</description>
+      <title>電子船荷証券の省令事項と強制執行・経済安全保障 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_013876_30</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_30</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>省令委任の妥当性、デジタル資産への強制執行方法、海運業の経済安全保障を質疑（国会会議録・2026.11.19・15発言）</description>
       <category>法務委員会</category>
     </item>
     <item>
-      <title>外国人児童生徒の日本語教育と高校受け入れ課題 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261117_825fa7_08</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_08</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>外国籍生徒急増に伴う高校現場の日本語教育体制の不足を指摘（国会会議録・2026.11.17・6発言）</description>
+      <title>港湾運送事業の労働環境と中小企業支援 — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_013876_31</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_31</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>港湾労働者の人手不足・運賃未収問題と電子化が中小事業者に与える影響を議論（国会会議録・2026.11.19・15発言）</description>
       <category>法務委員会</category>
     </item>
     <item>
-      <title>刑事施設における外国人受刑者処遇と実質的支配者情報制度 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261117_825fa7_09</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261117_825fa7_09</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
-      <description>外国人受刑者施設改修と法人実質的支配者情報の開示範囲を議論（国会会議録・2026.11.17・5発言）</description>
+      <title>法制審議会の運用と法改正までの手続き — 法務委員会</title>
+      <link>https://open-gikai.net/t/t_20261119_013876_32</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_32</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>異論のない法案でも法制審議会にかける運用上の必要性と時間を要した理由を確認（国会会議録・2026.11.19・3発言）</description>
       <category>法務委員会</category>
     </item>
   </channel>
