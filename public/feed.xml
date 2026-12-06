@@ -5,7 +5,7 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 05 Dec 2026 03:09:37 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 02:20:23 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>2026-W49 国会まとめ — 2件の議論</title>
@@ -16,11 +16,11 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W48 国会まとめ — 13件の議論</title>
+      <title>2026-W48 国会まとめ — 16件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W48</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W48</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>13件のスレッド、2委員会の議論をまとめました。議院運営委員会、北朝鮮による拉致問題等に関する特別委員会ほか。</description>
+      <description>16件のスレッド、2委員会の議論をまとめました。議院運営委員会、北朝鮮による拉致問題等に関する特別委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -150,6 +150,30 @@
       <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
       <description>警察捜査へのAI活用や、スイス・スウェーデンなど関係国との連携強化による解決を模索（国会会議録・2026.11.25・5発言）</description>
       <category>北朝鮮による拉致問題等に関する特別委員会</category>
+    </item>
+    <item>
+      <title>福田康夫元内閣総理大臣への哀悼 — 議院運営委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_80db60_11</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_80db60_11</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>逝去した福田康夫元首相に弔詞をささげることを決定（国会会議録・2026.11.25・1発言）</description>
+      <category>議院運営委員会</category>
+    </item>
+    <item>
+      <title>外国派遣議員の報告 — 議院運営委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_80db60_12</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_80db60_12</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>海外派遣議員団の報告書を会議録に掲載することを決定（国会会議録・2026.11.25・1発言）</description>
+      <category>議院運営委員会</category>
+    </item>
+    <item>
+      <title>本日の議事運営の説明 — 議院運営委員会</title>
+      <link>https://open-gikai.net/t/t_20261125_80db60_13</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_80db60_13</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>哀悼の件と法案採決を含む本日の議事進行を事務総長が説明（国会会議録・2026.11.25・1発言）</description>
+      <category>議院運営委員会</category>
     </item>
     <item>
       <title>本日の本会議の議事運営 — 議院運営委員会</title>
@@ -413,30 +437,6 @@
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_29</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
       <description>倉荷証券・複合運送証券の電子化の意義と、米韓など各国法制との整合性を確認（国会会議録・2026.11.19・13発言）</description>
-      <category>法務委員会</category>
-    </item>
-    <item>
-      <title>電子船荷証券の省令事項と強制執行・経済安全保障 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261119_013876_30</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_30</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>省令委任の妥当性、デジタル資産への強制執行方法、海運業の経済安全保障を質疑（国会会議録・2026.11.19・15発言）</description>
-      <category>法務委員会</category>
-    </item>
-    <item>
-      <title>港湾運送事業の労働環境と中小企業支援 — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261119_013876_31</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_31</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>港湾労働者の人手不足・運賃未収問題と電子化が中小事業者に与える影響を議論（国会会議録・2026.11.19・15発言）</description>
-      <category>法務委員会</category>
-    </item>
-    <item>
-      <title>法制審議会の運用と法改正までの手続き — 法務委員会</title>
-      <link>https://open-gikai.net/t/t_20261119_013876_32</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261119_013876_32</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>異論のない法案でも法制審議会にかける運用上の必要性と時間を要した理由を確認（国会会議録・2026.11.19・3発言）</description>
       <category>法務委員会</category>
     </item>
   </channel>
