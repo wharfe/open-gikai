@@ -24,6 +24,45 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 # fake below and the guards there cannot drift apart.
 SAMPLING_PARAMS = frozenset({"temperature", "top_p", "top_k"})
 
+# The allowlist for a synchronous summary-layer messages.create(), split by
+# where each kwarg goes (#58). The denylist above names the three params known
+# to 400 today; it cannot name the next one, which is the lesson of #51.
+#
+# API_PARAMS go into the HTTP body, i.e. they reach a Claude 5 model.
+# test_determinism.BUILDER_PARAM_SET pins the same set for the batch builders,
+# and a test there fails if the two drift apart.
+SUMMARY_LAYER_API_PARAMS = frozenset(
+    {"max_tokens", "messages", "model", "system", "thinking"}
+)
+# CLIENT_ONLY_PARAMS are consumed by the SDK and never sent: sync_call_kwargs()
+# splats `timeout` into every synchronous call. Folding it into the API set
+# would let a body param named "timeout" through; leaving it out of both would
+# reject every call the pipeline makes.
+CLIENT_ONLY_PARAMS = frozenset({"timeout"})
+
+
+def _unvetted_param(params: dict, unknown: set):
+    """What the fake answers a param nobody added to the allowlist with.
+
+    Not a faithful API response — a param like ``service_tier`` is valid on the
+    real API. It is a BadRequestError so it takes the same path through the
+    pipeline as the #51 400 does, and is caught by the same handlers; the
+    assertions on ``create_calls`` are what make that fail closed.
+    """
+    import anthropic
+    return anthropic.BadRequestError(
+        message=(
+            f"fake client: {sorted(unknown)} is not in the summary layer's "
+            f"param allowlist (#58) — add it to SUMMARY_LAYER_API_PARAMS or "
+            f"CLIENT_ONLY_PARAMS deliberately, with a test"
+        ),
+        response=httpx.Response(
+            400,
+            request=httpx.Request("POST", "https://api.anthropic.com/v1/messages"),
+        ),
+        body=None,
+    )
+
 
 def _bad_request(param: str):
     """The 400 the real API answers a sampling param with."""
@@ -106,6 +145,7 @@ class FakeMessages:
         self.batches = FakeBatches()
         # Tests set these to script synchronous responses.
         self.create_calls = []          # list of params dicts, in call order
+        self.rejected_calls = []        # params the allowlist refused (#58)
         self.create_text = None         # body returned by create()
         self.create_stop_reason = "end_turn"
 
@@ -119,6 +159,16 @@ class FakeMessages:
         sampling = SAMPLING_PARAMS & set(params)
         if sampling:
             raise _bad_request(sorted(sampling)[0])
+        # Allowlist, after the sampling check so #51's message stays the one a
+        # sampling param produces. This is the only view of the repair path's
+        # splat, and of anything a helper like sync_call_kwargs() returns.
+        # Rejected calls are recorded separately: extract_meeting_outcome and
+        # the repair path swallow the exception, so a test needs somewhere to
+        # see what was refused.
+        unknown = set(params) - SUMMARY_LAYER_API_PARAMS - CLIENT_ONLY_PARAMS
+        if unknown:
+            self.rejected_calls.append(params)
+            raise _unvetted_param(params, unknown)
         # Reproduce the SDK's client-side guard, both branches: a non-streaming
         # create() that supplies no timeout raises a bare ValueError before
         # sending anything when max_tokens implies a worst case over the default

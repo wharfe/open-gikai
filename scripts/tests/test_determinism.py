@@ -29,7 +29,9 @@ import pathlib
 
 import pytest
 
-from .conftest import SAMPLING_PARAMS
+from .conftest import (
+    CLIENT_ONLY_PARAMS, SAMPLING_PARAMS, SUMMARY_LAYER_API_PARAMS,
+)
 from pipeline import batch_state as bs
 from pipeline.grouper import (
     GROUPING_MAX_TOKENS, GROUPING_RETRY_MAX_TOKENS, OUTCOME_MAX_TOKENS,
@@ -125,8 +127,9 @@ LOCAL_CEILING = "<local>"
 # and no dict literal, so _request_sites cannot see it and an empty entry here
 # is not proof it is clean. What covers it is behavioral, not syntactic: the
 # params start as a copy of build_summary_request's output, and the fake client
-# in conftest raises the real 400 on any sampling param, so the test_resume
-# repair tests fail closed if one is ever added there.
+# in conftest raises the real 400 on any sampling param — and, since #58, on any
+# param outside SUMMARY_LAYER_API_PARAMS / CLIENT_ONLY_PARAMS — so the
+# test_resume repair tests fail closed if one is ever added there.
 EXPECTED_SITES = {
     "batch.py": {},
     "bulk_batch.py": {},
@@ -221,7 +224,11 @@ def _enclosing_functions(tree: ast.Module) -> dict:
 
 
 def _request_sites(tree: ast.Module):
-    """Yield (lineno, function, description, params) for every request site.
+    """Yield (lineno, function, description, params, splats) per request site.
+
+    ``splats`` are the value nodes of any ``**x`` in the call or dict literal.
+    They are returned rather than dropped because a splat is where a param can
+    arrive without its name appearing at the site (#58).
 
     Matching is deliberately loose on the *shape* and strict on the response:
     anything that looks like it might be a request has to be declared in
@@ -236,14 +243,18 @@ def _request_sites(tree: ast.Module):
         if isinstance(node, ast.Dict):
             items = _dict_items(node)
             if "model" in items and {"messages", "system", "max_tokens"} & set(items):
-                yield node.lineno, owner.get(node), "request params dict", items
+                splats = [v for k, v in zip(node.keys, node.values) if k is None]
+                yield (node.lineno, owner.get(node), "request params dict",
+                       items, splats)
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
             if node.func.attr != "create":
                 continue
             kwargs = {kw.arg: kw.value for kw in node.keywords if kw.arg}
             # batches.create(requests=[...]) has no model of its own.
             if "model" in kwargs:
-                yield node.lineno, owner.get(node), "messages.create()", kwargs
+                splats = [kw.value for kw in node.keywords if kw.arg is None]
+                yield (node.lineno, owner.get(node), "messages.create()",
+                       kwargs, splats)
 
 
 # ---------------------------------------------------------------------------
@@ -447,6 +458,59 @@ def test_sync_outcome_call_survives_a_low_per_model_cap(fake_client):
     assert all("timeout" in c for c in fake_client.messages.create_calls)
 
 
+def test_the_sync_and_batch_allowlists_are_one_set():
+    """conftest's SUMMARY_LAYER_API_PARAMS (sync, on the wire) and
+    BUILDER_PARAM_SET (batch builders) are the same rule. Two copies that can
+    drift would let one path gain a param the other still rejects."""
+    assert sorted(SUMMARY_LAYER_API_PARAMS) == BUILDER_PARAM_SET
+    assert not CLIENT_ONLY_PARAMS & SUMMARY_LAYER_API_PARAMS
+
+
+def test_every_sync_call_sends_only_allowlisted_params(fake_client):
+    """The wire-level half of #58: every synchronous call site, first attempt
+    and truncation retry, sends exactly the API allowlist plus client-only
+    kwargs.
+
+    The AST sweep below sees named kwargs but not what a ``**splat`` carries,
+    and the fake client refuses an unvetted param — but extract_meeting_outcome
+    swallows that refusal, so without counting the calls here an outcome site
+    that gained a param would just stop calling, green. Hence the exact count.
+    """
+    from pipeline.grouper import extract_meeting_outcome, group_meeting
+    from pipeline.summarizer import summarize_thread
+
+    calls = fake_client.messages
+    # Truncated every time, so each site's retry is reached too.
+    calls.create_stop_reason = "max_tokens"
+
+    calls.create_text = '{"threads": []}'
+    group_meeting(fake_client, MEETING, model="claude-x")
+    calls.create_text = '{"resolution": "r", "result": "可決"}'
+    extract_meeting_outcome(fake_client, _voted_meeting(), model="claude-x")
+    calls.create_text = '{"speeches": [], "commitments": []}'
+    summarize_thread(fake_client, MEETING, {"topic": "T"}, MEETING["speeches"],
+                     model="claude-x")
+
+    assert not calls.rejected_calls, (
+        f"the fake client refused {[sorted(c) for c in calls.rejected_calls]} — "
+        f"a synchronous site sends a param outside the allowlist"
+    )
+    # grouping first + retry, outcome, summary first + retry.
+    assert len(calls.create_calls) == 5, (
+        f"expected 5 synchronous calls, saw {len(calls.create_calls)} — a site "
+        f"stopped calling, which is how a refused param looks from outside"
+    )
+    for sent in calls.create_calls:
+        api = set(sent) - CLIENT_ONLY_PARAMS
+        assert api == SUMMARY_LAYER_API_PARAMS, (
+            f"sync call sends API params {sorted(api)}, expected exactly "
+            f"{sorted(SUMMARY_LAYER_API_PARAMS)}"
+        )
+        # timeout is required, not just tolerated: without it the SDK refuses
+        # the call before sending (see test_sync_grouping_survives_...).
+        assert set(sent) & CLIENT_ONLY_PARAMS == CLIENT_ONLY_PARAMS
+
+
 # ---------------------------------------------------------------------------
 # AST sweeps — catch a hand-rolled request that bypassed the builders
 # ---------------------------------------------------------------------------
@@ -467,7 +531,7 @@ def test_every_summary_layer_request_is_a_declared_site(path):
     declared = EXPECTED_SITES.get(path.name, {})
     found = {}
 
-    for lineno, func, what, params in _request_sites(tree):
+    for lineno, func, what, params, splats in _request_sites(tree):
         found.setdefault(func, set())
         where = f"{path.name}:{lineno} in {func}() ({what})"
         assert func in declared, (
@@ -481,6 +545,31 @@ def test_every_summary_layer_request_is_a_declared_site(path):
             f"non-default sampling param with a 400, which is a whole-run "
             f"outage, not a degraded day (#51)"
         )
+        # Allowlist, not just the denylist above (#58). Before this, the
+        # synchronous sites were checked for sampling, thinking and max_tokens
+        # only, so `service_tier="auto"` added to group_meeting() passed the
+        # whole suite. Named kwargs are API body params by construction; the
+        # client-only `timeout` arrives through the splat checked below.
+        assert set(params) == SUMMARY_LAYER_API_PARAMS, (
+            f"{where} sends {sorted(params)}, expected exactly "
+            f"{sorted(SUMMARY_LAYER_API_PARAMS)} — every named param here goes "
+            f"to a Claude 5 model, and a denylist cannot name the next one it "
+            f"rejects. Unexpected: "
+            f"{sorted(set(params) - SUMMARY_LAYER_API_PARAMS)}, missing: "
+            f"{sorted(SUMMARY_LAYER_API_PARAMS - set(params))}"
+        )
+        # A splat hides its keys from the check above, so the only one allowed
+        # is the helper whose return value the fake client inspects on the wire
+        # (test_every_sync_call_sends_only_allowlisted_params).
+        for splat in splats:
+            assert (isinstance(splat, ast.Call)
+                    and isinstance(splat.func, ast.Name)
+                    and splat.func.id == "sync_call_kwargs"), (
+                f"{where} splats **{ast.unparse(splat)} — only "
+                f"**sync_call_kwargs(...) may add kwargs to a request site, "
+                f"because any other splat can carry an API param this sweep "
+                f"cannot see"
+            )
         assert _literal(params.get("thinking")) == REQUIRED_THINKING, (
             f"{where} does not pin thinking={REQUIRED_THINKING} — Sonnet 5 turns "
             f"adaptive thinking ON when the param is omitted, which both eats "
