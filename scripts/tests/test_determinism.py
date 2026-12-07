@@ -474,7 +474,7 @@ def test_every_sync_call_sends_only_allowlisted_params(fake_client):
     The AST sweep below sees named kwargs but not what a ``**splat`` carries,
     and the fake client refuses an unvetted param — but extract_meeting_outcome
     swallows that refusal, so without counting the calls here an outcome site
-    that gained a param would just stop calling, green. Hence the exact count.
+    that gained a param would just stop calling, green. Hence the per-site counts.
     """
     from pipeline.grouper import extract_meeting_outcome, group_meeting
     from pipeline.summarizer import summarize_thread
@@ -483,22 +483,35 @@ def test_every_sync_call_sends_only_allowlisted_params(fake_client):
     # Truncated every time, so each site's retry is reached too.
     calls.create_stop_reason = "max_tokens"
 
+    # Counted per site, not in total: a total lets one site's lost call hide
+    # behind another site's added one.
+    per_site = {}
+
+    def _run(name, call):
+        before = len(calls.create_calls)
+        call()
+        per_site[name] = len(calls.create_calls) - before
+
     calls.create_text = '{"threads": []}'
-    group_meeting(fake_client, MEETING, model="claude-x")
+    _run("grouping", lambda: group_meeting(fake_client, MEETING, model="claude-x"))
     calls.create_text = '{"resolution": "r", "result": "可決"}'
-    extract_meeting_outcome(fake_client, _voted_meeting(), model="claude-x")
+    _run("outcome", lambda: extract_meeting_outcome(
+        fake_client, _voted_meeting(), model="claude-x"))
     calls.create_text = '{"speeches": [], "commitments": []}'
-    summarize_thread(fake_client, MEETING, {"topic": "T"}, MEETING["speeches"],
-                     model="claude-x")
+    _run("summary", lambda: summarize_thread(
+        fake_client, MEETING, {"topic": "T"}, MEETING["speeches"],
+        model="claude-x"))
 
     assert not calls.rejected_calls, (
         f"the fake client refused {[sorted(c) for c in calls.rejected_calls]} — "
         f"a synchronous site sends a param outside the allowlist"
     )
-    # grouping first + retry, outcome, summary first + retry.
-    assert len(calls.create_calls) == 5, (
-        f"expected 5 synchronous calls, saw {len(calls.create_calls)} — a site "
-        f"stopped calling, which is how a refused param looks from outside"
+    # grouping first + retry, outcome (no retry), summary first + retry. A
+    # site that gains a retry legitimately changes its number here; a site
+    # whose call was refused and swallowed drops below it.
+    assert per_site == {"grouping": 2, "outcome": 1, "summary": 2}, (
+        f"synchronous calls per site: {per_site} — a site that stopped calling "
+        f"is how a refused-and-swallowed param looks from outside"
     )
     for sent in calls.create_calls:
         api = set(sent) - CLIENT_ONLY_PARAMS
@@ -548,23 +561,27 @@ def test_every_summary_layer_request_is_a_declared_site(path):
         # Allowlist, not just the denylist above (#58). Before this, the
         # synchronous sites were checked for sampling, thinking and max_tokens
         # only, so `service_tier="auto"` added to group_meeting() passed the
-        # whole suite. Named kwargs are API body params by construction; the
-        # client-only `timeout` arrives through the splat checked below.
-        assert set(params) == SUMMARY_LAYER_API_PARAMS, (
-            f"{where} sends {sorted(params)}, expected exactly "
-            f"{sorted(SUMMARY_LAYER_API_PARAMS)} — every named param here goes "
+        # whole suite. The client-only `timeout` is never sent, so it is taken
+        # out before comparing, whether it arrives named or through the splat.
+        api = set(params) - CLIENT_ONLY_PARAMS
+        assert api == SUMMARY_LAYER_API_PARAMS, (
+            f"{where} sends {sorted(api)}, expected exactly "
+            f"{sorted(SUMMARY_LAYER_API_PARAMS)} — every API param here goes "
             f"to a Claude 5 model, and a denylist cannot name the next one it "
             f"rejects. Unexpected: "
-            f"{sorted(set(params) - SUMMARY_LAYER_API_PARAMS)}, missing: "
-            f"{sorted(SUMMARY_LAYER_API_PARAMS - set(params))}"
+            f"{sorted(api - SUMMARY_LAYER_API_PARAMS)}, missing: "
+            f"{sorted(SUMMARY_LAYER_API_PARAMS - api)}"
         )
         # A splat hides its keys from the check above, so the only one allowed
         # is the helper whose return value the fake client inspects on the wire
         # (test_every_sync_call_sends_only_allowlisted_params).
         for splat in splats:
-            assert (isinstance(splat, ast.Call)
-                    and isinstance(splat.func, ast.Name)
-                    and splat.func.id == "sync_call_kwargs"), (
+            # Bare or module-qualified (summarizer.sync_call_kwargs) call.
+            callee = splat.func if isinstance(splat, ast.Call) else None
+            func_name = (callee.id if isinstance(callee, ast.Name)
+                         else callee.attr if isinstance(callee, ast.Attribute)
+                         else None)
+            assert func_name == "sync_call_kwargs", (
                 f"{where} splats **{ast.unparse(splat)} — only "
                 f"**sync_call_kwargs(...) may add kwargs to a request site, "
                 f"because any other splat can carry an API param this sweep "

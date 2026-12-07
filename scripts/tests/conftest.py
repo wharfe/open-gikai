@@ -145,7 +145,7 @@ class FakeMessages:
         self.batches = FakeBatches()
         # Tests set these to script synchronous responses.
         self.create_calls = []          # list of params dicts, in call order
-        self.rejected_calls = []        # params the allowlist refused (#58)
+        self.rejected_calls = []        # params refused with a 400 (#51/#58)
         self.create_text = None         # body returned by create()
         self.create_stop_reason = "end_turn"
 
@@ -158,6 +158,7 @@ class FakeMessages:
         # to remember an assertion.
         sampling = SAMPLING_PARAMS & set(params)
         if sampling:
+            self.rejected_calls.append(params)
             raise _bad_request(sorted(sampling)[0])
         # Allowlist, after the sampling check so #51's message stays the one a
         # sampling param produces. This is the only view of the repair path's
