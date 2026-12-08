@@ -1,8 +1,9 @@
 """news_ranker against the REAL SDK request path, with no network (#80).
 
-Every other summary-layer test drives a fake client whose ``create(**params)``
-accepts anything, so an SDK release that drops or renames a keyword argument
-passes the whole suite green. That is not hypothetical: anthropic 1.x removed
+The ranker is an auxiliary layer. The other tests drive a fake client whose
+``create(**params)`` checks the project's own allowlist (#58) but never the
+SDK's real signature, so an SDK release that drops or renames a keyword
+argument passes the whole suite green. That is not hypothetical: anthropic 1.x removed
 ``temperature`` from ``messages.create()``'s signature, and the ranker's
 ``temperature=0`` became a ``TypeError`` raised before any request was sent.
 ``rank_news_articles`` swallows every exception and falls back to Bing's top

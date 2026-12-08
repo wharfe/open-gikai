@@ -35,8 +35,9 @@ SUMMARY_RETRY_MAX_TOKENS = 32768
 #   2. a per-model cap, MODEL_NONSTREAMING_TOKENS -> 8192 for the ids it lists
 #      (in 1.17.0: claude-opus-4-0 / claude-opus-4-20250514, and the Bedrock /
 #      Vertex spellings of opus-4-1)
-# Branch 2 means even SUMMARY_MAX_TOKENS (16384) is refused under `--model
-# claude-opus-4-0`, which a manual rescue run could plausibly pass. Both
+# Branch 1 alone refuses every SUMMARY_RETRY_MAX_TOKENS (32768) re-issue on any
+# model; branch 2 would refuse even SUMMARY_MAX_TOKENS (16384) under a listed id
+# (all retired Opus 4 / 4.1 spellings by now, so branch 1 is the live risk). Both
 # branches are skipped entirely when the call supplies its own timeout (1.17
 # also skips them when the client was built with a non-default timeout), so the
 # robust rule is to ALWAYS supply one rather than to predict the thresholds.
