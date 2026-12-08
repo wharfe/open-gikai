@@ -32,9 +32,11 @@ SUMMARY_RETRY_MAX_TOKENS = 32768
 # anything*. Read in anthropic 1.17.0, the pinned version (#80), the test has
 # two branches (_base_client.py, _calculate_nonstreaming_timeout):
 #   1. 3600 * max_tokens / 128_000 > 600     -> i.e. max_tokens > 21333
-#   2. a per-model cap, MODEL_NONSTREAMING_TOKENS -> 8192 for the opus-4.x ids
+#   2. a per-model cap, MODEL_NONSTREAMING_TOKENS -> 8192 for the ids it lists
+#      (in 1.17.0: claude-opus-4-0 / claude-opus-4-20250514, and the Bedrock /
+#      Vertex spellings of opus-4-1)
 # Branch 2 means even SUMMARY_MAX_TOKENS (16384) is refused under `--model
-# claude-opus-4-1-*`, which a manual rescue run could plausibly pass. Both
+# claude-opus-4-0`, which a manual rescue run could plausibly pass. Both
 # branches are skipped entirely when the call supplies its own timeout (1.17
 # also skips them when the client was built with a non-default timeout), so the
 # robust rule is to ALWAYS supply one rather than to predict the thresholds.

@@ -2140,11 +2140,12 @@ def test_every_dependency_is_pinned_exactly_and_declared_once():
 def test_every_third_party_import_is_declared():
     """#81, as a property rather than a line in a file.
 
-    `httpx` was installed only because `anthropic` 0.x happened to depend on it,
-    and #80 is what that costs: someone else's dependency change broke an import
-    of ours. Declaring it fixed that ONE module. This is the general rule —
+    The HTTP library `summarizer` imported was installed only because
+    `anthropic` 0.x happened to depend on it, and #80 is what that costs:
+    someone else's dependency change broke an import of ours. Declaring it
+    fixed that ONE module (today the `httpx2` line). This is the general rule —
     anything `scripts/` imports and does not ship is ours to declare — and
-    without it, deleting the `httpx` line goes green until the next upstream
+    without it, deleting the `httpx2` line goes green until the next upstream
     change re-opens #80 in exactly the same shape.
 
     Test-only imports may live in either file, since dev includes runtime.

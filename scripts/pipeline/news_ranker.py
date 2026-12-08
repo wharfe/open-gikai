@@ -149,9 +149,14 @@ def rank_news_articles(
         response = client.messages.create(
             model=model,
             max_tokens=512,
-            temperature=0,
             system=RANKER_SYSTEM,
             messages=messages,
+            # anthropic 1.x dropped `temperature` from create()'s signature, so
+            # passing it as a keyword is a client-side TypeError that the
+            # `except` below turns into a silent fallback (#80). Haiku 4.5
+            # still accepts it on the wire, so send it in the body.
+            # tests/test_news_ranker.py drives this through the real SDK.
+            extra_body={"temperature": 0},
         )
     except Exception as e:
         log.warning("Ranker API call failed for '%s': %s — falling back",
