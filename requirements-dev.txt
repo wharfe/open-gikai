@@ -16,6 +16,6 @@
 pyyaml==6.0.3
 
 # `packaging` arrives with pytest, but `test_systemic_failure.py` imports it
-# directly to reason about version specifiers — same rule as httpx above.
+# directly to reason about version specifiers — same rule as httpx2 in requirements.txt.
 packaging==26.3
 pytest==9.1.1

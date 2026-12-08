@@ -645,12 +645,12 @@ def test_repair_swallows_a_deterministic_api_error_and_keeps_going(fake_client, 
     """The mirror of the transient case: a 4xx is deterministic, so aborting the
     run on it would skip every later sidecar for nothing. Log and move on."""
     import anthropic
-    import httpx
+    import httpx2
     pending_dir, raw_dir = _pending_with_truncated_result(fake_client, tmp_path)
 
     def _bad_request(**params):
         raise anthropic.BadRequestError(
-            "bad", response=httpx.Response(400, request=httpx.Request("POST", "http://x")),
+            "bad", response=httpx2.Response(400, request=httpx2.Request("POST", "http://x")),
             body=None,
         )
 

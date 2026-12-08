@@ -11,7 +11,7 @@ import sys
 import os
 import types
 
-import httpx
+import httpx2
 import pytest
 
 # Make `pipeline` importable exactly as summarize.py does.
@@ -56,9 +56,9 @@ def _unvetted_param(params: dict, unknown: set):
             f"param allowlist (#58) — add it to SUMMARY_LAYER_API_PARAMS or "
             f"CLIENT_ONLY_PARAMS deliberately, with a test"
         ),
-        response=httpx.Response(
+        response=httpx2.Response(
             400,
-            request=httpx.Request("POST", "https://api.anthropic.com/v1/messages"),
+            request=httpx2.Request("POST", "https://api.anthropic.com/v1/messages"),
         ),
         body=None,
     )
@@ -69,9 +69,9 @@ def _bad_request(param: str):
     import anthropic
     return anthropic.BadRequestError(
         message=f"`{param}` is deprecated for this model.",
-        response=httpx.Response(
+        response=httpx2.Response(
             400,
-            request=httpx.Request("POST", "https://api.anthropic.com/v1/messages"),
+            request=httpx2.Request("POST", "https://api.anthropic.com/v1/messages"),
         ),
         body=None,
     )

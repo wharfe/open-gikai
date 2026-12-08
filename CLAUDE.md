@@ -559,7 +559,9 @@ Anything requiring a runtime belongs under `apps/`.
   `pip install` 行にパッケージ名を足さないこと（名前を書いた瞬間、それは誰も pin していない
   バージョンになる ＝ #80 そのもの）。`anthropic` の上限を守るのは
   `test_the_anthropic_pin_matches_what_the_summary_layer_imports` で、
-  **バージョン文字列ではなく結合**を見る: `scripts/` が bare `httpx` を import している間だけ
-  1.0 以上を許さない上限を要求し、`httpx2` へ移せば要求が自動で外れる（移行は #80）。
+  **バージョン文字列ではなく結合**を見る: `scripts/` が旧 HTTP ライブラリ（`httpx2` の
+  フォーク元）を import した時点で、1.0 以上を許さない上限を要求する。#80 で `scripts/` は
+  `httpx2` に移り `anthropic` は 1.x に上がったので、今その要求は空回りで、旧ライブラリの
+  import を戻すと赤になる。
 - 単発の小修正（数十行以下）は Gate 省略可。ただしスクレイパーのレート制御・公開データの
   生成ロジックに触れる diff はサイズによらず Gate 対象。
