@@ -1,0 +1,51 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-01",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_0194EcgL5TfeyJcRRcCXHhnh",
+      "submitted_at": "2026-12-08T07:20:31Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_文部科学委員会_2026-12-01_第5号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_d2bdce6bea77_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "スポーツ競技不正対策推進法案の起草・決議",
+            "topicTag": "不正対策",
+            "topicColor": "#6b7280",
+            "summary": "海外スポーツベッティング拡大を受け、競技不正対策推進法を委員長提案で起草し決議した",
+            "contextDescription": "海外で日本のスポーツが賭けの対象となる中、八百長等の不正行為防止策を定める法律の制定を目指す議案。",
+            "legislationName": "スポーツ競技不正対策の推進に関する法律案",
+            "speechOrders": [
+              4,
+              8,
+              9,
+              12
+            ]
+          },
+          "speechOrders": [
+            4,
+            8,
+            9,
+            12
+          ],
+          "input_hash": "sha256:774a54ce2a5928d40439e4c5f0c079ca91ce1f9dd80260b9cb83960d25e09e1b"
+        }
+      ]
+    }
+  ]
+}
