@@ -1,0 +1,45 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-10",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_014hn3PDvenTdExixDwocAFC",
+      "submitted_at": "2026-12-08T07:03:36Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_環境委員会_2026-11-10_第3号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_c6bec0d7a4aa_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "公害健康被害補償法改正案の提案理由説明",
+            "topicTag": "公害補償",
+            "topicColor": "#22c55e",
+            "summary": "遺族補償費の支給要件見直しを柱とする公害健康被害補償法改正案の提案理由を説明",
+            "contextDescription": "公害健康被害者への遺族補償費の支給範囲等を見直す法律案について環境大臣が提案理由を説明する場面。",
+            "legislationName": "公害健康被害の補償等に関する法律の一部を改正する法律案",
+            "speechOrders": [
+              3
+            ]
+          },
+          "speechOrders": [
+            3
+          ],
+          "input_hash": "sha256:70eb5808bc9658721cb08b0c5fa580d3be70632c795717757529d9db6855873b"
+        }
+      ]
+    }
+  ]
+}
