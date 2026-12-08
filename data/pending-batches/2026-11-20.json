@@ -1,0 +1,747 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-20",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01Vtr2m52kYgjkUmeBjV5rsf",
+      "submitted_at": "2026-12-08T07:17:02Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_沖縄・北方問題及び地方に関する特別委員会_2026-11-20_第3号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_0c70474bcc2b_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "外務大臣政務官の就任挨拶",
+            "topicTag": "就任挨拶",
+            "topicColor": "#6b7280",
+            "summary": "外務大臣政務官2名が就任挨拶を行った",
+            "contextDescription": "内閣改造等に伴う政務三役人事を受けた委員会での就任挨拶。",
+            "legislationName": null,
+            "speechOrders": [
+              3,
+              5
+            ]
+          },
+          "speechOrders": [
+            3,
+            5
+          ],
+          "input_hash": "sha256:bb3b4d2e3d52705264971cb29cd8287beba538cb429762ede82b00de90b9715a"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "強い沖縄経済と沖縄振興予算・子供の貧困対策",
+            "topicTag": "沖縄振興",
+            "topicColor": "#3b82f6",
+            "summary": "沖縄振興策の国家戦略化と予算確保、子供の貧困対策の必要性を議論",
+            "contextDescription": "高市内閣が掲げる沖縄振興の国家戦略化方針と、減少傾向にある沖縄振興予算・子供の貧困率の改善策。",
+            "legislationName": null,
+            "speechOrders": [
+              10,
+              11,
+              12,
+              14,
+              15,
+              16
+            ]
+          },
+          "speechOrders": [
+            10,
+            11,
+            12,
+            14,
+            15,
+            16
+          ],
+          "input_hash": "sha256:8ec82452a7b2ab43c5c4ec8cf67cc63d588651aca69f666f51819cd7ee97f35a"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "北方領土隣接地域振興と次世代への働きかけ",
+            "topicTag": "北方領土",
+            "topicColor": "#ef4444",
+            "summary": "北方領土問題解決に向けた若い世代への啓発や元島民支援の取組",
+            "contextDescription": "北方領土問題の風化防止と若年層への関心喚起、高齢化する元島民支援策について。",
+            "legislationName": null,
+            "speechOrders": [
+              18,
+              19,
+              20
+            ]
+          },
+          "speechOrders": [
+            18,
+            19,
+            20
+          ],
+          "input_hash": "sha256:2e1508ec8e8128dc626842a01eb653a7d5d5aa254da91dd68b6194855b6bc78e"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "東京23区大学定員抑制と地方大学振興",
+            "topicTag": "大学定員",
+            "topicColor": "#f59e0b",
+            "summary": "東京23区の大学定員抑制措置の延長と地方大学振興策の効果を議論",
+            "contextDescription": "地方大学・産業創生法に基づく東京23区大学定員抑制措置が2028年に期限を迎え、延長の是非が議論されている。",
+            "legislationName": "地方大学・産業創生法",
+            "speechOrders": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ]
+          },
+          "speechOrders": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "input_hash": "sha256:77a71c628557c545fc5a84537b5722966fdbfba8e0da4d27768b1ab6dfb74199"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "米中ロ首脳会談の評価と日本外交への影響",
+            "topicTag": "米中ロ会談",
+            "topicColor": "#06b6d4",
+            "summary": "史上初の米中ロ首脳会談が日本の安全保障・外交に与える影響を問う",
+            "contextDescription": "APEC首脳会議中に行われた米中ロ首脳会談。国連改革や核リスク低減等が議題となり、日本の立場への影響が懸念された。",
+            "legislationName": null,
+            "speechOrders": [
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37
+            ]
+          },
+          "speechOrders": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "input_hash": "sha256:297d68ddaf492da9d59b4360adc3c18b9da574c13d7a303e0a9903f5f7cf1ead"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "対ロシア経済制裁の影響と北方領土交渉",
+            "topicTag": "対露制裁",
+            "topicColor": "#ef4444",
+            "summary": "対ロ制裁の貿易・経済への影響と、制裁継続と領土交渉停滞の板挟みを議論",
+            "contextDescription": "ウクライナ侵攻を受けた対ロシア経済制裁が日ロ貿易や北方領土交渉、エネルギー調達に与える影響。",
+            "legislationName": null,
+            "speechOrders": [
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55
+            ]
+          },
+          "speechOrders": [
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55
+          ],
+          "input_hash": "sha256:94e083bfb50180f0ef6dda5e427b7555471e04aa684d26c962eca0cf6ce5a029"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "衆議院議長のウクライナ演説と対露関係への影響",
+            "topicTag": "議長演説",
+            "topicColor": "#06b6d4",
+            "summary": "森衆院議長のロシア非難演説が政府見解と受け取られるリスクを懸念",
+            "contextDescription": "森衆議院議長がウクライナ最高議会でロシアを強く非難する演説を行ったことの外交的影響。",
+            "legislationName": null,
+            "speechOrders": [
+              57,
+              58
+            ]
+          },
+          "speechOrders": [
+            57,
+            58
+          ],
+          "input_hash": "sha256:228858a7b2a5717a80544ddc190d4dd69411229a4bf631788e7f56cadfb3d984"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "北海道新聞記者のロシア拘束事案",
+            "topicTag": "邦人拘束",
+            "topicColor": "#ef4444",
+            "summary": "ロシアに拘束された北海道新聞記者の即時解放を求める政府対応を追及",
+            "contextDescription": "サハリン州で邦人（北海道新聞記者）がロシア当局に拘束された事案への政府の対応状況。",
+            "legislationName": null,
+            "speechOrders": [
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ]
+          },
+          "speechOrders": [
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "input_hash": "sha256:18ca591b1ffbbfd3dca26e0c7312387f26987ff15ef222d7b6016c7f5f1636e7"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "JTロシア子会社の管理下移管問題",
+            "topicTag": "JT問題",
+            "topicColor": "#3b82f6",
+            "summary": "JTグループのロシア現地法人が一時管理下に置かれた問題への政府対応",
+            "contextDescription": "日本企業JTのロシア子会社がロシア政府の一時管理下に置かれ、日本企業の権益が脅かされている問題。",
+            "legislationName": null,
+            "speechOrders": [
+              65,
+              66
+            ]
+          },
+          "speechOrders": [
+            65,
+            66
+          ],
+          "input_hash": "sha256:c44ab0b074e66401d7e6726cf711e4c7e6d02cb9d35f9702ddfc02e82f9f1a60"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "沖縄振興予算の推移と子供の貧困対策目標",
+            "topicTag": "沖縄予算",
+            "topicColor": "#3b82f6",
+            "summary": "沖縄振興予算減少の経緯と子供の貧困率改善目標達成への支援を求める",
+            "contextDescription": "令和4年度以降3000億円を割り込んでいる沖縄振興予算の動向と、子供の貧困対策目標の達成状況。",
+            "legislationName": null,
+            "speechOrders": [
+              67,
+              68,
+              69,
+              70,
+              71,
+              72
+            ]
+          },
+          "speechOrders": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72
+          ],
+          "input_hash": "sha256:cacff60572a69ffb789920d46a8d5580023c617c2ef924b90f7d96e16ccf5fad"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "北方四島交流事業（ビザなし交流）の再開",
+            "topicTag": "四島交流",
+            "topicColor": "#ef4444",
+            "summary": "停止中のビザなし交流再開に向けた現状と今後の取組を議論",
+            "contextDescription": "令和2年度から停止している北方四島交流（ビザなし訪問等）事業の再開に向けた政府の方針。",
+            "legislationName": null,
+            "speechOrders": [
+              73,
+              74,
+              75,
+              76,
+              77
+            ]
+          },
+          "speechOrders": [
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "input_hash": "sha256:7ac89183dd50c105f3eb5a8d6f31df4bb777f3a6a86c416f4b452eeaa677f3d2"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "日ロ漁業協定と北方領土隣接地域の漁業振興",
+            "topicTag": "日ロ漁業",
+            "topicColor": "#ef4444",
+            "summary": "ロシアとの漁業協定運用の慎重な対応と隣接地域の漁業振興策を議論",
+            "contextDescription": "日ロ間の政府間漁業協定（サケ・マス漁業等）の運用と、根室など北方領土隣接地域の産業振興。",
+            "legislationName": null,
+            "speechOrders": [
+              78,
+              79,
+              80
+            ]
+          },
+          "speechOrders": [
+            78,
+            79,
+            80
+          ],
+          "input_hash": "sha256:57b8a5352cb38aef59a0c2bc6a1b1d531352a0203d481567ebb873bf0b5033fe"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "離島航路の維持と離島振興策",
+            "topicTag": "離島航路",
+            "topicColor": "#3b82f6",
+            "summary": "離島航路維持への国の支援拡充と教育・移住環境整備の必要性を議論",
+            "contextDescription": "人口減少・高齢化が進む離島地域での航路維持や教育・医療環境整備など離島振興の課題。",
+            "legislationName": null,
+            "speechOrders": [
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87
+            ]
+          },
+          "speechOrders": [
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87
+          ],
+          "input_hash": "sha256:98e0961772edfa87332e522910380e327ed9f32d59842d1000f3d218b587841e"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "尖閣諸島周辺海域の中国公船活動",
+            "topicTag": "尖閣諸島",
+            "topicColor": "#ef4444",
+            "summary": "尖閣諸島周辺での中国海警局船舶の活動継続への懸念と対応",
+            "contextDescription": "尖閣諸島周辺海域における中国海警局所属船舶の活動が継続していることへの日本政府の対応。",
+            "legislationName": null,
+            "speechOrders": [
+              88,
+              89
+            ]
+          },
+          "speechOrders": [
+            88,
+            89
+          ],
+          "input_hash": "sha256:3c4ab23b6917dcc8a1bb5eb08bd5878cd3e1155e950f67e1d23e835fda93ea4d"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "北海道新聞記者拘束への懸念表明",
+            "topicTag": "記者拘束",
+            "topicColor": "#ef4444",
+            "summary": "拘束された記者の早期解放を求める政府への要請",
+            "contextDescription": "ロシアに拘束された北海道新聞記者について、人権と安全の尊重、早期解放を求める意見表明。",
+            "legislationName": null,
+            "speechOrders": [
+              90
+            ]
+          },
+          "speechOrders": [
+            90
+          ],
+          "input_hash": "sha256:88b314836131a4811735e8ec1f9bd1d1bddbc8eeb879fb229ba091f13db4ecd7"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "地域未来戦略と戦略産業クラスター計画の進捗管理",
+            "topicTag": "産業クラスター",
+            "topicColor": "#3b82f6",
+            "summary": "戦略産業クラスター計画のKPI管理と医療・教育人材確保の両立を議論",
+            "contextDescription": "地域未来戦略に基づく戦略産業クラスター計画の進捗管理手法と、地方での医療・教育人材確保の課題。",
+            "legislationName": null,
+            "speechOrders": [
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100
+            ]
+          },
+          "speechOrders": [
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "input_hash": "sha256:8ec52844c2f4ec3b11a02e95751a9b3d123e9334fb4e500b638c7b0bd80b8f87"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "東京一極集中是正と道州制議論",
+            "topicTag": "道州制",
+            "topicColor": "#f97316",
+            "summary": "本社機能移転促進策と停滞する道州制議論の今後を問う",
+            "contextDescription": "東京一極集中是正に向けた企業本社機能移転策と、長年議論が停滞している道州制導入の是非。",
+            "legislationName": null,
+            "speechOrders": [
+              101,
+              102,
+              103,
+              104
+            ]
+          },
+          "speechOrders": [
+            101,
+            102,
+            103,
+            104
+          ],
+          "input_hash": "sha256:6c4df8908d8242beb03f8add27713d7e6ec15d7095622dc9cb0a4c54cfa7ba1e"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "沖縄の不登校率全国最多と公園・プレーパーク不足",
+            "topicTag": "沖縄不登校",
+            "topicColor": "#f59e0b",
+            "summary": "沖縄の不登校率全国最多の要因分析と遊び場不足問題を追及",
+            "contextDescription": "沖縄県の小中学生不登校率が全国最多である要因分析と、ボール遊び禁止公園など遊び場不足の実態。",
+            "legislationName": null,
+            "speechOrders": [
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              112
+            ]
+          },
+          "speechOrders": [
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            112
+          ],
+          "input_hash": "sha256:6c8ffa3d481a2cd4ec23ff923d508b949feb0e405be6aa6af80f339d0f8af002"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "副首都整備法の推進体制と指定要件",
+            "topicTag": "副首都",
+            "topicColor": "#f97316",
+            "summary": "副首都整備の推進体制構築と複数道府県指定要件を議論",
+            "contextDescription": "大規模災害時の首都機能バックアップと東京一極集中是正を目的とした副首都整備法の施行状況。",
+            "legislationName": "国家社会機能継続性確保施策及び副首都の整備に係る施策の推進に係る法律",
+            "speechOrders": [
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127
+            ]
+          },
+          "speechOrders": [
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "input_hash": "sha256:5b0e5cd6bd03f9fc9b8c8fee992771ceb29c73027d9feb2ab85cd59f571c2465"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "米中ロ首脳会談と日米同盟・普天間辺野古移設",
+            "topicTag": "日米同盟",
+            "topicColor": "#06b6d4",
+            "summary": "米中ロ会談への受け止めと普天間飛行場代替施設の条件整備を質問",
+            "contextDescription": "米中ロ首脳会談を踏まえた日米同盟の位置づけと、普天間飛行場の辺野古移設に伴う緊急時民間施設使用条件。",
+            "legislationName": null,
+            "speechOrders": [
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              138
+            ]
+          },
+          "speechOrders": [
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            138
+          ],
+          "input_hash": "sha256:c18f838277ca3e9e5dd22f6bfdae91cbdaced70152de4982b16922632e1ffb40"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "在沖米兵による強盗殺人事件と米軍基地負担",
+            "topicTag": "米兵事件",
+            "topicColor": "#ef4444",
+            "summary": "米海兵隊員による女性殺害事件を受け基地負担軽減と再発防止を追及",
+            "contextDescription": "那覇市で発生した在沖米海兵隊員による女性強盗殺人事件を受けた、米軍人犯罪対策と沖縄政策協議会。",
+            "legislationName": null,
+            "speechOrders": [
+              139,
+              140,
+              141,
+              142,
+              143
+            ]
+          },
+          "speechOrders": [
+            139,
+            140,
+            141,
+            142,
+            143
+          ],
+          "input_hash": "sha256:eb3d0c3cbd7e38c8ecebaf114ccb66ec9d9ba1eb85d8d7291da0d5852fb3f0d1"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_21",
+          "thread_idx": 21,
+          "thread_info": {
+            "topic": "特定利用空港・港湾の米軍使用問題",
+            "topicTag": "特定港湾",
+            "topicColor": "#ef4444",
+            "summary": "自衛隊演習名目で米軍が特定利用空港・港湾を使用する実態を批判",
+            "contextDescription": "有事に備え整備された特定利用空港・港湾が、実際には米軍の共同訓練にも使用されている問題。",
+            "legislationName": null,
+            "speechOrders": [
+              144,
+              145,
+              146,
+              147
+            ]
+          },
+          "speechOrders": [
+            144,
+            145,
+            146,
+            147
+          ],
+          "input_hash": "sha256:294673797a18231d278a800f5918f4805c887e1a55c96640beb141f718f9f855"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_22",
+          "thread_idx": 22,
+          "thread_info": {
+            "topic": "灯油価格高騰対策と寒冷地格差",
+            "topicTag": "灯油高騰",
+            "topicColor": "#22c55e",
+            "summary": "灯油高騰への交付金支援と寒冷地・都市部の負担格差是正を求める",
+            "contextDescription": "原油価格高騰による灯油価格上昇が寒冷地の生活を直撃しており、地方交付税・交付金による支援の在り方。",
+            "legislationName": null,
+            "speechOrders": [
+              148,
+              149,
+              150,
+              151,
+              153,
+              155
+            ]
+          },
+          "speechOrders": [
+            148,
+            149,
+            150,
+            151,
+            153,
+            155
+          ],
+          "input_hash": "sha256:67e8a1d193c8f0f87520b44b611c0db6a9868376f3587d8676c3d90b7a312f08"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_23",
+          "thread_idx": 23,
+          "thread_info": {
+            "topic": "沖縄の自己決定権と事務権限の分権",
+            "topicTag": "沖縄分権",
+            "topicColor": "#6366f1",
+            "summary": "沖縄の自己決定権の観点から公共調達の地元優先と事務権限分権を提起",
+            "contextDescription": "沖縄の歴史的経緯を踏まえた自己決定権の議論と、沖縄総合事務局の権限・公共調達における地元企業参画。",
+            "legislationName": null,
+            "speechOrders": [
+              156,
+              157,
+              158,
+              159,
+              160
+            ]
+          },
+          "speechOrders": [
+            156,
+            157,
+            158,
+            159,
+            160
+          ],
+          "input_hash": "sha256:32be9d3e62f4adee7b181d30bae7e31520791a435dbedfbbf63130f8a2af312e"
+        },
+        {
+          "custom_id": "s_0c70474bcc2b_24",
+          "thread_idx": 24,
+          "thread_info": {
+            "topic": "首里城正殿の大龍柱の向きをめぐる検討経緯",
+            "topicTag": "首里城",
+            "topicColor": "#6b7280",
+            "summary": "首里城復元での大龍柱の向き決定プロセスの妥当性と沖縄の自己決定を問う",
+            "contextDescription": "首里城正殿復元において、伝統的意匠である大龍柱の向きを誰がどう決定したかという経緯の問題提起。",
+            "legislationName": null,
+            "speechOrders": [
+              161,
+              162,
+              165
+            ]
+          },
+          "speechOrders": [
+            161,
+            162,
+            165
+          ],
+          "input_hash": "sha256:9dae9bc6d20a4dfe99eae3cfea3ba243c25e17ecd84fb0c44a0e3ff3b96cb9c4"
+        }
+      ]
+    }
+  ]
+}
