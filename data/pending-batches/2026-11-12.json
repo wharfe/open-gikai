@@ -1,0 +1,471 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-12",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01Hq97oJtJTryLMnBYvrC2TB",
+      "submitted_at": "2026-12-08T07:06:43Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_総務委員会_2026-11-12_第4号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_f9dc0aef7a28_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "消防職員・警察職員の公務災害発生状況と特殊公務災害特例の適用範囲",
+            "topicTag": "公務災害",
+            "topicColor": "#8b5cf6",
+            "summary": "消防職員の死亡割合の高さと、救急業務が特殊公務災害特例の対象外である問題を追及",
+            "contextDescription": "地方公務員災害補償法改正案の審議。警察官等には危険性を考慮した特例補償があるが、消防の救急業務は対象外。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          "speechOrders": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "input_hash": "sha256:69a3e11656bf590d6f2a3d46b2e316a4860813e657539e51a13ccdc8b3289951"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "会計年度任用職員・非常勤職員への災害補償適用のあり方",
+            "topicTag": "会計年度職",
+            "topicColor": "#8b5cf6",
+            "summary": "パートタイム会計年度任用職員が基金の統一適用外で条例任せになっている制度の是非",
+            "contextDescription": "非常勤の会計年度任用職員は地方公務員災害補償基金の統一適用対象外で、自治体条例に委ねられている。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "speechOrders": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "input_hash": "sha256:d01d1359c344b86cf71960c30d7d0314d5b360cc0a075c1bc0c50cba65da4f10"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "学校医等の公務災害補償に関する法律と非常勤職員間の制度格差",
+            "topicTag": "学校医補償",
+            "topicColor": "#8b5cf6",
+            "summary": "学校医等は別法で補償されるが会計年度任用職員との法令上の格差が残る問題",
+            "contextDescription": "公立学校の学校医等の公務災害補償に関する法律は昭和32年制定の議員立法で、地公災法と制度が異なる。",
+            "legislationName": "公立学校の学校医、学校歯科医及び学校薬剤師の公務災害補償に関する法律",
+            "speechOrders": [
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          },
+          "speechOrders": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "input_hash": "sha256:4a0c7b448f09710b3d3b5db9655b39b1a2a71f7fc785c145b808995490b18a1e"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "公務災害の予防対策と年齢・職種別リスク要因",
+            "topicTag": "災害予防",
+            "topicColor": "#8b5cf6",
+            "summary": "負傷による公務災害の件数増加と高齢職員の転倒リスク、現場予防体制の実態",
+            "contextDescription": "公務災害認定件数は増加傾向にあり、警察・清掃職員や高齢職員のリスクが高い。予防対策の強化が課題。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          },
+          "speechOrders": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48
+          ],
+          "input_hash": "sha256:28998863501c209cf5b1f661007016c340a95e0dd750f9471d863af5c57ac232"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "遺族補償年金の支給増加額と基金財政への影響",
+            "topicTag": "基金財政",
+            "topicColor": "#8b5cf6",
+            "summary": "今回の改正による支給増加は約1億円で基金財政への影響は小さいとの見通し",
+            "contextDescription": "改正により遺族補償年金の受給資格要件の男女差を解消する等、支給額が変動する見込み。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              49,
+              50,
+              51,
+              52
+            ]
+          },
+          "speechOrders": [
+            49,
+            50,
+            51,
+            52
+          ],
+          "input_hash": "sha256:ee17873daf11f893af419b99aec12c8955f11c5cc14c6f81390da8716962e643"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "補償請求権の消滅時効の取扱いと経過措置",
+            "topicTag": "消滅時効",
+            "topicColor": "#8b5cf6",
+            "summary": "施行日前に生じた補償請求権の時効は延長されず一律2年のままとなる経過措置",
+            "contextDescription": "改正で時効期間見直しが行われるが、施行日前発生分には適用されない経過措置の是非が議論された。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59
+            ]
+          },
+          "speechOrders": [
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "input_hash": "sha256:26adc35d87f3f9b8e6718e8e45bfeea6407d46c26401268a8c9d98cda5a48ffc"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "公務災害の認定率・認定事務の迅速化とメンタルヘルス対策",
+            "topicTag": "認定迅速化",
+            "topicColor": "#8b5cf6",
+            "summary": "公務災害認定の迅速化とハラスメント・メンタルヘルス対策の強化が課題",
+            "contextDescription": "公務災害認定事務は基金支部が行い、精神疾患増加を背景にメンタルヘルス対策の重要性が高まっている。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67
+            ]
+          },
+          "speechOrders": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ],
+          "input_hash": "sha256:6ebbb0696f7129ded63c1d1207fdc2660d0e56f40feda92edfe9a25a098f3eba"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "精神疾患に係る公務災害認定基準と教員の請求実態の乖離",
+            "topicTag": "精神疾患",
+            "topicColor": "#8b5cf6",
+            "summary": "精神疾患による病休者数と公務災害請求数の大きな乖離と請求主義の限界",
+            "contextDescription": "精神疾患による公務災害は請求主義のため、実際の休職者数との乖離が大きいことが問題視されている。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78
+            ]
+          },
+          "speechOrders": [
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ],
+          "input_hash": "sha256:8ceefd4ff67498285ee545e0770d308dd48448a5781cddf3779e5e9fea33f79c"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "新型コロナワクチン副反応に関する公務災害補償の運用と統計整備",
+            "topicTag": "コロナ補償",
+            "topicColor": "#8b5cf6",
+            "summary": "ワクチン副反応による公務災害の集計がなく、統計整備と周知徹底を求める",
+            "contextDescription": "医療従事者等のコロナワクチン接種による健康被害は公務災害補償の対象となるが統計が未整備。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              87
+            ]
+          },
+          "speechOrders": [
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            87
+          ],
+          "input_hash": "sha256:c6c9862df7a91c9838a8b9c69bcea95a9f8c515e018a5efbad4773e1e5e638dc"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "会計年度任用職員の処遇格差と学校司書の勤務時間削減問題",
+            "topicTag": "処遇格差",
+            "topicColor": "#8b5cf6",
+            "summary": "静岡市の学校司書勤務日数削減に見る会計年度任用職員の待遇改善の限界",
+            "contextDescription": "会計年度任用職員には扶養手当・住居手当の整備が進むが、自治体が勤務時間を削り対象外とする動きがある。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              98
+            ]
+          },
+          "speechOrders": [
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            98
+          ],
+          "input_hash": "sha256:403288f4f06b61f60fb6235618e15fca1341b053dd7e68957c03fc446a84908d"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "遺族補償年金の年齢要件・男女差見直しと関連制度の整合性",
+            "topicTag": "年齢要件",
+            "topicColor": "#8b5cf6",
+            "summary": "父母等の年齢要件60歳の根拠の陳腐化と各制度間の男女差規定の整合性確保",
+            "contextDescription": "遺族補償年金の父母・祖父母の年齢要件は昭和時代の定年水準に基づき設定され、見直しが議論されている。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              99,
+              100,
+              101,
+              103,
+              104,
+              105,
+              106
+            ]
+          },
+          "speechOrders": [
+            99,
+            100,
+            101,
+            103,
+            104,
+            105,
+            106
+          ],
+          "input_hash": "sha256:7cce88981c159a5dea503c2c7ba8a1266962d83bc0c8b3705a418217c0cd9f37"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "個人住民税の調整控除における男女差規定の見直し",
+            "topicTag": "調整控除",
+            "topicColor": "#3b82f6",
+            "summary": "税源移譲時の暫定措置が残存する調整控除の男女差と税制簡素化の必要性",
+            "contextDescription": "平成18年の税源移譲時に創設された調整控除に寡婦・寡夫の控除差が残存し、簡素化が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              107,
+              108,
+              109,
+              110
+            ]
+          },
+          "speechOrders": [
+            107,
+            108,
+            109,
+            110
+          ],
+          "input_hash": "sha256:67bc0dd0a67ec533f485cfd39044b00655cfa2191fc43199b59169abeb511806"
+        },
+        {
+          "custom_id": "s_f9dc0aef7a28_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "遺族補償年金改正による新規受給対象者への周知と遺族への配慮",
+            "topicTag": "周知配慮",
+            "topicColor": "#8b5cf6",
+            "summary": "新たに受給対象となる夫への周知方法とプッシュ型案内導入の検討を要請",
+            "contextDescription": "男女差解消により新たに受給資格を得る夫は少数だが、確実な周知と遺族への配慮が求められている。",
+            "legislationName": "地方公務員災害補償法及び地方公務員等共済組合法の一部を改正する法律案",
+            "speechOrders": [
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119
+            ]
+          },
+          "speechOrders": [
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119
+          ],
+          "input_hash": "sha256:d4126a9d3c50be939791c6ebcc21e0a34318f4cbd6b9054a2742f4d0930eb9e7"
+        }
+      ]
+    }
+  ]
+}
