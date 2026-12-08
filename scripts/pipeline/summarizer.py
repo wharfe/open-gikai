@@ -29,13 +29,17 @@ SUMMARY_RETRY_MAX_TOKENS = 32768
 
 # The SDK refuses a NON-streaming messages.create() it thinks could outlast its
 # 10-minute default read timeout, raising a bare ValueError *before sending
-# anything*. In anthropic 0.72 the test has two branches (_base_client.py,
-# _calculate_nonstreaming_timeout):
+# anything*. Read in anthropic 1.17.0, the pinned version (#80), the test has
+# two branches (_base_client.py, _calculate_nonstreaming_timeout):
 #   1. 3600 * max_tokens / 128_000 > 600     -> i.e. max_tokens > 21333
-#   2. a per-model cap, MODEL_NONSTREAMING_TOKENS -> 8192 for the opus-4.x ids
-# Branch 2 means even SUMMARY_MAX_TOKENS (16384) is refused under `--model
-# claude-opus-4-1-*`, which a manual rescue run could plausibly pass. Both
-# branches are skipped entirely when the call supplies its own timeout, so the
+#   2. a per-model cap, MODEL_NONSTREAMING_TOKENS -> 8192 for the ids it lists
+#      (in 1.17.0: claude-opus-4-0 / claude-opus-4-20250514, and the Bedrock /
+#      Vertex spellings of opus-4-1)
+# Branch 1 alone refuses every SUMMARY_RETRY_MAX_TOKENS (32768) re-issue on any
+# model; branch 2 would refuse even SUMMARY_MAX_TOKENS (16384) under a listed id
+# (all retired Opus 4 / 4.1 spellings by now, so branch 1 is the live risk). Both
+# branches are skipped entirely when the call supplies its own timeout (1.17
+# also skips them when the client was built with a non-default timeout), so the
 # robust rule is to ALWAYS supply one rather than to predict the thresholds.
 # ValueError is not an AnthropicError; in the repair path it lands in a generic
 # `except Exception`, which quietly downgrades every re-issue to "failed" and
@@ -51,13 +55,16 @@ def sync_call_kwargs(max_tokens: int) -> dict:
     Sizes the read timeout by the SDK's own worst-case model rather than a magic
     number, and floors it at the SDK default so the ordinary ceiling keeps its
     current behavior. ``connect`` is pinned to the SDK's 5s: passing a bare float
-    would replace all four httpx timeouts, turning a DNS/TCP hang into a
+    would replace all four httpx2 timeouts, turning a DNS/TCP hang into a
     multi-minute stall instead of a fast failure.
+
+    ``httpx2``, not ``httpx``: anthropic 1.x is built on the httpx2 fork and
+    neither installs nor accepts the original package's ``Timeout`` (#80).
     """
-    import httpx
+    import httpx2
     read = max(SDK_DEFAULT_READ_TIMEOUT,
                3600.0 * max_tokens / SDK_NONSTREAMING_TOKENS_PER_HOUR)
-    return {"timeout": httpx.Timeout(read, connect=5.0)}
+    return {"timeout": httpx2.Timeout(read, connect=5.0)}
 
 
 def _parse_json_response(text: str) -> dict:

@@ -461,10 +461,10 @@ def _overloaded():
     inside the batch, while this one is raised by the SDK at the call site.
     """
     import anthropic
-    import httpx
+    import httpx2
     return anthropic.InternalServerError(
         message="Overloaded",
-        response=httpx.Response(529, request=httpx.Request(
+        response=httpx2.Response(529, request=httpx2.Request(
             "POST", "https://api.anthropic.com/v1/messages/batches")),
         body=None,
     )
@@ -2140,11 +2140,12 @@ def test_every_dependency_is_pinned_exactly_and_declared_once():
 def test_every_third_party_import_is_declared():
     """#81, as a property rather than a line in a file.
 
-    `httpx` was installed only because `anthropic` 0.x happened to depend on it,
-    and #80 is what that costs: someone else's dependency change broke an import
-    of ours. Declaring it fixed that ONE module. This is the general rule —
+    The HTTP library `summarizer` imported was installed only because
+    `anthropic` 0.x happened to depend on it, and #80 is what that costs:
+    someone else's dependency change broke an import of ours. Declaring it
+    fixed that ONE module (today the `httpx2` line). This is the general rule —
     anything `scripts/` imports and does not ship is ours to declare — and
-    without it, deleting the `httpx` line goes green until the next upstream
+    without it, deleting the `httpx2` line goes green until the next upstream
     change re-opens #80 in exactly the same shape.
 
     Test-only imports may live in either file, since dev includes runtime.
@@ -2330,34 +2331,38 @@ FENCE_EVASIONS = {
                         "pymupdf==1.28.*"), _PINNED),
     "extras that pull in unpinned packages":
         (lambda r: _sub(r / "requirements.txt",
-                        "anthropic==0.125.0", "anthropic[bedrock]==0.125.0"),
+                        "anthropic==1.17.0", "anthropic[bedrock]==1.17.0"),
          _PINNED),
     "an environment marker gating a pin away":
         (lambda r: _sub(r / "requirements.txt", "requests==2.34.2",
                         'requests==2.34.2; python_version < "3.0"'), _PINNED),
     "an extra include bringing in an unchecked file":
-        (lambda r: _sub(r / "requirements.txt", "anthropic==0.125.0",
-                        "-r extra.txt\nanthropic==0.125.0"), _PINNED),
+        (lambda r: _sub(r / "requirements.txt", "anthropic==1.17.0",
+                        "-r extra.txt\nanthropic==1.17.0"), _PINNED),
     "the same package declared in both files":
         (lambda r: _sub(r / "requirements-dev.txt", "pytest==9.1.1",
                         "pytest==9.1.1\nrequests==2.34.2"), _PINNED),
-    "the httpx declaration #81 asked for, deleted":
-        (lambda r: _drop(r / "requirements.txt", "httpx=="), _IMPORTS),
+    "the httpx2 declaration #81 asked for, deleted":
+        (lambda r: _drop(r / "requirements.txt", "httpx2=="), _IMPORTS),
     "a runtime dependency demoted to dev-only":
         (lambda r: (_drop(r / "requirements.txt", "requests=="),
                     _sub(r / "requirements-dev.txt", "pytest==9.1.1",
                          "pytest==9.1.1\nrequests==2.34.2")), _IMPORTS),
-    # Property 1 of _ANTHROPIC, alone: still pinned exactly, still declared once,
-    # still installed only from requirements files — only the ceiling is gone.
-    "anthropic bumped into the httpx2 era":
-        (lambda r: _sub(r / "requirements.txt",
-                        "anthropic==0.125.0", "anthropic==1.4.0"), _ANTHROPIC),
+    # Property 1 of _ANTHROPIC. Since the #80 migration the pin is already in
+    # the httpx2 era, so the way the ceiling comes back into play is the other
+    # half of the coupling: a bare `httpx` import reintroduced under the 1.x
+    # pin. (_IMPORTS rejects it too, as undeclared — which is why the expected
+    # fence is named.)
+    "a bare httpx import reintroduced under the httpx2-era pin":
+        (lambda r: _sub(r / "scripts/pipeline/summarizer.py",
+                        "    import httpx2\n",
+                        "    import httpx2\n    import httpx\n"), _ANTHROPIC),
     # Property 2 of _ANTHROPIC, alone. `_PINNED` also rejects a package declared
     # twice, which is why this case exists at all: without it, property 2 could
     # be deleted and its neighbour would keep the suite green.
     "anthropic declared in both requirements files":
         (lambda r: _sub(r / "requirements-dev.txt", "pytest==9.1.1",
-                        "anthropic==0.125.0\npytest==9.1.1"), _ANTHROPIC),
+                        "anthropic==1.17.0\npytest==9.1.1"), _ANTHROPIC),
     # Property 4 of _ANTHROPIC, alone, and the case that was missing entirely.
     # Dropping the `-r` line leaves every remaining declaration exactly pinned
     # and declared once, so NO fence rejected it: CI would resolve its own
@@ -2450,6 +2455,10 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
     `summarizer.sync_call_kwargs` — which imports `httpx` DIRECTLY to build the
     timeout that stops the SDK refusing a non-streaming request before it sends
     it (#46) — took every meeting down for three mornings.
+
+    The migration landed in #80: `scripts/` imports `httpx2`, and anthropic is
+    pinned in the 1.x line. Property 1 is therefore idle until someone imports
+    bare `httpx` again, and the stale-prose branch at the bottom is live.
 
     Versions now live only in requirements.txt / requirements-dev.txt, so this
     fence guards four things. Each is a distinct way the outage comes back, and
