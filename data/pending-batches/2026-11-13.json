@@ -1,0 +1,1044 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-13",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01SPmfsAi7bmAH77Bdeyxzot",
+      "submitted_at": "2026-12-08T07:10:18Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_災害対策及び東日本大震災復興特別委員会_2026-11-13_第3号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_fe001363c556_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "除去土壌の県外最終処分",
+            "topicTag": "除染",
+            "topicColor": "#22c55e",
+            "summary": "福島の除去土壌を2045年までに県外で最終処分する約束の実現方策を問う",
+            "contextDescription": "福島第一原発事故の除染で発生した除去土壌を2045年までに県外で最終処分する国の約束の進捗状況。",
+            "legislationName": null,
+            "speechOrders": [
+              9,
+              10,
+              120,
+              121
+            ]
+          },
+          "speechOrders": [
+            9,
+            10,
+            120,
+            121
+          ],
+          "input_hash": "sha256:1b3a0738a6c03424c4a17414170d0091cd2bb7aa724f632bfdec43ea924a0650"
+        },
+        {
+          "custom_id": "s_fe001363c556_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "市町村の災害対応体制と基礎自治体支援",
+            "topicTag": "自治体",
+            "topicColor": "#dc2626",
+            "summary": "小規模自治体が被災しながら災害対応を担う限界と都道府県主体の支援強化策",
+            "contextDescription": "災害対策基本法では市町村が一義的責任を持つが、職員・予算不足で対応が困難な実態が課題。",
+            "legislationName": "災害対策基本法",
+            "speechOrders": [
+              7,
+              8
+            ]
+          },
+          "speechOrders": [
+            7,
+            8
+          ],
+          "input_hash": "sha256:3a851350f4e12b5ca276fb16078e5ca84b79e2c674f716be05bd85aacb778db7"
+        },
+        {
+          "custom_id": "s_fe001363c556_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "国際リニアコライダー計画の推進",
+            "topicTag": "ILC",
+            "topicColor": "#06b6d4",
+            "summary": "東北復興資するILC誘致を復興庁としてどう後押しするか問う",
+            "contextDescription": "岩手県北上山地への誘致が検討される国際的な素粒子物理学研究施設計画。復興との関連が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "speechOrders": [
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "input_hash": "sha256:87fd8455054d94e8096554956d65edc08f25905dd81ebd6f1358b3ce9b4f50af"
+        },
+        {
+          "custom_id": "s_fe001363c556_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "災害復旧と地籍調査の推進",
+            "topicTag": "地籍",
+            "topicColor": "#dc2626",
+            "summary": "地籍調査の全国進捗53％、災害復旧事業への組み込みを求める議論",
+            "contextDescription": "土地境界を明確にする地籍調査は災害復旧を迅速化するが全国の実施率は約5割にとどまる。",
+            "legislationName": null,
+            "speechOrders": [
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          "speechOrders": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "input_hash": "sha256:a9705278568b467039917c0d2dee2d931ef691c88deba5dff76a7ddfd5180e07"
+        },
+        {
+          "custom_id": "s_fe001363c556_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "トレーラーハウスの災害活用と建築基準",
+            "topicTag": "ﾄﾚｰﾗｰ",
+            "topicColor": "#dc2626",
+            "summary": "トレーラーハウスの機動的活用が建築基準の改訂で制限されないよう周知を求める",
+            "contextDescription": "災害時に仮設住宅等として活用されるトレーラーハウスの建築基準法上の取扱いに関する議論。",
+            "legislationName": null,
+            "speechOrders": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28
+            ]
+          },
+          "speechOrders": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "input_hash": "sha256:bc13fcfed364bba7ecbc2ce80a7fc747dde770f40b71b794443cd2e2b1ec1ec4"
+        },
+        {
+          "custom_id": "s_fe001363c556_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "防災人材育成と防災大学校構想",
+            "topicTag": "人材育成",
+            "topicColor": "#dc2626",
+            "summary": "防災大学校構想や民間連携による防災人材育成の在り方を議論",
+            "contextDescription": "防災庁が進める防災大学校の設置構想と、自治体職員の研修受講率向上に関する課題。",
+            "legislationName": null,
+            "speechOrders": [
+              28,
+              29,
+              30
+            ]
+          },
+          "speechOrders": [
+            28,
+            29,
+            30
+          ],
+          "input_hash": "sha256:7797417e98f6cb4b1274c49705ca5760edc4c9c348b13be2c76059cbd692a256"
+        },
+        {
+          "custom_id": "s_fe001363c556_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "災害時の医療機器電源確保と省庁連携",
+            "topicTag": "医療電源",
+            "topicColor": "#dc2626",
+            "summary": "人工呼吸器等医療機器の災害時電源確保に関する省庁間の縦割り打破を求める",
+            "contextDescription": "医療的ケア児者等の生命維持機器は災害時停電に脆弱で、省庁をまたぐ電源供給制度の連携が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              30,
+              31,
+              32
+            ]
+          },
+          "speechOrders": [
+            30,
+            31,
+            32
+          ],
+          "input_hash": "sha256:0d086ac8a64e79342d4350a9057585159d9dfc54d2a713fa70e151b4aa8e48c6"
+        },
+        {
+          "custom_id": "s_fe001363c556_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "災害現場でのオフロードバイク活用",
+            "topicTag": "バイク",
+            "topicColor": "#dc2626",
+            "summary": "悪路の多い被災地での二輪車活用とボランティア人材の協力体制を議論",
+            "contextDescription": "地震等で道路が寸断された被災地で、オフロードバイクが物資輸送等に有効活用される取組。",
+            "legislationName": "災害対策基本法",
+            "speechOrders": [
+              33,
+              34,
+              35,
+              36
+            ]
+          },
+          "speechOrders": [
+            33,
+            34,
+            35,
+            36
+          ],
+          "input_hash": "sha256:652c5893a8b8d998628e37a7a2f97f9e0bf810e7b0aa00903eee812355eb39f6"
+        },
+        {
+          "custom_id": "s_fe001363c556_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "被災地の人口減少と移住定住促進",
+            "topicTag": "人口減少",
+            "topicColor": "#06b6d4",
+            "summary": "震災から15年、被災地の人口減少対策として移住定住促進の取組を問う",
+            "contextDescription": "東日本大震災の被災地では人口減少が続き、帰還促進に加え移住・定住施策の強化が求められている。",
+            "legislationName": null,
+            "speechOrders": [
+              36,
+              37,
+              38
+            ]
+          },
+          "speechOrders": [
+            36,
+            37,
+            38
+          ],
+          "input_hash": "sha256:9d469c615c1539043bdc235fac4dceabb10bc6a55d4f1db375819bb89c9557c0"
+        },
+        {
+          "custom_id": "s_fe001363c556_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "防災における自助・共助・公助のバランス",
+            "topicTag": "自助公助",
+            "topicColor": "#dc2626",
+            "summary": "防災庁発足時の自助要請への批判を受け、公助の役割と限界を議論",
+            "contextDescription": "防災庁発足に際し国民に備蓄等の自助を求めたことが議論を呼び、自助・共助・公助のバランスが焦点に。",
+            "legislationName": null,
+            "speechOrders": [
+              39,
+              40,
+              41
+            ]
+          },
+          "speechOrders": [
+            39,
+            40,
+            41
+          ],
+          "input_hash": "sha256:7122f14cd84c4be9807e7d8cfa16f75c226ec3b2788769640e530bb6c6e960a0"
+        },
+        {
+          "custom_id": "s_fe001363c556_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "防災庁の人員体制と出向者構成",
+            "topicTag": "庁人員",
+            "topicColor": "#f97316",
+            "summary": "防災庁職員の出向元内訳や異動サイクルがノウハウ蓄積に与える影響を検証",
+            "contextDescription": "防災庁は各省庁・自治体からの出向者で構成され、短期異動によるノウハウ継承の課題が指摘されてきた。",
+            "legislationName": "防災庁設置法",
+            "speechOrders": [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50
+            ]
+          },
+          "speechOrders": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "input_hash": "sha256:67f284369303f53cf510ac570f7c93c821b2c1482a4e2a097bd4339f307d7df7"
+        },
+        {
+          "custom_id": "s_fe001363c556_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "防災庁の勧告権の運用方針",
+            "topicTag": "勧告権",
+            "topicColor": "#f97316",
+            "summary": "防災庁設置法の勧告権・尊重義務の行使基準と緊急要請との関係を追及",
+            "contextDescription": "防災庁設置法は関係行政機関への勧告権と尊重義務を規定するが、行使例はなく運用基準が不明確。",
+            "legislationName": "防災庁設置法",
+            "speechOrders": [
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              110,
+              111,
+              112
+            ]
+          },
+          "speechOrders": [
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            110,
+            111,
+            112
+          ],
+          "input_hash": "sha256:736097b0573025386ed93d273069e98b97d9aecd6a2a27d2fa444241f5179ec7"
+        },
+        {
+          "custom_id": "s_fe001363c556_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "災害関連情報システムの把握とBCP",
+            "topicTag": "情報ｼｽﾃﾑ",
+            "topicColor": "#f97316",
+            "summary": "災害関連システムの全体像が把握されておらずBCP策定状況が不明との指摘",
+            "contextDescription": "平成30年会計検査院が調査した災害関連67システムの現状把握と業務継続計画（BCP）の整備状況。",
+            "legislationName": null,
+            "speechOrders": [
+              64,
+              65,
+              66,
+              67,
+              68,
+              69
+            ]
+          },
+          "speechOrders": [
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "input_hash": "sha256:e5d0ac5d803cacc8a1ef1c11e8394e4c8372039a13a2820b44b66b18073adce3"
+        },
+        {
+          "custom_id": "s_fe001363c556_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "応急仮設住宅の事前推計と総務省調査活用",
+            "topicTag": "仮設住宅",
+            "topicColor": "#dc2626",
+            "summary": "応急仮設住宅の必要戸数推計にばらつきがあり、総務省調査の活用を求める",
+            "contextDescription": "緊急要請で都道府県に求められた応急仮設住宅候補地の事前選定と、必要戸数推計の精度が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              70,
+              71,
+              72,
+              73
+            ]
+          },
+          "speechOrders": [
+            70,
+            71,
+            72,
+            73
+          ],
+          "input_hash": "sha256:3f29b7fe34ca3e52d361c971f528ccc58463ec05e133c5f5afcd0eb9dd943717"
+        },
+        {
+          "custom_id": "s_fe001363c556_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "防災行政無線の整備率と統計の変更",
+            "topicTag": "防災無線",
+            "topicColor": "#dc2626",
+            "summary": "防災行政無線整備率の急上昇は統計方法変更が理由、代替手段のリスクも指摘",
+            "contextDescription": "東日本大震災で有効性が示された市町村防災行政無線の整備状況と、近年の統計定義変更の経緯。",
+            "legislationName": null,
+            "speechOrders": [
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81
+            ]
+          },
+          "speechOrders": [
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ],
+          "input_hash": "sha256:60498759803674fa954df95aae1a1c463b71b08805397118b805dc6ec80ba14b"
+        },
+        {
+          "custom_id": "s_fe001363c556_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "市町村防災部門の職員配置状況",
+            "topicTag": "防災職員",
+            "topicColor": "#dc2626",
+            "summary": "市町村の4分の1で防災専任職員が不在、兼務体制の実態を問う",
+            "contextDescription": "市町村の防災担当職員の配置状況に関する継続調査で、約25％の団体で専任職員がゼロという実態。",
+            "legislationName": null,
+            "speechOrders": [
+              82,
+              83
+            ]
+          },
+          "speechOrders": [
+            82,
+            83
+          ],
+          "input_hash": "sha256:e49851eb341bf26b434e21ed70f95ba709bd4b9a20c74a2f5f9822eb20ac163c"
+        },
+        {
+          "custom_id": "s_fe001363c556_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "原発事故と帰還基準・低線量被ばくの考え方",
+            "topicTag": "被ばく",
+            "topicColor": "#22c55e",
+            "summary": "避難基準となる被ばく線量の科学的根拠とIAEA国際基準の在り方を議論",
+            "contextDescription": "原発事故後の避難指示解除基準である年間被ばく線量（1ミリシーベルト等）の科学的妥当性を巡る論点。",
+            "legislationName": null,
+            "speechOrders": [
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92
+            ]
+          },
+          "speechOrders": [
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92
+          ],
+          "input_hash": "sha256:4fa19454de82a9a3fc8c701fecced28c47c03ea79dc89a86c2f4c1e1175431d7"
+        },
+        {
+          "custom_id": "s_fe001363c556_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "避難所環境改善（TKBB）の徹底",
+            "topicTag": "TKBB",
+            "topicColor": "#dc2626",
+            "summary": "トイレ・キッチン・ベッド・風呂の避難所環境改善目標を年内に策定へ",
+            "contextDescription": "避難所の生活環境（トイレ・食事・ベッド・入浴）を公助として整備する「TKBB」の考え方を巡る議論。",
+            "legislationName": "災害救助法",
+            "speechOrders": [
+              93,
+              94,
+              95,
+              96,
+              97,
+              98
+            ]
+          },
+          "speechOrders": [
+            93,
+            94,
+            95,
+            96,
+            97,
+            98
+          ],
+          "input_hash": "sha256:c0df4aeb9d277fa21249b4c89e2f17f55af6c54ebbf397930bc29ff6fc323ad6"
+        },
+        {
+          "custom_id": "s_fe001363c556_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "救助実施市制度と役割分担",
+            "topicTag": "救助市",
+            "topicColor": "#dc2626",
+            "summary": "指定都市が独自に国と連携する救助実施市制度と知事会の反対経緯を議論",
+            "contextDescription": "2018年の災害救助法改正で創設された、政令指定都市が独自に救助を実施できる制度。",
+            "legislationName": "災害救助法",
+            "speechOrders": [
+              99,
+              100,
+              101,
+              102,
+              103
+            ]
+          },
+          "speechOrders": [
+            99,
+            100,
+            101,
+            102,
+            103
+          ],
+          "input_hash": "sha256:7230707010138784646c25246b08e77ac5e87b9894eea82459a5ff17ed77769e"
+        },
+        {
+          "custom_id": "s_fe001363c556_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "ふるさと防災職員の役割と防災庁の情報発信",
+            "topicTag": "情報発信",
+            "topicColor": "#f97316",
+            "summary": "緊急要請による自助誤解への懸念と防災庁発足後の情報発信の在り方",
+            "contextDescription": "防災庁発足を機に出された国民向け自助備蓄要請が「公助不要」と誤解されたことへの対応。",
+            "legislationName": null,
+            "speechOrders": [
+              104,
+              105,
+              106,
+              107,
+              108,
+              109
+            ]
+          },
+          "speechOrders": [
+            104,
+            105,
+            106,
+            107,
+            108,
+            109
+          ],
+          "input_hash": "sha256:a4dc5d2fa1be69eef70e856442d79fa8582b81c4443d78f48206060113bce415"
+        },
+        {
+          "custom_id": "s_fe001363c556_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "災害関連死ゼロに向けた避難生活支援",
+            "topicTag": "関連死",
+            "topicColor": "#dc2626",
+            "summary": "能登半島地震の災害関連死多発を踏まえラストワンマイルの物資支援を課題視",
+            "contextDescription": "能登半島地震では死者の過半数が災害関連死となり、避難生活の質向上が防止策として重視されている。",
+            "legislationName": null,
+            "speechOrders": [
+              112,
+              113
+            ]
+          },
+          "speechOrders": [
+            112,
+            113
+          ],
+          "input_hash": "sha256:16e8cbf9459f8b55a95b5c38e4942cb5f6ac7f23eacca21c7ad22f9deab20bc3"
+        },
+        {
+          "custom_id": "s_fe001363c556_21",
+          "thread_idx": 21,
+          "thread_info": {
+            "topic": "防災技術の研究開発予算と産業育成",
+            "topicTag": "防災産業",
+            "topicColor": "#3b82f6",
+            "summary": "防災庁概算要求のうち防災技術研究開発と産業育成予算の配分を議論",
+            "contextDescription": "来年度防災庁概算要求652億円のうち約3割を占める防災技術研究開発・産業育成予算の位置づけ。",
+            "legislationName": null,
+            "speechOrders": [
+              114,
+              115
+            ]
+          },
+          "speechOrders": [
+            114,
+            115
+          ],
+          "input_hash": "sha256:0c38550f7e535b570487063fcb6c72b9d8982e5852d2635f4b25367d5d7ebab1"
+        },
+        {
+          "custom_id": "s_fe001363c556_22",
+          "thread_idx": 22,
+          "thread_info": {
+            "topic": "復興・創生期間と福島12市町村の課題",
+            "topicTag": "復興創生",
+            "topicColor": "#06b6d4",
+            "summary": "第三期復興・創生期間における福島12市町村の個別課題への対応方針",
+            "contextDescription": "2031年3月までの復興庁設置期限に向けた最終期間（第三期復興・創生期間）における福島の復興課題。",
+            "legislationName": null,
+            "speechOrders": [
+              116,
+              117,
+              118,
+              119
+            ]
+          },
+          "speechOrders": [
+            116,
+            117,
+            118,
+            119
+          ],
+          "input_hash": "sha256:29ece435adf4763c04f2152f9d987e2a083fedfd6cc1a8b9e7e63ce2bda935e6"
+        },
+        {
+          "custom_id": "s_fe001363c556_23",
+          "thread_idx": 23,
+          "thread_info": {
+            "topic": "福島国際研究教育機構（F-REI）と地元連携",
+            "topicTag": "F-REI",
+            "topicColor": "#06b6d4",
+            "summary": "F-REIの研究成果を福島・東北の産業と暮らしに還元する地元連携策を問う",
+            "contextDescription": "福島浜通りの創造的復興拠点として設立されたF-REIの研究成果を地域産業に活かす取組。",
+            "legislationName": null,
+            "speechOrders": [
+              122,
+              123
+            ]
+          },
+          "speechOrders": [
+            122,
+            123
+          ],
+          "input_hash": "sha256:a3340903f046ce32755200370de870882c90781a27291d20283bfe53d7aeabd5"
+        },
+        {
+          "custom_id": "s_fe001363c556_24",
+          "thread_idx": 24,
+          "thread_info": {
+            "topic": "原子力災害と自然災害の複合リスク対応",
+            "topicTag": "複合災害",
+            "topicColor": "#ef4444",
+            "summary": "防災庁は自然災害司令塔だが原子力災害との連動リスクへの備えも議論",
+            "contextDescription": "防災庁の所管は自然災害だが、地震等と原子力災害が連動する複合災害リスクへの対応が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              126,
+              127,
+              128,
+              129,
+              138,
+              139,
+              140,
+              141,
+              143
+            ]
+          },
+          "speechOrders": [
+            126,
+            127,
+            128,
+            129,
+            138,
+            139,
+            140,
+            141,
+            143
+          ],
+          "input_hash": "sha256:d33aa0f4d13ec5c986ca3706f56189eb52d09ff1227faac75c565a0ae61760e8"
+        },
+        {
+          "custom_id": "s_fe001363c556_25",
+          "thread_idx": 25,
+          "thread_info": {
+            "topic": "治山事業と山地防災の強化",
+            "topicTag": "治山",
+            "topicColor": "#22c55e",
+            "summary": "森林整備による保水機能強化など山地防災投資の重要性を議論",
+            "contextDescription": "土砂災害防止のための治山ダム整備や森林の間伐・再造林による防災・保水機能強化策。",
+            "legislationName": null,
+            "speechOrders": [
+              130,
+              131,
+              132
+            ]
+          },
+          "speechOrders": [
+            130,
+            131,
+            132
+          ],
+          "input_hash": "sha256:6509c3aa5882c6f730b18e33bcbf83ffaf0cd0af20c16d177eb8126e49948c21"
+        },
+        {
+          "custom_id": "s_fe001363c556_26",
+          "thread_idx": 26,
+          "thread_info": {
+            "topic": "災害リスク評価に基づく土地利用規制",
+            "topicTag": "土地規制",
+            "topicColor": "#dc2626",
+            "summary": "滋賀県の先進事例を参考に災害危険区域指定など事前の土地利用規制を推進",
+            "contextDescription": "水害・活断層リスクの高い土地での建築規制を行う滋賀県の先進的取組を全国に広げる議論。",
+            "legislationName": "建築基準法",
+            "speechOrders": [
+              133,
+              134,
+              135,
+              136
+            ]
+          },
+          "speechOrders": [
+            133,
+            134,
+            135,
+            136
+          ],
+          "input_hash": "sha256:470543960df826f8852d1a298177e933b52981e05d1572117eed1ea38bbc22cb"
+        },
+        {
+          "custom_id": "s_fe001363c556_27",
+          "thread_idx": 27,
+          "thread_info": {
+            "topic": "首長の危機管理能力向上",
+            "topicTag": "首長研修",
+            "topicColor": "#dc2626",
+            "summary": "来年の統一地方選を控え新任首長への危機管理セミナー受講を求める",
+            "contextDescription": "災害対応における首長の判断力の重要性を踏まえ、新任首長への危機管理研修の必要性。",
+            "legislationName": null,
+            "speechOrders": [
+              141,
+              142
+            ]
+          },
+          "speechOrders": [
+            141,
+            142
+          ],
+          "input_hash": "sha256:10f02b69a34a9d970236d6fc6bffc7ef5de1e8303e6095e465beec91f07b7306"
+        },
+        {
+          "custom_id": "s_fe001363c556_28",
+          "thread_idx": 28,
+          "thread_info": {
+            "topic": "気候変動を踏まえた河川整備計画の見直し",
+            "topicTag": "河川整備",
+            "topicColor": "#22c55e",
+            "summary": "気温2度上昇シナリオに基づく河川整備基本方針の見直し状況と妥当性を問う",
+            "contextDescription": "気候変動による降雨量増加を見込んだ河川整備基本方針の変更が全国で順次進められている。",
+            "legislationName": null,
+            "speechOrders": [
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150
+            ]
+          },
+          "speechOrders": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150
+          ],
+          "input_hash": "sha256:3b3bd824280d3b9f07054ea41810c97ab5e53a758e87e256cfd4bd96d225712a"
+        },
+        {
+          "custom_id": "s_fe001363c556_29",
+          "thread_idx": 29,
+          "thread_info": {
+            "topic": "農業用施設の災害復旧と改良復旧",
+            "topicTag": "農業復旧",
+            "topicColor": "#22c55e",
+            "summary": "原形復旧にとどまらない改良復旧の推進と高補助率の活用状況を議論",
+            "contextDescription": "被災した農業用ため池等の復旧で、再発防止のための改良を含む「改良復旧」の重要性が指摘される。",
+            "legislationName": null,
+            "speechOrders": [
+              151,
+              152,
+              153,
+              154,
+              155,
+              156
+            ]
+          },
+          "speechOrders": [
+            151,
+            152,
+            153,
+            154,
+            155,
+            156
+          ],
+          "input_hash": "sha256:3be92a91ab4527dd846d132b007eeb8d664a2a0cb31b2433d3b7854118457dbf"
+        },
+        {
+          "custom_id": "s_fe001363c556_30",
+          "thread_idx": 30,
+          "thread_info": {
+            "topic": "防災庁発足時の自助要請への批判",
+            "topicTag": "自助批判",
+            "topicColor": "#dc2626",
+            "summary": "備蓄を自助として求めたことへの地域からの反発と公助責任を追及",
+            "contextDescription": "防災庁発足に際し国民に水・食料等の備蓄を自助として求めたことが自治体や住民から批判を受けた。",
+            "legislationName": null,
+            "speechOrders": [
+              158,
+              159,
+              160
+            ]
+          },
+          "speechOrders": [
+            158,
+            159,
+            160
+          ],
+          "input_hash": "sha256:7cdbce4c40bfd11af413e8557f2403cb7f4fec758f9a2c1fe853541ceb60f51d"
+        },
+        {
+          "custom_id": "s_fe001363c556_31",
+          "thread_idx": 31,
+          "thread_info": {
+            "topic": "学校体育館の空調整備と避難所機能",
+            "topicTag": "体育館空調",
+            "topicColor": "#dc2626",
+            "summary": "避難所となる学校体育館の空調整備目標の前倒しと予算確保を求める",
+            "contextDescription": "熊本地震で体育館ではなく空調のある普通教室が避難所に使われた事例を踏まえた空調整備促進策。",
+            "legislationName": null,
+            "speechOrders": [
+              161,
+              162,
+              163
+            ]
+          },
+          "speechOrders": [
+            161,
+            162,
+            163
+          ],
+          "input_hash": "sha256:84b47e4c4702bd3c68a9bb52381ec5f6fa98e623fcd3a56f237bb6b2bcc658e8"
+        },
+        {
+          "custom_id": "s_fe001363c556_32",
+          "thread_idx": 32,
+          "thread_info": {
+            "topic": "熊本地震の仮設住宅整備と公費解体の遅れ",
+            "topicTag": "熊本復旧",
+            "topicColor": "#dc2626",
+            "summary": "熊本地震から3か月半、仮設入居待ちや公費解体の遅れが復興の障壁に",
+            "contextDescription": "熊本地震の被災地で避難所生活者が依然多く、建設仮設住宅整備や公費解体の進捗の遅れが課題。",
+            "legislationName": null,
+            "speechOrders": [
+              164,
+              165,
+              166,
+              167
+            ]
+          },
+          "speechOrders": [
+            164,
+            165,
+            166,
+            167
+          ],
+          "input_hash": "sha256:a922cebcf4380072b35d4b83321b967389ee17a158c1ccea16caf54b4e723e64"
+        },
+        {
+          "custom_id": "s_fe001363c556_33",
+          "thread_idx": 33,
+          "thread_info": {
+            "topic": "熊本地震被災高齢者の介護施設不足と介護報酬",
+            "topicTag": "介護施設",
+            "topicColor": "#8b5cf6",
+            "summary": "被災による介護申請急増と施設不足、介護報酬増額を求める声を伝達",
+            "contextDescription": "熊本地震で自宅に戻れない高齢者の介護施設入所申請が急増し、施設・人材不足が深刻化している。",
+            "legislationName": null,
+            "speechOrders": [
+              168,
+              169,
+              170,
+              171
+            ]
+          },
+          "speechOrders": [
+            168,
+            169,
+            170,
+            171
+          ],
+          "input_hash": "sha256:dd11edf700642af139e65a32ee3ae9c1acb19ef5cc8c386e4627987a0d4da570"
+        },
+        {
+          "custom_id": "s_fe001363c556_34",
+          "thread_idx": 34,
+          "thread_info": {
+            "topic": "八代市の断水と共助による水融通支援",
+            "topicTag": "断水支援",
+            "topicColor": "#dc2626",
+            "summary": "八代市の長期断水に対する近隣世帯間の共助による水融通支援を求める",
+            "contextDescription": "熊本地震の影響で八代市では依然多数の世帯が断水しており、井戸復旧や共助の水融通支援が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              172,
+              174,
+              175,
+              176
+            ]
+          },
+          "speechOrders": [
+            172,
+            174,
+            175,
+            176
+          ],
+          "input_hash": "sha256:907486cced97ca4290a453ed1971ff7291e944a81e4339940a9207ffc7e4d39e"
+        },
+        {
+          "custom_id": "s_fe001363c556_35",
+          "thread_idx": 35,
+          "thread_info": {
+            "topic": "災害時のバリアフリートイレ（トイレカー）の充実",
+            "topicTag": "ﾄｲﾚ支援",
+            "topicColor": "#8b5cf6",
+            "summary": "トイレカーの介助用ベッド等バリアフリー情報の登録基準充実を要望",
+            "contextDescription": "D-TRACE制度で派遣されるトイレカーに関し、障害者等が使いやすい仕様の登録基準整備を求める議論。",
+            "legislationName": null,
+            "speechOrders": [
+              177,
+              178,
+              180,
+              181,
+              183,
+              184,
+              186
+            ]
+          },
+          "speechOrders": [
+            177,
+            178,
+            180,
+            181,
+            183,
+            184,
+            186
+          ],
+          "input_hash": "sha256:be5cef33badb0cf63e19139e99586f03cfbe68e872dfad9f4db159a3ab9a07d9"
+        },
+        {
+          "custom_id": "s_fe001363c556_36",
+          "thread_idx": 36,
+          "thread_info": {
+            "topic": "要配慮者スペースと在宅・車中泊避難者支援",
+            "topicTag": "要配慮者",
+            "topicColor": "#8b5cf6",
+            "summary": "避難所の要配慮者スペースの実効性や在宅避難者への支援拠点の実態把握を要望",
+            "contextDescription": "障害者等要配慮者向けの避難所スペース設置状況や、支援につながらなかった事例の把握が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              187,
+              189,
+              190,
+              191
+            ]
+          },
+          "speechOrders": [
+            187,
+            189,
+            190,
+            191
+          ],
+          "input_hash": "sha256:fccf6d50dbc453894535c33b1c679bad7130312a6962aa7c45f22d2a69d5a30b"
+        },
+        {
+          "custom_id": "s_fe001363c556_37",
+          "thread_idx": 37,
+          "thread_info": {
+            "topic": "災害時の医薬品供給体制整備",
+            "topicTag": "医薬品",
+            "topicColor": "#8b5cf6",
+            "summary": "休薬が命に関わる医薬品の災害時供給体制整備と患者団体への聞き取りを求める",
+            "contextDescription": "災害時に服薬中断すると生命に関わる医薬品について、供給体制の整備と当事者団体の意見反映が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              192,
+              194,
+              195,
+              196,
+              197,
+              198
+            ]
+          },
+          "speechOrders": [
+            192,
+            194,
+            195,
+            196,
+            197,
+            198
+          ],
+          "input_hash": "sha256:53145603d1a13fb617271ca07b29e99e5efad2907c59ed63af3ec1bd561aed34"
+        }
+      ]
+    }
+  ]
+}
