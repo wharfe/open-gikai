@@ -238,6 +238,30 @@ def _callee_name(func):
             else func.attr if isinstance(func, ast.Attribute) else None)
 
 
+# Request-sending methods. stream() takes the same params as create(), and is
+# what a sync call moves to once it outgrows the SDK's non-streaming cap.
+REQUEST_METHODS = {"create", "stream"}
+
+
+def _readable_params(value) -> bool:
+    return isinstance(value, ast.Dict) and "model" in _dict_items(value)
+
+
+def _is_params_subscript(node) -> bool:
+    return (isinstance(node, ast.Subscript)
+            and isinstance(node.slice, ast.Constant)
+            and node.slice.value == "params")
+
+
+def _edits_params(node) -> bool:
+    """x["params"][k] = v, del x["params"][k], x["params"].update(...) etc."""
+    if isinstance(node, ast.Subscript) and not isinstance(node.ctx, ast.Load):
+        return _is_params_subscript(node.value)
+    return (isinstance(node, ast.Attribute)
+            and node.attr in {"update", "setdefault", "pop", "__setitem__"}
+            and _is_params_subscript(node.value))
+
+
 def _request_sites(tree: ast.Module):
     """Yield (lineno, function, description, params, splats, unreadable).
 
@@ -276,11 +300,12 @@ def _request_sites(tree: ast.Module):
                 yield site(node, "request params dict", items, splats,
                            [f"key {ast.unparse(k)} is not a string literal"
                             for k in computed])
-            # A batch request's params must be a literal this sweep can read.
-            if "params" in items and not isinstance(items["params"], ast.Dict):
+            # A batch request's params must be a literal this sweep reads as a
+            # site, i.e. one with a literal "model" key.
+            if "params" in items and not _readable_params(items["params"]):
                 yield site(node, "batch request", {}, [], [
                     f'"params": {ast.unparse(items["params"])} is not a dict '
-                    f"literal"])
+                    f'literal with a literal "model" key'])
         elif isinstance(node, ast.Call):
             name = _callee_name(node.func)
             kwargs = {kw.arg: kw.value for kw in node.keywords if kw.arg}
@@ -292,35 +317,38 @@ def _request_sites(tree: ast.Module):
                     yield site(node, "getattr(...)", {}, [], [
                         f"attribute name {ast.unparse(attr)} is computed; it "
                         f"may be create"])
-                elif attr.value == "create":
+                elif attr.value in REQUEST_METHODS:
                     yield site(node, "getattr(..., 'create')", {}, [], [
                         "create is fetched by name; its call is not visible"])
-            elif name == "dict" and isinstance(node.func, ast.Name):
+            elif name in ("dict", "OrderedDict"):
                 if REQUEST_KEYS & set(kwargs):
                     yield site(node, "dict(...) params", kwargs, splats,
                                ["positional argument to dict()"] * bool(node.args))
-                if "params" in kwargs and not isinstance(kwargs["params"],
-                                                         ast.Dict):
+                if "params" in kwargs and not _readable_params(kwargs["params"]):
                     yield site(node, "batch request", {}, [], [
                         f"params={ast.unparse(kwargs['params'])} is not a dict "
-                        f"literal"])
-            elif name == "create":
+                        f'literal with a literal "model" key'])
+            elif name in REQUEST_METHODS:
                 # batches.create(requests=[...]) has no model of its own.
                 if set(kwargs) == {"requests"} and not splats and not node.args:
                     continue
                 unreadable = []
                 if "model" not in kwargs and not node.args and not kwargs \
                         and len(splats) == 1 and isinstance(splats[0], ast.Name):
-                    what = "messages.create(**name)"
+                    what = f"messages.{name}(**name)"
                 else:
-                    what = "messages.create()"
+                    what = f"messages.{name}()"
                 if node.args:
                     unreadable.append("positional arguments")
                 if "model" not in kwargs:
                     unreadable.append("no model= keyword, so its params arrive "
                                       "where this sweep cannot read them")
                 yield site(node, what, kwargs, splats, unreadable)
-        elif (isinstance(node, ast.Attribute) and node.attr == "create"
+        elif _edits_params(node):
+            yield site(node, "edit of [\"params\"]", {}, [], [
+                "a built request's params are changed after the builder "
+                "returned, where this sweep cannot read the result"])
+        elif (isinstance(node, ast.Attribute) and node.attr in REQUEST_METHODS
               and id(node) not in called):
             yield site(node, "reference to .create", {}, [],
                        ["create is referenced without being called; the call "
@@ -628,8 +656,8 @@ def _check_module(tree, name, declared, opaque):
         assert not unreadable, (
             f"{where} cannot be read: {'; '.join(unreadable)} — the sweep fails "
             f"closed on a request it cannot see into (#55). Build it with a "
-            f"builder and pass named keywords, or declare it in OPAQUE_SITES and "
-            f"say what covers it instead"
+            f"builder and pass named keywords; only a bare create(**name) can "
+            f"be declared in OPAQUE_SITES, saying what covers it instead"
         )
         found.setdefault(func, set())
         assert func in declared, (
@@ -763,6 +791,22 @@ _ESCAPES = {
     "getattr_computed": (
         '    getattr(client.messages, "cre" + "ate")(model=model)\n',
         r"attribute name 'cre' \+ 'ate' is computed"),
+    "params_splat_only": ('    r = {"custom_id": "x", "params": {**p}}\n',
+                          r'"params": \{\*\*p\} is not a dict literal with'),
+    "params_without_model": (
+        '    r = {"custom_id": "x", "params": {"temperature": 0}}\n',
+        r"is not a dict literal with a literal \"model\" key"),
+    "builtins_dict": ("    r = builtins.dict(model=model, temperature=0)\n",
+                      r"sends \['temperature'\]"),
+    "stream_call": ("    client.messages.stream(model=model, temperature=0)\n",
+                    r"\(messages\.stream\(\)\) sends \['temperature'\]"),
+    "params_edited_after_build": (
+        '    req = build_grouping_request(m, "c", model)\n'
+        '    req["params"]["temperature"] = 0\n',
+        r"params are changed after the builder"),
+    "params_updated_after_build": (
+        '    req["params"].update(top_p=1)\n',
+        r"params are changed after the builder"),
     "positional_create": ("    client.messages.create(params)\n",
                           r"cannot be read: positional arguments"),
 }
