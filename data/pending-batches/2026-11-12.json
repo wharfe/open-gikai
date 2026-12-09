@@ -1,0 +1,684 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-12",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_0157REEotH3ANHkuqsXGez59",
+      "submitted_at": "2026-12-09T05:30:29Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_外交防衛委員会_2026-11-12_第4号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_bb2fd3cf4872_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "防衛省給与法改正案の全体像と隊員処遇改善の方向性",
+            "topicTag": "給与法",
+            "topicColor": "#ef4444",
+            "summary": "自衛官の処遇改善への思いと給与法改正案の意義、人的基盤強化の取組を確認",
+            "contextDescription": "防衛省職員の給与改定や手当新設を行う法案。自衛隊の人材確保・処遇改善が背景にある。",
+            "legislationName": "防衛省の職員の給与等に関する法律の一部を改正する法律案",
+            "speechOrders": [
+              4,
+              5
+            ]
+          },
+          "speechOrders": [
+            4,
+            5
+          ],
+          "input_hash": "sha256:5da88acf797921c8f6ce03bd1eb248e94e24fc0a6b82ddaf29a5d46702a70bd3"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "転居手当の新設と来年度給与体系見直し",
+            "topicTag": "転居手当",
+            "topicColor": "#ef4444",
+            "summary": "新設の転居手当の目的と来年度予定の自衛官給与体系独自見直しの方向性を質疑",
+            "contextDescription": "自衛官の頻繁な異動に伴う経済的負担軽減のため新設される手当と、今後の給与体系改革の議論。",
+            "legislationName": "防衛省の職員の給与等に関する法律の一部を改正する法律案",
+            "speechOrders": [
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "speechOrders": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "input_hash": "sha256:a17abf068b8b4a7991f9e456cb76bab37507af600451d366479fb7f9113f57cb"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "寒冷地勤務手当と自衛官採用状況",
+            "topicTag": "採用処遇",
+            "topicColor": "#ef4444",
+            "summary": "寒冷地勤務の処遇改善と令和7年度の自衛官採用数回復の背景を確認",
+            "contextDescription": "地域ごとの勤務環境の違いに応じた手当や、自衛官募集・採用の充足状況が議論の対象。",
+            "legislationName": "防衛省の職員の給与等に関する法律の一部を改正する法律案",
+            "speechOrders": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "speechOrders": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_hash": "sha256:40fc4c84b731727cd41e890b0bbe071d0dac67116d0a6fddff4a65c523f5ea40"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "階級別俸給改定率の算定方法と格差",
+            "topicTag": "俸給改定",
+            "topicColor": "#ef4444",
+            "summary": "一佐（三）など階級ごとの俸給改定率の違いとその算定根拠、年度間の変動を追及",
+            "contextDescription": "自衛官俸給表の改定は階級・号俸ごとに異なり、その算定方法や公平性が論点となっている。",
+            "legislationName": "防衛省の職員の給与等に関する法律の一部を改正する法律案",
+            "speechOrders": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              23
+            ]
+          },
+          "speechOrders": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            23
+          ],
+          "input_hash": "sha256:e78a20ca386160a8f26d630a2cd93c8ad04609b13a75c163a26bf75f6992e79e"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "営舎居住義務と個室化の実態",
+            "topicTag": "個室化",
+            "topicColor": "#ef4444",
+            "summary": "営舎居住義務の根拠、隊舎個室化率やパーテーション方式の是非を議論",
+            "contextDescription": "自衛官には居住義務があり、居室のプライバシー確保（個室化）が隊員満足度向上の重要課題。",
+            "legislationName": null,
+            "speechOrders": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37
+            ]
+          },
+          "speechOrders": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "input_hash": "sha256:da5ea0266aa127c0355c4226892012e0e0674239243126395d1bed9c4b29624d"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "令和九年度給与独自見直しと防衛力整備計画への明記",
+            "topicTag": "三文書給与",
+            "topicColor": "#ef4444",
+            "summary": "俸給引上げを安保三文書・防衛力整備計画に明記すべきかを巡る議論",
+            "contextDescription": "来年策定の安保三文書改定に合わせ、自衛官給与の独自見直しをどう位置付けるかが焦点。",
+            "legislationName": null,
+            "speechOrders": [
+              38,
+              39,
+              40,
+              41
+            ]
+          },
+          "speechOrders": [
+            38,
+            39,
+            40,
+            41
+          ],
+          "input_hash": "sha256:b72e02e2713f277b9d08fcf535cc1b7204d036dfe4e8cb6b7e3ca24b867aeab1"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "防衛大学校・防衛医科大学校・高等工科学校の学生手当と人材確保",
+            "topicTag": "学生手当",
+            "topicColor": "#ef4444",
+            "summary": "各防衛関連学校の学生手当引上げと受験者数減少、専修コース整備など人材育成策を議論",
+            "contextDescription": "防衛大学校等の学生への手当水準や、少子化による応募者減少への対応策が論点。",
+            "legislationName": "防衛省の職員の給与等に関する法律の一部を改正する法律案",
+            "speechOrders": [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54
+            ]
+          },
+          "speechOrders": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "input_hash": "sha256:3049d636c56a63114fa37925c02f0e564ebfcc5b27be70955157881eee3a4bed"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "幹部候補生学校と遠洋練習航海の意義",
+            "topicTag": "幹部教育",
+            "topicColor": "#ef4444",
+            "summary": "一般大学出身者を含む幹部候補生教育の仕組みと遠洋練習航海の目的・効果を確認",
+            "contextDescription": "幹部自衛官育成課程や実習幹部の遠洋練習航海の制度と、国際的知見習得の意義が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
+            ]
+          },
+          "speechOrders": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "input_hash": "sha256:73d672ab509f63a20b2628eb65026035f02088dca1b207b2b96140551dd9496c"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "次世代潜水艦の動力選択（原子力潜水艦導入の是非）",
+            "topicTag": "原潜検討",
+            "topicColor": "#ef4444",
+            "summary": "次期潜水艦の動力に原子力を含め検討する政府方針と、国際約束・原子力協定との関係を追及",
+            "contextDescription": "防衛三文書改定を控え、潜水艦動力としてディーゼルか原子力かの選択肢が議論されている。",
+            "legislationName": null,
+            "speechOrders": [
+              63,
+              64,
+              65,
+              66
+            ]
+          },
+          "speechOrders": [
+            63,
+            64,
+            65,
+            66
+          ],
+          "input_hash": "sha256:b10d90c5102f83994f61beb143268ff5d2a1c86b274b3b94378468c2013fcc45"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "自衛官俸給の特殊性・調整率の説明と本給重視の処遇改善",
+            "topicTag": "調整率",
+            "topicColor": "#ef4444",
+            "summary": "自衛官固有の三要素を踏まえた調整率の仕組みと、手当より本給を上げる意義を議論",
+            "contextDescription": "自衛官俸給には任務の特殊性を反映した調整率が組み込まれ、手当か本給かの処遇設計が論点。",
+            "legislationName": "防衛省の職員の給与等に関する法律の一部を改正する法律案",
+            "speechOrders": [
+              67,
+              68,
+              69,
+              70,
+              71
+            ]
+          },
+          "speechOrders": [
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          "input_hash": "sha256:5e4e68f4c25ce2a4f52fa88287108dac3aca6d1f32cde1522a64d2d675eacf4f"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "沖縄における米軍関連事件・事故とリバティー制度",
+            "topicTag": "米軍事件",
+            "topicColor": "#ef4444",
+            "summary": "沖縄での強盗殺人事件や酒気帯び運転を受けた米軍の行動制限制度の実効性を議論",
+            "contextDescription": "在日米軍関係者による事件・事故が続発し、地元自治体との信頼関係や再発防止策が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              72,
+              73
+            ]
+          },
+          "speechOrders": [
+            72,
+            73
+          ],
+          "input_hash": "sha256:d6767e47e25569717a209017fb99600c417389b58afd41b830a9c1da135fc6fa"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "米中ロ首脳会談の見通しと核軍縮の枠組み",
+            "topicTag": "米中ロ首脳",
+            "topicColor": "#06b6d4",
+            "summary": "米中ロ首脳会談開催の見通しと新START後継枠組みへの中国参加の難しさを議論",
+            "contextDescription": "核軍縮の新たな国際枠組み構築を巡り、中国の不参加姿勢が交渉の障害となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              74,
+              75
+            ]
+          },
+          "speechOrders": [
+            74,
+            75
+          ],
+          "input_hash": "sha256:9a350519d3557f298aa9497323d085f7dcb21ee65662412cb935d5c0dc7cae9f"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "ロシアによる日本企業資産の管理下措置と日ロ関係",
+            "topicTag": "対ロ経済",
+            "topicColor": "#06b6d4",
+            "summary": "ロシアが日本企業資産を管理下に置く措置の条約適合性と日ロ関係の悪化を議論",
+            "contextDescription": "ウクライナ侵略後の対ロ制裁の応酬で、ロシア国内の日本企業資産が管理対象とされている。",
+            "legislationName": null,
+            "speechOrders": [
+              76,
+              77,
+              78,
+              79,
+              80
+            ]
+          },
+          "speechOrders": [
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "input_hash": "sha256:53a752d61a3011e3d4340dcfb2804138d437e802e3159c0f5096f5b22516e7ea"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "国家安全保障戦略改定における中国の脅威認識",
+            "topicTag": "対中認識",
+            "topicColor": "#ef4444",
+            "summary": "三文書改定での中国の戦略的位置付け変更報道と、脅威認識の在り方を議論",
+            "contextDescription": "年末の安保三文書改定で中国をどう位置付けるかが焦点。現行は「最大の戦略的挑戦」と表現。",
+            "legislationName": null,
+            "speechOrders": [
+              81,
+              82,
+              83,
+              84,
+              85
+            ]
+          },
+          "speechOrders": [
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "input_hash": "sha256:57c9acb6fedd825ce402ef5af1fa13b335640f013e0c814efa0071de39ed467e"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "中国の対日認知戦と写真展での主張への対応",
+            "topicTag": "認知戦",
+            "topicColor": "#06b6d4",
+            "summary": "国連本部での中国の事実誤認展示への抗議と、認知戦対策としての情報発信強化を議論",
+            "contextDescription": "中国が国際舞台で日本を軍国主義的と非難する情報戦を展開しているとされ、対抗策が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              86,
+              87,
+              88
+            ]
+          },
+          "speechOrders": [
+            86,
+            87,
+            88
+          ],
+          "input_hash": "sha256:b20dc45428f47e5e06b222ef4494a4adba7d4d86a67b18644e6050c2bb89c2db"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "自衛隊幹部の天皇陛下拝謁の再開要望",
+            "topicTag": "拝謁再開",
+            "topicColor": "#6b7280",
+            "summary": "自衛隊高級幹部の天皇陛下拝謁が中止された経緯と、士気向上のための再開要望",
+            "contextDescription": "かつて毎年行われていた自衛隊幹部の拝謁が平成28年に見直されて以降中止されている。",
+            "legislationName": null,
+            "speechOrders": [
+              89,
+              90,
+              91,
+              92,
+              94
+            ]
+          },
+          "speechOrders": [
+            89,
+            90,
+            91,
+            92,
+            94
+          ],
+          "input_hash": "sha256:5759ed51b93bc5ed70d974b8bc4ec03532affe06c916702267d2dfc472a0fc0c"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "退職自衛隊員・家族支援庁の新設構想",
+            "topicTag": "退職支援庁",
+            "topicColor": "#8b5cf6",
+            "summary": "令和9年度設置予定の退職自衛隊員・家族支援庁の機能と米国退役軍人省との比較を議論",
+            "contextDescription": "退職自衛隊員や家族への支援を一元化する新組織構想。医療・住宅支援の不足が指摘されている。",
+            "legislationName": null,
+            "speechOrders": [
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105
+            ]
+          },
+          "speechOrders": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105
+          ],
+          "input_hash": "sha256:158d776f9ed61d7cd198bc3395d9c6dbbaf5391be71fededdf902ae7c69e58bc"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "AMRAAM日米共同生産とイラン戦争・継戦能力強化の是非",
+            "topicTag": "ミサイル共同生産",
+            "topicColor": "#ef4444",
+            "summary": "中距離ミサイルAMRAAMの日本国内生産合意と、米国の戦争継続支援になるとの批判を議論",
+            "contextDescription": "日米防衛相会談でミサイル国内生産が合意されたが、米国の軍事行動への加担との批判がある。",
+            "legislationName": null,
+            "speechOrders": [
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118
+            ]
+          },
+          "speechOrders": [
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118
+          ],
+          "input_hash": "sha256:4889345945c95a4add3e6db1bed526c0be648c7b62116dbb983a6d0dca6d3338"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "総理のCOP出席問題と気候変動外交",
+            "topicTag": "COP出席",
+            "topicColor": "#22c55e",
+            "summary": "国会日程を理由とした総理のCOP不出席と、日本の気候変動外交プレゼンスの低下を議論",
+            "contextDescription": "気候変動枠組条約締約国会議（COP）への首脳出席の是非と、国際社会での日本の存在感が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              119,
+              120
+            ]
+          },
+          "speechOrders": [
+            119,
+            120
+          ],
+          "input_hash": "sha256:39c5ff5df176c07e79e504698614e4f70eafb8667509f982bf2a8f00b39caa1b"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "秋田空港の特定利用空港化と戦闘機不配備協定の削除",
+            "topicTag": "秋田空港",
+            "topicColor": "#ef4444",
+            "summary": "戦闘機不配備を定めた協定が削除され特定利用空港化が進む経緯と地元手続きの妥当性を追及",
+            "contextDescription": "1984年の協定で戦闘機非配備としていた秋田空港が、防衛利用拡大のため協定変更された。",
+            "legislationName": null,
+            "speechOrders": [
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130
+            ]
+          },
+          "speechOrders": [
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130
+          ],
+          "input_hash": "sha256:a804fff06b1a2fc5506ad527a74ab6bd6f4ceb206f3cd78bc80027b6a9befd8c"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "特定利用空港・港湾の武力攻撃事態等における利用範囲",
+            "topicTag": "特定利用",
+            "topicColor": "#ef4444",
+            "summary": "特定利用空港・港湾が存立危機事態・重要影響事態でも利用され得るかを巡る法的整理",
+            "contextDescription": "平素利用を目的とする特定利用空港・港湾制度が、有事にどこまで適用され得るかが論点。",
+            "legislationName": null,
+            "speechOrders": [
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142
+            ]
+          },
+          "speechOrders": [
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142
+          ],
+          "input_hash": "sha256:4f7866ec1d5bab8ad0a3bcc88c2f9c187e5ddd3d3826e5be67e0a9d8b1516950"
+        },
+        {
+          "custom_id": "s_bb2fd3cf4872_21",
+          "thread_idx": 21,
+          "thread_info": {
+            "topic": "特定空港・港湾の軍事目標化リスクと住民説明の不足",
+            "topicTag": "住民説明",
+            "topicColor": "#ef4444",
+            "summary": "戦闘機訓練により特定空港が軍事目標化するリスクと、住民説明会実施の必要性を追及",
+            "contextDescription": "国際人道法上の軍事目標規定を踏まえ、特定空港・港湾周辺住民への説明責任が問われている。",
+            "legislationName": null,
+            "speechOrders": [
+              143,
+              144,
+              145,
+              146,
+              148,
+              150
+            ]
+          },
+          "speechOrders": [
+            143,
+            144,
+            145,
+            146,
+            148,
+            150
+          ],
+          "input_hash": "sha256:5cf48358053f375970c143c8ee703465bac79b1177be4d05e0ad9e8b7800fd3e"
+        }
+      ]
+    }
+  ]
+}
