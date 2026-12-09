@@ -122,14 +122,7 @@ LOCAL_CEILING = "<local>"
 # they must not build requests at all any more, only call the builders. Adding
 # a key here is a deliberate act — that is the point of the table.
 #
-# Be honest about one limit: summarize.py's repair path DOES reach the wire, at
-# summarize.py's `messages.create(**params)`. It has no literal `model=` kwarg
-# and no dict literal, so _request_sites cannot see it and an empty entry here
-# is not proof it is clean. What covers it is behavioral, not syntactic: the
-# params start as a copy of build_summary_request's output, and the fake client
-# in conftest raises the real 400 on any sampling param — and, since #58, on any
-# param outside SUMMARY_LAYER_API_PARAMS / CLIENT_ONLY_PARAMS — so the
-# test_resume repair tests fail closed if one is ever added there.
+# summarize.py's repair path DOES reach the wire, through OPAQUE_SITES below.
 EXPECTED_SITES = {
     "batch.py": {},
     "bulk_batch.py": {},
@@ -146,6 +139,23 @@ EXPECTED_SITES = {
         "build_summary_request": {"SUMMARY_MAX_TOKENS"},
     },
 }
+
+# The request sites the sweep CANNOT read, each mapped to the one name it may
+# splat: exactly ``create(**<name>)``, nothing else in the call (#55). Since #55
+# such a call is a failure anywhere else, because a site the sweep could not
+# read used to be a site it approved.
+#
+# summarize.py's repair path re-issues a copy of build_summary_request's params
+# at a higher ceiling. No AST check can see those keys; what covers it is
+# behavioral: the fake client in conftest raises the real 400 on any sampling
+# param and, since #58, on any param outside SUMMARY_LAYER_API_PARAMS /
+# CLIENT_ONLY_PARAMS, so the test_resume repair tests fail if one is added.
+OPAQUE_SITES = {
+    "summarize.py": {"_repair_unusable_results": "params"},
+}
+
+# Keys that mark a dict as a request when the dict cannot be fully read.
+REQUEST_KEYS = SUMMARY_LAYER_API_PARAMS | FORBIDDEN_PARAMS
 
 MEETING = {
     "meetingId": "m1",
@@ -223,38 +233,83 @@ def _enclosing_functions(tree: ast.Module) -> dict:
     return owner
 
 
+def _callee_name(func):
+    return (func.id if isinstance(func, ast.Name)
+            else func.attr if isinstance(func, ast.Attribute) else None)
+
+
 def _request_sites(tree: ast.Module):
-    """Yield (lineno, function, description, params, splats) per request site.
+    """Yield (lineno, function, description, params, splats, unreadable).
 
     ``splats`` are the value nodes of any ``**x`` in the call or dict literal.
     They are returned rather than dropped because a splat is where a param can
     arrive without its name appearing at the site (#58).
+
+    ``unreadable`` lists why the site's params cannot be fully read. It is
+    non-empty for every shape #55 measured slipping past this sweep — a request
+    built with dict(...), create(**params), an aliased or getattr'd create, a
+    computed key — and the sweep FAILS on it. Each of those used to be skipped,
+    and a skipped site is an approved one.
 
     Matching is deliberately loose on the *shape* and strict on the response:
     anything that looks like it might be a request has to be declared in
     EXPECTED_SITES below. An earlier version keyed on a dict literal containing
     both "max_tokens" and "model", and a params dict that merely assigned
     ``params["max_tokens"]`` on the next line slipped past it with no
-    temperature at all — so a summary-layer request must now be recognized from
-    "model" plus any one of the other request keys.
+    temperature at all — so a "model" key alone now makes a dict a site.
     """
     owner = _enclosing_functions(tree)
+    called = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
+
+    def site(node, what, params, splats, unreadable):
+        return (node.lineno, owner.get(node), what, params, splats, unreadable)
+
     for node in ast.walk(tree):
         if isinstance(node, ast.Dict):
             items = _dict_items(node)
-            if "model" in items and {"messages", "system", "max_tokens"} & set(items):
-                splats = [v for k, v in zip(node.keys, node.values) if k is None]
-                yield (node.lineno, owner.get(node), "request params dict",
-                       items, splats)
-        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-            if node.func.attr != "create":
-                continue
+            splats = [v for k, v in zip(node.keys, node.values) if k is None]
+            computed = [k for k in node.keys if k is not None
+                        and not (isinstance(k, ast.Constant)
+                                 and isinstance(k.value, str))]
+            if "model" in items or ((splats or computed)
+                                    and REQUEST_KEYS & set(items)):
+                yield site(node, "request params dict", items, splats,
+                           [f"key {ast.unparse(k)} is not a string literal"
+                            for k in computed])
+            # A batch request's params must be a literal this sweep can read.
+            if "params" in items and not isinstance(items["params"], ast.Dict):
+                yield site(node, "batch request", {}, [], [
+                    f'"params": {ast.unparse(items["params"])} is not a dict '
+                    f"literal"])
+        elif isinstance(node, ast.Call):
+            name = _callee_name(node.func)
             kwargs = {kw.arg: kw.value for kw in node.keywords if kw.arg}
-            # batches.create(requests=[...]) has no model of its own.
-            if "model" in kwargs:
-                splats = [kw.value for kw in node.keywords if kw.arg is None]
-                yield (node.lineno, owner.get(node), "messages.create()",
-                       kwargs, splats)
+            splats = [kw.value for kw in node.keywords if kw.arg is None]
+            if (name == "getattr" and len(node.args) > 1
+                    and isinstance(node.args[1], ast.Constant)
+                    and node.args[1].value == "create"):
+                yield site(node, "getattr(..., 'create')", {}, [],
+                           ["create is fetched by name; its call is not visible"])
+            elif name == "dict" and isinstance(node.func, ast.Name):
+                if REQUEST_KEYS & set(kwargs):
+                    yield site(node, "dict(...) params", kwargs, splats,
+                               ["positional argument to dict()"] * bool(node.args))
+            elif name == "create":
+                # batches.create(requests=[...]) has no model of its own.
+                if set(kwargs) == {"requests"} and not splats and not node.args:
+                    continue
+                unreadable = []
+                if node.args:
+                    unreadable.append("positional arguments")
+                if "model" not in kwargs:
+                    unreadable.append("no model= keyword, so its params arrive "
+                                      "where this sweep cannot read them")
+                yield site(node, "messages.create()", kwargs, splats, unreadable)
+        elif (isinstance(node, ast.Attribute) and node.attr == "create"
+              and id(node) not in called):
+            yield site(node, "reference to .create", {}, [],
+                       ["create is referenced without being called; the call "
+                        "it is aliased into is not visible"])
 
 
 # ---------------------------------------------------------------------------
@@ -540,13 +595,27 @@ def test_every_summary_layer_request_is_a_declared_site(path):
     suite green. Now an unrecognized site is itself the failure: route the
     request through a builder, or add it here and say why it is safe.
     """
-    tree = _parse(path)
-    declared = EXPECTED_SITES.get(path.name, {})
-    found = {}
+    _check_module(_parse(path), path.name, EXPECTED_SITES.get(path.name, {}),
+                  OPAQUE_SITES.get(path.name, {}))
 
-    for lineno, func, what, params, splats in _request_sites(tree):
+
+def _check_module(tree, name, declared, opaque):
+    found, opaque_seen = {}, set()
+
+    for lineno, func, what, params, splats, unreadable in _request_sites(tree):
+        where = f"{name}:{lineno} in {func}() ({what})"
+        if (func in opaque and what == "messages.create()" and not params
+                and len(splats) == 1 and isinstance(splats[0], ast.Name)
+                and splats[0].id == opaque[func]):
+            opaque_seen.add(func)
+            continue
+        assert not unreadable, (
+            f"{where} cannot be read: {'; '.join(unreadable)} — the sweep fails "
+            f"closed on a request it cannot see into (#55). Build it with a "
+            f"builder and pass named keywords, or declare it in OPAQUE_SITES and "
+            f"say what covers it instead"
+        )
         found.setdefault(func, set())
-        where = f"{path.name}:{lineno} in {func}() ({what})"
         assert func in declared, (
             f"undeclared summary-layer request site {where} — build it with "
             f"grouper.build_grouping_request / build_outcome_request / "
@@ -610,9 +679,9 @@ def test_every_summary_layer_request_is_a_declared_site(path):
             )
         found[func].add(ceiling.id)
 
-    missing = set(declared) - set(found)
+    missing = (set(declared) - set(found)) | (set(opaque) - opaque_seen)
     assert not missing, (
-        f"{path.name}: no request site found in {sorted(missing)} — the sweep "
+        f"{name}: no request site found in {sorted(missing)} — the sweep "
         f"stopped seeing sites it used to check, so it is no longer guarding "
         f"anything there"
     )
@@ -625,7 +694,64 @@ def test_every_summary_layer_request_is_a_declared_site(path):
             continue
         unseen = set(allowed) - found[func]
         assert not unseen, (
-            f"{path.name}: {func}() declares {sorted(allowed)} but the sweep only "
+            f"{name}: {func}() declares {sorted(allowed)} but the sweep only "
             f"saw {sorted(found[func])} — the site(s) using {sorted(unseen)} are "
             f"no longer recognized, so nothing checks their params any more"
         )
+
+
+# One clean site, then each shape #55 measured the sweep approving. Each escape
+# is appended to the clean control, so a red can only come from the escape.
+_CLEAN_SITE = '''
+def site(client, model, s, m):
+    client.messages.create(model=model, max_tokens=GROUPING_MAX_TOKENS,
+                           thinking={"type": "disabled"}, system=s, messages=m)
+'''
+_ESCAPES = {
+    "dict_call_params": '    r = {"custom_id": "x", "params": dict(model=model, '
+                        'temperature=0)}\n',
+    "create_splat_only": "    client.messages.create(**params)\n",
+    "splatted_kw_dict": '    kw = {"model": model, "temperature": 0}\n'
+                        "    client.messages.create(**kw)\n",
+    "aliased_create": "    fn = client.messages.create\n"
+                      "    fn(model=model, temperature=0)\n",
+    "comprehension_params": '    p = {k: v for k, v in [("model", model)]}\n'
+                            "    client.messages.create(**p)\n",
+    "splat_beside_model": "    client.messages.create(model=model, **extra())\n",
+    "base_splat_dict": '    r = {**BASE, "model": model}\n',
+    "computed_key": '    r = {"model": model, "max_tokens": GROUPING_MAX_TOKENS, '
+                    '"thinking": {"type": "disabled"}, "system": s, '
+                    '"messages": m, TEMP: 0}\n',
+    "getattr_create": '    getattr(client.messages, "create")(model=model)\n',
+    "positional_create": "    client.messages.create(params)\n",
+}
+_CLEAN_DECLARED = {"site": {"GROUPING_MAX_TOKENS"}}
+
+
+def test_the_sweep_passes_the_clean_control():
+    _check_module(ast.parse(_CLEAN_SITE), "fixture.py", _CLEAN_DECLARED, {})
+
+
+@pytest.mark.parametrize("escape", sorted(_ESCAPES))
+def test_the_sweep_fails_closed_on_shapes_it_cannot_read(escape):
+    """Every row of #55's table, inside a DECLARED function: being in a
+    declared function is what let the computed-key and {**BASE} rows through
+    with every check green."""
+    tree = ast.parse(_CLEAN_SITE + _ESCAPES[escape])
+    with pytest.raises(AssertionError):
+        _check_module(tree, "fixture.py", _CLEAN_DECLARED, {})
+
+
+def test_an_opaque_site_must_match_its_declaration_exactly():
+    """OPAQUE_SITES excuses `create(**params)` and nothing wider: another
+    name, or one extra keyword, is an unreadable site again. And a declared
+    opaque site that disappears is reported, like any other unseen site."""
+    src = "def f(client, params):\n    client.messages.create(**params)\n"
+    _check_module(ast.parse(src), "fixture.py", {}, {"f": "params"})
+    for bad in ("create(**kw)", "create(timeout=1, **params)"):
+        tree = ast.parse(src.replace("create(**params)", bad))
+        with pytest.raises(AssertionError):
+            _check_module(tree, "fixture.py", {}, {"f": "params"})
+    with pytest.raises(AssertionError, match="no request site found"):
+        _check_module(ast.parse("def f():\n    pass\n"), "fixture.py", {},
+                      {"f": "params"})
