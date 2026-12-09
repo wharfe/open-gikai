@@ -122,14 +122,7 @@ LOCAL_CEILING = "<local>"
 # they must not build requests at all any more, only call the builders. Adding
 # a key here is a deliberate act — that is the point of the table.
 #
-# Be honest about one limit: summarize.py's repair path DOES reach the wire, at
-# summarize.py's `messages.create(**params)`. It has no literal `model=` kwarg
-# and no dict literal, so _request_sites cannot see it and an empty entry here
-# is not proof it is clean. What covers it is behavioral, not syntactic: the
-# params start as a copy of build_summary_request's output, and the fake client
-# in conftest raises the real 400 on any sampling param — and, since #58, on any
-# param outside SUMMARY_LAYER_API_PARAMS / CLIENT_ONLY_PARAMS — so the
-# test_resume repair tests fail closed if one is ever added there.
+# summarize.py's repair path DOES reach the wire, through OPAQUE_SITES below.
 EXPECTED_SITES = {
     "batch.py": {},
     "bulk_batch.py": {},
@@ -146,6 +139,23 @@ EXPECTED_SITES = {
         "build_summary_request": {"SUMMARY_MAX_TOKENS"},
     },
 }
+
+# The request sites the sweep CANNOT read, each mapped to the one name it may
+# splat: exactly ``create(**<name>)``, nothing else in the call (#55). Since #55
+# such a call is a failure anywhere else, because a site the sweep could not
+# read used to be a site it approved.
+#
+# summarize.py's repair path re-issues a copy of build_summary_request's params
+# at a higher ceiling. No AST check can see those keys; what covers it is
+# behavioral: the fake client in conftest raises the real 400 on any sampling
+# param and, since #58, on any param outside SUMMARY_LAYER_API_PARAMS /
+# CLIENT_ONLY_PARAMS, so the test_resume repair tests fail if one is added.
+OPAQUE_SITES = {
+    "summarize.py": {"_repair_unusable_results": "params"},
+}
+
+# Keys that mark a dict as a request when the dict cannot be fully read.
+REQUEST_KEYS = SUMMARY_LAYER_API_PARAMS | FORBIDDEN_PARAMS
 
 MEETING = {
     "meetingId": "m1",
@@ -223,38 +233,131 @@ def _enclosing_functions(tree: ast.Module) -> dict:
     return owner
 
 
+def _callee_name(func):
+    return (func.id if isinstance(func, ast.Name)
+            else func.attr if isinstance(func, ast.Attribute) else None)
+
+
+# Request-sending methods. stream() takes the same params as create(), and is
+# what a sync call moves to once it outgrows the SDK's non-streaming cap.
+REQUEST_METHODS = {"create", "stream"}
+
+
+def _readable_params(value) -> bool:
+    return isinstance(value, ast.Dict) and "model" in _dict_items(value)
+
+
+# The only things x["params"] may be handed to. Anything else — an alias, an
+# edit, a replacement — changes a built request after the builder returned,
+# and no AST check can follow an alias to see what it ends up sending.
+PARAMS_READERS = {"dict", "compute_input_hash"}
+
+
+def _misuses_params(node, parents) -> bool:
+    if not (isinstance(node, ast.Subscript)
+            and isinstance(node.slice, ast.Constant)
+            and node.slice.value == "params"):
+        return False
+    parent = parents.get(node)
+    return not (isinstance(node.ctx, ast.Load) and isinstance(parent, ast.Call)
+                and node in parent.args
+                and _callee_name(parent.func) in PARAMS_READERS)
+
+
 def _request_sites(tree: ast.Module):
-    """Yield (lineno, function, description, params, splats) per request site.
+    """Yield (lineno, function, description, params, splats, unreadable).
 
     ``splats`` are the value nodes of any ``**x`` in the call or dict literal.
     They are returned rather than dropped because a splat is where a param can
     arrive without its name appearing at the site (#58).
+
+    ``unreadable`` lists why the site's params cannot be fully read. It is
+    non-empty for every shape #55 measured slipping past this sweep — a request
+    built with dict(...), create(**params), an aliased or getattr'd create, a
+    computed key — and the sweep FAILS on it. Each of those used to be skipped,
+    and a skipped site is an approved one.
 
     Matching is deliberately loose on the *shape* and strict on the response:
     anything that looks like it might be a request has to be declared in
     EXPECTED_SITES below. An earlier version keyed on a dict literal containing
     both "max_tokens" and "model", and a params dict that merely assigned
     ``params["max_tokens"]`` on the next line slipped past it with no
-    temperature at all — so a summary-layer request must now be recognized from
-    "model" plus any one of the other request keys.
+    temperature at all — so a "model" key alone now makes a dict a site.
     """
     owner = _enclosing_functions(tree)
+    called = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    parents = {child: parent for parent in ast.walk(tree)
+               for child in ast.iter_child_nodes(parent)}
+
+    def site(node, what, params, splats, unreadable):
+        return (node.lineno, owner.get(node), what, params, splats, unreadable)
+
     for node in ast.walk(tree):
         if isinstance(node, ast.Dict):
             items = _dict_items(node)
-            if "model" in items and {"messages", "system", "max_tokens"} & set(items):
-                splats = [v for k, v in zip(node.keys, node.values) if k is None]
-                yield (node.lineno, owner.get(node), "request params dict",
-                       items, splats)
-        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-            if node.func.attr != "create":
-                continue
+            splats = [v for k, v in zip(node.keys, node.values) if k is None]
+            computed = [k for k in node.keys if k is not None
+                        and not (isinstance(k, ast.Constant)
+                                 and isinstance(k.value, str))]
+            if "model" in items or ((splats or computed)
+                                    and REQUEST_KEYS & set(items)):
+                yield site(node, "request params dict", items, splats,
+                           [f"key {ast.unparse(k)} is not a string literal"
+                            for k in computed])
+            # A batch request's params must be a literal this sweep reads as a
+            # site, i.e. one with a literal "model" key.
+            if "params" in items and not _readable_params(items["params"]):
+                yield site(node, "batch request", {}, [], [
+                    f'"params": {ast.unparse(items["params"])} is not a dict '
+                    f'literal with a literal "model" key'])
+        elif isinstance(node, ast.Call):
+            name = _callee_name(node.func)
             kwargs = {kw.arg: kw.value for kw in node.keywords if kw.arg}
-            # batches.create(requests=[...]) has no model of its own.
-            if "model" in kwargs:
-                splats = [kw.value for kw in node.keywords if kw.arg is None]
-                yield (node.lineno, owner.get(node), "messages.create()",
-                       kwargs, splats)
+            splats = [kw.value for kw in node.keywords if kw.arg is None]
+            if name == "getattr" and len(node.args) > 1:
+                attr = node.args[1]
+                if not (isinstance(attr, ast.Constant)
+                        and isinstance(attr.value, str)):
+                    yield site(node, "getattr(...)", {}, [], [
+                        f"attribute name {ast.unparse(attr)} is computed; it "
+                        f"may be create"])
+                elif attr.value in REQUEST_METHODS:
+                    yield site(node, "getattr(..., 'create')", {}, [], [
+                        "create is fetched by name; its call is not visible"])
+            elif name in ("dict", "OrderedDict"):
+                if REQUEST_KEYS & set(kwargs):
+                    yield site(node, "dict(...) params", kwargs, splats,
+                               ["positional argument to dict()"] * bool(node.args))
+                if "params" in kwargs and not _readable_params(kwargs["params"]):
+                    yield site(node, "batch request", {}, [], [
+                        f"params={ast.unparse(kwargs['params'])} is not a dict "
+                        f'literal with a literal "model" key'])
+            elif name in REQUEST_METHODS:
+                # batches.create(requests=[...]) has no model of its own.
+                if set(kwargs) == {"requests"} and not splats and not node.args:
+                    continue
+                unreadable = []
+                if "model" not in kwargs and not node.args and not kwargs \
+                        and len(splats) == 1 and isinstance(splats[0], ast.Name):
+                    what = f"messages.{name}(**name)"
+                else:
+                    what = f"messages.{name}()"
+                if node.args:
+                    unreadable.append("positional arguments")
+                if "model" not in kwargs:
+                    unreadable.append("no model= keyword, so its params arrive "
+                                      "where this sweep cannot read them")
+                yield site(node, what, kwargs, splats, unreadable)
+        elif _misuses_params(node, parents):
+            yield site(node, "use of [\"params\"]", {}, [], [
+                f"{ast.unparse(node)} is used other than copied with dict() or "
+                f"hashed, so the request can change after the builder returned "
+                f"where this sweep cannot read it"])
+        elif (isinstance(node, ast.Attribute) and node.attr in REQUEST_METHODS
+              and id(node) not in called):
+            yield site(node, "reference to .create", {}, [],
+                       ["create is referenced without being called; the call "
+                        "it is aliased into is not visible"])
 
 
 # ---------------------------------------------------------------------------
@@ -540,13 +643,28 @@ def test_every_summary_layer_request_is_a_declared_site(path):
     suite green. Now an unrecognized site is itself the failure: route the
     request through a builder, or add it here and say why it is safe.
     """
-    tree = _parse(path)
-    declared = EXPECTED_SITES.get(path.name, {})
-    found = {}
+    _check_module(_parse(path), path.name, EXPECTED_SITES.get(path.name, {}),
+                  OPAQUE_SITES.get(path.name, {}))
 
-    for lineno, func, what, params, splats in _request_sites(tree):
+
+def _check_module(tree, name, declared, opaque):
+    found, opaque_seen = {}, set()
+
+    for lineno, func, what, params, splats, unreadable in _request_sites(tree):
+        where = f"{name}:{lineno} in {func}() ({what})"
+        # Exactly create(**<declared name>), once per declared function: a
+        # second such call, or one with anything else in it, is unreadable.
+        if (what == "messages.create(**name)" and func in opaque
+                and splats[0].id == opaque[func] and func not in opaque_seen):
+            opaque_seen.add(func)
+            continue
+        assert not unreadable, (
+            f"{where} cannot be read: {'; '.join(unreadable)} — the sweep fails "
+            f"closed on a request it cannot see into (#55). Build it with a "
+            f"builder and pass named keywords; only a bare create(**name) can "
+            f"be declared in OPAQUE_SITES, saying what covers it instead"
+        )
         found.setdefault(func, set())
-        where = f"{path.name}:{lineno} in {func}() ({what})"
         assert func in declared, (
             f"undeclared summary-layer request site {where} — build it with "
             f"grouper.build_grouping_request / build_outcome_request / "
@@ -610,9 +728,9 @@ def test_every_summary_layer_request_is_a_declared_site(path):
             )
         found[func].add(ceiling.id)
 
-    missing = set(declared) - set(found)
+    missing = (set(declared) - set(found)) | (set(opaque) - opaque_seen)
     assert not missing, (
-        f"{path.name}: no request site found in {sorted(missing)} — the sweep "
+        f"{name}: no request site found in {sorted(missing)} — the sweep "
         f"stopped seeing sites it used to check, so it is no longer guarding "
         f"anything there"
     )
@@ -625,7 +743,116 @@ def test_every_summary_layer_request_is_a_declared_site(path):
             continue
         unseen = set(allowed) - found[func]
         assert not unseen, (
-            f"{path.name}: {func}() declares {sorted(allowed)} but the sweep only "
+            f"{name}: {func}() declares {sorted(allowed)} but the sweep only "
             f"saw {sorted(found[func])} — the site(s) using {sorted(unseen)} are "
             f"no longer recognized, so nothing checks their params any more"
         )
+
+
+# One clean site, then each shape #55 measured the sweep approving. Each escape
+# is appended to the clean control, so a red can only come from the escape.
+_CLEAN_SITE = '''
+def site(client, model, s, m):
+    client.messages.create(model=model, max_tokens=GROUPING_MAX_TOKENS,
+                           thinking={"type": "disabled"}, system=s, messages=m)
+'''
+# Each escape maps to the diagnostic it must fail WITH, so a red for some other
+# reason (a neighbouring check) cannot stand in for the guard under test.
+_FULL_KWARGS = ('model=model, max_tokens=GROUPING_MAX_TOKENS, '
+                'thinking={"type": "disabled"}, system=s, messages=m')
+_FULL_ITEMS = ('"model": model, "max_tokens": GROUPING_MAX_TOKENS, '
+               '"thinking": {"type": "disabled"}, "system": s, "messages": m')
+_ESCAPES = {
+    "dict_call_params": ("    r = dict(model=model, temperature=0)\n",
+                         r"\(dict\(\.\.\.\) params\) sends \['temperature'\]"),
+    "batch_params_dict_call": (
+        '    r = {"custom_id": "x", "params": dict(model=model)}\n',
+        r'"params": dict\(model=model\) is not a dict literal'),
+    "batch_params_kwarg": (
+        '    r = dict(custom_id="x", params={k: v for k, v in p})\n',
+        r"params=\{.*\} is not a dict literal"),
+    "create_splat_only": ("    client.messages.create(**params)\n",
+                          r"\(messages\.create\(\*\*name\)\) cannot be read"),
+    "splatted_kw_dict": ('    kw = {"model": model, "temperature": 0}\n'
+                         "    client.messages.create(**kw)\n",
+                         r"\(request params dict\) sends \['temperature'\]"),
+    "aliased_create": ("    fn = client.messages.create\n"
+                       "    fn(model=model, temperature=0)\n",
+                       r"\(reference to \.create\) cannot be read"),
+    "comprehension_params": ('    p = {k: v for k, v in [("model", model)]}\n'
+                             "    client.messages.create(**p)\n",
+                             r"\(messages\.create\(\*\*name\)\) cannot be read"),
+    "splat_beside_model": (
+        "    client.messages.create(" + _FULL_KWARGS + ", **extra())\n",
+        r"splats \*\*extra\(\)"),
+    "base_splat_dict": ("    r = {**BASE, " + _FULL_ITEMS + "}\n",
+                        r"splats \*\*BASE"),
+    "base_splat_model_only": ('    r = {**BASE, "model": model}\n',
+                              r"\(request params dict\) sends \['model'\]"),
+    "computed_key": ("    r = {" + _FULL_ITEMS + ", TEMP: 0}\n",
+                     r"key TEMP is not a string literal"),
+    "getattr_create": ('    getattr(client.messages, "create")(model=model)\n',
+                       r"\(getattr\(\.\.\., 'create'\)\) cannot be read"),
+    "getattr_computed": (
+        '    getattr(client.messages, "cre" + "ate")(model=model)\n',
+        r"attribute name 'cre' \+ 'ate' is computed"),
+    "params_splat_only": ('    r = {"custom_id": "x", "params": {**p}}\n',
+                          r'"params": \{\*\*p\} is not a dict literal with'),
+    "params_without_model": (
+        '    r = {"custom_id": "x", "params": {"temperature": 0}}\n',
+        r"is not a dict literal with a literal \"model\" key"),
+    "builtins_dict": ("    r = builtins.dict(model=model, temperature=0)\n",
+                      r"sends \['temperature'\]"),
+    "stream_call": ("    client.messages.stream(model=model, temperature=0)\n",
+                    r"\(messages\.stream\(\)\) sends \['temperature'\]"),
+    "params_edited_after_build": (
+        '    req = build_grouping_request(m, "c", model)\n'
+        '    req["params"]["temperature"] = 0\n',
+        r"is used other than copied"),
+    "params_updated_after_build": (
+        '    req["params"].update(top_p=1)\n',
+        r"is used other than copied"),
+    "params_aliased_then_edited": (
+        '    p = req["params"]\n    p["temperature"] = 0\n',
+        r"req\['params'\] is used other than copied"),
+    "params_replaced": ('    req["params"] = other\n',
+                        r"req\['params'\] is used other than copied"),
+    "params_handed_to_other_call": ('    tweak(req["params"])\n',
+                                    r"req\['params'\] is used other than copied"),
+    "params_walrus_alias": ('    (p := req["params"])\n',
+                            r"req\['params'\] is used other than copied"),
+    "positional_create": ("    client.messages.create(params)\n",
+                          r"cannot be read: positional arguments"),
+}
+_CLEAN_DECLARED = {"site": {"GROUPING_MAX_TOKENS"}}
+
+
+def test_the_sweep_passes_the_clean_control():
+    _check_module(ast.parse(_CLEAN_SITE), "fixture.py", _CLEAN_DECLARED, {})
+
+
+@pytest.mark.parametrize("escape", sorted(_ESCAPES))
+def test_the_sweep_fails_closed_on_shapes_it_cannot_read(escape):
+    """Every row of #55's table, inside a DECLARED function: being in a
+    declared function is what let the computed-key and {**BASE} rows through
+    with every check green."""
+    source, diagnostic = _ESCAPES[escape]
+    tree = ast.parse(_CLEAN_SITE + source)
+    with pytest.raises(AssertionError, match=diagnostic):
+        _check_module(tree, "fixture.py", _CLEAN_DECLARED, {})
+
+
+def test_an_opaque_site_must_match_its_declaration_exactly():
+    """OPAQUE_SITES excuses `create(**params)` and nothing wider: another
+    name, or one extra keyword, is an unreadable site again. And a declared
+    opaque site that disappears is reported, like any other unseen site."""
+    src = "def f(client, params):\n    client.messages.create(**params)\n"
+    _check_module(ast.parse(src), "fixture.py", {}, {"f": "params"})
+    for bad in ("create(**kw)", "create(timeout=1, **params)",
+                "create(1, **params)", "create(**params); x.create(**params)"):
+        tree = ast.parse(src.replace("create(**params)", bad))
+        with pytest.raises(AssertionError, match="cannot be read"):
+            _check_module(tree, "fixture.py", {}, {"f": "params"})
+    with pytest.raises(AssertionError, match="no request site found"):
+        _check_module(ast.parse("def f():\n    pass\n"), "fixture.py", {},
+                      {"f": "params"})
