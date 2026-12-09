@@ -285,26 +285,41 @@ def _request_sites(tree: ast.Module):
             name = _callee_name(node.func)
             kwargs = {kw.arg: kw.value for kw in node.keywords if kw.arg}
             splats = [kw.value for kw in node.keywords if kw.arg is None]
-            if (name == "getattr" and len(node.args) > 1
-                    and isinstance(node.args[1], ast.Constant)
-                    and node.args[1].value == "create"):
-                yield site(node, "getattr(..., 'create')", {}, [],
-                           ["create is fetched by name; its call is not visible"])
+            if name == "getattr" and len(node.args) > 1:
+                attr = node.args[1]
+                if not (isinstance(attr, ast.Constant)
+                        and isinstance(attr.value, str)):
+                    yield site(node, "getattr(...)", {}, [], [
+                        f"attribute name {ast.unparse(attr)} is computed; it "
+                        f"may be create"])
+                elif attr.value == "create":
+                    yield site(node, "getattr(..., 'create')", {}, [], [
+                        "create is fetched by name; its call is not visible"])
             elif name == "dict" and isinstance(node.func, ast.Name):
                 if REQUEST_KEYS & set(kwargs):
                     yield site(node, "dict(...) params", kwargs, splats,
                                ["positional argument to dict()"] * bool(node.args))
+                if "params" in kwargs and not isinstance(kwargs["params"],
+                                                         ast.Dict):
+                    yield site(node, "batch request", {}, [], [
+                        f"params={ast.unparse(kwargs['params'])} is not a dict "
+                        f"literal"])
             elif name == "create":
                 # batches.create(requests=[...]) has no model of its own.
                 if set(kwargs) == {"requests"} and not splats and not node.args:
                     continue
                 unreadable = []
+                if "model" not in kwargs and not node.args and not kwargs \
+                        and len(splats) == 1 and isinstance(splats[0], ast.Name):
+                    what = "messages.create(**name)"
+                else:
+                    what = "messages.create()"
                 if node.args:
                     unreadable.append("positional arguments")
                 if "model" not in kwargs:
                     unreadable.append("no model= keyword, so its params arrive "
                                       "where this sweep cannot read them")
-                yield site(node, "messages.create()", kwargs, splats, unreadable)
+                yield site(node, what, kwargs, splats, unreadable)
         elif (isinstance(node, ast.Attribute) and node.attr == "create"
               and id(node) not in called):
             yield site(node, "reference to .create", {}, [],
@@ -604,9 +619,10 @@ def _check_module(tree, name, declared, opaque):
 
     for lineno, func, what, params, splats, unreadable in _request_sites(tree):
         where = f"{name}:{lineno} in {func}() ({what})"
-        if (func in opaque and what == "messages.create()" and not params
-                and len(splats) == 1 and isinstance(splats[0], ast.Name)
-                and splats[0].id == opaque[func]):
+        # Exactly create(**<declared name>), once per declared function: a
+        # second such call, or one with anything else in it, is unreadable.
+        if (what == "messages.create(**name)" and func in opaque
+                and splats[0].id == opaque[func] and func not in opaque_seen):
             opaque_seen.add(func)
             continue
         assert not unreadable, (
@@ -707,23 +723,48 @@ def site(client, model, s, m):
     client.messages.create(model=model, max_tokens=GROUPING_MAX_TOKENS,
                            thinking={"type": "disabled"}, system=s, messages=m)
 '''
+# Each escape maps to the diagnostic it must fail WITH, so a red for some other
+# reason (a neighbouring check) cannot stand in for the guard under test.
+_FULL_KWARGS = ('model=model, max_tokens=GROUPING_MAX_TOKENS, '
+                'thinking={"type": "disabled"}, system=s, messages=m')
+_FULL_ITEMS = ('"model": model, "max_tokens": GROUPING_MAX_TOKENS, '
+               '"thinking": {"type": "disabled"}, "system": s, "messages": m')
 _ESCAPES = {
-    "dict_call_params": '    r = {"custom_id": "x", "params": dict(model=model, '
-                        'temperature=0)}\n',
-    "create_splat_only": "    client.messages.create(**params)\n",
-    "splatted_kw_dict": '    kw = {"model": model, "temperature": 0}\n'
-                        "    client.messages.create(**kw)\n",
-    "aliased_create": "    fn = client.messages.create\n"
-                      "    fn(model=model, temperature=0)\n",
-    "comprehension_params": '    p = {k: v for k, v in [("model", model)]}\n'
-                            "    client.messages.create(**p)\n",
-    "splat_beside_model": "    client.messages.create(model=model, **extra())\n",
-    "base_splat_dict": '    r = {**BASE, "model": model}\n',
-    "computed_key": '    r = {"model": model, "max_tokens": GROUPING_MAX_TOKENS, '
-                    '"thinking": {"type": "disabled"}, "system": s, '
-                    '"messages": m, TEMP: 0}\n',
-    "getattr_create": '    getattr(client.messages, "create")(model=model)\n',
-    "positional_create": "    client.messages.create(params)\n",
+    "dict_call_params": ("    r = dict(model=model, temperature=0)\n",
+                         r"\(dict\(\.\.\.\) params\) sends \['temperature'\]"),
+    "batch_params_dict_call": (
+        '    r = {"custom_id": "x", "params": dict(model=model)}\n',
+        r'"params": dict\(model=model\) is not a dict literal'),
+    "batch_params_kwarg": (
+        '    r = dict(custom_id="x", params={k: v for k, v in p})\n',
+        r"params=\{.*\} is not a dict literal"),
+    "create_splat_only": ("    client.messages.create(**params)\n",
+                          r"\(messages\.create\(\*\*name\)\) cannot be read"),
+    "splatted_kw_dict": ('    kw = {"model": model, "temperature": 0}\n'
+                         "    client.messages.create(**kw)\n",
+                         r"\(request params dict\) sends \['temperature'\]"),
+    "aliased_create": ("    fn = client.messages.create\n"
+                       "    fn(model=model, temperature=0)\n",
+                       r"\(reference to \.create\) cannot be read"),
+    "comprehension_params": ('    p = {k: v for k, v in [("model", model)]}\n'
+                             "    client.messages.create(**p)\n",
+                             r"\(messages\.create\(\*\*name\)\) cannot be read"),
+    "splat_beside_model": (
+        "    client.messages.create(" + _FULL_KWARGS + ", **extra())\n",
+        r"splats \*\*extra\(\)"),
+    "base_splat_dict": ("    r = {**BASE, " + _FULL_ITEMS + "}\n",
+                        r"splats \*\*BASE"),
+    "base_splat_model_only": ('    r = {**BASE, "model": model}\n',
+                              r"\(request params dict\) sends \['model'\]"),
+    "computed_key": ("    r = {" + _FULL_ITEMS + ", TEMP: 0}\n",
+                     r"key TEMP is not a string literal"),
+    "getattr_create": ('    getattr(client.messages, "create")(model=model)\n',
+                       r"\(getattr\(\.\.\., 'create'\)\) cannot be read"),
+    "getattr_computed": (
+        '    getattr(client.messages, "cre" + "ate")(model=model)\n',
+        r"attribute name 'cre' \+ 'ate' is computed"),
+    "positional_create": ("    client.messages.create(params)\n",
+                          r"cannot be read: positional arguments"),
 }
 _CLEAN_DECLARED = {"site": {"GROUPING_MAX_TOKENS"}}
 
@@ -737,8 +778,9 @@ def test_the_sweep_fails_closed_on_shapes_it_cannot_read(escape):
     """Every row of #55's table, inside a DECLARED function: being in a
     declared function is what let the computed-key and {**BASE} rows through
     with every check green."""
-    tree = ast.parse(_CLEAN_SITE + _ESCAPES[escape])
-    with pytest.raises(AssertionError):
+    source, diagnostic = _ESCAPES[escape]
+    tree = ast.parse(_CLEAN_SITE + source)
+    with pytest.raises(AssertionError, match=diagnostic):
         _check_module(tree, "fixture.py", _CLEAN_DECLARED, {})
 
 
@@ -748,9 +790,10 @@ def test_an_opaque_site_must_match_its_declaration_exactly():
     opaque site that disappears is reported, like any other unseen site."""
     src = "def f(client, params):\n    client.messages.create(**params)\n"
     _check_module(ast.parse(src), "fixture.py", {}, {"f": "params"})
-    for bad in ("create(**kw)", "create(timeout=1, **params)"):
+    for bad in ("create(**kw)", "create(timeout=1, **params)",
+                "create(1, **params)", "create(**params); x.create(**params)"):
         tree = ast.parse(src.replace("create(**params)", bad))
-        with pytest.raises(AssertionError):
+        with pytest.raises(AssertionError, match="cannot be read"):
             _check_module(tree, "fixture.py", {}, {"f": "params"})
     with pytest.raises(AssertionError, match="no request site found"):
         _check_module(ast.parse("def f():\n    pass\n"), "fixture.py", {},
