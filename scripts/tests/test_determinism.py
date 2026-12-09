@@ -247,19 +247,21 @@ def _readable_params(value) -> bool:
     return isinstance(value, ast.Dict) and "model" in _dict_items(value)
 
 
-def _is_params_subscript(node) -> bool:
-    return (isinstance(node, ast.Subscript)
+# The only things x["params"] may be handed to. Anything else — an alias, an
+# edit, a replacement — changes a built request after the builder returned,
+# and no AST check can follow an alias to see what it ends up sending.
+PARAMS_READERS = {"dict", "compute_input_hash"}
+
+
+def _misuses_params(node, parents) -> bool:
+    if not (isinstance(node, ast.Subscript)
             and isinstance(node.slice, ast.Constant)
-            and node.slice.value == "params")
-
-
-def _edits_params(node) -> bool:
-    """x["params"][k] = v, del x["params"][k], x["params"].update(...) etc."""
-    if isinstance(node, ast.Subscript) and not isinstance(node.ctx, ast.Load):
-        return _is_params_subscript(node.value)
-    return (isinstance(node, ast.Attribute)
-            and node.attr in {"update", "setdefault", "pop", "__setitem__"}
-            and _is_params_subscript(node.value))
+            and node.slice.value == "params"):
+        return False
+    parent = parents.get(node)
+    return not (isinstance(node.ctx, ast.Load) and isinstance(parent, ast.Call)
+                and node in parent.args
+                and _callee_name(parent.func) in PARAMS_READERS)
 
 
 def _request_sites(tree: ast.Module):
@@ -284,6 +286,8 @@ def _request_sites(tree: ast.Module):
     """
     owner = _enclosing_functions(tree)
     called = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    parents = {child: parent for parent in ast.walk(tree)
+               for child in ast.iter_child_nodes(parent)}
 
     def site(node, what, params, splats, unreadable):
         return (node.lineno, owner.get(node), what, params, splats, unreadable)
@@ -344,10 +348,11 @@ def _request_sites(tree: ast.Module):
                     unreadable.append("no model= keyword, so its params arrive "
                                       "where this sweep cannot read them")
                 yield site(node, what, kwargs, splats, unreadable)
-        elif _edits_params(node):
-            yield site(node, "edit of [\"params\"]", {}, [], [
-                "a built request's params are changed after the builder "
-                "returned, where this sweep cannot read the result"])
+        elif _misuses_params(node, parents):
+            yield site(node, "use of [\"params\"]", {}, [], [
+                f"{ast.unparse(node)} is used other than copied with dict() or "
+                f"hashed, so the request can change after the builder returned "
+                f"where this sweep cannot read it"])
         elif (isinstance(node, ast.Attribute) and node.attr in REQUEST_METHODS
               and id(node) not in called):
             yield site(node, "reference to .create", {}, [],
@@ -803,10 +808,19 @@ _ESCAPES = {
     "params_edited_after_build": (
         '    req = build_grouping_request(m, "c", model)\n'
         '    req["params"]["temperature"] = 0\n',
-        r"params are changed after the builder"),
+        r"is used other than copied"),
     "params_updated_after_build": (
         '    req["params"].update(top_p=1)\n',
-        r"params are changed after the builder"),
+        r"is used other than copied"),
+    "params_aliased_then_edited": (
+        '    p = req["params"]\n    p["temperature"] = 0\n',
+        r"req\['params'\] is used other than copied"),
+    "params_replaced": ('    req["params"] = other\n',
+                        r"req\['params'\] is used other than copied"),
+    "params_handed_to_other_call": ('    tweak(req["params"])\n',
+                                    r"req\['params'\] is used other than copied"),
+    "params_walrus_alias": ('    (p := req["params"])\n',
+                            r"req\['params'\] is used other than copied"),
     "positional_create": ("    client.messages.create(params)\n",
                           r"cannot be read: positional arguments"),
 }
