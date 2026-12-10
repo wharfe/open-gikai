@@ -2548,3 +2548,34 @@ def test_could_resubmit_never_raises_on_a_malformed_attempts_field():
         sc = _sidecar_with_one_thread(_correct_hash())
         sc["attempts"] = attempts
         summarize._could_resubmit(sc)     # must not raise
+
+
+def test_could_resubmit_counts_an_attempt_terminal_exactly_as_record_terminal_does():
+    """Codex review round 4 on #78. ``record_terminal`` treats any non-None
+    ``terminal_status`` as already terminal (no +1). Reading it by truthiness
+    instead counted an empty string as a pending attempt, so a sidecar one
+    resubmit from the limit was judged spent and written off unfetched."""
+    sc = _sidecar_with_one_thread(_correct_hash())
+    sc["retry_count"] = bs.HARD_FAIL_RETRIES - 1
+    sc["attempts"][-1]["terminal_status"] = ""
+    assert summarize._could_resubmit(sc) is True
+
+
+def test_a_refetched_sidecar_whose_manifest_cannot_be_verified_is_held_not_crashed(
+        fake_client, tmp_path, monkeypatch):
+    """Codex review round 4 on #78. If verifying the re-fetched raw raises (a
+    hand-damaged manifest), the gate keeps the sidecar — but letting it fall
+    through to the ended path ran the same verification again, outside any
+    guard, and the raise aborted Collect and the morning's publish. Before #78
+    this over-age sidecar never reached that path (no raw, so it was written
+    off); the re-fetch is what brings it there, so the re-fetch must not."""
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    del sidecar["meetings"][0]["threads"]
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch,
+                                            sidecar, refetch)
+    assert len(refetch.calls) == 1
+    assert result["abandoned_dates"] == []
+    assert result["held_dates"] == ["2026-05-14"]
+    assert os.path.exists(str(tmp_path / "pending" / "2026-05-14.json"))

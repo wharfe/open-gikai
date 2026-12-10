@@ -345,6 +345,11 @@ FAILURE_POLICY = {
     # sidecar is not a state this code can process, only one it can report.
     # BLOCKED, not HOLD: no later run restores a field, a person does.
     "sidecar_has_no_date": BLOCKED,
+    # #78: raw was re-fetched for an over-age sidecar, but checking it against
+    # the manifest raised (a damaged manifest). BLOCKED, not HOLD: no fetch
+    # repairs a manifest, and the marker is what stops the next run re-fetching
+    # it — so the abandon gate's bound (#69) still ends this hold.
+    "manifest_unverifiable": BLOCKED,
     # Three genuine resubmits have failed. Stop paying; a human decides.
     "retry_exhausted":     BLOCKED,
 }
