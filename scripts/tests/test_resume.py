@@ -2579,3 +2579,112 @@ def test_a_refetched_sidecar_whose_manifest_cannot_be_verified_is_held_not_crash
     assert result["abandoned_dates"] == []
     assert result["held_dates"] == ["2026-05-14"]
     assert os.path.exists(str(tmp_path / "pending" / "2026-05-14.json"))
+
+
+# --- Review round 5 on #78 ---------------------------------------------------
+
+def test_a_transient_raw_read_failure_after_refetch_is_not_a_damaged_manifest(
+        fake_client, tmp_path, monkeypatch):
+    """Codex review round 5. Reading the re-fetched raw back can fail for a
+    reason that is gone tomorrow (an OSError). Filing that as a damaged
+    manifest wrote the blocked marker, so the next run skipped the re-fetch and
+    deleted a sidecar that a fresh runner could have rebuilt. A read failure is
+    a keep; only the manifest itself failing to verify is a block."""
+    import sys as _sys
+    real = summarize._load_meetings_for_date
+
+    def flaky(date_str, raw_dir):
+        if _sys._getframe(1).f_code.co_name == "_refetch_then_reason_not_to_abandon":
+            raise OSError("transient")
+        return real(date_str, raw_dir)
+    monkeypatch.setattr(summarize, "_load_meetings_for_date", flaky)
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path, monkeypatch,
+        _sidecar_with_one_thread(_correct_hash()), refetch)
+    assert result["abandoned_dates"] == []
+    kept = bs.load_sidecar(str(tmp_path / "pending" / "2026-05-14.json"))
+    assert not kept.get("blocked")
+
+
+def test_a_damaged_manifest_with_its_raw_on_disk_is_held_not_crashed(
+        fake_client, tmp_path):
+    """Codex review round 5: the hold has to be where the unguarded check is,
+    not only in the re-fetch path. A sidecar whose raw is already on disk (a
+    young one, or an over-age one under a widened lookback) never goes through
+    the re-fetch, and reached the same KeyError on the ended path."""
+    import json as _json
+    os.makedirs(str(tmp_path / "raw"))
+    with open(str(tmp_path / "raw" / "ndl-2026-05-14.json"), "w", encoding="utf-8") as f:
+        _json.dump({"meetings": [_meeting()]}, f, ensure_ascii=False)
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    del sidecar["meetings"][0]["threads"]
+    bs.save_sidecar(str(tmp_path / "pending" / "2026-05-14.json"), sidecar)
+    for status in ("ended", "expired"):
+        fake_client.messages.batches.statuses["b1"] = status
+        result = summarize.collect_pending_batches(
+            fake_client, members={}, model="claude-x",
+            pending_dir=str(tmp_path / "pending"), threads_dir=str(tmp_path / "t"),
+            raw_dir=str(tmp_path / "raw"), budget_seconds=0, poll_seconds=0,
+            ci_commit=False, refetch_raw=_FakeRefetch())
+        assert result["held_dates"] == ["2026-05-14"], status
+        kept = bs.load_sidecar(str(tmp_path / "pending" / "2026-05-14.json"))
+        assert kept["blocked"]["reason"] == "manifest_unverifiable"
+
+
+def test_a_partial_refetch_write_off_says_what_came_back(
+        fake_client, tmp_path, monkeypatch, capsys):
+    """Codex review round 5: when part of the manifest's raw came back, the
+    record must not say its raw is not on disk — it is, partly — and must name
+    what verification found, or an operator goes looking for the wrong thing."""
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    sidecar["meetings"].append({"meeting_id": "kantei_2026-05-14",
+                                "outcome": sidecar["meetings"][0]["outcome"],
+                                "threads": []})
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch,
+                                            sidecar, refetch)
+    assert result["abandoned_dates"] == ["2026-05-14"]
+    errors = [ln for ln in capsys.readouterr().out.splitlines()
+              if ln.startswith("::error::") and "permanently lost" in ln]
+    assert len(errors) == 1
+    assert "raw is not on disk" not in errors[0]
+    assert "raw_missing" in errors[0]
+
+
+def test_could_resubmit_refuses_an_attempt_without_a_terminal_status_key():
+    """Claude review round 5: record_terminal indexes the key, so a rescue of
+    such a sidecar would end in a KeyError out of Collect on its resubmit."""
+    sc = _sidecar_with_one_thread(_correct_hash())
+    del sc["attempts"][-1]["terminal_status"]
+    assert summarize._could_resubmit(sc) is False
+
+
+def test_a_damaged_manifest_hold_names_the_error_and_not_a_rebuild(
+        fake_client, tmp_path, monkeypatch, capsys):
+    """Claude review round 5: the generic held line says rebuilding reproduces
+    the failure, but nothing was rebuilt, and the exception never reached the
+    annotation — the operator could not tell a damaged manifest from anything
+    else, nor that the sidecar will be written off."""
+    import json as _json
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    os.makedirs(str(tmp_path / "raw"))
+    with open(str(tmp_path / "raw" / "ndl-2026-05-14.json"), "w", encoding="utf-8") as f:
+        _json.dump({"meetings": [_meeting()]}, f, ensure_ascii=False)
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    del sidecar["meetings"][0]["threads"]
+    bs.save_sidecar(str(tmp_path / "pending" / "2026-05-14.json"), sidecar)
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x",
+        pending_dir=str(tmp_path / "pending"), threads_dir=str(tmp_path / "t"),
+        raw_dir=str(tmp_path / "raw"), budget_seconds=0, poll_seconds=0,
+        ci_commit=False, refetch_raw=_FakeRefetch())
+    held = [ln for ln in capsys.readouterr().out.splitlines()
+            if "manifest_unverifiable" in ln]
+    assert held
+    text = " ".join(held)
+    assert "KeyError" in text
+    assert "reproduces this failure exactly" not in text
+    assert "written off" in text
