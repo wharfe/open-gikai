@@ -2423,6 +2423,21 @@ FENCE_EVASIONS = {
                          "      - run: bash scripts/install-deps -c\n"),
                     (r / "scripts/install-deps").write_text(
                         "pip install requests\n")), _ANTHROPIC),
+    # Round 3: a shell call behind a control keyword, and one inside `-c`.
+    "an extension-less file handed to bash inside an if":
+        (lambda r: (_sub(r / ".github/workflows/ci.yml",
+                         "      - run: pip install -r requirements-dev.txt\n",
+                         "      - run: pip install -r requirements-dev.txt\n"
+                         "      - run: if bash scripts/install-deps; then :; fi\n"),
+                    (r / "scripts/install-deps").write_text(
+                        "pip install requests\n")), _ANTHROPIC),
+    "an extension-less file handed to bash inside bash -c":
+        (lambda r: (_sub(r / ".github/workflows/ci.yml",
+                         "      - run: pip install -r requirements-dev.txt\n",
+                         "      - run: pip install -r requirements-dev.txt\n"
+                         "      - run: bash -c 'bash scripts/install-deps'\n"),
+                    (r / "scripts/install-deps").write_text(
+                        "pip install requests\n")), _ANTHROPIC),
     # #92 review. The coarse net must judge a workflow by ITS OWN installs: an
     # unreadable install of anthropic in the workflow is not made readable by
     # a `-r` install in some other file it happens to call.
@@ -2814,7 +2829,11 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
     shell_files = _shell_files()
 
     interpreters = {"bash", "sh", "zsh", "dash", "ksh", "source", "."}
-    prefixes = {"env", "sudo", "time", "exec", "command", "nohup"}
+    # Words that put a command after them: wrappers, and the shell's own
+    # control keywords (`if bash x; then` — #92 review, round 3).
+    prefixes = {"env", "sudo", "time", "exec", "command", "nohup",
+                "if", "then", "else", "elif", "while", "until", "do", "!",
+                "{"}
 
     def _assert_shells_run_only_checked_files(where, run, bases):
         """A shell handed a file must be handed one of `shell_files`."""
@@ -2846,16 +2865,24 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
         # Only the shell's OWN options — the ones before the script — decide
         # whether it reads a file. `bash x -c` hands `-c` to x (#92 review).
         rest = command[1:]
+        inline = False
         while rest and rest[0].startswith("-") and rest[0] != "--":
             option = rest.pop(0)
-            if not option.startswith("--") and set(option[1:]) & {"c", "s"}:
-                return []      # inline text / stdin: no file to check
+            if not option.startswith("--") and "s" in option[1:]:
+                return []      # stdin: no file to check
+            if not option.startswith("--") and "c" in option[1:]:
+                inline = True
             if not option.startswith("--") and option[-1] in "oO":
                 rest[:1] = []  # `-o pipefail`, `-euo pipefail`: an argument
         if rest and rest[0] == "--":
             rest = rest[1:]
         if not rest:
             return []          # stdin or a heredoc, which the sweep reads
+        if inline:
+            # `bash -c '<text>'`: the text is a script of its own, and it may
+            # hand a file to a shell too (#92 review, round 3).
+            _assert_shells_run_only_checked_files(where, rest[0], bases)
+            return []
         target = rest[0]
         hits = []
         if "$" not in target and "`" not in target:
