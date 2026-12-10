@@ -379,3 +379,302 @@ def test_the_checker_breaking_is_reported_and_still_publishes(tmp_path):
     assert "data/threads/2026-05-13.json" in _staged(repo)
     assert "broken_json_check_failed=true" in gh_output
     assert "exit 9" in proc.stdout, proc.stdout
+
+
+
+# ---------------------------------------------------------------------------
+# #77: a head_broken thread file's report names the last version in history
+# that passes the same check, and the command that restores it. Suggested, never
+# applied — the checker writes nothing (see SUGGESTABLE for why).
+# ---------------------------------------------------------------------------
+
+def _commit(repo, message, when=None):
+    env = dict(os.environ)
+    if when:
+        env.update(GIT_COMMITTER_DATE=when, GIT_AUTHOR_DATE=when)
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", message],
+                   check=True, env=env)
+    return _git_out(repo, "rev-parse", "HEAD")
+
+
+def _git_out(repo, *args):
+    return subprocess.run(["git", "-C", str(repo)] + list(args),
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
+GOOD_V1 = '[{"id": "t_1"}]\n'
+GOOD_V2 = '[\n  {\n    "id": "t_1"\n  },\n  {\n    "id": "t_2"\n  }\n]\n'
+BROKEN = '[{"id": "t_1"'
+TARGET = "data/threads/2026-05-15.json"
+
+
+def _good_then_broken(repo, good=GOOD_V2):
+    target = repo / TARGET
+    target.write_text(good, encoding="utf-8")
+    good_sha = _commit(repo, "data: good")
+    target.write_text(BROKEN, encoding="utf-8")
+    _commit(repo, "hand edit gone wrong")
+    return target, good_sha
+
+
+def _one_line(tmp_path, capsys):
+    out = _report(tmp_path, capsys)
+    lines = out.splitlines()
+    assert len(lines) == 1, out
+    path, verdict, why = lines[0].split("\t", 2)
+    return path, verdict, why
+
+
+def test_head_broken_names_the_last_verifying_commit_and_how_to_restore(
+        tmp_path, capsys):
+    """Good → good → broken. The suggestion is v2, the newest version that
+    passes — every commit skipped is threads the date would lose. Still
+    head_broken (the run still reds), and the file is NOT touched: a human
+    decides whether the broken edit was an intended one."""
+    repo = _git_repo(tmp_path)
+    target = repo / TARGET
+    target.write_text(GOOD_V1, encoding="utf-8")
+    _commit(repo, "data: v1")
+    _, good_sha = _good_then_broken(repo)
+
+    path, verdict, why = _one_line(repo, capsys)
+
+    assert (path, verdict) == (TARGET, ccj.HEAD_BROKEN)
+    assert f"last verifying version: {good_sha[:12]}" in why, why
+    assert f"git checkout {good_sha} -- ':(literal){TARGET}'" in why, why
+    assert "2 entries" in why, why
+    assert target.read_text(encoding="utf-8") == BROKEN, "the checker wrote"
+
+
+def test_the_suggested_command_actually_restores_a_verifying_file(
+        tmp_path, capsys):
+    """The command is the deliverable, so run it rather than trust its text."""
+    repo = _git_repo(tmp_path)
+    _good_then_broken(repo)
+    _, _, why = _one_line(repo, capsys)
+    command = why.split("To restore: ", 1)[1]
+    subprocess.run(["bash", "-c", command], cwd=str(repo), check=True)
+    assert _report(repo, capsys) == ""
+    assert (repo / TARGET).read_text(encoding="utf-8") == GOOD_V2
+
+
+def test_head_broken_without_a_verifying_version_suggests_nothing(
+        tmp_path, capsys):
+    """Every committed version fails: the #75 report, unchanged."""
+    repo = _git_repo(tmp_path)
+    target = repo / TARGET
+    target.write_text("{}", encoding="utf-8")            # wrong shape
+    _commit(repo, "broken 1")
+    target.write_text('[{"id"', encoding="utf-8")        # truncated
+    _commit(repo, "broken 2")
+
+    path, verdict, why = _one_line(repo, capsys)
+
+    assert (path, verdict) == (TARGET, ccj.HEAD_BROKEN)
+    assert "last verifying version" not in why, why
+    assert "git checkout" not in why, why
+
+
+def test_only_thread_files_get_a_suggestion(tmp_path, capsys):
+    """A sidecar is batch STATE — pointing someone at an older one invites a
+    rollback Collect would act on — and members/status are rebuilt by the run."""
+    repo = _git_repo(tmp_path)
+    _commit(repo, "good")
+    (repo / "data" / "members.json").write_text("[]", encoding="utf-8")
+    (repo / "data" / "pending-batches" / "2026-05-14.json").write_text(
+        '{"date"', encoding="utf-8")
+    _commit(repo, "broken")
+
+    out = _report(repo, capsys)
+
+    rows = [l.split("\t") for l in out.splitlines()]
+    assert {r[0]: r[1] for r in rows} == {
+        "data/members.json": ccj.HEAD_BROKEN,
+        "data/pending-batches/2026-05-14.json": ccj.HEAD_BROKEN}
+    assert "last verifying version" not in out, out
+
+
+def test_the_commit_step_shows_the_suggestion_and_still_excludes_the_file(
+        tmp_path):
+    """Run the step's own shell. The suggestion has to reach the operator — in
+    the ::error:: line the step already prints — and adding it must not change
+    what is staged: the path stays excluded and the run stays red."""
+    repo = _staging_repo(tmp_path)
+    good_sha = _git_out(repo, "rev-parse", "HEAD")
+    (repo / "data" / "threads" / "2026-05-14.json").write_text(
+        '[{"id": "t_', encoding="utf-8")
+    _commit(repo, "bad merge")
+
+    proc, gh_output = _run_staging(repo)
+
+    assert proc.returncode == 0, proc.stderr
+    assert "data/threads/2026-05-14.json" not in _staged(repo), proc.stdout
+    assert "broken_json=data/threads/2026-05-14.json" in gh_output
+    shown = [l for l in proc.stdout.splitlines()
+             if l.startswith("::error::  data/threads/2026-05-14.json")]
+    assert len(shown) == 1, proc.stdout
+    assert "[head_broken]" in shown[0]
+    assert (f"git checkout {good_sha} -- "
+            f"':(literal)data/threads/2026-05-14.json'" in shown[0]), shown[0]
+
+
+def test_a_merged_side_branch_copy_is_never_the_one_suggested(tmp_path, capsys):
+    """When a botched merge resolution matches neither parent, `rev-list`
+    without --first-parent walks the merged side too, ordered by commit date —
+    so a branch's LATER edit would be "newest". Only the first-parent copy may
+    be suggested."""
+    repo = _git_repo(tmp_path)
+    target = repo / TARGET
+    target.write_text(GOOD_V1, encoding="utf-8")
+    _commit(repo, "base", "2026-05-01T00:00:00Z")
+    main = _git_out(repo, "symbolic-ref", "--short", "HEAD")
+    _git_out(repo, "checkout", "-q", "-b", "side")
+    target.write_text('[{"id": "side"}]', encoding="utf-8")
+    side_sha = _commit(repo, "side branch edit", "2026-05-03T00:00:00Z")
+    _git_out(repo, "checkout", "-q", main)
+    target.write_text('[{"id": "mainline"}]', encoding="utf-8")
+    main_sha = _commit(repo, "data: mainline", "2026-05-02T00:00:00Z")
+    merged = subprocess.run(["git", "-C", str(repo), "merge", "-q", "side"],
+                            capture_output=True)
+    assert merged.returncode != 0, "the merge was supposed to conflict"
+    target.write_text('[{"id": "mainline"', encoding="utf-8")  # botched
+    _commit(repo, "merge side", "2026-05-04T00:00:00Z")
+
+    _, _, why = _one_line(repo, capsys)
+
+    assert main_sha[:12] in why, why
+    assert side_sha[:12] not in why, why
+
+
+def test_a_newer_candidate_that_cannot_be_read_stops_the_search(tmp_path, capsys):
+    """If the newest good-looking version cannot be read, we do not know it was
+    broken — stepping past it would name something older than the last good
+    version as the last good version. Suggest nothing."""
+    repo = _git_repo(tmp_path)
+    (repo / TARGET).write_text(GOOD_V1, encoding="utf-8")
+    _commit(repo, "data: v1")
+    _good_then_broken(repo)                      # v2, then broken
+    blob = _git_out(repo, "rev-parse", f"HEAD~1:{TARGET}")
+    obj = repo / ".git" / "objects" / blob[:2] / blob[2:]
+    assert obj.exists(), "expected a loose object to remove"
+    obj.chmod(0o644)
+    obj.unlink()
+
+    _, verdict, why = _one_line(repo, capsys)
+
+    assert verdict == ccj.HEAD_BROKEN
+    assert "last verifying version" not in why, why
+
+
+def test_a_list_of_non_objects_is_not_a_version_worth_suggesting(
+        tmp_path, capsys):
+    """It parses and is a list, so the verdict rule accepts it — but the readers
+    want objects. The suggestion skips it for the older usable copy."""
+    repo = _git_repo(tmp_path)
+    (repo / TARGET).write_text(GOOD_V1, encoding="utf-8")
+    v1 = _commit(repo, "data: v1")
+    _good_then_broken(repo, good="[1, 2]")
+
+    _, _, why = _one_line(repo, capsys)
+
+    assert f"last verifying version: {v1[:12]}" in why, why
+
+
+def test_deeply_nested_json_is_reported_not_a_crash(tmp_path, capsys):
+    """json.loads raises RecursionError, not ValueError, on deep nesting. If that
+    escapes, the checker exits non-zero, the commit step treats it as "the check
+    broke" and stages EVERYTHING — including every other broken file this run
+    would have kept out. It must be an ordinary report, in history as well as in
+    the working copy."""
+    repo = _git_repo(tmp_path)
+    deep = "[" * 100000 + "]" * 100000
+    target = repo / TARGET
+    target.write_text(deep, encoding="utf-8")
+    _commit(repo, "deep")
+    target.write_text("{", encoding="utf-8")
+    _commit(repo, "broken")
+    (repo / "data" / "threads" / "2026-05-16.json").write_text(
+        "{", encoding="utf-8")
+
+    out = _report(repo, capsys)
+
+    reported = [l.split("\t")[0] for l in out.splitlines()]
+    assert reported == [TARGET, "data/threads/2026-05-16.json"], out
+
+
+def test_a_file_name_with_shell_and_pathspec_characters_is_taken_literally(
+        tmp_path, capsys):
+    """Thread files are named by date, but the command is meant to be pasted
+    into a shell and the history walk hands the path to git: a `*` must match
+    only itself (not a sibling) in both, and a space must not split it."""
+    repo = _git_repo(tmp_path)
+    odd = repo / "data" / "threads" / "2026 *.json"
+    sibling = repo / "data" / "threads" / "2026 x.json"
+    odd.write_text(GOOD_V1, encoding="utf-8")
+    good_sha = _commit(repo, "odd good")
+    sibling.write_text(GOOD_V2, encoding="utf-8")   # touched later, healthy
+    _commit(repo, "sibling")
+    odd.write_text(BROKEN, encoding="utf-8")
+    sibling.write_text(BROKEN, encoding="utf-8")
+    _commit(repo, "both broken")
+    sibling.write_text(GOOD_V2, encoding="utf-8")   # only the odd one stays bad
+
+    out = _report(repo, capsys)
+
+    lines = out.splitlines()
+    assert len(lines) == 1, out
+    path, _, why = lines[0].split("\t", 2)
+    assert path == "data/threads/2026 *.json"
+    assert f"last verifying version: {good_sha[:12]}" in why, why
+    command = why.split("To restore: ", 1)[1]
+    subprocess.run(["bash", "-c", command], cwd=str(repo), check=True)
+    assert odd.read_text(encoding="utf-8") == GOOD_V1
+    assert sibling.read_text(encoding="utf-8") == GOOD_V2
+
+
+def test_a_deleted_file_is_never_reached_behind(tmp_path, capsys):
+    """A deletion is the strongest withdrawal. Good → `git rm` → re-added broken:
+    pointing at the pre-deletion copy invites republishing what was withdrawn."""
+    repo = _git_repo(tmp_path)
+    target = repo / TARGET
+    target.write_text(GOOD_V1, encoding="utf-8")
+    _commit(repo, "good")
+    target.unlink()
+    _commit(repo, "withdraw")
+    target.write_text(BROKEN, encoding="utf-8")
+    _commit(repo, "re-added broken")
+
+    _, verdict, why = _one_line(repo, capsys)
+
+    assert verdict == ccj.HEAD_BROKEN
+    assert "last verifying version" not in why, why
+
+
+def test_an_empty_version_is_flagged_as_empty(tmp_path, capsys):
+    repo = _git_repo(tmp_path)
+    _good_then_broken(repo, good="[]")
+    _, _, why = _one_line(repo, capsys)
+    assert "0 entries -- an EMPTY version" in why, why
+
+
+def test_a_failure_while_suggesting_costs_the_pointer_not_the_report(
+        tmp_path, capsys, monkeypatch):
+    """If the convenience crashes, the checker must still exit 0 and report the
+    file — otherwise the commit step stages everything unexamined."""
+    repo = _git_repo(tmp_path)
+    _good_then_broken(repo)
+
+    def boom(*a, **kw):
+        raise RuntimeError("unexpected")
+
+    monkeypatch.setattr(ccj, "last_verifying_version", boom)
+    path, verdict, why = _one_line(repo, capsys)
+    assert (path, verdict) == (TARGET, ccj.HEAD_BROKEN)
+    assert "could not look for an earlier verifying version" in why, why
+
+
+def test_every_suggestable_pattern_is_a_checked_pattern():
+    """The two are matched by string; renaming one silently ends the pointers."""
+    checked = {pattern for pattern, _ in ccj.CHECKS}
+    assert set(ccj.SUGGESTABLE) <= checked, ccj.SUGGESTABLE
