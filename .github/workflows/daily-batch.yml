@@ -339,7 +339,12 @@ jobs:
           # excluding it leaves that same corrupt blob committed and the
           # production build broken (`head_broken`). The checker reports which
           # case each file is and the wording below follows it, because "the site
-          # stays up" is false in that one.
+          # stays up" is false in that one. For a head_broken thread file it also
+          # names the newest first-parent commit whose copy still parses and the
+          # `git checkout <sha> -- <file>` that restores it (#77). It only
+          # SUGGESTS: restoring automatically could conflict with a concurrent
+          # hand fix and lose the whole data commit in the rebase below (#82),
+          # or republish a thread a human deliberately withdrew.
           #
           # The checker exits 0 by design, even having found something: failing
           # this step publishes NOTHING, which is the amplification #52/#65/#72
@@ -392,7 +397,11 @@ jobs:
             echo "                 so unstaging rescued nothing and the production"
             echo "                 build keeps failing until a human commits a fix."
             echo "                 Do NOT run \`git checkout HEAD -- <file>\`: it"
-            echo "                 restores the corruption."
+            echo "                 restores the corruption. For a thread file the"
+            echo "                 line above names the last commit whose copy"
+            echo "                 parses and the command to restore it — check it"
+            echo "                 is the copy you want (the broken edit may have"
+            echo "                 been an intended one) before running it."
             echo "  not_in_head  — the file is new, so it simply does not reach the"
             echo "                 site. That path is absent, not stale."
             echo "  head_unknown — the committed copy could not be inspected. Assume"

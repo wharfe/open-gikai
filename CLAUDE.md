@@ -226,7 +226,12 @@ pin this; reverting the order fails it with the real `fatal: adding files failed
 is readable (`head_ok`). For the causes #75 names — a hand edit, a bad merge — the corrupt file is
 already in `HEAD` when CI checks out, so excluding it leaves that same blob committed and the
 production build broken (`head_broken`); `git checkout HEAD -- <file>` restores the corruption
-rather than fixing it. A new file is `not_in_head` (that path is absent, not stale), and anything
+rather than fixing it. For a `data/threads/*.json` file the reason then names the newest
+first-parent commit whose copy still parses and the `git checkout <sha> -- <file>` that restores
+it (#77) — a **suggestion only**: an automatic restore can conflict with a concurrent hand fix and
+lose the whole data commit in the push rebase (#82), or republish a thread a human withdrew on
+purpose, while not restoring costs only a stale date (since #102 the last good deploy keeps
+serving). A new file is `not_in_head` (that path is absent, not stale), and anything
 the checker cannot establish is `head_unknown` and promises nothing. So the reach is narrow: the
 case it genuinely prevents is a file *this run* damaged, which (c) already makes unlikely. Do not
 restate it as "a corrupt file can no longer be committed".
