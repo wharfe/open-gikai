@@ -2539,3 +2539,12 @@ def test_a_failed_gate_refetch_is_not_repeated_after_the_poll(
         _sidecar_with_one_thread(_correct_hash()), refetch)
     assert len(refetch.calls) == 1
     assert result["abandoned_dates"] == []
+
+
+def test_could_resubmit_never_raises_on_a_malformed_attempts_field():
+    """Codex final review on #78. It runs before the schema check; today the age
+    computation rejects these shapes first, but this must not depend on that."""
+    for attempts in ({"0": {}}, 7, "x", [None], [[1]]):
+        sc = _sidecar_with_one_thread(_correct_hash())
+        sc["attempts"] = attempts
+        summarize._could_resubmit(sc)     # must not raise

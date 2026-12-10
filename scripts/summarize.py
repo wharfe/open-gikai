@@ -1917,8 +1917,9 @@ def _could_resubmit(sidecar: dict) -> bool:
     # Resubmitting first records the current attempt as terminal (+1) unless
     # it already is, and only then checks the threshold — so a sidecar one
     # short of it would be re-fetched only to be blocked unsubmitted.
-    attempts = sidecar.get("attempts") or []
-    last = attempts[-1] if attempts and isinstance(attempts[-1], dict) else {}
+    attempts = sidecar.get("attempts")
+    last = (attempts[-1] if isinstance(attempts, list) and attempts
+            and isinstance(attempts[-1], dict) else {})
     spent = retries + (0 if last.get("terminal_status") else 1)
     return (bs.is_current_schema(sidecar)
             and spent < bs.HARD_FAIL_RETRIES
@@ -2368,7 +2369,10 @@ def collect_pending_batches(
                 continue
             # Not collectable as it stands (the results are gone), but not
             # provably lost either — fall through and let the regimes below
-            # report it as the human decision it is.
+            # report it as the human decision it is. That includes a re-fetch
+            # that failed after writing some raw: whatever it wrote is used
+            # only if it verifies against the manifest's input_hashes, i.e. is
+            # the very input the batch was built from — partial raw HOLDs.
             log.error("Resume: %s is past the abandon age (%.1fd) but %s "
                       "— not abandoning", _date_from_sidecar_path(path), age, keep)
 
