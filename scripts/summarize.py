@@ -1820,8 +1820,110 @@ def _reason_not_to_abandon(sidecar: dict, path: str,
     return None
 
 
+# Per-command ceiling for the abandon gate's re-fetch (#78). One day of one
+# source is seconds of work; the ceiling exists so a hung scraper costs a hold,
+# not the rest of Collect's budget.
+REFETCH_TIMEOUT_SECONDS = 300
+
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def _refetch_commands(date_str: str, raw_dir: str, meeting_ids) -> List[list]:
+    """The fetch commands that re-create raw for ``meeting_ids`` on ``date_str``.
+
+    One day only, and only the sources the manifest's meetings came from — the
+    source adapters' meetingId shapes say which: ``kantei_<date>``,
+    ``council_<council_id>_<date>`` (council_id may itself contain "_"), and
+    anything else is an NDL id. A single-day window writes ``<source>-<date>.json``
+    (SourceAdapter.write_output), i.e. exactly where the gate then looks.
+    """
+    ndl = kantei = False
+    councils = set()
+    for mid in meeting_ids:
+        if mid.startswith("kantei_"):
+            kantei = True
+        elif mid.startswith("council_"):
+            council = mid[len("council_"):].rsplit("_", 1)[0]
+            if council:
+                councils.add(council)
+        else:
+            ndl = True
+    window = ["--date-from", date_str, "--date-until", date_str,
+              "--output-dir", raw_dir]
+    cmds = []
+    if ndl:
+        cmds.append([sys.executable,
+                     os.path.join(_SCRIPTS_DIR, "fetch_ndl.py")] + window)
+    if kantei:
+        cmds.append([sys.executable,
+                     os.path.join(_SCRIPTS_DIR, "fetch_kantei.py")] + window)
+    for council in sorted(councils):
+        cmds.append([sys.executable,
+                     os.path.join(_SCRIPTS_DIR, "fetch_council.py"),
+                     "--council", council] + window)
+    return cmds
+
+
+def _refetch_raw_for_date(date_str: str, raw_dir: str,
+                          meeting_ids) -> Optional[str]:
+    """Re-fetch one date's raw for the sources ``meeting_ids`` need (#78).
+
+    Returns None when every fetch completed, otherwise why not. A fetch that did
+    not complete observed nothing, so the caller must treat a non-None answer as
+    "absence not established" — never as absence. Runs the same fetch scripts
+    the daily workflow runs, as subprocesses, so this module does not import the
+    scraper stack."""
+    cmds = _refetch_commands(date_str, raw_dir, meeting_ids)
+    if not cmds:
+        return "no source could be derived from its manifest"
+    failures = []
+    for cmd in cmds:
+        name = os.path.basename(cmd[1])
+        log.info("Resume: re-fetching raw for %s via %s", date_str, name)
+        try:
+            proc = subprocess.run(cmd, timeout=REFETCH_TIMEOUT_SECONDS)
+        except subprocess.TimeoutExpired:
+            failures.append(f"{name} timed out after {REFETCH_TIMEOUT_SECONDS}s")
+            continue
+        except OSError as exc:
+            failures.append(f"{name} could not be started ({exc})")
+            continue
+        if proc.returncode != 0:
+            failures.append(f"{name} exited {proc.returncode}")
+    return "; ".join(failures) or None
+
+
+def _refetch_then_reason_not_to_abandon(sidecar: dict, path: str, raw_dir: str,
+                                        refetch_raw) -> tuple:
+    """Called only once ``_reason_not_to_abandon`` has said "delete" (#78).
+
+    Before #78 that "delete" rested on raw being absent from disk — but raw for
+    an over-age date is outside the default lookback, so absence mostly meant
+    nobody fetched it. Fetch that one date and ask again, so the verdict rests
+    on an observation made AFTER the fetch. Returns ``(keep_reason, refetched)``.
+
+    Fail-closed like the rest of the gate: a fetch that failed or raised is a
+    keep. Skipped (and the original verdict stands) when there is nothing to
+    fetch by — no verified date (dateless sidecars keep #69's any-date check)
+    or no readable manifest (rebuilding needs the manifest anyway).
+    """
+    own = sidecar.get("date")
+    wanted = _manifest_meeting_ids(sidecar)
+    if (refetch_raw is None or not isinstance(own, str) or not own
+            or own != _date_from_sidecar_path(path) or not wanted):
+        return None, False
+    try:
+        failed = refetch_raw(own, raw_dir, wanted)
+    except Exception as exc:  # noqa: BLE001 — a raise here would abort Collect
+        failed = f"the re-fetch raised {exc.__class__.__name__}: {exc}"
+    if failed:
+        return (f"re-fetching its raw did not complete ({failed}), so absence "
+                f"is not established"), True
+    return _reason_not_to_abandon(sidecar, path, raw_dir), True
+
+
 def _abandon_sidecar(path: str, date_str: str, sidecar: dict, age: float,
-                     abandoned_dates: list) -> None:
+                     abandoned_dates: list, refetched: bool = False) -> None:
     """Record a provably uncollectable batch as permanently lost, then delete it.
 
     The ONE abandon site (#69). It used to live inside the raw-missing branch,
@@ -1875,7 +1977,9 @@ def _abandon_sidecar(path: str, date_str: str, sidecar: dict, age: float,
         "error",
         f"{date_str}: this batch is permanently lost — the uncollected threads "
         f"from batch {batch_id} (age {age:.1f}d) can never be assembled: "
-        f"its manifest's raw is not on disk (checked this run) and at this age "
+        f"its manifest's raw is not on disk (checked this run"
+        f"{', after it was re-fetched from the source for this date' if refetched else ''}"
+        f") and at this age "
         f"the batch results have expired (~29-day retention), so there is "
         f"nothing to assemble from and nothing to resubmit. Last recorded "
         f"state: {reason}. The sidecar is deleted and the loss is on the "
@@ -2033,6 +2137,7 @@ def collect_pending_batches(
     budget_seconds: int = 1800,
     poll_seconds: int = 30,
     ci_commit: bool = False,
+    refetch_raw=None,
 ) -> dict:
     """Resume all in-flight batches.
 
@@ -2061,13 +2166,19 @@ def collect_pending_batches(
       ``suspect_dates``: a held date is neither a publication verdict nor weak
       evidence, it is a decision request, and must not be diluted into either.
     * ``abandoned_dates`` — dates whose sidecar passed the abandon age AND whose
-      raw is not on disk this run, in whatever regime it was held (#69): that
+      raw is not on disk this run — after ``refetch_raw`` re-fetched that one
+      date, when it is given (#78) — in whatever regime it was held (#69): that
       sidecar's uncollected threads can never be assembled and the sidecar is
       deleted. The only permanently irreversible
       outcome in this function, and disjoint from ``systemic_dates`` /
       ``suspect_dates`` / ``held_dates`` for the same reason those are disjoint
       from each other — it is a distinct claim ("this batch's threads are gone
       for good"), not "nothing published this run" or "waiting on a human".
+
+    ``refetch_raw(date, raw_dir, meeting_ids) -> Optional[str]`` re-fetches one
+    date's raw before a sidecar is written off (None = fetched, str = why not).
+    None (the default) skips the re-fetch; ``main`` passes
+    ``_refetch_raw_for_date``.
     """
     import glob as _glob
     hard_fail = False
@@ -2126,9 +2237,20 @@ def collect_pending_batches(
         age = bs.age_days_or_none(sidecar, now_iso)
         if age is not None and bs.is_abandonable(sidecar, now_iso):
             keep = _reason_not_to_abandon(sidecar, path, raw_dir)
+            refetched = False
+            if keep is None:
+                # #78: "no raw on disk" for an over-age date mostly means it is
+                # outside the default lookback, not that it is gone. Re-fetch
+                # THIS date (only for a sidecar about to be deleted, so the load
+                # stays bounded) and judge again on what is on disk afterwards —
+                # never on the pre-fetch observation, or the automatic widening
+                # would delete what a fetch could have restored.
+                keep, refetched = _refetch_then_reason_not_to_abandon(
+                    sidecar, path, raw_dir, refetch_raw)
             if keep is None:
                 _abandon_sidecar(path, _date_from_sidecar_path(path),
-                                 sidecar, age, abandoned_dates)
+                                 sidecar, age, abandoned_dates,
+                                 refetched=refetched)
                 continue
             # Not collectable as it stands (the results are gone), but not
             # provably lost either — fall through and let the regimes below
@@ -3230,6 +3352,9 @@ def main(argv: Optional[List[str]] = None) -> None:
             pending_dir=args.pending_dir, threads_dir=args.output_dir,
             raw_dir=args.raw_dir, budget_seconds=args.batch_budget,
             poll_seconds=args.batch_poll, ci_commit=args.ci_commit,
+            # #78: production re-fetches raw before writing a sidecar off. The
+            # parameter defaults to None so tests never reach the network.
+            refetch_raw=_refetch_raw_for_date,
         )
         save_members(members, args.members_path)
         # NOT wrapped in try/finally. A SystemExit raised from a finally block
