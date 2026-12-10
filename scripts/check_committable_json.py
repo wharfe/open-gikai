@@ -33,8 +33,8 @@ caller words each case differently:
 
     For a thread file the report also names the way back (#77): the newest
     first-parent commit whose copy passes the check, with the command that
-    restores it — `` — last verifying version: <sha> (...); to restore: git
-    checkout <sha> -- <path>`` appended to the reason field. It is a pointer,
+    restores it — `` -- last verifying version: <sha12> (...). To restore: git
+    checkout <sha> -- ':(literal)<path>'`` appended to the reason field. It is a pointer,
     not an action: nothing is written, and a human decides, because only they
     know whether the broken edit was an intended one (a withdrawn thread) and
     whether the merge's first parent is really the mainline. With no such
@@ -258,10 +258,11 @@ def last_verifying_version(rel: str, expected: type,
     commit date, so a bad merge could otherwise restore a branch's copy that the
     site never served.
 
-    Walks newest-first and **stops** at the first candidate it cannot read. Only
-    a commit where the path is provably absent (``ls-tree`` empty — deleted, later
-    re-added) is skipped; any other failure means the newer version is unknown,
-    and stepping past it could restore something older than the last good one.
+    Walks newest-first and **stops** at the first candidate it cannot read, and
+    at a commit where the path is absent: that is a deletion, the strongest form
+    of withdrawal, and the copy from before it is exactly what must not be
+    pointed at. Any failure means the newer version is unknown, and stepping
+    past it could name something older than the last good one.
     ``None`` makes the caller report ``head_broken`` with no suggestion.
     """
     listed = _git(["rev-list", "--first-parent",
@@ -277,7 +278,7 @@ def last_verifying_version(rel: str, expected: type,
         if present is None or present.returncode != 0:
             return None
         if not present.stdout.strip():
-            continue  # provably absent at that commit
+            return None  # deleted here: do not reach behind a withdrawal
         blob = _git(["cat-file", "blob", f"{sha}:{rel}"], repo_root)
         if blob is None or blob.returncode != 0:
             return None
@@ -307,9 +308,14 @@ def restore_suggestion(rel: str, expected: type, repo_root: str = ".") -> str:
         return ""
     sha, data = found
     count = len(json.loads(data.decode("utf-8")))
-    summary = _commit_summary(sha, repo_root)
-    return (f" — last verifying version: {sha[:12]} "
-            f"({summary + ', ' if summary else ''}{count} entries; newest "
+    # ASCII only: this is the first non-exception text the checker prints, and
+    # a non-UTF-8 stdout must not turn a pointer into a crash (see main).
+    summary = _commit_summary(sha, repo_root).encode(
+        "ascii", "backslashreplace").decode("ascii")
+    empty = (" -- an EMPTY version: restoring it leaves this date with 0 "
+             "threads" if count == 0 else "")
+    return (f" -- last verifying version: {sha[:12]} "
+            f"({summary + ', ' if summary else ''}{count} entries{empty}; newest "
             f"first-parent commit that passes, so check it is the mainline copy "
             f"and that the broken edit was not an intended one). To restore: "
             f"git checkout {sha} -- {shlex.quote(':(literal)' + rel)}")
@@ -338,7 +344,14 @@ def problems_for(pattern: str, expected: type, repo_root: str = ".") -> list:
             continue
         verdict = committed_verdict(rel, expected, repo_root)
         if verdict == HEAD_BROKEN and suggest:
-            why += restore_suggestion(rel, expected, repo_root)
+            # A pointer is a convenience; the report is the contract. Anything
+            # unexpected here must cost the pointer, never the checker — a
+            # crash makes the caller stage every file unexamined.
+            try:
+                why += restore_suggestion(rel, expected, repo_root)
+            except Exception as exc:  # noqa: BLE001 - deliberately broad
+                why += (" -- could not look for an earlier verifying version "
+                        f"({exc.__class__.__name__})")
         found.append((rel, verdict, why))
     return found
 

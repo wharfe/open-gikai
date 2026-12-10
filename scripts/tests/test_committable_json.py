@@ -631,3 +631,50 @@ def test_a_file_name_with_shell_and_pathspec_characters_is_taken_literally(
     subprocess.run(["bash", "-c", command], cwd=str(repo), check=True)
     assert odd.read_text(encoding="utf-8") == GOOD_V1
     assert sibling.read_text(encoding="utf-8") == GOOD_V2
+
+
+def test_a_deleted_file_is_never_reached_behind(tmp_path, capsys):
+    """A deletion is the strongest withdrawal. Good → `git rm` → re-added broken:
+    pointing at the pre-deletion copy invites republishing what was withdrawn."""
+    repo = _git_repo(tmp_path)
+    target = repo / TARGET
+    target.write_text(GOOD_V1, encoding="utf-8")
+    _commit(repo, "good")
+    target.unlink()
+    _commit(repo, "withdraw")
+    target.write_text(BROKEN, encoding="utf-8")
+    _commit(repo, "re-added broken")
+
+    _, verdict, why = _one_line(repo, capsys)
+
+    assert verdict == ccj.HEAD_BROKEN
+    assert "last verifying version" not in why, why
+
+
+def test_an_empty_version_is_flagged_as_empty(tmp_path, capsys):
+    repo = _git_repo(tmp_path)
+    _good_then_broken(repo, good="[]")
+    _, _, why = _one_line(repo, capsys)
+    assert "0 entries -- an EMPTY version" in why, why
+
+
+def test_a_failure_while_suggesting_costs_the_pointer_not_the_report(
+        tmp_path, capsys, monkeypatch):
+    """If the convenience crashes, the checker must still exit 0 and report the
+    file — otherwise the commit step stages everything unexamined."""
+    repo = _git_repo(tmp_path)
+    _good_then_broken(repo)
+
+    def boom(*a, **kw):
+        raise RuntimeError("unexpected")
+
+    monkeypatch.setattr(ccj, "last_verifying_version", boom)
+    path, verdict, why = _one_line(repo, capsys)
+    assert (path, verdict) == (TARGET, ccj.HEAD_BROKEN)
+    assert "could not look for an earlier verifying version" in why, why
+
+
+def test_every_suggestable_pattern_is_a_checked_pattern():
+    """The two are matched by string; renaming one silently ends the pointers."""
+    checked = {pattern for pattern, _ in ccj.CHECKS}
+    assert set(ccj.SUGGESTABLE) <= checked, ccj.SUGGESTABLE
