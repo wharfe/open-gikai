@@ -17,6 +17,20 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204033X00620261120"
         }
+      ],
+      "news": [
+        {
+          "title": "研究評価委員会「次世代ファインセラミックス製造プロセスの基盤構築・応用開発」（中間評価）分科会",
+          "url": "https://www.nedo.go.jp/introducing/iinkai/ZZBF_100742.html",
+          "source": "nedo.go.jp",
+          "pubDate": "Mon, 15 Jul 2024 18:00:00 GMT"
+        },
+        {
+          "title": "「エネルギー消費の効率化等に資する我が国技術の国際実証事業／ 米国加州における蓄電池の送電・配電併用運転実証事業」 個別 ...",
+          "url": "https://www.nedo.go.jp/introducing/iinkai/ZZAT09_100016.html",
+          "source": "nedo.go.jp",
+          "pubDate": "Tue, 28 Feb 2023 20:30:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -1676,6 +1690,13 @@
         "topic": "米国のICC制裁と日本の対応",
         "committee": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
         "date": "2026.11.18"
+      },
+      {
+        "threadId": "t_20261119_2ee0c8_52",
+        "relationship": "関連議論",
+        "topic": "高市総理とプーチン大統領のAPEC会場での接触",
+        "committee": "外交防衛委員会",
+        "date": "2026.11.19"
       }
     ]
   },
@@ -2076,6 +2097,13 @@
         "topic": "政令委任事項の範囲と国民生活への影響",
         "committee": "国土交通委員会",
         "date": "2026.10.28"
+      },
+      {
+        "threadId": "t_20261119_2ee0c8_56",
+        "relationship": "関連議論",
+        "topic": "JTロシア事業の一時管理化と政府対応",
+        "committee": "外交防衛委員会",
+        "date": "2026.11.19"
       }
     ]
   },
