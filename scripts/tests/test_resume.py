@@ -2459,3 +2459,83 @@ def test_no_refetch_for_a_running_batch_or_when_raw_is_on_disk(fake_client, tmp_
     _collect_young_with_refetch(fake_client, sub, "ended", refetch,
                                 results=_GOOD_RESULT)
     assert refetch.calls == []
+
+
+
+def test_a_partly_present_manifest_refetches_only_the_missing_source(
+        fake_client, tmp_path):
+    """Codex final review on #78: one source's raw on disk must not stop the
+    re-fetch of another's. NDL meeting M1 is present, kantei is not."""
+    import json as _json
+    sub = tmp_path / "partial"
+    os.makedirs(str(sub / "raw"))
+    with open(str(sub / "raw" / "ndl-2026-05-14.json"), "w", encoding="utf-8") as f:
+        _json.dump({"meetings": [_meeting()]}, f, ensure_ascii=False)
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    sidecar["meetings"].append({"meeting_id": "kantei_2026-05-14",
+                                "outcome": sidecar["meetings"][0]["outcome"],
+                                "threads": []})
+    bs.save_sidecar(str(sub / "pending" / "2026-05-14.json"), sidecar)
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    refetch = _FakeRefetch()
+    summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x",
+        pending_dir=str(sub / "pending"), threads_dir=str(sub / "t"),
+        raw_dir=str(sub / "raw"), budget_seconds=0, poll_seconds=0,
+        ci_commit=False, refetch_raw=refetch)
+    assert [c[2] for c in refetch.calls] == [{"kantei_2026-05-14"}]
+
+
+# --- Final review on #78: keep only what a rebuild can actually use ----------
+
+def test_a_refetch_that_brings_back_only_part_of_a_manifest_is_still_lost(
+        fake_client, tmp_path, monkeypatch):
+    """Some raw back is not a rebuild. If the re-fetched date still lacks one of
+    the manifest's meetings (e.g. a press conference under an earlier cabinet,
+    which kantei's scraper does not read), verify can only HOLD it — no retry
+    spent — so keeping it would re-fetch and hold it every morning forever."""
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    sidecar["meetings"].append({"meeting_id": "kantei_2026-05-14",
+                                "outcome": sidecar["meetings"][0]["outcome"],
+                                "threads": []})
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch,
+                                            sidecar, refetch)
+    assert len(refetch.calls) == 1
+    assert result["abandoned_dates"] == ["2026-05-14"]
+
+
+def test_a_sidecar_one_retry_short_is_not_refetched(fake_client, tmp_path, monkeypatch):
+    """Resubmitting records the current attempt first (+1), so at
+    HARD_FAIL_RETRIES - 1 a rescue would only end in retry_exhausted with nothing
+    submitted. Already-terminal attempts are not counted twice."""
+    restoring = {"ndl-2026-05-14.json": {"meetings": [_meeting()]}}
+    short = _sidecar_with_one_thread(_correct_hash())
+    short["retry_count"] = bs.HARD_FAIL_RETRIES - 1
+    refetch = _FakeRefetch(payloads=restoring)
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path / "short", monkeypatch, short, refetch)
+    assert refetch.calls == []
+    assert result["abandoned_dates"] == ["2026-05-14"]
+
+    recorded = _sidecar_with_one_thread(_correct_hash())
+    recorded["retry_count"] = bs.HARD_FAIL_RETRIES - 1
+    recorded["attempts"][-1]["terminal_status"] = "expired"
+    recorded["attempts"][-1]["terminal_at"] = "2026-06-06T00:00:00Z"
+    refetch = _FakeRefetch(payloads=restoring)
+    _collect_over_age_with_refetch(
+        fake_client, tmp_path / "recorded", monkeypatch, recorded, refetch)
+    assert len(refetch.calls) == 1
+
+
+def test_a_failed_gate_refetch_is_not_repeated_after_the_poll(
+        fake_client, tmp_path, monkeypatch):
+    """A fetch that just failed would fail the same way seconds later, and each
+    attempt can cost up to REFETCH_TIMEOUT_SECONDS of Collect's budget."""
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    refetch = _FakeRefetch(answer="fetch_ndl.py exited 1")
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path, monkeypatch,
+        _sidecar_with_one_thread(_correct_hash()), refetch)
+    assert len(refetch.calls) == 1
+    assert result["abandoned_dates"] == []
