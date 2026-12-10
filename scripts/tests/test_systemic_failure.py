@@ -2165,23 +2165,24 @@ def test_every_third_party_import_is_declared():
     # make every `import requests` in the pipeline look local, while at runtime
     # it still resolves to the real distribution.
     #
-    # And SEPARATELY per import path (#92). Pooling the two let a file under
-    # `scripts/tests/` make its name local for the pipeline too, so a pipeline
-    # import of an undeclared `foo` passed because a test helper `foo.py`
-    # existed — while the morning run, which never has `scripts/tests/` on its
-    # path, imports the real distribution. The pipeline gets `scripts/` only;
-    # a test gets both, because that is what pytest gives it.
-    def _top_level_modules(directory):
-        names = set()
-        for entry in directory.iterdir():
-            if entry.suffix == ".py":
-                names.add(entry.stem)
-            elif entry.is_dir() and (entry / "__init__.py").exists():
-                names.add(entry.name)
-        return names
-
-    runtime_local = _top_level_modules(scripts)
-    test_local = runtime_local | _top_level_modules(scripts / "tests")
+    #
+    # And `scripts/tests/` is NOT one of those paths (#92). It used to be
+    # pooled in as "how pytest runs them", which let a file there make its name
+    # local for every importer: a pipeline `import foo` of an undeclared
+    # distribution passed because a test helper `foo.py` existed. It was wrong
+    # for the tests too. `scripts/tests/` has an `__init__.py`, so pytest puts
+    # its parent `scripts/` on sys.path, not the directory itself (measured:
+    # the only repo entries a test sees are `scripts/`, and conftest's
+    # `scripts/tests/..`) — tests import their siblings as `tests.x`, and
+    # `tests` is a package in `scripts/`. A bare `import foo` from a test
+    # resolves to the installed `foo`, exactly as it does for the pipeline.
+    # So the two import paths give the same set, and it is this one:
+    local = set()
+    for entry in scripts.iterdir():
+        if entry.suffix == ".py":
+            local.add(entry.stem)
+        elif entry.is_dir() and (entry / "__init__.py").exists():
+            local.add(entry.name)
 
     declared = {}
     for rel, _line, req in _declarations():
@@ -2190,7 +2191,6 @@ def test_every_third_party_import_is_declared():
     for path in sorted(scripts.rglob("*.py")):
         rel_path = path.relative_to(REPO_ROOT).as_posix()
         is_test = "tests/" in rel_path
-        local = test_local if is_test else runtime_local
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
             if isinstance(node, ast.Import):
                 modules = [a.name.split(".")[0] for a in node.names]
@@ -2395,13 +2395,39 @@ FENCE_EVASIONS = {
                     (r / "scripts/install-deps.sh").write_text(
                         "#!/usr/bin/env bash\nset -e\npip install requests\n")),
          _ANTHROPIC),
-    # #92 (2). A file under scripts/tests/ is importable only by the tests, but
-    # the old sweep pooled it with scripts/'s own modules, so a pipeline import
-    # of an undeclared distribution with the same name read as local.
-    "a test-only module shadowing an undeclared pipeline import":
+    # #92 (1), the shape call-following missed: a shell handed a file with no
+    # extension and no shebang, which no sweep of shell files can recognise.
+    "an extension-less file handed to bash by the workflow":
+        (lambda r: (_sub(r / ".github/workflows/ci.yml",
+                         "      - run: pip install -r requirements-dev.txt\n",
+                         "      - run: pip install -r requirements-dev.txt\n"
+                         "      - run: bash scripts/install-deps\n"),
+                    (r / "scripts/install-deps").write_text(
+                        "pip install requests\n")),
+         _ANTHROPIC),
+    # #92 review. The coarse net must judge a workflow by ITS OWN installs: an
+    # unreadable install of anthropic in the workflow is not made readable by
+    # a `-r` install in some other file it happens to call.
+    "an unreadable workflow install excused by a script's readable one":
+        (lambda r: (_sub(r / ".github/workflows/ci.yml",
+                         "      - run: pip install -r requirements-dev.txt\n",
+                         "      - run: bash scripts/ok.sh\n"
+                         "      - run: pip3.12 install anthropic\n"),
+                    (r / "scripts/ok.sh").write_text(
+                        "pip install -r requirements-dev.txt\n")),
+         _ANTHROPIC),
+    # #92 (2). A file under scripts/tests/ is not on anyone's import path —
+    # pytest adds `scripts/`, not `scripts/tests/` — but the old sweep pooled
+    # it with scripts/'s own modules, so an import of an undeclared
+    # distribution with the same name read as local.
+    "a scripts/tests/ module shadowing an undeclared pipeline import":
         (lambda r: ((r / "scripts/tests/foo.py").write_text(""),
                     _sub(r / "scripts/summarize.py", "\nimport anthropic\n",
                          "\nimport anthropic\nimport foo\n")), _IMPORTS),
+    "a scripts/tests/ module shadowing an undeclared test import":
+        (lambda r: ((r / "scripts/tests/foo.py").write_text(""),
+                    _sub(r / "scripts/tests/conftest.py", "\nimport pytest\n",
+                         "\nimport pytest\nimport foo\n")), _IMPORTS),
     "CLAUDE.md drifted back to naming packages":
         (lambda r: _sub(r / "CLAUDE.md", "`pip install -r requirements-dev.txt`",
                         "`pip install anthropic python-dotenv pytest`"), _DOCS),
@@ -2661,82 +2687,58 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
     # ---- 3: the workflows install from a file, never by name --------------
     #
     # What this sweep can see is a literal `pip install` inside a step's `run`,
-    # and — since #92 — inside a repo shell script (or the Makefile) that a
-    # step's `run` calls, followed transitively. It cannot see one built from a
-    # matrix or an env var, or one inside a composite action. The
-    # `anthropic`-mention check below is what stops such a shape passing
-    # unexamined rather than silently.
+    # and — since #92 — anything inside a shell script or Makefile in the repo.
+    # It cannot see one built from a matrix or an env var, one inside a
+    # composite action, one in an npm lifecycle script, or one a Python helper
+    # runs through `subprocess`. The `anthropic`-mention check below is what
+    # stops such a shape passing unexamined rather than silently.
+    #
+    # Scripts are checked WHETHER OR NOT anything calls them (#92). The first
+    # version followed the calls instead, and every review of it found another
+    # shell shape the call-detector misread — the caller's working directory,
+    # `make -f`, `$(...)`, `(cd x && ./y.sh)`, a quoted path with a space. The
+    # property is "no repo script installs by name", and checking every script
+    # needs no model of how shells resolve a path. What is left of call
+    # detection only ever reds: a shell handed a file outside that set (an
+    # extension-less file without a shebang, or a path built from a variable)
+    # is a script this fence cannot see, so it is refused rather than guessed.
     ours = {RUNTIME, DEV}
     repo = REPO_ROOT.resolve()
     shell_shebang = re.compile(r"^#!.*\b(?:ba|da|k|z)?sh\b")
+    shell_suffixes = {".sh", ".bash", ".zsh", ".ksh", ".mk"}
+    makefiles = {"Makefile", "makefile", "GNUmakefile"}
+    not_ours = {".git", "node_modules", ".next", "out", "data", "public",
+                "__pycache__", ".pytest_cache", ".venv", "venv"}
 
-    def _called_scripts(where, run, bases):
-        """Repo files a shell snippet hands to a shell: `bash x.sh`,
-        `./x.sh`, `source x.sh`, `make` (the Makefile), at any position in
-        any segment. A `.sh` name that resolves to nothing in the repo is a
-        red, not a skip — a script this fence cannot open is the hole #92 was.
-        """
-        found = []
-        for line in run.replace("\\\n", " ").splitlines():
-            for segment in re.split(r"&&|\|\||[;|]", line.split("#", 1)[0]):
-                tokens = segment.replace("'", " ").replace('"', " ").split()
-                if tokens and tokens[0] == "make":
-                    makefile = next((b / "Makefile" for b in bases
-                                     if (b / "Makefile").is_file()), None)
-                    assert makefile, (
-                        f"{where} runs `make` but no Makefile this fence can "
-                        f"read — its recipes would install unchecked (#92)")
-                    found.append(makefile)
-                for token in tokens:
-                    hits = [(b / token).resolve() for b in bases]
-                    hits = [h for h in hits
-                            if h.is_file() and h.is_relative_to(repo)]
-                    if not hits:
-                        assert not token.endswith((".sh", ".bash")), (
-                            f"{where} calls `{token}`, which this fence cannot "
-                            f"find in the repo — an install inside it would be "
-                            f"invisible here (#92)")
-                        continue
-                    head = hits[0].read_text(
-                        encoding="utf-8", errors="replace").split("\n", 1)[0]
-                    if (hits[0].suffix in (".sh", ".bash")
-                            or shell_shebang.match(head)):
-                        found.append(hits[0])
+    def _shell_files():
+        """Every file in the repo a shell or make would run as a script."""
+        found = set()
+        stack = [repo]
+        while stack:
+            directory = stack.pop()
+            for entry in directory.iterdir():
+                if entry.is_symlink():
+                    continue
+                if entry.is_dir():
+                    if entry.name not in not_ours and not (
+                            entry.name.startswith(".venv")):
+                        stack.append(entry)
+                    continue
+                if entry.suffix in shell_suffixes or entry.name in makefiles:
+                    found.add(entry)
+                elif not entry.suffix:
+                    with entry.open("rb") as fh:
+                        head = fh.read(128).split(b"\n", 1)[0]
+                    if shell_shebang.match(head.decode("utf-8", "replace")):
+                        found.add(entry)
         return found
 
-    for path in sorted((REPO_ROOT / ".github" / "workflows").iterdir()):
-        if path.suffix not in (".yml", ".yaml"):
-            continue
-        rel = path.relative_to(REPO_ROOT).as_posix()
-        text = path.read_text(encoding="utf-8")
-        installs = []
-        # Every shell text whose installs this workflow answers for: the
-        # workflow itself, then each repo script its steps call (#92).
-        texts = [(rel, text)]
-        pending = []
-        for job in (yaml.safe_load(text) or {}).get("jobs", {}).values():
-            job_wd = ((job.get("defaults") or {}).get("run") or {}).get(
-                "working-directory")
-            for step in job.get("steps") or []:
-                run = str(step.get("run", ""))
-                installs.extend((rel, c) for c in _pip_installs(run))
-                wd = step.get("working-directory") or job_wd
-                bases = [REPO_ROOT / wd, REPO_ROOT] if wd else [REPO_ROOT]
-                pending.extend(_called_scripts(rel, run, bases))
-        seen = set()
-        while pending:
-            script = pending.pop()
-            if script in seen:
-                continue
-            seen.add(script)
-            where = f"{script.relative_to(repo).as_posix()} (called from {rel})"
-            body = script.read_text(encoding="utf-8")
-            texts.append((where, body))
-            installs.extend((where, c) for c in _pip_installs(body))
-            pending.extend(_called_scripts(
-                where, body, [script.parent, REPO_ROOT]))
-        for src, cmd in installs:
-            _assert_installs_only_from_our_requirements(src, cmd, ours)
+    def _check_installers(where, text, installs):
+        """Property 3 for one shell text: every pip install names only our
+        requirements files, nothing resolves at run time, every lock-style
+        install builds from a tracked lock — and the coarse net."""
+        for cmd in installs:
+            _assert_installs_only_from_our_requirements(where, cmd, ours)
         # Per shell SEGMENT, not per line. Skipping a line whose first token was
         # `echo`/`printf` was a verified fail-open: `echo preparing && poetry
         # add anthropic` and `printf x; pip install anthropic` both passed.
@@ -2747,42 +2749,116 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
         # the failure-issue body, which says "Anthropic credit exhaustion" about
         # the company, and it would still have missed `poetry add requests`.
         tracked = {q.name for q in REPO_ROOT.iterdir()}
-        for src, body in texts:
-            for raw in body.splitlines():
-                for segment in re.split(r"&&|\|\||;", raw.split("#", 1)[0]):
-                    probe = segment.strip()
-                    if not probe:
+        for raw in text.replace("\\\n", " ").splitlines():
+            for segment in re.split(r"&&|\|\||[;|]", raw.split("#", 1)[0]):
+                probe = segment.strip()
+                if not probe:
+                    continue
+                assert not ADD_STYLE.search(probe), (
+                    f"{where} resolves a new version at run time (`{probe}`) — "
+                    f"that is the pre-#80 state whatever file it writes after")
+                if PIP_STYLE.search(probe):
+                    assert {"-r", "--requirement"} & set(probe.split()), (
+                        f"{where} installs Python packages without a "
+                        f"requirements file (`{probe}`) — a name on an install "
+                        f"line is a version nothing pins, the pre-#80 state")
+                for pattern, lock in LOCK_STYLE.items():
+                    if not pattern.search(probe):
                         continue
-                    assert not ADD_STYLE.search(probe), (
-                        f"{src} resolves a new version at run time (`{probe}`) — "
-                        f"that is the pre-#80 state whatever file it writes after")
-                    if PIP_STYLE.search(probe):
-                        assert {"-r", "--requirement"} & set(probe.split()), (
-                            f"{src} installs Python packages without a requirements "
-                            f"file (`{probe}`) — a name on an install line is a "
-                            f"version nothing pins, the pre-#80 state")
-                    for pattern, lock in LOCK_STYLE.items():
-                        if not pattern.search(probe):
-                            continue
-                        assert lock is not None, (
-                            f"{src} installs with a resolver this fence cannot pin "
-                            f"(`{probe}`) — conda/mamba resolve at run time unless "
-                            f"an explicit lock is used; make it readable here first")
-                        assert lock in tracked, (
-                            f"{src} builds the environment from {lock} (`{probe}`) "
-                            f"but that file is not in the repo — nothing pins what "
-                            f"it installs")
+                    assert lock is not None, (
+                        f"{where} installs with a resolver this fence cannot "
+                        f"pin (`{probe}`) — conda/mamba resolve at run time "
+                        f"unless an explicit lock is used; make it readable "
+                        f"here first")
+                    assert lock in tracked, (
+                        f"{where} builds the environment from {lock} "
+                        f"(`{probe}`) but that file is not in the repo — "
+                        f"nothing pins what it installs")
 
-        # The coarse net, for a workflow this sweep cannot read at all: it may
-        # not so much as name the package. Kept as well as the per-line rule
-        # above, not instead of it — the two miss different things.
+        # The coarse net, for a text this sweep cannot read at all: it may not
+        # so much as name the package. Kept as well as the per-line rule above,
+        # not instead of it — the two miss different things. A text answers
+        # with ITS OWN installs: counting a called script's install here would
+        # let a workflow that names anthropic and installs it some unreadable
+        # way pass on the strength of a different file (#92 review).
         live = "\n".join(
             l.split("#", 1)[0] for l in text.splitlines()).lower()
         assert installs or "anthropic" not in live.replace(
                 "anthropic_api_key", ""), (
-            f"{rel} names anthropic outside a comment but runs no install this "
-            f"fence can read — teach the sweep that shape rather than leaving "
-            f"it unchecked")
+            f"{where} names anthropic outside a comment but runs no install "
+            f"this fence can read — teach the sweep that shape rather than "
+            f"leaving it unchecked")
+
+    shell_files = _shell_files()
+    for path in sorted(shell_files):
+        body = path.read_text(encoding="utf-8", errors="replace")
+        _check_installers(path.relative_to(repo).as_posix(), body,
+                          list(_pip_installs(body)))
+
+    interpreters = {"bash", "sh", "zsh", "dash", "ksh", "source", "."}
+    prefixes = {"env", "sudo", "time", "exec", "command", "nohup"}
+
+    def _assert_shells_run_only_checked_files(where, run, bases):
+        """A shell handed a file must be handed one of `shell_files`."""
+        import shlex
+
+        for raw in run.replace("\\\n", " ").splitlines():
+            lexer = shlex.shlex(raw, posix=True, punctuation_chars=True)
+            lexer.whitespace_split = True
+            lexer.commenters = "#"
+            try:
+                tokens = list(lexer)
+            except ValueError:
+                tokens = raw.split()
+            command = []
+            for token in tokens + [";"]:
+                if token and set(token) <= set("();&|<>`"):
+                    command = _check_one(where, command, bases)
+                    continue
+                command.append(token)
+
+    def _check_one(where, command, bases):
+        while command and ("=" in command[0] and not command[0].startswith("=")
+                           or command[0] in prefixes):
+            command = command[1:]
+        if not command or command[0].rsplit("/", 1)[-1] not in interpreters:
+            return []
+        args = [a for a in command[1:] if not a.startswith("-")]
+        if not args or "-c" in command[1:] or "-s" in command[1:]:
+            return []          # inline text: already in the swept run
+        target = args[0]
+        hits = []
+        if "$" not in target and "`" not in target:
+            for base in bases:
+                try:
+                    hit = (base / target).resolve()
+                    if hit.is_file() and hit.is_relative_to(repo):
+                        hits.append(hit)
+                except OSError:
+                    pass
+        assert hits and all(h in shell_files for h in hits), (
+            f"{where} hands `{target}` to {command[0]}, which is not a shell "
+            f"script this fence reads (`.sh`/`.bash`/… or a shell shebang, in "
+            f"the repo, named literally) — an install inside it would be "
+            f"invisible here (#92)")
+        return []
+
+    for path in sorted((REPO_ROOT / ".github" / "workflows").iterdir()):
+        if path.suffix not in (".yml", ".yaml"):
+            continue
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        text = path.read_text(encoding="utf-8")
+        installs = []
+        for job in (yaml.safe_load(text) or {}).get("jobs", {}).values():
+            job_wd = ((job.get("defaults") or {}).get("run") or {}).get(
+                "working-directory")
+            for step in job.get("steps") or []:
+                run = str(step.get("run", ""))
+                installs.extend(_pip_installs(run))
+                wd = step.get("working-directory") or job_wd
+                bases = [REPO_ROOT / wd, REPO_ROOT] if wd else [REPO_ROOT]
+                _assert_shells_run_only_checked_files(rel, run, bases)
+        _check_installers(rel, text, installs)
 
     # ---- 4: the dev set contains the runtime set --------------------------
     includes = [l for l in _requirement_lines(DEV)
