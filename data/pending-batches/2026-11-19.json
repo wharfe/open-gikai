@@ -1,0 +1,768 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-19",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01VXBSWmGuBujLr9utSvEhXr",
+      "submitted_at": "2026-12-10T09:30:50Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_外交防衛委員会_2026-11-19_第5号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_2ee0c8745e8e_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "安全保障広報での陰謀論系ユーチューバー起用問題",
+            "topicTag": "広報問題",
+            "topicColor": "#ef4444",
+            "summary": "政府が安全保障広報に陰謀論系ユーチューバーを起用、選考過程や予算の不透明さが追及された",
+            "contextDescription": "内閣府が安全保障理解促進のための広報事業で起用した人物の過去発言が問題視されている件。",
+            "legislationName": null,
+            "speechOrders": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26
+            ]
+          },
+          "speechOrders": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "input_hash": "sha256:489f31acbf5d8c2bfef141b1e65ca760d6a1cfd6dfca10b3e765086f4873d4e8"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "陸上自衛隊現地情報隊の情報収集活動と文書管理",
+            "topicTag": "情報隊文書",
+            "topicColor": "#ef4444",
+            "summary": "現地情報隊によるBSD報告書等の存否や内容、違法な個人情報収集疑惑を巡る追及",
+            "contextDescription": "海外派遣の安全確保のため情報収集する自衛隊部隊が、異性関係等の不適切な個人情報を収集していた疑惑。",
+            "legislationName": null,
+            "speechOrders": [
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              42,
+              43,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              66,
+              68
+            ]
+          },
+          "speechOrders": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            66,
+            68
+          ],
+          "input_hash": "sha256:050c8de4deefb5912778b8d59326dc26cb8fc945aebe077ee174c150acbfc343"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "高市総理とプーチン大統領のAPEC会場での接触",
+            "topicTag": "日ロ首脳",
+            "topicColor": "#06b6d4",
+            "summary": "APEC晩さん会後の高市・プーチン会談の事実関係と邦人拘束問題への対応を確認",
+            "contextDescription": "中国・深センでのAPEC開催中に日ロ首脳が接触したとの報道を受けた事実確認と、ロシアに拘束された邦人記者の処遇問題。",
+            "legislationName": null,
+            "speechOrders": [
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83
+            ]
+          },
+          "speechOrders": [
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "input_hash": "sha256:81195fac25b1439fd95e6ad89fefa61c11be3ac8737df127959276ca25fe3217"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "自衛隊キャリア採用幹部・技術曹制度の運用課題",
+            "topicTag": "専門人材",
+            "topicColor": "#8b5cf6",
+            "summary": "専門人材採用制度の低い採用率と、内部有資格者の職種ミスマッチ問題を議論",
+            "contextDescription": "自衛隊が外部の専門人材を登用する制度の採用実績と、既存隊員の専門性活用の課題について。",
+            "legislationName": null,
+            "speechOrders": [
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101
+            ]
+          },
+          "speechOrders": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101
+          ],
+          "input_hash": "sha256:57d5ed0b739981a648adb0b39a3fbf2ef375fd45ed184bbbdf5cd846aab750bd"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "安保三文書改定と防衛費の見通し",
+            "topicTag": "三文書改定",
+            "topicColor": "#ef4444",
+            "summary": "来月の安保三文書改定に向け、防衛費の水準や自衛官処遇改善の方向性を議論",
+            "contextDescription": "国家安全保障戦略など安保3文書の改定が来月予定される中、防衛力整備の財源や内容を巡る議論。",
+            "legislationName": null,
+            "speechOrders": [
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108
+            ]
+          },
+          "speechOrders": [
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108
+          ],
+          "input_hash": "sha256:d777644bbb026c94c9af8ad995caa908f14577c601ec52a798ff5096ef632584"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "原子力潜水艦導入検討と日米原子力協定・IAEA規定",
+            "topicTag": "原潜検討",
+            "topicColor": "#ef4444",
+            "summary": "潜水艦の次世代動力として原子力潜水艦導入案のコストや核不拡散規定との整合性を追及",
+            "contextDescription": "安保三文書改定で原子力潜水艦の調査研究・導入検討が記述される案が報じられ、技術的・外交的課題が議論された。",
+            "legislationName": null,
+            "speechOrders": [
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118
+            ]
+          },
+          "speechOrders": [
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118
+          ],
+          "input_hash": "sha256:7bfa4016cd135feb1f451dd0f6eb7d6faef1309b244a8450b8a5549d09a85e21"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "JTロシア事業の一時管理化と政府対応",
+            "topicTag": "JTロシア",
+            "topicColor": "#06b6d4",
+            "summary": "ロシアに一時管理化されたJTのロシア事業を巡り、政府の特殊会社としての対応を追及",
+            "contextDescription": "日本たばこ産業（JT）のロシア現地法人がロシア政府により一時管理下に置かれた問題。JTは政府が株式37%を保有する特殊会社。",
+            "legislationName": null,
+            "speechOrders": [
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              128,
+              130
+            ]
+          },
+          "speechOrders": [
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            128,
+            130
+          ],
+          "input_hash": "sha256:024a15fdc4a8c41c19e0a1ab72d6004555ee4fe31f4faa813b41def8bd67d5a5"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "自衛隊員のスマホ位置情報流出リスク",
+            "topicTag": "位置情報",
+            "topicColor": "#ef4444",
+            "summary": "自衛隊員のスマホ位置情報がデータブローカー経由で流出するリスクと対策を質疑",
+            "contextDescription": "報道で自衛隊員のスマートフォン位置情報が海外に流出し幹部特定の恐れがあると指摘された問題。",
+            "legislationName": null,
+            "speechOrders": [
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137
+            ]
+          },
+          "speechOrders": [
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137
+          ],
+          "input_hash": "sha256:de516d2950f280b62f7a58cf90061472f7a6fed8c7142aed7e96570395b9c828"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "防衛省の新たなAI戦略と認知戦対応",
+            "topicTag": "AI防衛",
+            "topicColor": "#ef4444",
+            "summary": "防衛分野でのAI活用方針見直しと、偽情報を用いる認知戦への対応を議論",
+            "contextDescription": "防衛省が2024年策定のAI活用方針を見直し新ビジョンを策定予定。AIを用いた偽情報拡散等の認知戦への対策も課題。",
+            "legislationName": null,
+            "speechOrders": [
+              137,
+              138,
+              139,
+              140,
+              141
+            ]
+          },
+          "speechOrders": [
+            137,
+            138,
+            139,
+            140,
+            141
+          ],
+          "input_hash": "sha256:7042fdaf49d8b65ec0f9bd0bc3166b4f576a5817e35a54c49ecf639c17a084d0"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "米軍関係者による事件と拒否的抑止力を巡る安保戦略",
+            "topicTag": "米軍事件",
+            "topicColor": "#ef4444",
+            "summary": "沖縄・横須賀での米兵事件続発と、米国の「拒否力」戦略に同調する安保三文書改定を批判",
+            "contextDescription": "沖縄・嘉手納基地等での米兵による相次ぐ事件と、米国の国家防衛戦略「拒否力」概念を踏まえた日本の防衛戦略見直し。",
+            "legislationName": null,
+            "speechOrders": [
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152
+            ]
+          },
+          "speechOrders": [
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152
+          ],
+          "input_hash": "sha256:9e41f36ec1c4d38b767bac950eb487e66970edbec8f1d4252c2fd1b7003f6092"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "非核三原則の「例外」明記を巡る岡田答弁の解釈",
+            "topicTag": "非核三原則",
+            "topicColor": "#ef4444",
+            "summary": "核搭載艦船の一時寄港を巡る岡田元外相答弁の都合のよい引用を批判",
+            "contextDescription": "非核三原則の見直しで緊急時の核一時寄港を例外として明記する案を巡り、過去の政府答弁の解釈が争点に。",
+            "legislationName": null,
+            "speechOrders": [
+              153,
+              154,
+              155,
+              156,
+              157,
+              158
+            ]
+          },
+          "speechOrders": [
+            153,
+            154,
+            155,
+            156,
+            157,
+            158
+          ],
+          "input_hash": "sha256:b6c0e6d5d0dbfc6b3c8f1e7bcab01c066b51ce6c4de212fb3634e2f22ea4cc69"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "APEC晩さん会での高市総理接遇と対中脅威認識",
+            "topicTag": "対中認識",
+            "topicColor": "#06b6d4",
+            "summary": "総理冷遇疑惑と、政府が中国を脅威と認識しないとしつつ広報で脅威を煽る矛盾を追及",
+            "contextDescription": "APECでの高市総理への接遇を巡る報道と、政府の公式見解「中国は脅威でない」と防衛広報内容との整合性問題。",
+            "legislationName": null,
+            "speechOrders": [
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171
+            ]
+          },
+          "speechOrders": [
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171
+          ],
+          "input_hash": "sha256:17f21365dc6c8f23a8dd430bac6291d57c0f16f0b88fce015c1fca5f2681ae35"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "在日米軍訓練資機材調達費（思いやり予算）の所有権問題",
+            "topicTag": "思いやり予算",
+            "topicColor": "#ef4444",
+            "summary": "日本負担の米軍訓練資機材調達費について、所有権が米国にあることの妥当性を批判",
+            "contextDescription": "在日米軍駐留経費特別協定に基づき日本が負担する訓練資機材調達費と、その所有権の帰属を巡る議論。",
+            "legislationName": null,
+            "speechOrders": [
+              172,
+              173,
+              174
+            ]
+          },
+          "speechOrders": [
+            172,
+            173,
+            174
+          ],
+          "input_hash": "sha256:0b69c5a761677493a62ac5b56da09227f7882cfe07483a3e913f616234d71dc7"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "VLS搭載潜水艦・原子力推進と原子力基本法の平和利用規定",
+            "topicTag": "VLS潜水艦",
+            "topicColor": "#ef4444",
+            "summary": "スタンドオフミサイル発射用VLS潜水艦開発と原子力推進が平和目的規定に反しないか追及",
+            "contextDescription": "原子力基本法は原子力利用を平和目的に限定しており、原子力潜水艦導入がこの規定と整合するかが論点。",
+            "legislationName": null,
+            "speechOrders": [
+              175,
+              176,
+              177,
+              178,
+              179,
+              181,
+              183
+            ]
+          },
+          "speechOrders": [
+            175,
+            176,
+            177,
+            178,
+            179,
+            181,
+            183
+          ],
+          "input_hash": "sha256:39c204df77641ef17b507c843b2324afd6ddd421646e60e4f89b1b9da9b238f1"
+        },
+        {
+          "custom_id": "s_2ee0c8745e8e_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "日本・バングラデシュ経済連携協定の承認",
+            "topicTag": "日バ協定",
+            "topicColor": "#06b6d4",
+            "summary": "バングラデシュとの経済連携協定締結承認案の提案理由説明",
+            "contextDescription": "日本とバングラデシュ間の貿易自由化等を定める経済連携協定で、2025年2月に署名された。",
+            "legislationName": "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定",
+            "speechOrders": [
+              186
+            ]
+          },
+          "speechOrders": [
+            186
+          ],
+          "input_hash": "sha256:8c888f2bf5d0472a5c86ba209ba52848b79b8b4669bd93240454d6e26455df6e"
+        }
+      ]
+    },
+    {
+      "meeting_id": "衆議院_憲法審査会_2026-11-19_第5号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_70f44cfe03d8_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "前回質問への各会派回答（9条・自衛隊の位置づけ）",
+            "topicTag": "9条回答",
+            "topicColor": "#ef4444",
+            "summary": "各会派が前回審査会で出た質問に順次回答し論点を整理",
+            "contextDescription": "憲法9条と自衛隊の憲法上の位置づけを巡り、前回提起された他会派からの質問に各会派が回答する討議。",
+            "legislationName": null,
+            "speechOrders": [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "speechOrders": [
+            1,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12
+          ],
+          "input_hash": "sha256:1ad14a769a51b770e2bb1d75cfbb41be293d39d3df30f667047a5562f5165a7a"
+        },
+        {
+          "custom_id": "s_70f44cfe03d8_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "9条改正の効果と自民党案（9条の2追加）の意義",
+            "topicTag": "改正効果",
+            "topicColor": "#ef4444",
+            "summary": "9条改正で何が変わり何が変わらないか、自民党の9条の2追加案を中心に議論",
+            "contextDescription": "自衛隊明記など9条改正案が実際の法制度や解釈にどのような影響を与えるかを検討する討議。",
+            "legislationName": null,
+            "speechOrders": [
+              13,
+              14,
+              16
+            ]
+          },
+          "speechOrders": [
+            13,
+            14,
+            16
+          ],
+          "input_hash": "sha256:f9cbae9a20d290aa61e2a116e6f9efb23f93fdf0f07ccd03b64f81cc390b10fa"
+        },
+        {
+          "custom_id": "s_70f44cfe03d8_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "維新による自民・中道・国民民主への追加質問とやり取り",
+            "topicTag": "維新質疑",
+            "topicColor": "#ef4444",
+            "summary": "日本維新の会が自民・中道・国民民主に改正効果等を質問し即時応答",
+            "contextDescription": "9条改正の具体的効果について、日本維新の会が他会派に質問し、その場で回答を得るやり取り。",
+            "legislationName": null,
+            "speechOrders": [
+              18,
+              20,
+              22,
+              24,
+              26,
+              28
+            ]
+          },
+          "speechOrders": [
+            18,
+            20,
+            22,
+            24,
+            26,
+            28
+          ],
+          "input_hash": "sha256:a1fe53202c62a5bfadac5e2503e10c40ac4fb6dea26e21764e242ac1ca98768e"
+        },
+        {
+          "custom_id": "s_70f44cfe03d8_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "各会派による9条・自衛隊位置づけの意見表明",
+            "topicTag": "各党意見",
+            "topicColor": "#ef4444",
+            "summary": "参政党・チームみらい・共産党等が9条改正に関する自党の立場を表明",
+            "contextDescription": "質問応答を離れ、各会派が改めて9条及び自衛隊の憲法上の位置づけについての基本的立場を述べる場面。",
+            "legislationName": null,
+            "speechOrders": [
+              30,
+              32,
+              34
+            ]
+          },
+          "speechOrders": [
+            30,
+            32,
+            34
+          ],
+          "input_hash": "sha256:3a9589a64e91116a6eaa11ce2c4851008f924711bd6d32e7f08b492e222fb08e"
+        },
+        {
+          "custom_id": "s_70f44cfe03d8_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "委員個別発言による9条議論の深掘り",
+            "topicTag": "個別発言",
+            "topicColor": "#ef4444",
+            "summary": "各委員が専守防衛や自衛隊明記の意義など9条論点を個別に深掘り",
+            "contextDescription": "幹事以外の委員が5分以内で自由に発言し、9条改正や自衛隊明記を巡る論点を更に議論する場面。",
+            "legislationName": null,
+            "speechOrders": [
+              35,
+              36,
+              38,
+              39,
+              41
+            ]
+          },
+          "speechOrders": [
+            35,
+            36,
+            38,
+            39,
+            41
+          ],
+          "input_hash": "sha256:06d514e23c8994e970a39defdc03f76339a7d6627255f6ed0d18525e08566990"
+        }
+      ]
+    }
+  ]
+}
