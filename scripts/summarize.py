@@ -905,9 +905,12 @@ def _verify_or_unverifiable(sidecar: dict,
     it indexes its fields directly, so a hand-damaged one (a meeting without
     "threads") raised out of Collect and aborted the morning's publish. Raw has
     already been read by the time this runs, so a raise here is about the
-    manifest (or the raw's inner shape), never a transient read: report it as
-    ``manifest_unverifiable`` (BLOCKED — no fetch repairs it, and the marker
-    stops the #78 re-fetch, so the abandon gate's bound still ends the hold).
+    manifest or about the raw's inner shape ("speeches": null) — and this
+    cannot tell which. Report it as ``manifest_unverifiable`` (BLOCKED, for
+    the marker). A later fetch may fix the raw, so that marker does not stop
+    the #78 re-fetch (``_could_resubmit``) and the abandon gate never deletes on
+    it (``_refetch_then_reason_not_to_abandon``): a damaged manifest stays held
+    until a person fixes it.
     """
     try:
         return verify_manifest_against_raw(sidecar, meetings_by_id)
@@ -1633,13 +1636,12 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
             parts.append(f"unreadable: {detail}")
     elif reason == "manifest_unverifiable":
         parts.append(
-            "the manifest in this sidecar could not be checked against the raw "
-            "— most likely it was hand-edited or damaged; a bug in the request "
-            "builder raising on this raw is the other possibility, so read the "
-            "error below before concluding which. No fetch repairs a manifest. "
-            "Once this sidecar is past the abandon age and its raw is off disk "
-            "it is written off, so restore the manifest from `git log -p` "
-            "before then if the batch is worth keeping")
+            "checking this sidecar's manifest against this run's raw raised. "
+            "Either the manifest was hand-edited or damaged, or the raw has an "
+            "inner shape the request builder cannot take (a later fetch fixes "
+            "that one) — read the error below to tell which. It is held, never "
+            "written off, so this stays red every morning until it verifies or "
+            "a person restores the manifest (`git log -p` on the sidecar)")
         if detail:
             parts.append(f"error: {detail}")
     elif reason == "raw_unreadable":
@@ -1661,9 +1663,12 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
         parts.append(
             "the batch is fine; this date's raw is not on disk this run. If "
             "the date is still within the fetch lookback window (30 days), a "
-            "later run that re-fetches it collects normally — otherwise it "
-            "will not be re-fetched and this sidecar is heading for "
-            "abandonment (see abandoned_dates) once it ages past 31 days")
+            "later run that re-fetches it collects normally. Outside it, the "
+            "daily fetch will not bring it back; Collect re-fetches the date "
+            "itself only once this batch has ended or failed, or just before "
+            "writing the sidecar off (#78) — if those fetches fail or still "
+            "lack the meetings, it is heading for abandonment (see "
+            "abandoned_dates) once it ages past 31 days")
     log.error("Resume held: %s (%s)", date_str, reason)
     _annotate("error", " — ".join(parts))
 
@@ -1963,9 +1968,16 @@ def _could_resubmit(sidecar: dict) -> bool:
         # record_terminal indexes this key, so a resubmit would raise on it.
         return False
     spent = retries + (0 if last["terminal_status"] is not None else 1)
+    # manifest_unverifiable is the one marker that is not a human decision
+    # about the batch: the check itself raised, possibly on raw a later fetch
+    # fixes. Refusing the re-fetch on it led straight to a write-off.
+    blocked = sidecar.get("blocked")
+    stops_refetch = bool(blocked) and not (
+        isinstance(blocked, dict)
+        and blocked.get("reason") == "manifest_unverifiable")
     return (bs.is_current_schema(sidecar)
             and spent < bs.HARD_FAIL_RETRIES
-            and not sidecar.get("blocked"))
+            and not stops_refetch)
 
 
 def _refetch_if_manifest_raw_missing(sidecar: dict, raw_dir: str, refetch_raw,
@@ -2065,6 +2077,8 @@ def _refetch_then_reason_not_to_abandon(sidecar: dict, path: str, raw_dir: str,
                 f"({exc.__class__.__name__}), so whether a rebuild could use it "
                 f"is not established"), True, None
     diag = _verify_or_unverifiable(sidecar, meetings_by_id)
+    # Only a HOLD is evidence of absence. manifest_unverifiable is BLOCKED on
+    # purpose: the check itself failed, possibly on raw, so it must not count.
     if diag is not None and bs.failure_policy(diag["reason"]) == bs.HOLD:
         log.error("Resume: %s — re-fetched raw still cannot rebuild it (%s)",
                   own, diag["reason"])

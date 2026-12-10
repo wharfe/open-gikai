@@ -2617,10 +2617,12 @@ def test_a_damaged_manifest_with_its_raw_on_disk_is_held_not_crashed(
     os.makedirs(str(tmp_path / "raw"))
     with open(str(tmp_path / "raw" / "ndl-2026-05-14.json"), "w", encoding="utf-8") as f:
         _json.dump({"meetings": [_meeting()]}, f, ensure_ascii=False)
-    sidecar = _sidecar_with_one_thread(_correct_hash())
-    del sidecar["meetings"][0]["threads"]
-    bs.save_sidecar(str(tmp_path / "pending" / "2026-05-14.json"), sidecar)
     for status in ("ended", "expired"):
+        # A fresh sidecar per status, so the second pass cannot inherit
+        # whatever the first one wrote (Claude review, final round).
+        sidecar = _sidecar_with_one_thread(_correct_hash())
+        del sidecar["meetings"][0]["threads"]
+        bs.save_sidecar(str(tmp_path / "pending" / "2026-05-14.json"), sidecar)
         fake_client.messages.batches.statuses["b1"] = status
         result = summarize.collect_pending_batches(
             fake_client, members={}, model="claude-x",
@@ -2629,7 +2631,7 @@ def test_a_damaged_manifest_with_its_raw_on_disk_is_held_not_crashed(
             ci_commit=False, refetch_raw=_FakeRefetch())
         assert result["held_dates"] == ["2026-05-14"], status
         kept = bs.load_sidecar(str(tmp_path / "pending" / "2026-05-14.json"))
-        assert kept["blocked"]["reason"] == "manifest_unverifiable"
+        assert kept["blocked"]["reason"] == "manifest_unverifiable", status
 
 
 def test_a_partial_refetch_write_off_says_what_came_back(
@@ -2687,4 +2689,39 @@ def test_a_damaged_manifest_hold_names_the_error_and_not_a_rebuild(
     text = " ".join(held)
     assert "KeyError" in text
     assert "reproduces this failure exactly" not in text
-    assert "written off" in text
+    assert "never written off" in text
+
+
+
+def test_a_sidecar_that_fails_verification_is_never_written_off(
+        fake_client, tmp_path, monkeypatch):
+    """Final review round on #78 (codex + Claude, same root as rounds 4-5). A
+    raise inside verification can come from the raw's inner shape
+    ("speeches": null) as well as from a damaged manifest, and a later fetch
+    fixes the first. Blocking it stopped the re-fetch and wrote the sidecar off
+    the next morning. Its marker must not stop the re-fetch: held across runs,
+    with its raw gone in between — an unbounded red, never a delete
+    (CLAUDE.md's fail-closed exception)."""
+    import json as _json
+    import shutil as _shutil
+    bad_raw = {"ndl-2026-05-14.json": {"meetings": [dict(_meeting(), speeches=None)]}}
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    result = _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch,
+                                            sidecar, _FakeRefetch(payloads=bad_raw))
+    assert result["abandoned_dates"] == []
+    path = str(tmp_path / "pending" / "2026-05-14.json")
+    assert bs.load_sidecar(path)["blocked"]["reason"] == "manifest_unverifiable"
+
+    _shutil.rmtree(str(tmp_path / "raw"))          # next morning: fresh runner
+    os.makedirs(str(tmp_path / "raw"))
+    refetch = _FakeRefetch(payloads=bad_raw)
+    result = summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x",
+        pending_dir=str(tmp_path / "pending"), threads_dir=str(tmp_path / "t"),
+        raw_dir=str(tmp_path / "raw"), budget_seconds=0, poll_seconds=0,
+        ci_commit=False, refetch_raw=refetch)
+    assert len(refetch.calls) == 1                  # still re-fetched
+    assert result["abandoned_dates"] == []
+    assert result["held_dates"] == ["2026-05-14"]
+    assert os.path.exists(path)

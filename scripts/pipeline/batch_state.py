@@ -345,10 +345,14 @@ FAILURE_POLICY = {
     # sidecar is not a state this code can process, only one it can report.
     # BLOCKED, not HOLD: no later run restores a field, a person does.
     "sidecar_has_no_date": BLOCKED,
-    # Verifying the manifest against raw raised — a damaged manifest (#78
-    # review). Raw was already read, so this is not a transient read failure.
-    # BLOCKED, not HOLD: no fetch repairs a manifest, and the marker is what
-    # stops the #78 re-fetch, so the abandon gate's bound (#69) ends this hold.
+    # Verifying the manifest against raw raised (#78 review): a damaged
+    # manifest, or raw whose inner shape the builder cannot take. BLOCKED, so
+    # the marker records it — but unlike every other BLOCKED reason it does NOT
+    # stop the #78 re-fetch (summarize._could_resubmit), and the abandon gate
+    # never treats it as evidence of absence: a later fetch may fix the raw, so
+    # a sidecar held on it is never written off. A truly damaged manifest stays
+    # held until a person fixes it — an unbounded red, never a delete
+    # (CLAUDE.md's fail-closed exception).
     "manifest_unverifiable": BLOCKED,
     # Three genuine resubmits have failed. Stop paying; a human decides.
     "retry_exhausted":     BLOCKED,
