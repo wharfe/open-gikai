@@ -442,7 +442,7 @@ def test_head_broken_names_the_last_verifying_commit_and_how_to_restore(
 
     assert (path, verdict) == (TARGET, ccj.HEAD_BROKEN)
     assert f"last verifying version: {good_sha[:12]}" in why, why
-    assert f"git checkout {good_sha} -- {TARGET}" in why, why
+    assert f"git checkout {good_sha} -- ':(literal){TARGET}'" in why, why
     assert "2 entries" in why, why
     assert target.read_text(encoding="utf-8") == BROKEN, "the checker wrote"
 
@@ -454,7 +454,7 @@ def test_the_suggested_command_actually_restores_a_verifying_file(
     _good_then_broken(repo)
     _, _, why = _one_line(repo, capsys)
     command = why.split("To restore: ", 1)[1]
-    subprocess.run(command.split(), cwd=str(repo), check=True)
+    subprocess.run(["bash", "-c", command], cwd=str(repo), check=True)
     assert _report(repo, capsys) == ""
     assert (repo / TARGET).read_text(encoding="utf-8") == GOOD_V2
 
@@ -515,8 +515,8 @@ def test_the_commit_step_shows_the_suggestion_and_still_excludes_the_file(
              if l.startswith("::error::  data/threads/2026-05-14.json")]
     assert len(shown) == 1, proc.stdout
     assert "[head_broken]" in shown[0]
-    assert (f"git checkout {good_sha} -- data/threads/2026-05-14.json"
-            in shown[0]), shown[0]
+    assert (f"git checkout {good_sha} -- "
+            f"':(literal)data/threads/2026-05-14.json'" in shown[0]), shown[0]
 
 
 def test_a_merged_side_branch_copy_is_never_the_one_suggested(tmp_path, capsys):
@@ -601,3 +601,33 @@ def test_deeply_nested_json_is_reported_not_a_crash(tmp_path, capsys):
 
     reported = [l.split("\t")[0] for l in out.splitlines()]
     assert reported == [TARGET, "data/threads/2026-05-16.json"], out
+
+
+def test_a_file_name_with_shell_and_pathspec_characters_is_taken_literally(
+        tmp_path, capsys):
+    """Thread files are named by date, but the command is meant to be pasted
+    into a shell and the history walk hands the path to git: a `*` must match
+    only itself (not a sibling) in both, and a space must not split it."""
+    repo = _git_repo(tmp_path)
+    odd = repo / "data" / "threads" / "2026 *.json"
+    sibling = repo / "data" / "threads" / "2026 x.json"
+    odd.write_text(GOOD_V1, encoding="utf-8")
+    good_sha = _commit(repo, "odd good")
+    sibling.write_text(GOOD_V2, encoding="utf-8")   # touched later, healthy
+    _commit(repo, "sibling")
+    odd.write_text(BROKEN, encoding="utf-8")
+    sibling.write_text(BROKEN, encoding="utf-8")
+    _commit(repo, "both broken")
+    sibling.write_text(GOOD_V2, encoding="utf-8")   # only the odd one stays bad
+
+    out = _report(repo, capsys)
+
+    lines = out.splitlines()
+    assert len(lines) == 1, out
+    path, _, why = lines[0].split("\t", 2)
+    assert path == "data/threads/2026 *.json"
+    assert f"last verifying version: {good_sha[:12]}" in why, why
+    command = why.split("To restore: ", 1)[1]
+    subprocess.run(["bash", "-c", command], cwd=str(repo), check=True)
+    assert odd.read_text(encoding="utf-8") == GOOD_V1
+    assert sibling.read_text(encoding="utf-8") == GOOD_V2

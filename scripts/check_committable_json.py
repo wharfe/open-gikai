@@ -61,6 +61,7 @@ import argparse
 import glob
 import json
 import os
+import shlex
 import subprocess
 import sys
 
@@ -193,7 +194,10 @@ def _problem_with(text: str, expected: type) -> str | None:
 def _git(args: list, repo_root: str) -> subprocess.CompletedProcess | None:
     """``git -C repo_root <args>``, or ``None`` if git could not be run at all."""
     try:
-        return subprocess.run(["git", "-C", repo_root] + args,
+        # --literal-pathspecs: every path here is a real file name, and a name
+        # holding `*` or `[` must not match its neighbours as a pattern.
+        return subprocess.run(["git", "-C", repo_root, "--literal-pathspecs"]
+                              + args,
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     except OSError:
         return None
@@ -308,7 +312,7 @@ def restore_suggestion(rel: str, expected: type, repo_root: str = ".") -> str:
             f"({summary + ', ' if summary else ''}{count} entries; newest "
             f"first-parent commit that passes, so check it is the mainline copy "
             f"and that the broken edit was not an intended one). To restore: "
-            f"git checkout {sha} -- {rel}")
+            f"git checkout {sha} -- {shlex.quote(':(literal)' + rel)}")
 
 
 def problems_for(pattern: str, expected: type, repo_root: str = ".") -> list:
