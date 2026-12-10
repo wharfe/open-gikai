@@ -2060,3 +2060,669 @@ def test_a_threads_file_of_the_wrong_shape_is_held_like_an_unparseable_one(
     assert result["diagnostics"][0]["reason"] == "threads_file_unreadable"
     assert wrong.read_text(encoding="utf-8") == before, "the only copy was rewritten"
     assert os.path.exists(os.path.join(pending_dir, "2026-05-14.json"))
+
+
+# --- Re-fetch raw before writing a sidecar off (#78) -------------------------
+#
+# #69 abandons an over-age sidecar only on OBSERVED raw absence. But with the
+# default 30-day lookback, raw for an over-age date is never on disk, so the
+# observation was "nobody fetched it", not "it is gone". The gate now re-fetches
+# that one date (only for a sidecar it was about to delete) and judges what is
+# on disk AFTER the fetch. The fetcher is injected so these tests never reach
+# NDL / kantei / cao.go.jp.
+
+class _FakeRefetch:
+    """Records calls; on call, writes ``payloads`` into raw_dir and returns
+    ``answer`` (None = fetched fine, str = why the fetch failed)."""
+
+    def __init__(self, payloads=None, answer=None):
+        self.payloads = payloads or {}
+        self.answer = answer
+        self.calls = []
+
+    def __call__(self, date_str, raw_dir, meeting_ids, deadline=None):
+        import json as _json
+        self.calls.append((date_str, raw_dir, set(meeting_ids)))
+        self.deadlines = getattr(self, "deadlines", []) + [deadline]
+        for name, payload in self.payloads.items():
+            with open(os.path.join(raw_dir, name), "w", encoding="utf-8") as f:
+                _json.dump(payload, f, ensure_ascii=False)
+        return self.answer
+
+
+def _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch, sidecar,
+                                   refetch, raw_files=None,
+                                   filename="2026-05-14.json"):
+    """_collect_over_age, plus the injected re-fetcher."""
+    import json as _json
+    pending_dir = str(tmp_path / "pending")
+    raw_dir = str(tmp_path / "raw")
+    os.makedirs(raw_dir, exist_ok=True)
+    monkeypatch.setattr(summarize, "_utcnow_iso", lambda: "2026-07-15T00:00:00Z")
+    sidecar["attempts"][-1]["submitted_at"] = "2026-06-05T00:00:00Z"   # 40d
+    bs.save_sidecar(os.path.join(pending_dir, filename), sidecar)
+    for name, payload in (raw_files or {}).items():
+        with open(os.path.join(raw_dir, name), "w", encoding="utf-8") as f:
+            _json.dump(payload, f, ensure_ascii=False)
+    return summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x",
+        pending_dir=pending_dir, threads_dir=str(tmp_path / "t"), raw_dir=raw_dir,
+        budget_seconds=0, poll_seconds=0, ci_commit=False, refetch_raw=refetch,
+    )
+
+
+def test_an_over_age_sidecar_is_refetched_before_it_is_written_off(
+        fake_client, tmp_path, monkeypatch):
+    """The point of #78. Raw for an over-age date is outside the default window,
+    so "not on disk" only meant "not fetched". Re-fetching the date brings the
+    manifest's meeting back, so the batch is rebuildable and must be KEPT —
+    judged on what is on disk after the fetch, never before it."""
+    sidecar = _sidecar_with_one_thread(_correct_hash())   # b1 still in_progress
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch,
+                                            sidecar, refetch)
+    assert refetch.calls == [("2026-05-14", str(tmp_path / "raw"), {"M1"})]
+    assert result["abandoned_dates"] == []
+    assert os.path.exists(str(tmp_path / "pending" / "2026-05-14.json"))
+
+
+def test_a_refetch_that_still_finds_none_of_its_meetings_is_still_lost(
+        fake_client, tmp_path, monkeypatch, capsys):
+    """Re-fetching must not turn #69's bound into an unbounded hold. If the
+    source no longer has the manifest's meetings (removed, or the meetingId
+    changed), the loss is now proven by a fresh fetch and is recorded as before."""
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {
+        "meetings": [dict(_meeting(), meetingId="SOMETHING-ELSE")]}})
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path, monkeypatch,
+        _sidecar_with_one_thread(_correct_hash()), refetch)
+    assert len(refetch.calls) == 1
+    assert result["abandoned_dates"] == ["2026-05-14"]
+    assert not os.path.exists(str(tmp_path / "pending" / "2026-05-14.json"))
+    errors = [ln for ln in capsys.readouterr().out.splitlines()
+              if ln.startswith("::error::")]
+    assert len(errors) == 1
+    assert "re-fetched" in errors[0]          # the record says absence was re-checked
+
+
+def test_a_refetch_that_returns_an_empty_day_is_still_lost(
+        fake_client, tmp_path, monkeypatch):
+    """A single-day NDL fetch writes the file even when the day has no meetings.
+    An empty day is evidence of absence, not a failure to observe."""
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": []}})
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path, monkeypatch,
+        _sidecar_with_one_thread(_correct_hash()), refetch)
+    assert result["abandoned_dates"] == ["2026-05-14"]
+
+
+def test_a_refetch_that_fails_keeps_the_sidecar(fake_client, tmp_path, monkeypatch):
+    """A fetch that did not complete observed nothing, so it cannot prove the
+    raw is gone. Fail closed: keep (held) this run and try again tomorrow."""
+    refetch = _FakeRefetch(answer="ndl fetch exited 1")
+    sidecar = _sidecar_with_one_thread(_correct_hash())   # b1 still in_progress
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path, monkeypatch, sidecar, refetch)
+    assert len(refetch.calls) == 1
+    assert result["abandoned_dates"] == []
+    assert os.path.exists(str(tmp_path / "pending" / "2026-05-14.json"))
+
+
+def test_a_refetcher_that_raises_keeps_the_sidecar_and_does_not_crash_collect(
+        fake_client, tmp_path, monkeypatch):
+    """A raise here would abort Collect under set -e and take every other date's
+    publish down (#65) — over a fetch that was only meant to rescue one."""
+    def boom(date_str, raw_dir, meeting_ids, deadline=None):
+        raise OSError("network is down")
+    sidecar = _sidecar_with_one_thread(_correct_hash())   # b1 still in_progress
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path, monkeypatch, sidecar, boom)
+    assert result["abandoned_dates"] == []
+    assert os.path.exists(str(tmp_path / "pending" / "2026-05-14.json"))
+
+
+def test_the_refetch_is_only_for_a_sidecar_about_to_be_written_off(
+        fake_client, tmp_path, monkeypatch):
+    """Load stays bounded: no fetch when the sidecar is not over-age, when raw for
+    its meetings is already on disk (nothing to rescue), or when it carries no
+    date to fetch (dateless sidecars keep the #69 any-date check)."""
+    # (a) raw already present -> kept without fetching.
+    refetch = _FakeRefetch()
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    sidecar["retry_count"] = bs.HARD_FAIL_RETRIES
+    _collect_over_age_with_refetch(
+        fake_client, tmp_path / "a", monkeypatch, sidecar, refetch,
+        raw_files={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    assert refetch.calls == []
+
+    # (b) not over-age -> the gate is never consulted.
+    refetch = _FakeRefetch()
+    sub = tmp_path / "b"
+    os.makedirs(str(sub / "raw"))
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    sidecar["retry_count"] = bs.HARD_FAIL_RETRIES
+    bs.save_sidecar(str(sub / "pending" / "2026-05-14.json"), sidecar)
+    summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x",
+        pending_dir=str(sub / "pending"), threads_dir=str(sub / "t"),
+        raw_dir=str(sub / "raw"), budget_seconds=0, poll_seconds=0,
+        ci_commit=False, refetch_raw=refetch)
+    assert refetch.calls == []
+
+    # (c) dateless -> no date to fetch; judged as before.
+    refetch = _FakeRefetch()
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    del sidecar["date"]
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path / "c", monkeypatch, sidecar, refetch)
+    assert refetch.calls == []
+    assert result["abandoned_dates"] == ["2026-05-14"]
+
+
+def test_refetch_commands_fetch_only_the_sources_the_manifest_needs():
+    """One day, one command per source the manifest's meetings came from — not
+    the whole lookback and not every council."""
+    import sys as _sys
+    cmds = summarize._refetch_commands(
+        "2026-05-14", "/raw",
+        {"121705261X00120260514", "kantei_2026-05-14",
+         "council_digital_denen_2026-05-14", "council_kisei_2026-05-14"})
+    scripts = {os.path.basename(c[1]): c for c in cmds}
+    assert all(c[0] == _sys.executable for c in cmds)
+    assert len(cmds) == 4
+    for c in cmds:
+        assert c[c.index("--date-from") + 1] == "2026-05-14"
+        assert c[c.index("--date-until") + 1] == "2026-05-14"
+        assert c[c.index("--output-dir") + 1] == "/raw"
+        assert "--lookback-days" not in c
+    assert "fetch_ndl.py" in scripts and "fetch_kantei.py" in scripts
+    councils = sorted(c[c.index("--council") + 1] for c in cmds if "--council" in c)
+    assert councils == ["digital_denen", "kisei"]
+
+    only_ndl = summarize._refetch_commands("2026-05-14", "/raw", {"X1", "X2"})
+    assert [os.path.basename(c[1]) for c in only_ndl] == ["fetch_ndl.py"]
+
+
+def test_refetch_raw_for_date_reports_every_way_a_fetch_can_fail(monkeypatch):
+    """None only when every command exited 0; otherwise a reason naming it."""
+    import subprocess as _sp
+
+    class _Done:
+        def __init__(self, rc):
+            self.returncode = rc
+
+    seen = []
+    monkeypatch.setattr(summarize.subprocess, "run",
+                        lambda cmd, **kw: seen.append((cmd, kw)) or _Done(0))
+    assert summarize._refetch_raw_for_date("2026-05-14", "/raw", {"X1"}) is None
+    assert len(seen) == 1 and seen[0][1].get("timeout")   # never unbounded
+
+    monkeypatch.setattr(summarize.subprocess, "run", lambda cmd, **kw: _Done(2))
+    reason = summarize._refetch_raw_for_date("2026-05-14", "/raw", {"X1"})
+    assert reason and "fetch_ndl.py" in reason and "2" in reason
+
+    def _timeout(cmd, **kw):
+        raise _sp.TimeoutExpired(cmd, kw.get("timeout"))
+    monkeypatch.setattr(summarize.subprocess, "run", _timeout)
+    assert "timed out" in summarize._refetch_raw_for_date("2026-05-14", "/raw", {"X1"})
+
+    def _oserror(cmd, **kw):
+        raise OSError("no such interpreter")
+    monkeypatch.setattr(summarize.subprocess, "run", _oserror)
+    assert summarize._refetch_raw_for_date("2026-05-14", "/raw", {"X1"})
+
+
+def test_the_daily_collect_is_wired_to_the_real_refetcher(monkeypatch, tmp_path):
+    """The injection point defaults to "no fetch" so the rest of this suite never
+    touches the network — which means production gets the rescue ONLY because
+    main() passes the real fetcher. Pin that, or #78 is dead code."""
+    seen = {}
+
+    def fake_collect(client, members, model, **kw):
+        seen.update(kw)
+        return {"hard_fail": False, "systemic_dates": [], "suspect_dates": [],
+                "held_dates": [], "abandoned_dates": [], "diagnostics": []}
+    monkeypatch.setattr(summarize, "collect_pending_batches", fake_collect)
+    monkeypatch.setattr(summarize.anthropic, "Anthropic", lambda: object())
+    monkeypatch.setattr(summarize, "load_members", lambda p: {})
+    monkeypatch.setattr(summarize, "save_members", lambda m, p: None)
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    import pytest as _pytest
+    with _pytest.raises(SystemExit) as exc:
+        summarize.main(["--collect-pending", "--members-path",
+                        str(tmp_path / "m.json")])
+    assert exc.value.code == 0
+    assert seen.get("refetch_raw") is summarize._refetch_raw_for_date
+
+
+def test_the_refetch_shares_collects_time_budget(fake_client, tmp_path, monkeypatch):
+    """Codex review on #78: a per-command 300s ceiling stacks across sources and
+    sidecars and can outrun Collect's own budget, starving the polls after it.
+    The gate hands its deadline down; past it nothing runs and the answer is a
+    keep (absence not established), never a delete."""
+    refetch = _FakeRefetch()
+    _collect_over_age_with_refetch(
+        fake_client, tmp_path / "a", monkeypatch,
+        _sidecar_with_one_thread(_correct_hash()), refetch)
+    assert refetch.deadlines and refetch.deadlines[0] is not None
+
+    ran = []
+    monkeypatch.setattr(summarize.subprocess, "run",
+                        lambda cmd, **kw: ran.append(cmd))
+    import time as _time
+    reason = summarize._refetch_raw_for_date(
+        "2026-05-14", "/raw", {"X1"}, deadline=_time.time() - 1)
+    assert reason and "budget" in reason
+    assert ran == []
+
+
+def test_refetch_timeout_is_capped_by_the_deadline_and_stops_at_first_failure(
+        monkeypatch):
+    import time as _time
+
+    class _Done:
+        def __init__(self, rc):
+            self.returncode = rc
+    seen = []
+    monkeypatch.setattr(summarize.subprocess, "run",
+                        lambda cmd, **kw: seen.append(kw["timeout"]) or _Done(1))
+    reason = summarize._refetch_raw_for_date(
+        "2026-05-14", "/raw", {"X1", "kantei_2026-05-14"},
+        deadline=_time.time() + 50)
+    assert len(seen) == 1                     # the second source never ran
+    assert 0 < seen[0] <= 50                  # not the 300s ceiling
+    assert reason and "exited 1" in reason
+
+
+def test_a_rescued_sidecar_goes_back_to_rebuild_and_resubmit(
+        fake_client, tmp_path, monkeypatch):
+    """The issue's payoff: once the re-fetch brings the manifest's raw back, the
+    over-age sidecar is not merely kept — it returns to the normal path and is
+    resubmitted from its manifest (its old results have expired)."""
+    b = fake_client.messages.batches
+    b.statuses["b1"] = "expired"
+    b.next_id = "msgbatch_resub_1"
+    b.statuses["msgbatch_resub_1"] = "in_progress"
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path, monkeypatch,
+        _sidecar_with_one_thread(_correct_hash()), refetch)
+    assert len(refetch.calls) == 1
+    assert result["abandoned_dates"] == []
+    sc = bs.load_sidecar(str(tmp_path / "pending" / "2026-05-14.json"))
+    assert sc is not None
+    assert bs.current_batch_id(sc) == "msgbatch_resub_1"   # a new attempt was pushed
+
+
+
+# --- Review round 1 on #78: a rescue must lead somewhere ---------------------
+
+def test_a_sidecar_no_rebuild_can_move_is_not_refetched_and_still_expires(
+        fake_client, tmp_path, monkeypatch):
+    """#69's bound must survive #78. NDL keeps transcripts, so a re-fetch nearly
+    always brings raw back; for a sidecar that cannot be resubmitted anyway
+    (stale schema, spent retries, a blocked marker) that would keep it held
+    forever. Such a sidecar is not re-fetched and is written off as before."""
+    restoring = {"ndl-2026-05-14.json": {"meetings": [_meeting()]}}
+    cases = {
+        "retry_exhausted": lambda sc: sc.update(retry_count=bs.HARD_FAIL_RETRIES),
+        "stale_schema": lambda sc: sc.update(schema_version=bs.SCHEMA_VERSION - 1),
+        "blocked": lambda sc: sc.update(blocked={"reason": "hash_mismatch"}),
+    }
+    for label, mutate in cases.items():
+        sidecar = _sidecar_with_one_thread(_correct_hash())
+        mutate(sidecar)
+        refetch = _FakeRefetch(payloads=restoring)
+        result = _collect_over_age_with_refetch(
+            fake_client, tmp_path / label, monkeypatch, sidecar, refetch)
+        assert refetch.calls == [], label
+        assert result["abandoned_dates"] == ["2026-05-14"], label
+
+
+def _collect_young_with_refetch(fake_client, tmp_path, status, refetch,
+                                results=None):
+    """A recent sidecar (no abandon gate), batch b1 in ``status``, no raw."""
+    import json as _json
+    from tests.conftest import _ResultEntry  # type: ignore
+    pending_dir = str(tmp_path / "pending")
+    raw_dir = str(tmp_path / "raw")
+    os.makedirs(raw_dir, exist_ok=True)
+    os.makedirs(str(tmp_path / "t"), exist_ok=True)
+    bs.save_sidecar(os.path.join(pending_dir, "2026-05-14.json"),
+                    _sidecar_with_one_thread(_correct_hash()))
+    b = fake_client.messages.batches
+    b.statuses["b1"] = status
+    if results is not None:
+        b.results_by_id["b1"] = [_ResultEntry(cid, "succeeded", text=_json.dumps(body))
+                                 for cid, body in results.items()]
+    b.next_id = "msgbatch_resub_1"
+    b.statuses["msgbatch_resub_1"] = "in_progress"
+    return summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x",
+        pending_dir=pending_dir, threads_dir=str(tmp_path / "t"), raw_dir=raw_dir,
+        budget_seconds=0, poll_seconds=0, ci_commit=False, refetch_raw=refetch)
+
+
+_GOOD_RESULT = {"s_abc_00": {"speeches": [{"speechOrder": 1, "tension": "確認",
+                "summaries": {"easy": "e", "teen": "t", "adult": "a"}}],
+                "commitments": []}}
+
+
+def test_a_finished_batch_whose_raw_is_off_disk_is_refetched_and_assembled(
+        fake_client, tmp_path):
+    """The day after a rescue: the resubmitted batch has ended, but its date is
+    outside the lookback so the morning's fetch did not bring raw back. Without
+    a re-fetch here it is held as raw_date_missing — paid for, never assembled."""
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_young_with_refetch(fake_client, tmp_path, "ended", refetch,
+                                         results=_GOOD_RESULT)
+    assert len(refetch.calls) == 1
+    assert result["held_dates"] == []
+    assert not os.path.exists(str(tmp_path / "pending" / "2026-05-14.json"))  # collected
+    assert os.path.exists(str(tmp_path / "t" / "2026-05-14.json"))           # published
+
+
+def test_a_terminally_failed_batch_whose_raw_is_off_disk_is_refetched_and_rebuilt(
+        fake_client, tmp_path):
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    _collect_young_with_refetch(fake_client, tmp_path, "expired", refetch)
+    assert len(refetch.calls) == 1
+    sc = bs.load_sidecar(str(tmp_path / "pending" / "2026-05-14.json"))
+    assert bs.current_batch_id(sc) == "msgbatch_resub_1"
+
+
+def test_a_finished_batch_whose_refetch_finds_nothing_is_held_as_before(
+        fake_client, tmp_path):
+    for label, refetch in (("empty", _FakeRefetch(
+            payloads={"ndl-2026-05-14.json": {"meetings": []}})),
+            ("failed", _FakeRefetch(answer="fetch_ndl.py exited 1"))):
+        result = _collect_young_with_refetch(fake_client, tmp_path / label,
+                                             "ended", refetch, results=_GOOD_RESULT)
+        assert len(refetch.calls) == 1, label
+        assert result["held_dates"] == ["2026-05-14"], label
+        assert result["diagnostics"][0]["reason"] == "raw_date_missing", label
+
+
+def test_no_refetch_for_a_running_batch_or_when_raw_is_on_disk(fake_client, tmp_path):
+    refetch = _FakeRefetch()
+    _collect_young_with_refetch(fake_client, tmp_path / "running", "in_progress",
+                                refetch)
+    assert refetch.calls == []
+
+    import json as _json
+    sub = tmp_path / "present"
+    os.makedirs(str(sub / "raw"))
+    with open(str(sub / "raw" / "ndl-2026-05-14.json"), "w", encoding="utf-8") as f:
+        _json.dump({"meetings": [_meeting()]}, f, ensure_ascii=False)
+    refetch = _FakeRefetch()
+    _collect_young_with_refetch(fake_client, sub, "ended", refetch,
+                                results=_GOOD_RESULT)
+    assert refetch.calls == []
+
+
+
+def test_a_partly_present_manifest_refetches_only_the_missing_source(
+        fake_client, tmp_path):
+    """Codex final review on #78: one source's raw on disk must not stop the
+    re-fetch of another's. NDL meeting M1 is present, kantei is not."""
+    import json as _json
+    sub = tmp_path / "partial"
+    os.makedirs(str(sub / "raw"))
+    with open(str(sub / "raw" / "ndl-2026-05-14.json"), "w", encoding="utf-8") as f:
+        _json.dump({"meetings": [_meeting()]}, f, ensure_ascii=False)
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    sidecar["meetings"].append({"meeting_id": "kantei_2026-05-14",
+                                "outcome": sidecar["meetings"][0]["outcome"],
+                                "threads": []})
+    bs.save_sidecar(str(sub / "pending" / "2026-05-14.json"), sidecar)
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    refetch = _FakeRefetch()
+    summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x",
+        pending_dir=str(sub / "pending"), threads_dir=str(sub / "t"),
+        raw_dir=str(sub / "raw"), budget_seconds=0, poll_seconds=0,
+        ci_commit=False, refetch_raw=refetch)
+    assert [c[2] for c in refetch.calls] == [{"kantei_2026-05-14"}]
+
+
+# --- Final review on #78: keep only what a rebuild can actually use ----------
+
+def test_a_refetch_that_brings_back_only_part_of_a_manifest_is_still_lost(
+        fake_client, tmp_path, monkeypatch):
+    """Some raw back is not a rebuild. If the re-fetched date still lacks one of
+    the manifest's meetings (e.g. a press conference under an earlier cabinet,
+    which kantei's scraper does not read), verify can only HOLD it — no retry
+    spent — so keeping it would re-fetch and hold it every morning forever."""
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    sidecar["meetings"].append({"meeting_id": "kantei_2026-05-14",
+                                "outcome": sidecar["meetings"][0]["outcome"],
+                                "threads": []})
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch,
+                                            sidecar, refetch)
+    assert len(refetch.calls) == 1
+    assert result["abandoned_dates"] == ["2026-05-14"]
+
+
+def test_a_sidecar_one_retry_short_is_not_refetched(fake_client, tmp_path, monkeypatch):
+    """Resubmitting records the current attempt first (+1), so at
+    HARD_FAIL_RETRIES - 1 a rescue would only end in retry_exhausted with nothing
+    submitted. Already-terminal attempts are not counted twice."""
+    restoring = {"ndl-2026-05-14.json": {"meetings": [_meeting()]}}
+    short = _sidecar_with_one_thread(_correct_hash())
+    short["retry_count"] = bs.HARD_FAIL_RETRIES - 1
+    refetch = _FakeRefetch(payloads=restoring)
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path / "short", monkeypatch, short, refetch)
+    assert refetch.calls == []
+    assert result["abandoned_dates"] == ["2026-05-14"]
+
+    recorded = _sidecar_with_one_thread(_correct_hash())
+    recorded["retry_count"] = bs.HARD_FAIL_RETRIES - 1
+    recorded["attempts"][-1]["terminal_status"] = "expired"
+    recorded["attempts"][-1]["terminal_at"] = "2026-06-06T00:00:00Z"
+    refetch = _FakeRefetch(payloads=restoring)
+    _collect_over_age_with_refetch(
+        fake_client, tmp_path / "recorded", monkeypatch, recorded, refetch)
+    assert len(refetch.calls) == 1
+
+
+def test_a_failed_gate_refetch_is_not_repeated_after_the_poll(
+        fake_client, tmp_path, monkeypatch):
+    """A fetch that just failed would fail the same way seconds later, and each
+    attempt can cost up to REFETCH_TIMEOUT_SECONDS of Collect's budget."""
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    refetch = _FakeRefetch(answer="fetch_ndl.py exited 1")
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path, monkeypatch,
+        _sidecar_with_one_thread(_correct_hash()), refetch)
+    assert len(refetch.calls) == 1
+    assert result["abandoned_dates"] == []
+
+
+def test_could_resubmit_never_raises_on_a_malformed_attempts_field():
+    """Codex final review on #78. It runs before the schema check; today the age
+    computation rejects these shapes first, but this must not depend on that."""
+    for attempts in ({"0": {}}, 7, "x", [None], [[1]]):
+        sc = _sidecar_with_one_thread(_correct_hash())
+        sc["attempts"] = attempts
+        summarize._could_resubmit(sc)     # must not raise
+
+
+def test_could_resubmit_counts_an_attempt_terminal_exactly_as_record_terminal_does():
+    """Codex review round 4 on #78. ``record_terminal`` treats any non-None
+    ``terminal_status`` as already terminal (no +1). Reading it by truthiness
+    instead counted an empty string as a pending attempt, so a sidecar one
+    resubmit from the limit was judged spent and written off unfetched."""
+    sc = _sidecar_with_one_thread(_correct_hash())
+    sc["retry_count"] = bs.HARD_FAIL_RETRIES - 1
+    sc["attempts"][-1]["terminal_status"] = ""
+    assert summarize._could_resubmit(sc) is True
+
+
+def test_a_refetched_sidecar_whose_manifest_cannot_be_verified_is_held_not_crashed(
+        fake_client, tmp_path, monkeypatch):
+    """Codex review round 4 on #78. If verifying the re-fetched raw raises (a
+    hand-damaged manifest), the gate keeps the sidecar — but letting it fall
+    through to the ended path ran the same verification again, outside any
+    guard, and the raise aborted Collect and the morning's publish. Before #78
+    this over-age sidecar never reached that path (no raw, so it was written
+    off); the re-fetch is what brings it there, so the re-fetch must not."""
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    del sidecar["meetings"][0]["threads"]
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch,
+                                            sidecar, refetch)
+    assert len(refetch.calls) == 1
+    assert result["abandoned_dates"] == []
+    assert result["held_dates"] == ["2026-05-14"]
+    assert os.path.exists(str(tmp_path / "pending" / "2026-05-14.json"))
+
+
+# --- Review round 5 on #78 ---------------------------------------------------
+
+def test_a_transient_raw_read_failure_after_refetch_is_not_a_damaged_manifest(
+        fake_client, tmp_path, monkeypatch):
+    """Codex review round 5. Reading the re-fetched raw back can fail for a
+    reason that is gone tomorrow (an OSError). Filing that as a damaged
+    manifest wrote the blocked marker, so the next run skipped the re-fetch and
+    deleted a sidecar that a fresh runner could have rebuilt. A read failure is
+    a keep; only the manifest itself failing to verify is a block."""
+    import sys as _sys
+    real = summarize._load_meetings_for_date
+
+    def flaky(date_str, raw_dir):
+        if _sys._getframe(1).f_code.co_name == "_refetch_then_reason_not_to_abandon":
+            raise OSError("transient")
+        return real(date_str, raw_dir)
+    monkeypatch.setattr(summarize, "_load_meetings_for_date", flaky)
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(
+        fake_client, tmp_path, monkeypatch,
+        _sidecar_with_one_thread(_correct_hash()), refetch)
+    assert result["abandoned_dates"] == []
+    kept = bs.load_sidecar(str(tmp_path / "pending" / "2026-05-14.json"))
+    assert not kept.get("blocked")
+
+
+def test_a_damaged_manifest_with_its_raw_on_disk_is_held_not_crashed(
+        fake_client, tmp_path):
+    """Codex review round 5: the hold has to be where the unguarded check is,
+    not only in the re-fetch path. A sidecar whose raw is already on disk (a
+    young one, or an over-age one under a widened lookback) never goes through
+    the re-fetch, and reached the same KeyError on the ended path."""
+    import json as _json
+    os.makedirs(str(tmp_path / "raw"))
+    with open(str(tmp_path / "raw" / "ndl-2026-05-14.json"), "w", encoding="utf-8") as f:
+        _json.dump({"meetings": [_meeting()]}, f, ensure_ascii=False)
+    for status in ("ended", "expired"):
+        # A fresh sidecar per status, so the second pass cannot inherit
+        # whatever the first one wrote (Claude review, final round).
+        sidecar = _sidecar_with_one_thread(_correct_hash())
+        del sidecar["meetings"][0]["threads"]
+        bs.save_sidecar(str(tmp_path / "pending" / "2026-05-14.json"), sidecar)
+        fake_client.messages.batches.statuses["b1"] = status
+        result = summarize.collect_pending_batches(
+            fake_client, members={}, model="claude-x",
+            pending_dir=str(tmp_path / "pending"), threads_dir=str(tmp_path / "t"),
+            raw_dir=str(tmp_path / "raw"), budget_seconds=0, poll_seconds=0,
+            ci_commit=False, refetch_raw=_FakeRefetch())
+        assert result["held_dates"] == ["2026-05-14"], status
+        kept = bs.load_sidecar(str(tmp_path / "pending" / "2026-05-14.json"))
+        assert kept["blocked"]["reason"] == "manifest_unverifiable", status
+
+
+def test_a_partial_refetch_write_off_says_what_came_back(
+        fake_client, tmp_path, monkeypatch, capsys):
+    """Codex review round 5: when part of the manifest's raw came back, the
+    record must not say its raw is not on disk — it is, partly — and must name
+    what verification found, or an operator goes looking for the wrong thing."""
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    sidecar["meetings"].append({"meeting_id": "kantei_2026-05-14",
+                                "outcome": sidecar["meetings"][0]["outcome"],
+                                "threads": []})
+    refetch = _FakeRefetch(payloads={"ndl-2026-05-14.json": {"meetings": [_meeting()]}})
+    result = _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch,
+                                            sidecar, refetch)
+    assert result["abandoned_dates"] == ["2026-05-14"]
+    errors = [ln for ln in capsys.readouterr().out.splitlines()
+              if ln.startswith("::error::") and "permanently lost" in ln]
+    assert len(errors) == 1
+    assert "raw is not on disk" not in errors[0]
+    assert "raw_missing" in errors[0]
+
+
+def test_could_resubmit_refuses_an_attempt_without_a_terminal_status_key():
+    """Claude review round 5: record_terminal indexes the key, so a rescue of
+    such a sidecar would end in a KeyError out of Collect on its resubmit."""
+    sc = _sidecar_with_one_thread(_correct_hash())
+    del sc["attempts"][-1]["terminal_status"]
+    assert summarize._could_resubmit(sc) is False
+
+
+def test_a_damaged_manifest_hold_names_the_error_and_not_a_rebuild(
+        fake_client, tmp_path, monkeypatch, capsys):
+    """Claude review round 5: the generic held line says rebuilding reproduces
+    the failure, but nothing was rebuilt, and the exception never reached the
+    annotation — the operator could not tell a damaged manifest from anything
+    else, nor that the sidecar will be written off."""
+    import json as _json
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    os.makedirs(str(tmp_path / "raw"))
+    with open(str(tmp_path / "raw" / "ndl-2026-05-14.json"), "w", encoding="utf-8") as f:
+        _json.dump({"meetings": [_meeting()]}, f, ensure_ascii=False)
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    del sidecar["meetings"][0]["threads"]
+    bs.save_sidecar(str(tmp_path / "pending" / "2026-05-14.json"), sidecar)
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x",
+        pending_dir=str(tmp_path / "pending"), threads_dir=str(tmp_path / "t"),
+        raw_dir=str(tmp_path / "raw"), budget_seconds=0, poll_seconds=0,
+        ci_commit=False, refetch_raw=_FakeRefetch())
+    held = [ln for ln in capsys.readouterr().out.splitlines()
+            if "manifest_unverifiable" in ln]
+    assert held
+    text = " ".join(held)
+    assert "KeyError" in text
+    assert "reproduces this failure exactly" not in text
+    assert "not by itself a reason to write this sidecar off" in text
+    assert "before then" in text                  # the results' deadline is real
+
+
+
+def test_a_sidecar_that_fails_verification_is_never_written_off(
+        fake_client, tmp_path, monkeypatch):
+    """Final review round on #78 (codex + Claude, same root as rounds 4-5). A
+    raise inside verification can come from the raw's inner shape
+    ("speeches": null) as well as from a damaged manifest, and a later fetch
+    fixes the first. Blocking it stopped the re-fetch and wrote the sidecar off
+    the next morning. Its marker must not stop the re-fetch: held across runs,
+    with its raw gone in between — red, not a delete, while the check raises
+    (CLAUDE.md's fail-closed exception)."""
+    import json as _json
+    import shutil as _shutil
+    bad_raw = {"ndl-2026-05-14.json": {"meetings": [dict(_meeting(), speeches=None)]}}
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    fake_client.messages.batches.statuses["b1"] = "ended"
+    result = _collect_over_age_with_refetch(fake_client, tmp_path, monkeypatch,
+                                            sidecar, _FakeRefetch(payloads=bad_raw))
+    assert result["abandoned_dates"] == []
+    path = str(tmp_path / "pending" / "2026-05-14.json")
+    assert bs.load_sidecar(path)["blocked"]["reason"] == "manifest_unverifiable"
+
+    _shutil.rmtree(str(tmp_path / "raw"))          # next morning: fresh runner
+    os.makedirs(str(tmp_path / "raw"))
+    refetch = _FakeRefetch(payloads=bad_raw)
+    result = summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x",
+        pending_dir=str(tmp_path / "pending"), threads_dir=str(tmp_path / "t"),
+        raw_dir=str(tmp_path / "raw"), budget_seconds=0, poll_seconds=0,
+        ci_commit=False, refetch_raw=refetch)
+    assert len(refetch.calls) == 1                  # still re-fetched
+    assert result["abandoned_dates"] == []
+    assert result["held_dates"] == ["2026-05-14"]
+    assert os.path.exists(path)

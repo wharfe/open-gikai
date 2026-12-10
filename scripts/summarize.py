@@ -897,6 +897,32 @@ def _raw_candidates_for_date(date_str: str, raw_dir: str) -> list:
     ]
 
 
+def _verify_or_unverifiable(sidecar: dict,
+                            meetings_by_id: Dict[str, dict]) -> Optional[dict]:
+    """``verify_manifest_against_raw`` for Collect, which must not raise.
+
+    The manifest is committed JSON that this run did not write, and verifying
+    it indexes its fields directly, so a hand-damaged one (a meeting without
+    "threads") raised out of Collect and aborted the morning's publish. Raw has
+    already been read by the time this runs, so a raise here is about the
+    manifest or about the raw's inner shape ("speeches": null) — and this
+    cannot tell which. Report it as ``manifest_unverifiable`` (BLOCKED, for
+    the marker). A later fetch may fix the raw, so that marker does not stop
+    the #78 re-fetch (``_could_resubmit``) and the abandon gate does not count
+    it as absence (``_refetch_then_reason_not_to_abandon``). The check raising
+    is never itself a reason to write a sidecar off; #69's usual write-offs
+    still apply (see FAILURE_POLICY's entry).
+    """
+    try:
+        return verify_manifest_against_raw(sidecar, meetings_by_id)
+    except Exception as exc:  # noqa: BLE001 — a raise here would abort Collect
+        log.error("Resume: verifying %s's manifest raised %s: %s",
+                  sidecar.get("date"), exc.__class__.__name__, exc)
+        return {**_diagnostic("manifest_unverifiable"),
+                "detail": f"verifying the manifest raised "
+                          f"{exc.__class__.__name__}: {exc}"}
+
+
 class RawUnreadable(ValueError):
     """A specific raw file could not be read, and this says WHICH one.
 
@@ -1550,6 +1576,11 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
         parts.append(
             "NOT resubmitted and no retry spent: nothing is wrong with the "
             "batch or the raw, and no new batch would fix a local file")
+    elif reason == "manifest_unverifiable":
+        # Nothing was rebuilt: the check that precedes a rebuild raised.
+        parts.append(
+            "NOT resubmitted and no retry spent: checking the committed "
+            "manifest against the raw raised, so nothing could be rebuilt")
     else:
         parts.append(
             "NOT resubmitted and no retry spent: rebuilding from today's raw "
@@ -1604,6 +1635,22 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
             "date is not re-summarised")
         if detail:
             parts.append(f"unreadable: {detail}")
+    elif reason == "manifest_unverifiable":
+        parts.append(
+            "checking this sidecar's manifest against this run's raw raised. "
+            "Either the manifest was hand-edited or damaged, or the raw has an "
+            "inner shape the request builder cannot take (a later fetch fixes "
+            "that one) — read the error below to tell which. The check raising "
+            "is not by itself a reason to write this sidecar off: past 31 days "
+            "it is re-fetched each morning and held while the check keeps "
+            "raising. It IS written off as usual once its resubmits are spent, "
+            "if a completed re-fetch finds none or only part of its meetings, "
+            "or if its meeting list is too damaged to name what to fetch. Its "
+            "batch results expire ~29 days after submission, so restore the "
+            "manifest (`git log -p` on the sidecar) before then if they are "
+            "worth collecting")
+        if detail:
+            parts.append(f"error: {detail}")
     elif reason == "raw_unreadable":
         parts.append(
             "raw for this date IS on disk but could not be read, so nothing was "
@@ -1623,9 +1670,14 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
         parts.append(
             "the batch is fine; this date's raw is not on disk this run. If "
             "the date is still within the fetch lookback window (30 days), a "
-            "later run that re-fetches it collects normally — otherwise it "
-            "will not be re-fetched and this sidecar is heading for "
-            "abandonment (see abandoned_dates) once it ages past 31 days")
+            "later run that re-fetches it collects normally. Outside it, the "
+            "daily fetch will not bring it back. Collect re-fetches the date "
+            "itself when this batch has ended or failed, and — while the "
+            "sidecar could still be resubmitted (retries left, no blocking "
+            "marker) — before writing it off past 31 days (#78). It is written "
+            "off (see abandoned_dates) once it is past 31 days and either "
+            "cannot be resubmitted or a re-fetch completed and still lacks its "
+            "meetings; a re-fetch that fails keeps it for another morning")
     log.error("Resume held: %s (%s)", date_str, reason)
     _annotate("error", " — ".join(parts))
 
@@ -1820,8 +1872,245 @@ def _reason_not_to_abandon(sidecar: dict, path: str,
     return None
 
 
+# Per-command ceiling for the abandon gate's re-fetch (#78). One day of one
+# source is seconds of work; the ceiling exists so a hung scraper costs a hold,
+# not the rest of Collect's budget.
+REFETCH_TIMEOUT_SECONDS = 300
+
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def _refetch_commands(date_str: str, raw_dir: str, meeting_ids) -> List[list]:
+    """The fetch commands that re-create raw for ``meeting_ids`` on ``date_str``.
+
+    One day only, and only the sources the manifest's meetings came from — the
+    source adapters' meetingId shapes say which: ``kantei_<date>``,
+    ``council_<council_id>_<date>`` (council_id may itself contain "_"), and
+    anything else is an NDL id. A single-day window writes ``<source>-<date>.json``
+    (SourceAdapter.write_output), i.e. exactly where the gate then looks.
+    """
+    ndl = kantei = False
+    councils = set()
+    for mid in meeting_ids:
+        if mid.startswith("kantei_"):
+            kantei = True
+        elif mid.startswith("council_"):
+            council = mid[len("council_"):].rsplit("_", 1)[0]
+            if council:
+                councils.add(council)
+        else:
+            ndl = True
+    window = ["--date-from", date_str, "--date-until", date_str,
+              "--output-dir", raw_dir]
+    cmds = []
+    if ndl:
+        cmds.append([sys.executable,
+                     os.path.join(_SCRIPTS_DIR, "fetch_ndl.py")] + window)
+    if kantei:
+        cmds.append([sys.executable,
+                     os.path.join(_SCRIPTS_DIR, "fetch_kantei.py")] + window)
+    for council in sorted(councils):
+        cmds.append([sys.executable,
+                     os.path.join(_SCRIPTS_DIR, "fetch_council.py"),
+                     "--council", council] + window)
+    return cmds
+
+
+def _refetch_raw_for_date(date_str: str, raw_dir: str, meeting_ids,
+                          deadline: Optional[float] = None) -> Optional[str]:
+    """Re-fetch one date's raw for the sources ``meeting_ids`` need (#78).
+
+    Returns None when every fetch completed, otherwise why not. A fetch that did
+    not complete observed nothing, so the caller must treat a non-None answer as
+    "absence not established" — never as absence. Runs the same fetch scripts
+    the daily workflow runs, as subprocesses, so this module does not import the
+    scraper stack.
+
+    ``deadline`` is Collect's own (``time.time()`` units): each command gets the
+    smaller of REFETCH_TIMEOUT_SECONDS and what is left of it, and none starts
+    once it has passed, so a re-fetch cannot run Collect past its end. Time it
+    does spend still comes off the polls after it — which only delays those
+    batches to the next run. The first failure stops the rest — its answer is
+    already "keep", so further fetches would buy nothing but load."""
+    cmds = _refetch_commands(date_str, raw_dir, meeting_ids)
+    if not cmds:
+        return "no source could be derived from its manifest"
+    for cmd in cmds:
+        name = os.path.basename(cmd[1])
+        timeout = REFETCH_TIMEOUT_SECONDS
+        if deadline is not None:
+            timeout = min(timeout, int(deadline - time.time()))
+            if timeout <= 0:
+                return f"Collect's time budget ran out before {name} could run"
+        log.info("Resume: re-fetching raw for %s via %s", date_str, name)
+        try:
+            proc = subprocess.run(cmd, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return f"{name} timed out after {timeout}s"
+        except OSError as exc:
+            return f"{name} could not be started ({exc})"
+        if proc.returncode != 0:
+            return f"{name} exited {proc.returncode}"
+    return None
+
+
+def _could_resubmit(sidecar: dict) -> bool:
+    """Whether the normal path could still rebuild and resubmit this sidecar if
+    its raw were on disk — i.e. whether re-fetching raw could rescue anything.
+
+    Not for a stale schema (its hashes cannot verify), a spent retry budget, or
+    a ``blocked`` marker (a human decision: hash mismatch, no date, ...). Those
+    stay held with raw or without it, so for them raw's return proves nothing
+    and must not keep them past the abandon age. Read defensively: the gate runs
+    before the schema check, on shapes this module does not guarantee."""
+    retries = sidecar.get("retry_count")
+    if not isinstance(retries, int) or isinstance(retries, bool):
+        return False
+    # Resubmitting first records the current attempt as terminal (+1) unless
+    # it already is, and only then checks the threshold — so a sidecar one
+    # short of it would be re-fetched only to be blocked unsubmitted.
+    attempts = sidecar.get("attempts")
+    last = (attempts[-1] if isinstance(attempts, list) and attempts
+            and isinstance(attempts[-1], dict) else {})
+    # Same test as bs.record_terminal: any non-None status is already terminal.
+    if "terminal_status" not in last:
+        # record_terminal indexes this key, so a resubmit would raise on it.
+        return False
+    spent = retries + (0 if last["terminal_status"] is not None else 1)
+    # manifest_unverifiable is the one marker that is not a human decision
+    # about the batch: the check itself raised, possibly on raw a later fetch
+    # fixes. Refusing the re-fetch on it led straight to a write-off.
+    blocked = sidecar.get("blocked")
+    stops_refetch = bool(blocked) and not (
+        isinstance(blocked, dict)
+        and blocked.get("reason") == "manifest_unverifiable")
+    return (bs.is_current_schema(sidecar)
+            and spent < bs.HARD_FAIL_RETRIES
+            and not stops_refetch)
+
+
+def _refetch_if_manifest_raw_missing(sidecar: dict, raw_dir: str, refetch_raw,
+                                     deadline: Optional[float] = None) -> None:
+    """Re-fetch a collectable batch's date when its manifest's raw is off disk.
+
+    The other half of #78. A sidecar the abandon gate rescued was resubmitted
+    from raw that only that run had: data/raw is gitignored, and the date is
+    outside the default lookback, so when the NEW batch finishes days later its
+    raw is gone again and the batch is held as ``raw_date_missing`` — paid for
+    and never assembled, three times over, and then held for good. So once a
+    batch has finished (ended, or terminally failed and about to be rebuilt),
+    fetch its date for whichever of the manifest's meetings are not on disk.
+
+    Decides nothing: the loads after it report absence or unreadability exactly
+    as before. Unreadable raw is left alone for them to report, and any failure
+    of the fetch itself is logged and swallowed (a raise aborts Collect)."""
+    if refetch_raw is None:
+        return
+    wanted = _manifest_meeting_ids(sidecar)
+    if not wanted:
+        return
+    date_str = sidecar["date"]
+    try:
+        available = _load_meetings_for_date(date_str, raw_dir)
+    except _RAW_READ_ERRORS:
+        return
+    # Only what is missing: a manifest can span sources (NDL + kantei on one
+    # date), and raw for one of them being on disk says nothing about the other.
+    missing = wanted - set(available)
+    if not missing:
+        return
+    try:
+        failed = refetch_raw(date_str, raw_dir, missing, deadline=deadline)
+    except Exception as exc:  # noqa: BLE001 — a raise here would abort Collect
+        failed = f"the re-fetch raised {exc.__class__.__name__}: {exc}"
+    if failed:
+        log.error("Resume: re-fetching raw for %s did not complete (%s)",
+                  date_str, failed)
+
+
+def _refetch_then_reason_not_to_abandon(sidecar: dict, path: str, raw_dir: str,
+                                        refetch_raw,
+                                        deadline: Optional[float] = None) -> tuple:
+    """Called only once ``_reason_not_to_abandon`` has said "delete" (#78).
+
+    Before #78 that "delete" rested on raw being absent from disk — but raw for
+    an over-age date is outside the default lookback, so absence mostly meant
+    nobody fetched it. Fetch that one date and ask again, so the verdict rests
+    on an observation made AFTER the fetch. Returns ``(keep_reason, refetched, still_failing)``.
+
+    Fail-closed like the rest of the gate: a fetch that failed or raised is a
+    keep. Skipped (and the original verdict stands) when there is nothing to
+    fetch by — no verified date (dateless sidecars keep #69's any-date check)
+    or no readable manifest (rebuilding needs the manifest anyway) — and when
+    the sidecar could not be resubmitted even with its raw back (see
+    ``_could_resubmit``). That last one is what keeps #69's bound: NDL keeps
+    its transcripts, so a re-fetch nearly always succeeds, and keeping a
+    sidecar no rebuild will ever move would make its hold unbounded again.
+
+    Returns a third value: when part of the manifest's raw came back but a
+    rebuild still cannot use it, the verify reason that proved it (for the
+    abandon record, which must not say the raw is simply absent); else None.
+    """
+    own = sidecar.get("date")
+    wanted = _manifest_meeting_ids(sidecar)
+    if (refetch_raw is None or not isinstance(own, str) or not own
+            or own != _date_from_sidecar_path(path) or not wanted
+            or not _could_resubmit(sidecar)):
+        return None, False, None
+    try:
+        failed = refetch_raw(own, raw_dir, wanted, deadline=deadline)
+    except Exception as exc:  # noqa: BLE001 — a raise here would abort Collect
+        failed = f"the re-fetch raised {exc.__class__.__name__}: {exc}"
+    if failed:
+        return (f"re-fetching its raw did not complete ({failed}), so absence "
+                f"is not established"), True, None
+    keep = _reason_not_to_abandon(sidecar, path, raw_dir)
+    if keep is None:
+        return None, True, None
+    # Some of its raw is back — but a rebuild needs ALL of it, gap-free. If the
+    # re-fetched raw still fails verification in a way that is only ever HELD
+    # (a meeting still missing, a speechOrder gap), nothing will ever move this
+    # sidecar: no retry is spent on a HOLD, so it would be re-fetched and held
+    # every morning forever, breaking #69's bound. The source has just been
+    # asked for this date and did not give back what the batch needs — the same
+    # evidence as finding none of it. Any other verify outcome (pass, or a
+    # BLOCKED one like hash_mismatch, which ends the next round) is kept and the
+    # regimes below handle it; anything that cannot be checked is a keep.
+    # A read failure says nothing about the batch and may be gone tomorrow: a
+    # keep. A manifest that cannot be verified is a different thing, and the
+    # regimes below hold it (manifest_unverifiable) — not decided here.
+    try:
+        meetings_by_id = _load_meetings_for_date(own, raw_dir)
+    except _RAW_READ_ERRORS as exc:
+        return (f"{keep}, but it could not be read back "
+                f"({exc.__class__.__name__}), so whether a rebuild could use it "
+                f"is not established"), True, None
+    diag = _verify_or_unverifiable(sidecar, meetings_by_id)
+    # Only a HOLD is evidence of absence. manifest_unverifiable is BLOCKED on
+    # purpose: the check itself failed, possibly on raw, so it must not count.
+    if diag is not None and bs.failure_policy(diag["reason"]) == bs.HOLD:
+        log.error("Resume: %s — re-fetched raw still cannot rebuild it (%s)",
+                  own, diag["reason"])
+        return None, True, diag["reason"]
+    return keep, True, None
+
+
+# Said only as much as a re-fetch proves. NDL raises (non-zero exit) when it
+# cannot read the API, but the kantei and council adapters log a failed page as
+# a warning and still exit 0 — so for those sources a clean exit is not proof
+# the source was fully read, and the operator is pointed at the fetch log rather
+# than told the meetings are gone from the source.
+_REFETCHED_NOTE = (", even after this date was re-fetched from its source(s) "
+                   "this run — but kantei/council fetches log a failed page as "
+                   "a warning and still exit 0, and kantei only reads the "
+                   "current cabinet's index (DEFAULT_CABINET), so check this "
+                   "run's fetch log and the cabinet before concluding the "
+                   "source no longer has them")
+
+
 def _abandon_sidecar(path: str, date_str: str, sidecar: dict, age: float,
-                     abandoned_dates: list) -> None:
+                     abandoned_dates: list, refetched: bool = False,
+                     still_failing: Optional[str] = None) -> None:
     """Record a provably uncollectable batch as permanently lost, then delete it.
 
     The ONE abandon site (#69). It used to live inside the raw-missing branch,
@@ -1870,12 +2159,23 @@ def _abandon_sidecar(path: str, date_str: str, sidecar: dict, age: float,
     #   `lookback_days` can re-fetch the raw and summarize it again from
     #   scratch, at the cost of a second batch. Declaring that impossible is how
     #   a recoverable date stays unrecovered.
+    if still_failing:
+        # Part of the raw IS on disk. Saying it is not sends an operator to
+        # look for files that are there; what failed is the rebuild.
+        where_raw_is = (f"the date was re-fetched this run and part of its "
+                        f"manifest's raw came back, but not enough to rebuild "
+                        f"it: verification still reports {still_failing} ("
+                        f"{_REFETCHED_NOTE.lstrip(', ')}")
+    else:
+        where_raw_is = (f"its manifest's raw is not on disk (checked this run"
+                        f"{_REFETCHED_NOTE if refetched else ''}")
     abandoned_dates.append(date_str)
     _annotate(
         "error",
         f"{date_str}: this batch is permanently lost — the uncollected threads "
         f"from batch {batch_id} (age {age:.1f}d) can never be assembled: "
-        f"its manifest's raw is not on disk (checked this run) and at this age "
+        f"{where_raw_is}"
+        f") and at this age "
         f"the batch results have expired (~29-day retention), so there is "
         f"nothing to assemble from and nothing to resubmit. Last recorded "
         f"state: {reason}. The sidecar is deleted and the loss is on the "
@@ -1986,7 +2286,7 @@ def _apply_failure_policy(client, sidecar: dict, path: str, reason: str,
     # and a batch's charge on a doomed request. Routing the verify diagnostic
     # back through _apply_failure_policy makes this door collapse onto the same
     # BLOCKED/HOLD/RESUBMIT decision the ended-batch path already makes.
-    verify_diag = verify_manifest_against_raw(sidecar, meetings_by_id)
+    verify_diag = _verify_or_unverifiable(sidecar, meetings_by_id)
     if verify_diag is not None:
         return _apply_failure_policy(client, sidecar, path, verify_diag["reason"],
                                      verify_diag, raw_dir, model, ci_commit)
@@ -2033,6 +2333,7 @@ def collect_pending_batches(
     budget_seconds: int = 1800,
     poll_seconds: int = 30,
     ci_commit: bool = False,
+    refetch_raw=None,
 ) -> dict:
     """Resume all in-flight batches.
 
@@ -2061,13 +2362,19 @@ def collect_pending_batches(
       ``suspect_dates``: a held date is neither a publication verdict nor weak
       evidence, it is a decision request, and must not be diluted into either.
     * ``abandoned_dates`` — dates whose sidecar passed the abandon age AND whose
-      raw is not on disk this run, in whatever regime it was held (#69): that
+      raw is not on disk this run — after ``refetch_raw`` re-fetched that one
+      date, when it is given (#78) — in whatever regime it was held (#69): that
       sidecar's uncollected threads can never be assembled and the sidecar is
       deleted. The only permanently irreversible
       outcome in this function, and disjoint from ``systemic_dates`` /
       ``suspect_dates`` / ``held_dates`` for the same reason those are disjoint
       from each other — it is a distinct claim ("this batch's threads are gone
       for good"), not "nothing published this run" or "waiting on a human".
+
+    ``refetch_raw(date, raw_dir, meeting_ids, deadline=) -> Optional[str]`` re-fetches one
+    date's raw before a sidecar is written off (None = fetched, str = why not).
+    None (the default) skips the re-fetch; ``main`` passes
+    ``_refetch_raw_for_date``.
     """
     import glob as _glob
     hard_fail = False
@@ -2120,19 +2427,39 @@ def collect_pending_batches(
         #   was for, in the same job that restored it. See
         #   _reason_not_to_abandon. With the default 30-day lookback raw for an
         #   over-age date is never present (data/raw/ is gitignored, so CI
-        #   re-fetches every run), so the bound #69 added still holds for the
-        #   daily run.
+        #   re-fetches every run) — which is why, since #78, a sidecar that
+        #   could still be resubmitted gets its date re-fetched before it is
+        #   written off. #69's bound still holds: only a resubmittable sidecar
+        #   is re-fetched, and each rescue spends one of its HARD_FAIL_RETRIES.
+        #   The one exception is manifest_unverifiable (see FAILURE_POLICY):
+        #   re-fetched every morning without spending a retry, because the
+        #   check raising proves nothing — CLAUDE.md's fail-closed exception.
         now_iso = _utcnow_iso()
+        refetched, still_failing = False, None
         age = bs.age_days_or_none(sidecar, now_iso)
         if age is not None and bs.is_abandonable(sidecar, now_iso):
             keep = _reason_not_to_abandon(sidecar, path, raw_dir)
             if keep is None:
+                # #78: "no raw on disk" for an over-age date mostly means it is
+                # outside the default lookback, not that it is gone. Re-fetch
+                # THIS date (only for a sidecar about to be deleted, so the load
+                # stays bounded) and judge again on what is on disk afterwards —
+                # never on the pre-fetch observation, or the automatic widening
+                # would delete what a fetch could have restored.
+                keep, refetched, still_failing = _refetch_then_reason_not_to_abandon(
+                    sidecar, path, raw_dir, refetch_raw, deadline=deadline)
+            if keep is None:
                 _abandon_sidecar(path, _date_from_sidecar_path(path),
-                                 sidecar, age, abandoned_dates)
+                                 sidecar, age, abandoned_dates,
+                                 refetched=refetched,
+                                 still_failing=still_failing)
                 continue
             # Not collectable as it stands (the results are gone), but not
             # provably lost either — fall through and let the regimes below
-            # report it as the human decision it is.
+            # report it as the human decision it is. That includes a re-fetch
+            # that failed after writing some raw: whatever it wrote is used
+            # only if it verifies against the manifest's input_hashes, i.e. is
+            # the very input the batch was built from — partial raw HOLDs.
             log.error("Resume: %s is past the abandon age (%.1fd) but %s "
                       "— not abandoning", _date_from_sidecar_path(path), age, keep)
 
@@ -2209,6 +2536,15 @@ def collect_pending_batches(
         batch = poll_summary_batch(client, batch_id,
                                    timeout_seconds=remaining, poll_interval_seconds=poll_seconds)
 
+        # #78: both branches below need this date's raw — the ended path to
+        # assemble, the terminal path to rebuild — and for a date outside the
+        # lookback nothing else will fetch it. A still-running batch needs none,
+        # and one the gate already re-fetched this run would only repeat it.
+        if not refetched and (batch.processing_status == "ended"
+                              or batch.processing_status in bs.TERMINAL_FAILURES):
+            _refetch_if_manifest_raw_missing(sidecar, raw_dir, refetch_raw,
+                                             deadline=deadline)
+
         if batch.processing_status != "ended":
             if batch.processing_status in bs.TERMINAL_FAILURES:
                 outcome, eff_diag = _apply_failure_policy(
@@ -2256,7 +2592,7 @@ def collect_pending_batches(
         # raises first, a sidecar whose raw has changed reports the retryable
         # ``results_expired`` instead of the deterministic ``hash_mismatch`` —
         # and gets resubmitted for a rebuild that cannot verify. #65.
-        verify_diag = verify_manifest_against_raw(sidecar, meetings_by_id)
+        verify_diag = _verify_or_unverifiable(sidecar, meetings_by_id)
         if verify_diag is not None:
             outcome, eff_diag = _apply_failure_policy(
                 client, sidecar, path, verify_diag["reason"], verify_diag,
@@ -3230,6 +3566,9 @@ def main(argv: Optional[List[str]] = None) -> None:
             pending_dir=args.pending_dir, threads_dir=args.output_dir,
             raw_dir=args.raw_dir, budget_seconds=args.batch_budget,
             poll_seconds=args.batch_poll, ci_commit=args.ci_commit,
+            # #78: production re-fetches raw before writing a sidecar off. The
+            # parameter defaults to None so tests never reach the network.
+            refetch_raw=_refetch_raw_for_date,
         )
         save_members(members, args.members_path)
         # NOT wrapped in try/finally. A SystemExit raised from a finally block

@@ -345,6 +345,17 @@ FAILURE_POLICY = {
     # sidecar is not a state this code can process, only one it can report.
     # BLOCKED, not HOLD: no later run restores a field, a person does.
     "sidecar_has_no_date": BLOCKED,
+    # Verifying the manifest against raw raised (#78 review): a damaged
+    # manifest, or raw whose inner shape the builder cannot take. BLOCKED, so
+    # the marker records it — but unlike every other BLOCKED reason it does NOT
+    # stop the #78 re-fetch (summarize._could_resubmit), and the abandon gate
+    # never treats it as evidence of absence: a later fetch may fix the raw, so
+    # the check raising is never itself a reason to write a sidecar off. The
+    # usual #69 write-offs still apply — resubmits spent, a completed re-fetch
+    # that finds none (or only part) of its meetings, a meeting list too damaged
+    # to name what to fetch. Otherwise it is held, red, until it verifies or a
+    # person fixes it (CLAUDE.md's fail-closed exception).
+    "manifest_unverifiable": BLOCKED,
     # Three genuine resubmits have failed. Stop paying; a human decides.
     "retry_exhausted":     BLOCKED,
 }
