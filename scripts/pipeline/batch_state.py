@@ -350,9 +350,11 @@ FAILURE_POLICY = {
     # the marker records it — but unlike every other BLOCKED reason it does NOT
     # stop the #78 re-fetch (summarize._could_resubmit), and the abandon gate
     # never treats it as evidence of absence: a later fetch may fix the raw, so
-    # a sidecar held on it is never written off. A truly damaged manifest stays
-    # held until a person fixes it — an unbounded red, never a delete
-    # (CLAUDE.md's fail-closed exception).
+    # the check raising is never itself a reason to write a sidecar off. The
+    # usual #69 write-offs still apply — resubmits spent, a completed re-fetch
+    # that finds none (or only part) of its meetings, a meeting list too damaged
+    # to name what to fetch. Otherwise it is held, red, until it verifies or a
+    # person fixes it (CLAUDE.md's fail-closed exception).
     "manifest_unverifiable": BLOCKED,
     # Three genuine resubmits have failed. Stop paying; a human decides.
     "retry_exhausted":     BLOCKED,

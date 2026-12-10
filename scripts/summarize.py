@@ -908,9 +908,10 @@ def _verify_or_unverifiable(sidecar: dict,
     manifest or about the raw's inner shape ("speeches": null) — and this
     cannot tell which. Report it as ``manifest_unverifiable`` (BLOCKED, for
     the marker). A later fetch may fix the raw, so that marker does not stop
-    the #78 re-fetch (``_could_resubmit``) and the abandon gate never deletes on
-    it (``_refetch_then_reason_not_to_abandon``): a damaged manifest stays held
-    until a person fixes it.
+    the #78 re-fetch (``_could_resubmit``) and the abandon gate does not count
+    it as absence (``_refetch_then_reason_not_to_abandon``). The check raising
+    is never itself a reason to write a sidecar off; #69's usual write-offs
+    still apply (see FAILURE_POLICY's entry).
     """
     try:
         return verify_manifest_against_raw(sidecar, meetings_by_id)
@@ -1639,9 +1640,15 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
             "checking this sidecar's manifest against this run's raw raised. "
             "Either the manifest was hand-edited or damaged, or the raw has an "
             "inner shape the request builder cannot take (a later fetch fixes "
-            "that one) — read the error below to tell which. It is held, never "
-            "written off, so this stays red every morning until it verifies or "
-            "a person restores the manifest (`git log -p` on the sidecar)")
+            "that one) — read the error below to tell which. The check raising "
+            "is not by itself a reason to write this sidecar off: past 31 days "
+            "it is re-fetched each morning and held while the check keeps "
+            "raising. It IS written off as usual once its resubmits are spent, "
+            "if a completed re-fetch finds none or only part of its meetings, "
+            "or if its meeting list is too damaged to name what to fetch. Its "
+            "batch results expire ~29 days after submission, so restore the "
+            "manifest (`git log -p` on the sidecar) before then if they are "
+            "worth collecting")
         if detail:
             parts.append(f"error: {detail}")
     elif reason == "raw_unreadable":
@@ -1664,11 +1671,13 @@ def _record_held_sidecar(date_str: str, sidecar: dict, diagnostic: dict,
             "the batch is fine; this date's raw is not on disk this run. If "
             "the date is still within the fetch lookback window (30 days), a "
             "later run that re-fetches it collects normally. Outside it, the "
-            "daily fetch will not bring it back; Collect re-fetches the date "
-            "itself only once this batch has ended or failed, or just before "
-            "writing the sidecar off (#78) — if those fetches fail or still "
-            "lack the meetings, it is heading for abandonment (see "
-            "abandoned_dates) once it ages past 31 days")
+            "daily fetch will not bring it back. Collect re-fetches the date "
+            "itself when this batch has ended or failed, and — while the "
+            "sidecar could still be resubmitted (retries left, no blocking "
+            "marker) — before writing it off past 31 days (#78). It is written "
+            "off (see abandoned_dates) once it is past 31 days and either "
+            "cannot be resubmitted or a re-fetch completed and still lacks its "
+            "meetings; a re-fetch that fails keeps it for another morning")
     log.error("Resume held: %s (%s)", date_str, reason)
     _annotate("error", " — ".join(parts))
 
@@ -2422,6 +2431,9 @@ def collect_pending_batches(
         #   could still be resubmitted gets its date re-fetched before it is
         #   written off. #69's bound still holds: only a resubmittable sidecar
         #   is re-fetched, and each rescue spends one of its HARD_FAIL_RETRIES.
+        #   The one exception is manifest_unverifiable (see FAILURE_POLICY):
+        #   re-fetched every morning without spending a retry, because the
+        #   check raising proves nothing — CLAUDE.md's fail-closed exception.
         now_iso = _utcnow_iso()
         refetched, still_failing = False, None
         age = bs.age_days_or_none(sidecar, now_iso)

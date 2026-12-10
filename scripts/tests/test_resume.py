@@ -2689,7 +2689,8 @@ def test_a_damaged_manifest_hold_names_the_error_and_not_a_rebuild(
     text = " ".join(held)
     assert "KeyError" in text
     assert "reproduces this failure exactly" not in text
-    assert "never written off" in text
+    assert "not by itself a reason to write this sidecar off" in text
+    assert "before then" in text                  # the results' deadline is real
 
 
 
@@ -2700,7 +2701,7 @@ def test_a_sidecar_that_fails_verification_is_never_written_off(
     ("speeches": null) as well as from a damaged manifest, and a later fetch
     fixes the first. Blocking it stopped the re-fetch and wrote the sidecar off
     the next morning. Its marker must not stop the re-fetch: held across runs,
-    with its raw gone in between — an unbounded red, never a delete
+    with its raw gone in between — red, not a delete, while the check raises
     (CLAUDE.md's fail-closed exception)."""
     import json as _json
     import shutil as _shutil
