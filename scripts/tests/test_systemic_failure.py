@@ -2405,6 +2405,24 @@ FENCE_EVASIONS = {
                     (r / "scripts/install-deps").write_text(
                         "pip install requests\n")),
          _ANTHROPIC),
+    # #92 review, round 2: the same hole one directory, one file, one
+    # argument further in.
+    "an unpinned install in a script under a nested public/ directory":
+        (lambda r: ((r / "apps/mcp/public").mkdir(parents=True),
+                    (r / "apps/mcp/public/install.sh").write_text(
+                        "pip install requests\n")), _ANTHROPIC),
+    "a checked script handing an extension-less file to bash":
+        (lambda r: ((r / "scripts/setup.sh").write_text(
+                        "bash scripts/install-deps\n"),
+                    (r / "scripts/install-deps").write_text(
+                        "pip install requests\n")), _ANTHROPIC),
+    "an extension-less file handed to bash with a trailing -c":
+        (lambda r: (_sub(r / ".github/workflows/ci.yml",
+                         "      - run: pip install -r requirements-dev.txt\n",
+                         "      - run: pip install -r requirements-dev.txt\n"
+                         "      - run: bash scripts/install-deps -c\n"),
+                    (r / "scripts/install-deps").write_text(
+                        "pip install requests\n")), _ANTHROPIC),
     # #92 review. The coarse net must judge a workflow by ITS OWN installs: an
     # unreadable install of anthropic in the workflow is not made readable by
     # a `-r` install in some other file it happens to call.
@@ -2707,8 +2725,12 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
     shell_shebang = re.compile(r"^#!.*\b(?:ba|da|k|z)?sh\b")
     shell_suffixes = {".sh", ".bash", ".zsh", ".ksh", ".mk"}
     makefiles = {"Makefile", "makefile", "GNUmakefile"}
-    not_ours = {".git", "node_modules", ".next", "out", "data", "public",
-                "__pycache__", ".pytest_cache", ".venv", "venv"}
+    # Tool output is skipped wherever it appears; everything else is skipped
+    # only at the root, where it is ours to know is not source. A name-based
+    # skip at any depth would hide `apps/mcp/public/install.sh` (#92 review).
+    generated = {".git", "node_modules", ".next", "__pycache__",
+                 ".pytest_cache"}
+    root_only = {"out", "data", "public", ".venv", "venv"}
 
     def _shell_files():
         """Every file in the repo a shell or make would run as a script."""
@@ -2720,8 +2742,8 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
                 if entry.is_symlink():
                     continue
                 if entry.is_dir():
-                    if entry.name not in not_ours and not (
-                            entry.name.startswith(".venv")):
+                    if entry.name not in generated and not (
+                            directory == repo and entry.name in root_only):
                         stack.append(entry)
                     continue
                 if entry.suffix in shell_suffixes or entry.name in makefiles:
@@ -2790,10 +2812,6 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
             f"leaving it unchecked")
 
     shell_files = _shell_files()
-    for path in sorted(shell_files):
-        body = path.read_text(encoding="utf-8", errors="replace")
-        _check_installers(path.relative_to(repo).as_posix(), body,
-                          list(_pip_installs(body)))
 
     interpreters = {"bash", "sh", "zsh", "dash", "ksh", "source", "."}
     prefixes = {"env", "sudo", "time", "exec", "command", "nohup"}
@@ -2821,12 +2839,24 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
         while command and ("=" in command[0] and not command[0].startswith("=")
                            or command[0] in prefixes):
             command = command[1:]
-        if not command or command[0].rsplit("/", 1)[-1] not in interpreters:
+        # `@bash x` is a Makefile recipe that does not echo itself.
+        if not command or command[0].lstrip("@").rsplit("/", 1)[-1] \
+                not in interpreters:
             return []
-        args = [a for a in command[1:] if not a.startswith("-")]
-        if not args or "-c" in command[1:] or "-s" in command[1:]:
-            return []          # inline text: already in the swept run
-        target = args[0]
+        # Only the shell's OWN options — the ones before the script — decide
+        # whether it reads a file. `bash x -c` hands `-c` to x (#92 review).
+        rest = command[1:]
+        while rest and rest[0].startswith("-") and rest[0] != "--":
+            option = rest.pop(0)
+            if not option.startswith("--") and set(option[1:]) & {"c", "s"}:
+                return []      # inline text / stdin: no file to check
+            if not option.startswith("--") and option[-1] in "oO":
+                rest[:1] = []  # `-o pipefail`, `-euo pipefail`: an argument
+        if rest and rest[0] == "--":
+            rest = rest[1:]
+        if not rest:
+            return []          # stdin or a heredoc, which the sweep reads
+        target = rest[0]
         hits = []
         if "$" not in target and "`" not in target:
             for base in bases:
@@ -2859,6 +2889,16 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
                 bases = [REPO_ROOT / wd, REPO_ROOT] if wd else [REPO_ROOT]
                 _assert_shells_run_only_checked_files(rel, run, bases)
         _check_installers(rel, text, installs)
+
+    # The scripts themselves, under the same two rules: what they install, and
+    # what they hand to a shell (#92 review — a checked script calling an
+    # unchecked one was the same hole one file further in).
+    for path in sorted(shell_files):
+        where = path.relative_to(repo).as_posix()
+        body = path.read_text(encoding="utf-8", errors="replace")
+        _check_installers(where, body, list(_pip_installs(body)))
+        _assert_shells_run_only_checked_files(
+            where, body, [REPO_ROOT, path.parent])
 
     # ---- 4: the dev set contains the runtime set --------------------------
     includes = [l for l in _requirement_lines(DEV)
