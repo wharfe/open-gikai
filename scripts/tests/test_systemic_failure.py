@@ -2478,6 +2478,31 @@ FENCE_EVASIONS = {
                     # Valid as Python (string concatenation) and as shell.
                     (r / "scripts/install_deps.py").write_text(
                         '"pip" "install" "requests"\n')), _ANTHROPIC),
+    # Round 5: the files the sweep skips, reached another way — as a makefile,
+    # from a read file that is not recognisably shell, and behind `-cs`.
+    "a .md file run as a makefile by the workflow":
+        (lambda r: (_sub(r / ".github/workflows/ci.yml",
+                         "      - run: pip install -r requirements-dev.txt\n",
+                         "      - run: pip install -r requirements-dev.txt\n"
+                         "      - run: make -f scripts/install.md\n"),
+                    (r / "scripts/install.md").write_text(
+                        "all:\n\tpip install requests\n")), _ANTHROPIC),
+    "an extension-less file handing a .py file to bash":
+        (lambda r: (_sub(r / ".github/workflows/ci.yml",
+                         "      - run: pip install -r requirements-dev.txt\n",
+                         "      - run: pip install -r requirements-dev.txt\n"
+                         "      - run: bash scripts/setup\n"),
+                    (r / "scripts/setup").write_text(
+                        "bash scripts/install_deps.py\n"),
+                    (r / "scripts/install_deps.py").write_text(
+                        '"pip" "install" "requests"\n')), _ANTHROPIC),
+    "a .py file handed to bash -cs":
+        (lambda r: (_sub(r / ".github/workflows/ci.yml",
+                         "      - run: pip install -r requirements-dev.txt\n",
+                         "      - run: pip install -r requirements-dev.txt\n"
+                         "      - run: bash -cs 'bash scripts/install_deps.py'\n"),
+                    (r / "scripts/install_deps.py").write_text(
+                        '"pip" "install" "requests"\n')), _ANTHROPIC),
     # #92 review. The coarse net must judge a workflow by ITS OWN installs: an
     # unreadable install of anthropic in the workflow is not made readable by
     # a `-r` install in some other file it happens to call.
@@ -2782,7 +2807,8 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
     # handed a `.py`/`.md`/… file, or a path built from a variable, is running
     # something the sweep deliberately did not read, so it is refused rather
     # than guessed. Its parser's misses are the residual — a `.md`/`.py` file
-    # fed to a shell through a call shape the parser does not recognise.
+    # fed to a shell (or to `make -f`) through a call shape the parser does
+    # not recognise.
     ours = {RUNTIME, DEV}
     repo = REPO_ROOT.resolve()
     shell_shebang = re.compile(r"^#!.*\b(?:ba|da|k|z)?sh\b")
@@ -2804,7 +2830,23 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
     def _swept_files():
         """`(read, shell)`: every text file the content sweep reads, and the
         subset a shell or make would run as a script (the coarse net's)."""
+        import subprocess
+
         read, shell = set(), set()
+        # In a git checkout only what is committed can reach CI; an untracked
+        # log holding an old `pip install x` must not red a dev machine (#92
+        # review, round 5). A copy without `.git` (the mutation suite's) is
+        # read whole, and so is a checkout git cannot list: stricter, not
+        # looser.
+        tracked = None
+        if (repo / ".git").exists():
+            listed = subprocess.run(
+                ["git", "-C", str(repo), "ls-files", "-z"],
+                capture_output=True)
+            if listed.returncode == 0:
+                tracked = {repo / n for n in
+                           listed.stdout.decode("utf-8", "replace").split("\0")
+                           if n}
         stack = [repo]
         while stack:
             directory = stack.pop()
@@ -2818,6 +2860,8 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
                         stack.append(entry)
                     continue
                 if entry.suffix in not_shell or entry.parent == workflows_dir:
+                    continue
+                if tracked is not None and entry not in tracked:
                     continue
                 data = entry.read_bytes()
                 if b"\0" in data[:8192]:
@@ -2918,6 +2962,30 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
         while command and ("=" in command[0] and not command[0].startswith("=")
                            or command[0] in prefixes):
             command = command[1:]
+        # `make -f x.md` runs a file the sweep skips as a makefile (#92
+        # review, round 5). A plain `make` reads Makefile/makefile/
+        # GNUmakefile, which the sweep reads.
+        if command and command[0].lstrip("@").rsplit("/", 1)[-1] in (
+                "make", "gmake"):
+            args, files, dirs = command[1:], [], []
+            while args:
+                arg = args.pop(0)
+                for flag, sink in (("--file", files), ("--makefile", files),
+                                   ("--directory", dirs)):
+                    if arg == flag and args:
+                        sink.append(args.pop(0))
+                    elif arg.startswith(flag + "="):
+                        sink.append(arg.split("=", 1)[1])
+                if arg.startswith("-") and not arg.startswith("--"):
+                    for i, ch in enumerate(arg[1:], 1):
+                        if ch in "fC":
+                            value = arg[i + 1:] or (args.pop(0) if args else "")
+                            (files if ch == "f" else dirs).append(value)
+                            break
+            make_bases = [b / d for b in bases for d in dirs] + bases
+            for target in files:
+                _assert_reads(where, "make", target, make_bases)
+            return []
         # `@bash x` is a Makefile recipe that does not echo itself.
         if not command or command[0].lstrip("@").rsplit("/", 1)[-1] \
                 not in interpreters:
@@ -2928,10 +2996,12 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
         inline = False
         while rest and rest[0].startswith("-") and rest[0] != "--":
             option = rest.pop(0)
-            if not option.startswith("--") and "s" in option[1:]:
-                return []      # stdin: no file to check
+            # `-c` wins over `-s`: `bash -cs '<text>'` runs the text (#92
+            # review, round 4).
             if not option.startswith("--") and "c" in option[1:]:
                 inline = True
+            elif not option.startswith("--") and "s" in option[1:]:
+                return []      # stdin: no file to check
             if not option.startswith("--") and option[-1] in "oO":
                 rest[:1] = []  # `-o pipefail`, `-euo pipefail`: an argument
         if rest and rest[0] == "--":
@@ -2943,9 +3013,12 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
             # hand a file to a shell too (#92 review, round 3).
             _assert_shells_run_only_checked_files(where, rest[0], bases)
             return []
-        target = rest[0]
+        _assert_reads(where, command[0], rest[0], bases)
+        return []
+
+    def _assert_reads(where, runner, target, bases):
         hits = []
-        if "$" not in target and "`" not in target:
+        if target and "$" not in target and "`" not in target:
             for base in bases:
                 try:
                     hit = (base / target).resolve()
@@ -2954,7 +3027,7 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
                 except OSError:
                     pass
         assert hits and all(h in swept_files for h in hits), (
-            f"{where} hands `{target}` to {command[0]}, which is not a file "
+            f"{where} hands `{target}` to {runner}, which is not a file "
             f"this fence reads (in the repo, named literally, and not "
             f"`.py`/`.md`/… source or data) — an install inside it would be "
             f"invisible here (#92)")
@@ -2977,17 +3050,17 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
                 _assert_shells_run_only_checked_files(rel, run, bases)
         _check_installers(rel, text, installs)
 
-    # Every other file by content; shell scripts also for what they hand to a
-    # shell (#92 review — a checked script calling an unread one was the same
-    # hole one file further in).
+    # Every other file by content, and for what it hands to a shell or make
+    # (#92 review — a read file calling an unread one was the same hole one
+    # file further in; round 5 found it again for files read without being
+    # recognised as shell, so every read file answers for its calls).
     for path in sorted(swept_files):
         where = path.relative_to(repo).as_posix()
         body = path.read_text(encoding="utf-8", errors="replace")
         _check_installers(where, body, list(_pip_installs(body)),
                           coarse=path in shell_files)
-        if path in shell_files:
-            _assert_shells_run_only_checked_files(
-                where, body, [REPO_ROOT, path.parent])
+        _assert_shells_run_only_checked_files(
+            where, body, [REPO_ROOT, path.parent])
 
     # ---- 4: the dev set contains the runtime set --------------------------
     includes = [l for l in _requirement_lines(DEV)
