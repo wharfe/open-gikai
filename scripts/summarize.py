@@ -2308,8 +2308,10 @@ def collect_pending_batches(
         #   was for, in the same job that restored it. See
         #   _reason_not_to_abandon. With the default 30-day lookback raw for an
         #   over-age date is never present (data/raw/ is gitignored, so CI
-        #   re-fetches every run), so the bound #69 added still holds for the
-        #   daily run.
+        #   re-fetches every run) — which is why, since #78, a sidecar that
+        #   could still be resubmitted gets its date re-fetched before it is
+        #   written off. #69's bound still holds: only a resubmittable sidecar
+        #   is re-fetched, and each rescue spends one of its HARD_FAIL_RETRIES.
         now_iso = _utcnow_iso()
         age = bs.age_days_or_none(sidecar, now_iso)
         if age is not None and bs.is_abandonable(sidecar, now_iso):
