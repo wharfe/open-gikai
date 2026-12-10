@@ -36,8 +36,9 @@ The summary pipeline (`scripts/summarize.py` + `scripts/pipeline/grouper.py` + `
 1. **Stateless**: No Memory tool, no carrying state across runs. A speech summarized today must produce the same *prompt* if re-summarized tomorrow on the same model — nothing about a previous run may reach it. (This used to read "the same output". It no longer can: see invariant 2 on why identical output is not something the API lets us pin. Do not resolve the wording back the other way — reading "same output" as a promise is what produced the #47 → #51 loop.)
 2. **Deterministic**: no agent loops, no tool calls that branch on intermediate results, and **a fixed
    request shape** — the *set* of params a summary-layer request may carry is pinned, and adding one is a
-   deliberate, tested act (`test_determinism.py`'s param allowlist; #58 tracks extending it to the
-   synchronous call sites). Do not read anything below as loosening that.
+   deliberate, tested act (`test_determinism.py`'s param allowlist — since #58 it covers the synchronous
+   call sites too, and `test_the_sync_and_batch_allowlists_are_one_set` keeps the two lists one set).
+   Do not read anything below as loosening that.
    **Same input → same prompt.** That is the content claim, and it is deliberately narrower than it looks:
    the `system` block and the `messages` built from a given meeting are identical every time, because every
    request kind has exactly one message builder (below). It is *not* a claim that two runs put byte-identical
@@ -243,7 +244,7 @@ looked" never passes silently. `data/members.json` is unreachable for a syntax e
 first (deliberately); it is kept because `HEAD`-side corruption is still its to see. (`data/pending-batches/*.json`
 was the second such path until #76 made Collect hold an unreadable sidecar instead of dying on it.) An entry's presence is not a claim of protection.
 
-`scripts/pipeline/batch_state.py` is auxiliary persistence, not summary logic: it records an in-flight summary batch's id + grouping manifest (with per-thread `input_hash`) to a committed sidecar (`data/pending-batches/{date}.json`) so a timed-out batch resumes on a later run and assembles **without re-grouping** — same input → same request, so it upholds the invariants above rather than affecting them. The hash covers the content params only (`max_tokens` is excluded via `HASH_EXCLUDED_PARAMS`): the model is not told the ceiling, and excluding it is what lets a truncated request be re-issued at a higher one. Be precise about what that costs now that sampling cannot be pinned — a re-issue at `SUMMARY_RETRY_MAX_TOKENS` is the same *request* minus the ceiling, not a guaranteed-identical response. Anything that steers generation must stay hashed. **Bump `SCHEMA_VERSION` whenever `compute_input_hash` or the set of params fed to it changes** — pinning `temperature` took it to v3 and removing it again (#51) took it to v4, since each older version's hashes cover a param set ours no longer matches. `test_summary_request_param_set_is_pinned` keys the expected param set off `SCHEMA_VERSION` and keeps the per-version history, so the two are edited in the same place — but it cannot stop someone who edits both rows, so treat it as a prompt, not a fence. That matters because forgetting the bump does not surface as a version error: it surfaces as per-thread `input_hash mismatch — raw/prompt changed`, which sends the investigator to the raw data. Since #59/#61 that mismatch reds the run on the **first** morning (the reason is named in the annotation). Since #65 it is also *held*: no resubmit, no retry spent, and the sidecar is kept so the batch stays rescuable. It is a decision to make, not one to defer: the results expire ~29 days after submission, and since #69 the hold itself ends — past `ABANDON_AGE_DAYS`, **on a run where none of its manifest's meetings are in the raw on disk**, the sidecar is written off as a permanent loss (`abandoned_dates`) and deleted, because by then it is provably uncollectable. So deferring does not preserve the option; it spends it, loudly. (That absence is observed, never inferred from the age: widening `lookback_days` is how a human rescues a held sidecar, and that run re-fetches the raw, so a rescue must not be the thing that triggers the delete. `_reason_not_to_abandon` holds the whole rule and fails closed to "keep".) The annotation names the choices; **do not simply `git rm` the sidecar** — outside the lookback window the date is not re-summarized, which converts a recoverable batch into the permanent loss the hold was preventing.
+`scripts/pipeline/batch_state.py` is auxiliary persistence, not summary logic: it records an in-flight summary batch's id + grouping manifest (with per-thread `input_hash`) to a committed sidecar (`data/pending-batches/{date}.json`) so a timed-out batch resumes on a later run and assembles **without re-grouping** — same input → same request, so it upholds the invariants above rather than affecting them. The hash covers the content params only (`max_tokens` is excluded via `HASH_EXCLUDED_PARAMS`): the model is not told the ceiling, and excluding it is what lets a truncated request be re-issued at a higher one. Be precise about what that costs now that sampling cannot be pinned — a re-issue at `SUMMARY_RETRY_MAX_TOKENS` is the same *request* minus the ceiling, not a guaranteed-identical response. Anything that steers generation must stay hashed. **Bump `SCHEMA_VERSION` whenever `compute_input_hash` or the set of params fed to it changes** — pinning `temperature` took it to v3 and removing it again (#51) took it to v4, since each older version's hashes cover a param set ours no longer matches. `test_summary_request_param_set_is_pinned` keys the expected param set off `SCHEMA_VERSION` and keeps the per-version history, so the two are edited in the same place — but it cannot stop someone who edits both rows, so treat it as a prompt, not a fence. That matters because forgetting the bump does not surface as a version error: it surfaces as per-thread `input_hash mismatch — raw/prompt changed`, which sends the investigator to the raw data. Since #59/#61 that mismatch reds the run on the **first** morning (the reason is named in the annotation). Since #65 it is also *held*: no resubmit, no retry spent, and the sidecar is kept so the batch stays rescuable. It is a decision to make, not one to defer: the results expire ~29 days after submission, and since #69 the hold itself ends — past `ABANDON_AGE_DAYS`, **on a run where none of its manifest's meetings are in the raw on disk**, the sidecar is written off as a permanent loss (`abandoned_dates`) and deleted, because by then it is provably uncollectable. So deferring does not preserve the option; it spends it, loudly. (That absence is observed, never inferred from the age: widening `lookback_days` is how a human rescues a held sidecar, and that run re-fetches the raw, so a rescue must not be the thing that triggers the delete. Since #78 Collect also re-fetches the date itself before a write-off, but only for a sidecar that could still be resubmitted — a hash-mismatch hold carries a `blocked` marker, so it is not re-fetched and the write-off still lands on the default lookback. `_reason_not_to_abandon` judges what is on disk, `_refetch_then_reason_not_to_abandon` what a re-fetch brought back, and both fail closed to "keep"; see the `--collect-pending` section below.) The annotation names the choices; **do not simply `git rm` the sidecar** — outside the lookback window the date is not re-summarized, which converts a recoverable batch into the permanent loss the hold was preventing.
 
 `is_current_schema` compares for equality, so a version change is a refusal in **both** directions: merging one while a sidecar is in flight, or reverting one after a sidecar was written, refuses to collect that date's sidecar. Since #65 that refusal is a *hold*, not a hard fail — that date is skipped, its sidecar is left on disk, and every other date still publishes normally. **The landing condition is unchanged despite the softer failure mode**: a held sidecar's batch results still expire in ~29 days, so a version change landed on top of one still ends in permanent loss, just more quietly (no longer a broken `--collect-pending` run to notice it by — since #69 the loss is at least *recorded*, as an `abandoned_dates` error on the morning it becomes provable, but recording a loss is not preventing one). **Land a `SCHEMA_VERSION` change only when `git ls-files data/pending-batches/` is empty.**
 
@@ -314,13 +315,40 @@ convention, not evidence, so the question becomes whether its manifest's meeting
 in raw. Such a sidecar is then **held** rather than processed, since every path below the gate
 indexes `sidecar["date"]`.) The corollary is the bound's exception, and it is deliberate: a
 sidecar the gate cannot judge — unreadable raw or manifest, a date that contradicts its
-filename, an uncomputable age — is held **indefinitely**, until a person fixes or removes it.
-Fail-closed costs an unbounded red; the alternative costs data. It lands in `abandoned_dates` as a permanent loss. Two things keep that gate from
+filename, an uncomputable age, a re-fetch (below) that keeps failing — is held **indefinitely**,
+until a person fixes or removes it. Fail-closed costs an unbounded red; the alternative costs
+data. A written-off sidecar lands in `abandoned_dates` as a permanent loss. Two things keep that gate from
 eating live data: the age is measured from the **latest** attempt, so a sidecar still being
 resubmitted keeps resetting it; and raw's absence is **observed**, not inferred from the age —
 `lookback_days` accepts up to 365 and widening it is exactly how a human rescues a held sidecar,
 so inferring would delete the sidecar in the same job that restored what it needed. An over-age
 sidecar whose raw came back is reported as held, not abandoned.
+
+**Since #78 the gate fetches before it deletes.** With the default lookback, raw for an over-age
+date is never on disk, so "not on disk" mostly meant "not fetched", not "gone". So when the gate
+is about to write off a sidecar that could still be resubmitted (`_could_resubmit`: current
+schema, a resubmit left in `HARD_FAIL_RETRIES`, no `blocked` marker other than
+`manifest_unverifiable`), Collect re-fetches that one date for the sources its manifest's meetings
+came from (`_refetch_raw_for_date` — the daily fetch scripts, run as subprocesses, inside Collect's
+own deadline) and judges again on what is on disk afterwards
+(`_refetch_then_reason_not_to_abandon`). A fetch that fails, times out or raises is a keep. A
+fetch that completes and still finds none of the meetings — or only part of them, so verification
+can only ever HOLD — is a write-off. Anything else is kept and rebuilt by the regimes below, which
+spends a retry; that is what keeps the bound. A sidecar no rebuild can move (older schema, spent
+retries, a human's `blocked` marker such as a hash mismatch) is **not** re-fetched: NDL keeps its
+transcripts, so a re-fetch would nearly always succeed and hold it forever. The default-lookback
+write-off therefore still lands on those. A rescued batch's raw is gone again by the time it
+finishes, so Collect also re-fetches a finished (ended or terminally failed) batch's missing
+meetings before assembling it (`_refetch_if_manifest_raw_missing`).
+
+`manifest_unverifiable` (BLOCKED, #78) is the one exception to "a `blocked` marker stops the
+re-fetch". It means verifying the manifest against raw *raised* — a damaged manifest, or raw whose
+inner shape the builder cannot take (`"speeches": null`) — and both verify call sites go through
+`_verify_or_unverifiable` so that a raise is held instead of aborting Collect. A later fetch may
+fix the raw, so the check raising is never itself evidence of absence: such a sidecar is
+re-fetched every morning without spending a retry and held, red, until it verifies or a person
+fixes it. The usual write-offs still apply — resubmits spent, a completed re-fetch that finds none
+or only part of its meetings, a meeting list too damaged to name what to fetch.
 
 "Produced nothing that became a thread" covers both a rejected request *and* an answer that could not be
 assembled — the outcome that matters is a speech that never reaches the site. It does **not** mean the date is
