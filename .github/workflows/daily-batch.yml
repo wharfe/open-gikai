@@ -47,6 +47,20 @@ jobs:
           # chore ones, so 10 data commits need well over 10 of history).
           fetch-depth: 60
 
+      # #84. The final push checks that the remote still contains what this
+      # run saw (see the commit step), and this is the earliest thing it saw:
+      # nothing has committed, pushed or fetched yet. Assigned on its own line
+      # rather than inside `echo "...=$(git rev-parse ...)"`, where a failure
+      # would vanish into the echo and record an empty value.
+      - name: Record the remote tip this run started from
+        run: |
+          if ! RUN_START_OID=$(git rev-parse --verify --quiet "refs/remotes/origin/${GITHUB_REF_NAME}^{commit}"); then
+            echo "::error::cannot resolve origin/${GITHUB_REF_NAME} right after checkout — the final push would have nothing to check the remote against, so the run stops before doing any work."
+            exit 1
+          fi
+          echo "RUN_START_OID=${RUN_START_OID}" >> "$GITHUB_ENV"
+          echo "This run started from origin/${GITHUB_REF_NAME} = ${RUN_START_OID}"
+
       # Must run before ANY step that commits. summarize.py early-commits the
       # pending-batch sidecar mid-poll (its safety net against the job being
       # killed with a batch in flight); with the identity set later, in the
@@ -473,10 +487,100 @@ jobs:
             # counted in PUSHES, and any path that skips one silently converts
             # three retries into fewer, which is the same lost day by a quieter
             # route. `attempt` 0 is the plain push; 1..3 each rebase and push.
+            #
+            # #84 — everything above assumes the remote only moves FORWARD.
+            # When it is reset to an ancestor instead (a commit removed on
+            # purpose), the plain push is an ordinary fast-forward from the
+            # older tip and puts the removed commit back, and a deleted branch
+            # is re-created. With a new commit on top of the reset tip, the
+            # rebase below does NOT replay the removed commit (fork-point drops
+            # it), but publishes this run onto that history under a green run.
+            # Either is a decision for a human, so before every rebase and
+            # every push the fetched tip must still contain BASELINE; if not,
+            # the step stops and restores nothing.
+            #
+            # BASELINE is the newest origin/<branch> this checkout observed:
+            # the tip recorded right after checkout (RUN_START_OID), moved
+            # forward only by this run's own successful pushes (summarize.py's
+            # early sidecar pushes). Nothing in this job fetches before this
+            # point, so the tracking ref cannot have gone backwards — and if it
+            # does not contain RUN_START_OID, it is not trusted. Checking
+            # against RUN_START_OID alone would let a reset that removes only
+            # a sidecar commit through. RUN_START_OID is absent only when this
+            # tail runs outside the workflow (the tests), and then the
+            # tracking ref alone is the baseline.
+            if ! BASELINE=$(git rev-parse --verify --quiet "refs/remotes/origin/${GITHUB_REF_NAME}^{commit}"); then
+              echo "::error::cannot resolve origin/${GITHUB_REF_NAME} to check the remote against — NOT pushing. This run's data commit is LOCAL and dies with the runner."
+              exit 1
+            fi
+            if [ -n "${RUN_START_OID:-}" ]; then
+              if ! git cat-file -e "${RUN_START_OID}^{commit}"; then
+                echo "::error::RUN_START_OID=${RUN_START_OID} (recorded after checkout) is not a commit in this checkout, so there is nothing to check the remote against — NOT pushing. This run's data commit is LOCAL and dies with the runner."
+                exit 1
+              fi
+              START_RC=0
+              git merge-base --is-ancestor "$RUN_START_OID" "$BASELINE" || START_RC=$?
+              if [ "$START_RC" -ne 0 ]; then
+                echo "::error::origin/${GITHUB_REF_NAME} in this checkout is ${BASELINE}, and git merge-base --is-ancestor ${RUN_START_OID} ${BASELINE} (the tip recorded after checkout) exited ${START_RC} — the baseline cannot be trusted, so NOT pushing. This run's data commit is LOCAL and dies with the runner."
+                exit 1
+              fi
+            else
+              echo "RUN_START_OID is not set; checking the push against origin/${GITHUB_REF_NAME} as this checkout holds it (${BASELINE})."
+            fi
+            # Returns, or exits the step. Never `continue`: the budget below
+            # is counted in pushes, and a stop here is a stop, not a skip.
+            #
+            # `+`: from the second check on, the check's own ref exists, and a
+            # reset tip is a non-fast-forward for that fetch too; without `+`
+            # the fetch fails, lands in "could not read" below, and the step
+            # pushes onto the reset history anyway. `--refmap=` and a ref of its
+            # own: a fetch from a named remote otherwise ALSO updates
+            # origin/<branch>, which `git pull --rebase` uses as its
+            # fork-point input, so #82's replay would silently change.
+            # A fetch that fails is NOT a reset: `ls-remote --exit-code` 2
+            # (the remote answered, the branch is gone) stops; anything else
+            # warns and pushes, because a network failure must not cost the
+            # day (#82) — the push fails for the same reason and retries.
+            check_remote_contains_baseline() {
+              if git fetch --quiet --no-tags --refmap= origin \
+                  "+refs/heads/${GITHUB_REF_NAME}:refs/daily-batch/remote-tip"; then
+                if ! TIP=$(git rev-parse --verify --quiet "refs/daily-batch/remote-tip^{commit}"); then
+                  echo "::error::fetched origin/${GITHUB_REF_NAME} but cannot resolve the fetched tip, so NOT pushing. This run's data commit is LOCAL and dies with the runner."
+                  exit 1
+                fi
+                ANC_RC=0
+                git merge-base --is-ancestor "$BASELINE" "$TIP" || ANC_RC=$?
+                if [ "$ANC_RC" -eq 0 ]; then
+                  return 0
+                fi
+                if [ "$ANC_RC" -eq 1 ]; then
+                  echo "Commits in ${BASELINE} that origin/${GITHUB_REF_NAME} (${TIP}) does not have:"
+                  git log --oneline "${TIP}..${BASELINE}" || echo "(could not list them)"
+                  echo "Pending-batch files that differ between origin/${GITHUB_REF_NAME} and this run's HEAD:"
+                  git diff --name-only "$TIP" HEAD -- data/pending-batches || echo "(could not list them)"
+                  echo "::error::origin/${GITHUB_REF_NAME} is at ${TIP}, which does not contain ${BASELINE} (the newest origin/${GITHUB_REF_NAME} this checkout had observed). Pushing would publish this run onto that history, so NOT pushing — nothing is restored or rebased; whether that history is intended is a human decision. This run's data commit is LOCAL and dies with the runner."
+                  exit 1
+                fi
+                echo "::error::could not decide whether origin/${GITHUB_REF_NAME} at ${TIP} contains ${BASELINE} (git merge-base --is-ancestor exited ${ANC_RC}), so NOT pushing unchecked history. This run's data commit is LOCAL and dies with the runner."
+                exit 1
+              fi
+              LS_RC=0
+              git ls-remote --exit-code origin "refs/heads/${GITHUB_REF_NAME}" >/dev/null || LS_RC=$?
+              if [ "$LS_RC" -eq 2 ]; then
+                echo "::error::origin answered and has no branch ${GITHUB_REF_NAME} (git ls-remote --exit-code returned 2). Pushing would create it, so NOT pushing; whether it should exist is a human decision. This run's data commit is LOCAL and dies with the runner."
+                exit 1
+              fi
+              echo "::warning::could not read origin/${GITHUB_REF_NAME} to check it still contains ${BASELINE} (the fetch failed; git ls-remote --exit-code exited ${LS_RC}; see the git output above). Pushing anyway — a push that fails for the same reason still retries."
+              return 0
+            }
             PUSHED=no
             for attempt in 0 1 2 3; do
               if [ "$attempt" -gt 0 ]; then
                 echo "::warning::push rejected — rebasing onto origin/${GITHUB_REF_NAME} and retrying (${attempt}/3)"
+                # Before the rebase as well as before the push: rebasing onto
+                # a reset tip that edits the same file stops on a conflict and
+                # is reported as a hand edit, which is not what happened.
+                check_remote_contains_baseline
                 if git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
                   # `git pull --rebase --autostash` exits 0 even when RE-APPLYING
                   # the autostash conflicts: git finishes the rebase, reports
@@ -549,6 +653,11 @@ jobs:
               # actions/checkout's `-B` leaves an upstream configured, and a
               # missing upstream would otherwise spend all three retries and
               # then be reported as a lost race.
+              #
+              # Checked right before EVERY push, attempt 0 included. On
+              # attempt 0 this fetch is the only one and is not a rebase; on
+              # the retries it catches a reset that landed during the pull.
+              check_remote_contains_baseline
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then
                 PUSHED=yes
                 break
