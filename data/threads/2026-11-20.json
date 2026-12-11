@@ -2125,6 +2125,14 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122215382X00320261120"
         }
+      ],
+      "news": [
+        {
+          "title": "JISDA、衆議院議員会館にてウクライナ軍代表団を招いた勉強会を開催",
+          "url": "https://news.livedoor.com/pr_article/detail/32379426/",
+          "source": "livedoor ニュース",
+          "pubDate": "Sun, 20 Sep 2026 17:30:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -5323,6 +5331,13 @@
         "topic": "米国のICC制裁と日本の対応",
         "committee": "外務委員会",
         "date": "2026.10.28"
+      },
+      {
+        "threadId": "t_20261130_1d3d07_01",
+        "relationship": "関連議論",
+        "topic": "沖縄及び北方問題に関する大臣・副大臣所信表明と挨拶",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.11.30"
       }
     ]
   },

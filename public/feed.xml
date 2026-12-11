@@ -5,8 +5,16 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 10 Dec 2026 09:50:34 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 11:05:19 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2026-W50 国会まとめ — 1件の議論</title>
+      <link>https://open-gikai.net/digest/weekly/2026-W50</link>
+      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W50</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>1件のスレッド、1委員会の議論をまとめました。ロシアにおける邦人拘束事案についての会見ほか。</description>
+      <category>週次ダイジェスト</category>
+    </item>
     <item>
       <title>2026-W49 国会まとめ — 6件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W49</link>
@@ -32,12 +40,12 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W46 国会まとめ — 216件の議論</title>
-      <link>https://open-gikai.net/digest/weekly/2026-W46</link>
-      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W46</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
-      <description>216件のスレッド、13委員会の議論をまとめました。議院運営委員会、災害対策及び東日本大震災復興特別委員会、経済産業委員会ほか。</description>
-      <category>週次ダイジェスト</category>
+      <title>ロシアで拘束された今井裕紀記者の勾留延長と政府対応 — ロシアにおける邦人拘束事案についての会見</title>
+      <link>https://open-gikai.net/t/t_20261210_b465a8_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261210_b465a8_01</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>モスクワ地裁の勾留延長決定を受け、総理が遺憾の意と早期解放への決意を表明（首相記者会見・2026.12.10・2発言）</description>
+      <category>ロシアにおける邦人拘束事案についての会見</category>
     </item>
     <item>
       <title>豪雪地帯対策特別措置法改正案の提案趣旨説明 — 災害対策及び東日本大震災復興特別委員会</title>
@@ -429,14 +437,6 @@
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261120_0c7047_09</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
       <description>対ロ制裁の貿易・経済への影響と、制裁継続と領土交渉停滞の板挟みを議論（国会会議録・2026.11.20・18発言）</description>
-      <category>沖縄・北方問題及び地方に関する特別委員会</category>
-    </item>
-    <item>
-      <title>衆議院議長のウクライナ演説と対露関係への影響 — 沖縄・北方問題及び地方に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261120_0c7047_10</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261120_0c7047_10</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
-      <description>森衆院議長のロシア非難演説が政府見解と受け取られるリスクを懸念（国会会議録・2026.11.20・2発言）</description>
       <category>沖縄・北方問題及び地方に関する特別委員会</category>
     </item>
   </channel>

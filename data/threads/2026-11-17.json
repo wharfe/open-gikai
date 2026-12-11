@@ -3668,6 +3668,28 @@
           "label": "議案情報（参議院）",
           "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/gian.htm"
         }
+      ],
+      "news": [
+        {
+          "title": "ホルムズ海峡「完全封鎖で石油枯渇」の恐れを前にした日本がいま想定しておくべき「危機下の特措法」",
+          "url": "https://www.msn.com/ja-jp/news/world/%E3%83%9B%E3%83%AB%E3%83%A0%E3%82%BA%E6%B5%B7%E5%B3%A1-%E5%AE%8C%E5%85%A8%E5%B0%81%E9%8E%96%E3%81%A7%E7%9F%B3%E6%B2%B9%E6%9E%AF%E6%B8%87-%E3%81%AE%E6%81%90%E3%82%8C%E3%82%92%E5%89%8D%E3%81%AB%E3%81%97%E3%81%9F%E6%97%A5%E6%9C%AC%E3%81%8C%E3%81%84%E3%81%BE%E6%83%B3%E5%AE%9A%E3%81%97%E3%81%A6%E3%81%8A%E3%81%8F%E3%81%B9%E3%81%8D-%E5%8D%B1%E6%A9%9F%E4%B8%8B%E3%81%AE%E7%89%B9%E6%8E%AA%E6%B3%95/ar-AA206lv1",
+          "source": "MSN",
+          "pubDate": "Fri, 03 Apr 2026 15:00:00 GMT"
+        },
+        {
+          "title": "70年代石油ショックと違う“ホルムズ海峡危機”の本質、原油備蓄放出とともに日本が対応すべき「4つの課題」",
+          "url": "https://news.livedoor.com/article/detail/30812103/",
+          "source": "livedoor ニュース",
+          "pubDate": "Fri, 20 Mar 2026 23:15:00 GMT",
+          "image": "https://image.news.livedoor.com/newsimage/stf/a/a/aae0e_153_2d56aa9f_8f62237f.jpg"
+        },
+        {
+          "title": "石油の国内備蓄は254日分。ホルムズ海峡の封鎖で安定供給が懸念",
+          "url": "https://news.livedoor.com/article/detail/30693046/",
+          "source": "livedoor ニュース",
+          "pubDate": "Tue, 03 Mar 2026 17:14:00 GMT",
+          "image": "https://image.news.livedoor.com/newsimage/stf/3/e/3ec9f_1810_8469035a13342752360432c1ff4b067e.jpg"
+        }
       ]
     },
     "speeches": [
@@ -4440,6 +4462,13 @@
         "topic": "LNG・LPGの対象除外と実施指針の目標設定",
         "committee": "経済産業委員会",
         "date": "2026.10.30"
+      },
+      {
+        "threadId": "t_20261112_43684f_74",
+        "relationship": "関連議論",
+        "topic": "COP31の議題と国際情勢",
+        "committee": "環境委員会",
+        "date": "2026.11.12"
       },
       {
         "threadId": "t_20261119_013876_27",
@@ -6190,6 +6219,13 @@
         "topic": "LNG・LPGの対象除外と実施指針の目標設定",
         "committee": "経済産業委員会",
         "date": "2026.10.30"
+      },
+      {
+        "threadId": "t_20261112_43684f_74",
+        "relationship": "関連議論",
+        "topic": "COP31の議題と国際情勢",
+        "committee": "環境委員会",
+        "date": "2026.11.12"
       }
     ]
   },
@@ -6214,6 +6250,28 @@
         {
           "label": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する（法令検索）",
           "url": "https://www.google.com/search?q=%E5%8E%9F%E6%B2%B9%E7%AD%89%E3%81%AE%E5%AE%89%E5%AE%9A%E7%9A%84%E3%81%AA%E8%BC%B8%E9%80%81%E3%81%AE%E7%A2%BA%E4%BF%9D%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E6%8C%87%E5%AE%9A%E6%B0%B4%E8%B7%AF%E3%81%AE%E5%88%A9%E7%94%A8%E3%81%AE%E5%90%88%E7%90%86%E5%8C%96%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B+site%3Alaws.e-gov.go.jp"
+        }
+      ],
+      "news": [
+        {
+          "title": "原油やナフサの調達多角化に向けた新施策、「コスト差支援制度」の骨子案：第21回「産業構造審議会 製造産業分科会」／第28回 ...",
+          "url": "https://www.itmedia.co.jp/smartjapan/articles/2608/28/news039_4.html",
+          "source": "ITmedia",
+          "pubDate": "Thu, 27 Aug 2026 14:59:00 GMT",
+          "image": "https://image.itmedia.co.jp/smartjapan/articles/2608/28/cover_news039.jpg"
+        },
+        {
+          "title": "原油調達の「多角化」支援、政府がエネルギー政策とりまとめ…中長期的な「安定調達」実現にはなおハードル",
+          "url": "https://www.yomiuri.co.jp/economy/20260827-GYT1T00010/",
+          "source": "読売新聞",
+          "pubDate": "Wed, 26 Aug 2026 13:01:00 GMT"
+        },
+        {
+          "title": "原油調達、特定ルート依存脱却…経産省が多角化に資金支援へ",
+          "url": "https://news.yahoo.co.jp/articles/e6db8137a60653f9e5cc43ce9b489bdd9a321ea3",
+          "source": "Yahoo!ニュース",
+          "pubDate": "Tue, 25 Aug 2026 21:10:00 GMT",
+          "image": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260826-00010004-newswitch-000-1-view.jpg?exp=10800"
         }
       ]
     },
@@ -6460,6 +6518,14 @@
         {
           "label": "議案情報（参議院）",
           "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/gian.htm"
+        }
+      ],
+      "news": [
+        {
+          "title": "高額療養費制度改変で困る人、困らない人…政府が繰り返し強調する「年間上限の開始」という甘い言葉の落とし穴とは",
+          "url": "https://news.livedoor.com/article/detail/32140790/",
+          "source": "livedoor ニュース",
+          "pubDate": "Mon, 24 Aug 2026 00:31:00 GMT"
         }
       ]
     },
@@ -7086,6 +7152,13 @@
         "topic": "LNG・LPGの対象除外と実施指針の目標設定",
         "committee": "経済産業委員会",
         "date": "2026.10.30"
+      },
+      {
+        "threadId": "t_20261112_43684f_74",
+        "relationship": "関連議論",
+        "topic": "COP31の議題と国際情勢",
+        "committee": "環境委員会",
+        "date": "2026.11.12"
       }
     ]
   },

@@ -215,6 +215,26 @@
           "label": "行政機関が行う政策の評価に関する法律（法令検索）",
           "url": "https://www.google.com/search?q=%E8%A1%8C%E6%94%BF%E6%A9%9F%E9%96%A2%E3%81%8C%E8%A1%8C%E3%81%86%E6%94%BF%E7%AD%96%E3%81%AE%E8%A9%95%E4%BE%A1%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E6%B3%95%E5%BE%8B+site%3Alaws.e-gov.go.jp"
         }
+      ],
+      "news": [
+        {
+          "title": "防衛省 防衛力強化へ AI活用の基本方針を見直し より迅速で確かな判断・行動を目指す",
+          "url": "https://news.yahoo.co.jp/articles/ad43dcd2e361ef3d636c5e63127c2d656d71de5d",
+          "source": "Yahoo!ニュース",
+          "pubDate": "Fri, 27 Nov 2026 04:05:00 GMT"
+        },
+        {
+          "title": "小泉防衛相、AI基本方針見直しを表明…「AIとデータを実際の防衛力強化につなげる」",
+          "url": "https://www.yomiuri.co.jp/politics/20261115-GYT1T00185/",
+          "source": "読売新聞",
+          "pubDate": "Sun, 15 Nov 2026 13:19:00 GMT"
+        },
+        {
+          "title": "小泉防衛大臣 防衛省・自衛隊のAIの活用に関する基本方針を見直しへ",
+          "url": "https://www.msn.com/ja-jp/news/other/%E5%B0%8F%E6%B3%89%E9%98%B2%E8%A1%9B%E5%A4%A7%E8%87%A3-%E9%98%B2%E8%A1%9B%E7%9C%81-%E8%87%AA%E8%A1%9B%E9%9A%8A%E3%81%AEai%E3%81%AE%E6%B4%BB%E7%94%A8%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E5%9F%BA%E6%9C%AC%E6%96%B9%E9%87%9D%E3%82%92%E8%A6%8B%E7%9B%B4%E3%81%97%E3%81%B8/vi-AA2ht2I2",
+          "source": "MSN",
+          "pubDate": "Sat, 14 Nov 2026 16:00:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -1246,6 +1266,22 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122214281X00120261116"
+        }
+      ],
+      "news": [
+        {
+          "title": "情報収集、遺族の同意不要に 子どもの死亡検証、有識者検討会",
+          "url": "https://news.yahoo.co.jp/articles/8680ab3be3eae155df620acea23784b14b7bf3bc",
+          "source": "Yahoo!ニュース",
+          "pubDate": "Thu, 26 Nov 2026 18:19:00 GMT",
+          "image": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261127-00000073-kyodonews-000-3-view.jpg?exp=10800"
+        },
+        {
+          "title": "子どもの死亡検証、有識者検討会",
+          "url": "https://www.fukuishimbun.co.jp/articles/-/2757567",
+          "source": "Fukui Shimbun",
+          "pubDate": "Thu, 26 Nov 2026 18:19:00 GMT",
+          "image": "https://fki.ismcdn.jp/mwimgs/9/4/-/img_94525b85f6cbe19511599ee9e81b0b0519881.jpg"
         }
       ]
     },
@@ -2646,6 +2682,21 @@
           "label": "国等による障害者就労施設等からの物品等の調達の推進等に関する法律（法令検索）",
           "url": "https://www.google.com/search?q=%E5%9B%BD%E7%AD%89%E3%81%AB%E3%82%88%E3%82%8B%E9%9A%9C%E5%AE%B3%E8%80%85%E5%B0%B1%E5%8A%B4%E6%96%BD%E8%A8%AD%E7%AD%89%E3%81%8B%E3%82%89%E3%81%AE%E7%89%A9%E5%93%81%E7%AD%89%E3%81%AE%E8%AA%BF%E9%81%94%E3%81%AE%E6%8E%A8%E9%80%B2%E7%AD%89%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E6%B3%95%E5%BE%8B+site%3Alaws.e-gov.go.jp"
         }
+      ],
+      "news": [
+        {
+          "title": "6月27日は“障害者優先調達推進法の日” 障害者就労施設への発注実…",
+          "url": "https://news.livedoor.com/pr_topics/detail/31595502/",
+          "source": "livedoor ニュース",
+          "pubDate": "Thu, 18 Jun 2026 17:00:00 GMT",
+          "image": "https://image.news.livedoor.com/newsimage/stf/o/g/ogp_image_31595502_ctaelz8w3f8q.jpg"
+        },
+        {
+          "title": "香川県 障害者就労施設などからの物品調達を推進 2026年度の調達目標3000万円",
+          "url": "https://www.msn.com/ja-jp/health/%E5%85%A8%E8%88%AC/%E9%A6%99%E5%B7%9D%E7%9C%8C-%E9%9A%9C%E5%AE%B3%E8%80%85%E5%B0%B1%E5%8A%B4%E6%96%BD%E8%A8%AD%E3%81%AA%E3%81%A9%E3%81%8B%E3%82%89%E3%81%AE%E7%89%A9%E5%93%81%E8%AA%BF%E9%81%94%E3%82%92%E6%8E%A8%E9%80%B2-2026%E5%B9%B4%E5%BA%A6%E3%81%AE%E8%AA%BF%E9%81%94%E7%9B%AE%E6%A8%993000%E4%B8%87%E5%86%86/ar-AA29qAPn",
+          "source": "MSN",
+          "pubDate": "Tue, 04 Aug 2026 21:41:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -3077,6 +3128,28 @@
         {
           "label": "労働基準法（改正差分）",
           "url": "https://lexdiff.com/law/322AC0000000049"
+        }
+      ],
+      "news": [
+        {
+          "title": "裁量労働制、長時間労働なら強制除外の案 経団連が法制化を提起",
+          "url": "https://www.nikkei.com/article/DGXZQOUA20A4R0Q6A021C2000000/",
+          "source": "日本経済新聞",
+          "pubDate": "Fri, 23 Oct 2026 10:32:00 GMT",
+          "image": "https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO3755810020102026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;fp-x=0.86&amp;fp-y=0.42&amp;h=630&amp;w=1200&amp;s=b6bcd5763390f86993b81a378f90bc28"
+        },
+        {
+          "title": "裁量労働制「長時間労働で適用除外」乱用を防ぐ措置で労使が一致",
+          "url": "https://www.msn.com/ja-jp/money/business/%E8%A3%81%E9%87%8F%E5%8A%B4%E5%83%8D%E5%88%B6-%E9%95%B7%E6%99%82%E9%96%93%E5%8A%B4%E5%83%8D%E3%81%A7%E9%81%A9%E7%94%A8%E9%99%A4%E5%A4%96-%E4%B9%B1%E7%94%A8%E3%82%92%E9%98%B2%E3%81%90%E6%8E%AA%E7%BD%AE%E3%81%A7%E5%8A%B4%E4%BD%BF%E3%81%8C%E4%B8%80%E8%87%B4/ar-AA2fUnJu",
+          "source": "MSN",
+          "pubDate": "Fri, 23 Oct 2026 03:51:00 GMT"
+        },
+        {
+          "title": "裁量労働制で連合「労働時間の適正把握、義務化を」 政府がモデル扱いする日立で「不適切運用」",
+          "url": "https://www.tokyo-np.co.jp/article/501417",
+          "source": "東京新聞",
+          "pubDate": "Tue, 14 Jul 2026 04:16:00 GMT",
+          "image": "https://static.tokyo-np.co.jp/image/article/size1/c/2/d/b/c2db99a5aca14d50659c0eae2505c94a_1.jpg"
         }
       ]
     },
@@ -4263,6 +4336,13 @@
         "topic": "安保三文書見直しと外交力の位置付け",
         "committee": "政府開発援助及び国際協力・人道支援等に関する特別委員会",
         "date": "2026.11.18"
+      },
+      {
+        "threadId": "t_20261119_2ee0c8_59",
+        "relationship": "関連議論",
+        "topic": "米軍関係者による事件と拒否的抑止力を巡る安保戦略",
+        "committee": "外交防衛委員会",
+        "date": "2026.11.19"
       }
     ]
   },
@@ -4283,6 +4363,14 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122214281X00120261116"
+        }
+      ],
+      "news": [
+        {
+          "title": "電通総研、農林水産省の行政手続オンライン申請システム「eMAFF申請2.0」を開発",
+          "url": "https://prtimes.jp/main/html/rd/p/000000499.000043138.html",
+          "source": "PR TIMES",
+          "pubDate": "Fri, 30 Oct 2026 04:00:00 GMT"
         }
       ]
     },
@@ -4589,6 +4677,27 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122214281X00120261116"
+        }
+      ],
+      "news": [
+        {
+          "title": "〈政府広報に「バズり」は必要か〉ナオキマン起用の広報事業は最大1.5億円、法務省は「ラヴ上等」とコラボ撤回、農水省では ...",
+          "url": "https://www.msn.com/ja-jp/news/other/%E6%94%BF%E5%BA%9C%E5%BA%83%E5%A0%B1%E3%81%AB-%E3%83%90%E3%82%BA%E3%82%8A-%E3%81%AF%E5%BF%85%E8%A6%81%E3%81%8B-%E3%83%8A%E3%82%AA%E3%82%AD%E3%83%9E%E3%83%B3%E8%B5%B7%E7%94%A8%E3%81%AE%E5%BA%83%E5%A0%B1%E4%BA%8B%E6%A5%AD%E3%81%AF%E6%9C%80%E5%A4%A71-5%E5%84%84%E5%86%86-%E6%B3%95%E5%8B%99%E7%9C%81%E3%81%AF-%E3%83%A9%E3%83%B4%E4%B8%8A%E7%AD%89-%E3%81%A8%E3%82%B3%E3%83%A9%E3%83%9C%E6%92%A4%E5%9B%9E-%E8%BE%B2%E6%B0%B4%E7%9C%81%E3%81%A7%E3%81%AF%E5%BD%93%E6%99%82%E3%81%AE%E5%89%AF%E5%A4%A7%E8%87%A3%E3%81%8C%E3%83%80%E3%83%B3%E3%82%B9-%E7%9B%B8%E6%AC%A1%E3%81%90%E7%82%8E%E4%B8%8A%E9%A8%92%E5%8B%95%E3%81%A7%E5%95%8F%E3%82%8F%E3%82%8C%E3%82%8B%E5%BA%83%E5%A0%B1%E3%81%AE%E3%81%82%E3%82%8A%E6%96%B9/ar-AA2i4ZL7",
+          "source": "MSN",
+          "pubDate": "Mon, 23 Nov 2026 13:59:00 GMT"
+        },
+        {
+          "title": "政府、過去の発言内容確認せず 陰謀論系配信者の広報起用巡り",
+          "url": "https://news.yahoo.co.jp/articles/770c238e2d048b04f502385d64d1d662066ae805",
+          "source": "Yahoo!ニュース",
+          "pubDate": "Wed, 18 Nov 2026 19:31:00 GMT",
+          "image": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/default.jpg?exp=10800"
+        },
+        {
+          "title": "SNS紛糾「女を侮るにも程が…」“夫婦漫才”政府PRターゲットは40代以上の女性？「政治とかわからないと思われてる」「家父長制 ...",
+          "url": "https://news.yahoo.co.jp/articles/73ec69b4e112a6af13ea95d5b44d2ffc1d3a5ffc",
+          "source": "Yahoo!ニュース",
+          "pubDate": "Tue, 17 Nov 2026 18:30:00 GMT"
         }
       ]
     },
@@ -4918,6 +5027,27 @@
         "topic": "安全保障広報における夫婦漫才企画の妥当性",
         "committee": "外交防衛委員会",
         "date": "2026.11.05"
+      },
+      {
+        "threadId": "t_20261119_2ee0c8_50",
+        "relationship": "関連議論",
+        "topic": "安全保障広報での陰謀論系ユーチューバー起用問題",
+        "committee": "外交防衛委員会",
+        "date": "2026.11.19"
+      },
+      {
+        "threadId": "t_20261119_2ee0c8_59",
+        "relationship": "関連議論",
+        "topic": "米軍関係者による事件と拒否的抑止力を巡る安保戦略",
+        "committee": "外交防衛委員会",
+        "date": "2026.11.19"
+      },
+      {
+        "threadId": "t_20261119_2ee0c8_61",
+        "relationship": "関連議論",
+        "topic": "APEC晩さん会での高市総理接遇と対中脅威認識",
+        "committee": "外交防衛委員会",
+        "date": "2026.11.19"
       }
     ]
   }

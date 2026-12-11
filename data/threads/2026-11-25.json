@@ -3556,6 +3556,27 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204319X00420261125"
         }
+      ],
+      "news": [
+        {
+          "title": "米子－境港間（鳥取県）の高規格道路、弓浜半島「中央ルート案」が最適と判断「8の字ルート」の一部、新規事業化へ前進",
+          "url": "https://www.msn.com/ja-jp/news/other/%E7%B1%B3%E5%AD%90-%E5%A2%83%E6%B8%AF%E9%96%93-%E9%B3%A5%E5%8F%96%E7%9C%8C-%E3%81%AE%E9%AB%98%E8%A6%8F%E6%A0%BC%E9%81%93%E8%B7%AF-%E5%BC%93%E6%B5%9C%E5%8D%8A%E5%B3%B6-%E4%B8%AD%E5%A4%AE%E3%83%AB%E3%83%BC%E3%83%88%E6%A1%88-%E3%81%8C%E6%9C%80%E9%81%A9%E3%81%A8%E5%88%A4%E6%96%AD-8%E3%81%AE%E5%AD%97%E3%83%AB%E3%83%BC%E3%83%88-%E3%81%AE%E4%B8%80%E9%83%A8-%E6%96%B0%E8%A6%8F%E4%BA%8B%E6%A5%AD%E5%8C%96%E3%81%B8%E5%89%8D%E9%80%B2/ar-AA2guxJO",
+          "source": "MSN",
+          "pubDate": "Sat, 31 Oct 2026 13:59:00 GMT"
+        },
+        {
+          "title": "「空港津山道路」の早期整備に向け国への要望について県内自治体が申し合わせ「大規模災害が起きたときにこの高規格道路 ...",
+          "url": "https://www.msn.com/ja-jp/news/other/%E7%A9%BA%E6%B8%AF%E6%B4%A5%E5%B1%B1%E9%81%93%E8%B7%AF-%E3%81%AE%E6%97%A9%E6%9C%9F%E6%95%B4%E5%82%99%E3%81%AB%E5%90%91%E3%81%91%E5%9B%BD%E3%81%B8%E3%81%AE%E8%A6%81%E6%9C%9B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9C%8C%E5%86%85%E8%87%AA%E6%B2%BB%E4%BD%93%E3%81%8C%E7%94%B3%E3%81%97%E5%90%88%E3%82%8F%E3%81%9B-%E5%A4%A7%E8%A6%8F%E6%A8%A1%E7%81%BD%E5%AE%B3%E3%81%8C%E8%B5%B7%E3%81%8D%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AB%E3%81%93%E3%81%AE%E9%AB%98%E8%A6%8F%E6%A0%BC%E9%81%93%E8%B7%AF-%E3%83%90%E3%82%A4%E3%83%91%E3%82%B9-%E3%81%8C%E3%81%97%E3%81%A3%E3%81%8B%E3%82%8A%E3%81%A8%E6%A9%9F%E8%83%BD%E3%81%99%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB-%E5%B2%A1%E5%B1%B1/ar-AA2dSy0m",
+          "source": "MSN",
+          "pubDate": "Fri, 09 Oct 2026 02:13:00 GMT"
+        },
+        {
+          "title": "岡山～津山に新たな高速ルート！「空港津山道路」はどこまでできた？ 国道53号の渋滞緩和に期待。岡山市側でも動きが【いま気 ...",
+          "url": "https://news.livedoor.com/article/detail/31983482/",
+          "source": "livedoor ニュース",
+          "pubDate": "Mon, 03 Aug 2026 21:20:00 GMT",
+          "image": "https://image.news.livedoor.com/newsimage/stf/f/1/f1437_1854_a0151bd93b0e54854d703e0970154860.jpg"
+        }
       ]
     },
     "speeches": [
@@ -3665,6 +3686,28 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204319X00420261125"
+        }
+      ],
+      "news": [
+        {
+          "title": "【注意】雪で中央線が見えない → 幹線道路でも法定速度30キロに？ 改正道交法施行令受け、県警が周知急ぐ",
+          "url": "https://www.niigata-nippo.co.jp/articles/-/948039",
+          "source": "新潟日報",
+          "pubDate": "Mon, 23 Nov 2026 11:50:00 GMT",
+          "image": "https://niigata-nippo.ismcdn.jp/mwimgs/4/2/1200m/img_423bc9f375bd63ce28ba55d25891d762155745.jpg?rd=202611051124"
+        },
+        {
+          "title": "道内一部国道で「時速50～60キロ」標識設置へ 法定速度引き下げに伴う混乱防止目的",
+          "url": "https://www.yomiuri.co.jp/local/hokkaido/news/20260930-GYTNT00346/",
+          "source": "読売新聞",
+          "pubDate": "Wed, 30 Sep 2026 22:01:00 GMT"
+        },
+        {
+          "title": "苦情が「毎週」自民・高見氏、生活道路の「一律」時速30キロ上限見直し提案 衆院予算委",
+          "url": "https://www.sankei.com/article/20261013-V4OQIW2ULFG3HD2HXCFTXA7UTU/",
+          "source": "産経新聞",
+          "pubDate": "Tue, 13 Oct 2026 07:14:00 GMT",
+          "image": "https://www.sankei.com/resizer/v2/B2ROZREIBBNFHLAODGRPEM7KEU.jpg?auth=74012f16c9f38727647969eb6d02ad1c27ee1e2fd89ff0fb9be9bae079672d75&amp;quality=50&amp;focal=2361%2C1276&amp;width=1200&amp;height=675"
         }
       ]
     },
@@ -3825,6 +3868,28 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204319X00420261125"
+        }
+      ],
+      "news": [
+        {
+          "title": "麻生コンクリートに国が調査指示、福岡県・市も要求 JIS不適合生コン問題 社長、詳細明かさず",
+          "url": "https://www.nishinippon.co.jp/item/1558983/",
+          "source": "Nishinippon Shimbun",
+          "pubDate": "Tue, 10 Nov 2026 15:10:00 GMT",
+          "image": "https://www.nishinippon.co.jp/uploads/image/1958350/sns_IP261110JAA000761000-003-214222.jpg"
+        },
+        {
+          "title": "麻生コンクリート工業、JIS認証取り消し 不適合の生コン出荷 計画にない種類意図的混入、隠ぺい・改ざんも",
+          "url": "https://www.nishinippon.co.jp/item/1558520/",
+          "source": "Nishinippon Shimbun",
+          "pubDate": "Mon, 09 Nov 2026 13:23:00 GMT",
+          "image": "https://www.nishinippon.co.jp/uploads/image/1534655/sns_ec57f4c284.jpg"
+        },
+        {
+          "title": "麻生コンクリート工業の「JIS不適合」生コン、福岡市などの建築物で使用された可能性…国交省発表",
+          "url": "https://www.yomiuri.co.jp/national/20261111-GYT1T00021/",
+          "source": "読売新聞",
+          "pubDate": "Tue, 10 Nov 2026 16:54:00 GMT"
         }
       ]
     },
@@ -4744,6 +4809,26 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204319X00420261125"
         }
+      ],
+      "news": [
+        {
+          "title": "売れない貸せない負動産、広がる「有料引き取り」…雑木林処分した90代男性「子どもに迷惑かけずにすむ」",
+          "url": "https://www.msn.com/ja-jp/money/real-estate/%E5%A3%B2%E3%82%8C%E3%81%AA%E3%81%84%E8%B2%B8%E3%81%9B%E3%81%AA%E3%81%84%E8%B2%A0%E5%8B%95%E7%94%A3-%E5%BA%83%E3%81%8C%E3%82%8B-%E6%9C%89%E6%96%99%E5%BC%95%E3%81%8D%E5%8F%96%E3%82%8A-%E9%9B%91%E6%9C%A8%E6%9E%97%E5%87%A6%E5%88%86%E3%81%97%E3%81%9F%EF%BC%99%EF%BC%90%E4%BB%A3%E7%94%B7%E6%80%A7-%E5%AD%90%E3%81%A9%E3%82%82%E3%81%AB%E8%BF%B7%E6%83%91%E3%81%8B%E3%81%91%E3%81%9A%E3%81%AB%E3%81%99%E3%82%80/ar-AA2ikZ6m",
+          "source": "MSN",
+          "pubDate": "Thu, 26 Nov 2026 22:07:00 GMT"
+        },
+        {
+          "title": "「不動産有料引取事業ガイドライン」公表と今後の方針について：国土交通省第43回不動産部会（2026年2月26日）発表をうけて ...",
+          "url": "https://prtimes.jp/main/html/rd/p/000000016.000090854.html",
+          "source": "PR TIMES",
+          "pubDate": "Wed, 04 Mar 2026 00:59:00 GMT"
+        },
+        {
+          "title": "＜8月11日は「山の日」＞ 引き取り不動産の6割超が「山林」、前年比20%増 相続土地の「持て余し」実態を公表",
+          "url": "https://prtimes.jp/main/html/rd/p/000000009.000163293.html",
+          "source": "PR TIMES",
+          "pubDate": "Tue, 04 Aug 2026 05:00:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -4952,6 +5037,27 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204319X00420261125"
+        }
+      ],
+      "news": [
+        {
+          "title": "なぜ日本は「鉄道網」を維持できなくなったのか? 輸送密度2000人未満の路線が33%に拡大! 巨額の保全費用は誰が負担するのか――国 ...",
+          "url": "https://www.msn.com/ja-jp/news/other/%E3%81%AA%E3%81%9C%E6%97%A5%E6%9C%AC%E3%81%AF-%E9%89%84%E9%81%93%E7%B6%B2-%E3%82%92%E7%B6%AD%E6%8C%81%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%8F%E3%81%AA%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%8B-%E8%BC%B8%E9%80%81%E5%AF%86%E5%BA%A62000%E4%BA%BA%E6%9C%AA%E6%BA%80%E3%81%AE%E8%B7%AF%E7%B7%9A%E3%81%8C33-%E3%81%AB%E6%8B%A1%E5%A4%A7-%E5%B7%A8%E9%A1%8D%E3%81%AE%E4%BF%9D%E5%85%A8%E8%B2%BB%E7%94%A8%E3%81%AF%E8%AA%B0%E3%81%8C%E8%B2%A0%E6%8B%85%E3%81%99%E3%82%8B%E3%81%AE%E3%81%8B-%E5%9B%BD%E3%81%A8%E8%87%AA%E6%B2%BB%E4%BD%93%E3%81%AB%E8%BF%AB%E3%82%8B%E6%B1%BA%E6%96%AD%E3%81%A8%E3%81%AF/ar-AA2g1gmG",
+          "source": "MSN",
+          "pubDate": "Sun, 25 Oct 2026 04:51:00 GMT"
+        },
+        {
+          "title": "富山地鉄の鉄道、みなし上下分離で存続へ 公的支援で生活の足を維持",
+          "url": "https://www.asahi.com/articles/ASV9Y2PC9V9YPUZB004M.html",
+          "source": "朝日新聞社",
+          "pubDate": "Tue, 29 Sep 2026 03:30:00 GMT"
+        },
+        {
+          "title": "持続可能な鉄道網議論 有識者検討会が初会合―国交省",
+          "url": "https://www.jiji.com/jc/article?k=2026102900851&g=eco",
+          "source": "時事ドットコム",
+          "pubDate": "Thu, 29 Oct 2026 04:21:00 GMT",
+          "image": "https://www.jiji.com/news2/kiji_photos/202610/20261029ds70_o.jpg"
         }
       ]
     },
@@ -6318,6 +6424,27 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204319X00420261125"
         }
+      ],
+      "news": [
+        {
+          "title": "無人走行可能「レベル4」に向け正念場を迎えた三豊市路線バス自動運転実証事業【Re：change香川】",
+          "url": "https://www.msn.com/ja-jp/autos/%E5%85%A8%E8%88%AC/%E7%84%A1%E4%BA%BA%E8%B5%B0%E8%A1%8C%E5%8F%AF%E8%83%BD-%E3%83%AC%E3%83%99%E3%83%AB%EF%BC%94-%E3%81%AB%E5%90%91%E3%81%91%E6%AD%A3%E5%BF%B5%E5%A0%B4%E3%82%92%E8%BF%8E%E3%81%88%E3%81%9F%E4%B8%89%E8%B1%8A%E5%B8%82%E8%B7%AF%E7%B7%9A%E3%83%90%E3%82%B9%E8%87%AA%E5%8B%95%E9%81%8B%E8%BB%A2%E5%AE%9F%E8%A8%BC%E4%BA%8B%E6%A5%AD-%EF%BD%92%EF%BD%85-%EF%BD%83%EF%BD%88%EF%BD%81%EF%BD%8E%EF%BD%87%EF%BD%85%E9%A6%99%E5%B7%9D/ar-AA2ilZSE",
+          "source": "FNNプライムオンライン on MSN",
+          "pubDate": "Fri, 27 Nov 2026 02:26:14 GMT"
+        },
+        {
+          "title": "newmoとKDDI、自動運転タクシーの社会実装に向け資本業務提携",
+          "url": "https://www.excite.co.jp/news/article/Prtimes_2026-11-06-137033-77/",
+          "source": "Excite エキサイト",
+          "pubDate": "Fri, 06 Nov 2026 09:15:00 GMT"
+        },
+        {
+          "title": "川崎市、2027年に自動運転EVバス「レベル4」を社会実装へ 川崎駅周辺巡回と羽田連絡線の2ルート、関係8社とEVバスを公開",
+          "url": "https://news.livedoor.com/article/detail/26914583/",
+          "source": "livedoor ニュース",
+          "pubDate": "Fri, 02 Aug 2024 02:18:00 GMT",
+          "image": "https://image.news.livedoor.com/newsimage/stf/1/8/18df6_1668_960b9071_e21bb8ba.jpg"
+        }
       ]
     },
     "speeches": [
@@ -6636,6 +6763,27 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204319X00420261125"
         }
+      ],
+      "news": [
+        {
+          "title": "東京・品川区の地面隆起「リニア工事が影響か」JR東海 トンネル掘削の機械にたまった空気が地表まで流れ出たか",
+          "url": "https://news.livedoor.com/article/detail/30251766/",
+          "source": "livedoor ニュース",
+          "pubDate": "Mon, 22 Dec 2025 10:25:00 GMT"
+        },
+        {
+          "title": "リニア工事に伴う水位低下問題巡り水平ボーリング調査実施へ JR東海が11月後半にも着手意向",
+          "url": "https://www.chunichi.co.jp/article/1337438",
+          "source": "中日新聞",
+          "pubDate": "Tue, 10 Nov 2026 01:11:00 GMT",
+          "image": "https://static.chunichi.co.jp/image/article/size1/1/3/3/0/13303858e32a38aa0d5611c411f0357d_1.jpg"
+        },
+        {
+          "title": "リニア残土問題 処分候補地の岐阜・御嵩町で住民説明会 JRの対応に不信募らせる声も",
+          "url": "https://news.livedoor.com/article/detail/27142982/",
+          "source": "livedoor ニュース",
+          "pubDate": "Mon, 07 Sep 2026 18:33:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -6756,6 +6904,14 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204319X00420261125"
+        }
+      ],
+      "news": [
+        {
+          "title": "JAL整理解雇から15年で“新局面” 都労委が「不当労働行為」認定、人員削減めぐり「説明不十分」と判断し“誠実な団体交渉”命じる",
+          "url": "https://www.msn.com/ja-jp/news/national/jal%E6%95%B4%E7%90%86%E8%A7%A3%E9%9B%87%E3%81%8B%E3%82%8915%E5%B9%B4%E3%81%A7-%E6%96%B0%E5%B1%80%E9%9D%A2-%E9%83%BD%E5%8A%B4%E5%A7%94%E3%81%8C-%E4%B8%8D%E5%BD%93%E5%8A%B4%E5%83%8D%E8%A1%8C%E7%82%BA-%E8%AA%8D%E5%AE%9A-%E4%BA%BA%E5%93%A1%E5%89%8A%E6%B8%9B%E3%82%81%E3%81%90%E3%82%8A-%E8%AA%AC%E6%98%8E%E4%B8%8D%E5%8D%81%E5%88%86-%E3%81%A8%E5%88%A4%E6%96%AD%E3%81%97-%E8%AA%A0%E5%AE%9F%E3%81%AA%E5%9B%A3%E4%BD%93%E4%BA%A4%E6%B8%89-%E5%91%BD%E3%81%98%E3%82%8B/ar-AA1UjaVc",
+          "source": "MSN",
+          "pubDate": "Thu, 15 Jan 2026 17:47:00 GMT"
         }
       ]
     },

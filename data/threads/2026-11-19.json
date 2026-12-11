@@ -15316,6 +15316,20 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122213950X00520261119"
         }
+      ],
+      "news": [
+        {
+          "title": "ベテラン看護師&#215;元自衛隊幹部、超高齢社会の『解決出口』へ。おひとりさま高齢者支援のアドバンスライフプランニング、専門 ...",
+          "url": "https://prtimes.jp/main/html/rd/p/000000010.000128526.html",
+          "source": "PR TIMES",
+          "pubDate": "Wed, 09 Sep 2026 01:30:00 GMT"
+        },
+        {
+          "title": "ベテラン看護師&#215;元自衛隊幹部、超高齢社会の『解決出口』へ。おひとりさま高齢者支援のアドバンスライフプランニング、専門 ...",
+          "url": "https://www.jiji.com/jc/article?k=000000010.000128526&g=prt",
+          "source": "時事ドットコム",
+          "pubDate": "Tue, 08 Sep 2026 18:16:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -19340,6 +19354,14 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204183X00520261119"
+        }
+      ],
+      "news": [
+        {
+          "title": "自民「新3要件維持」 9条と自衛隊位置づけ 衆院憲法審で集中討議",
+          "url": "https://mainichi.jp/articles/20261127/ddm/012/010/062000c",
+          "source": "毎日新聞",
+          "pubDate": "Thu, 26 Nov 2026 09:00:00 GMT"
         }
       ]
     },
