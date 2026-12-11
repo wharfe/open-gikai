@@ -66,16 +66,18 @@ def client(fake_client, monkeypatch):
     return fake_client
 
 
-def _submit(run):
+def _submit(fake_client, run):
     """Run until the script submits and starts waiting. A refusal by the fake
     is recorded in rejected_requests and reported by _assert_sent, so the
-    failure names the params rather than only the 400's text."""
+    failure names the params rather than only the 400's text. Any other 400 is
+    re-raised: swallowing it would let a failure after the submit pass."""
     try:
         run()
     except _Stop:
         pass
     except anthropic.BadRequestError:
-        pass
+        if not fake_client.messages.batches.rejected_requests:
+            raise
 
 
 def _assert_sent(fake_client, expected_kinds):
@@ -126,7 +128,7 @@ def _batch_run(tmp_path):
 
 def test_batch_phase1_submits_only_allowlisted_params(client, tmp_path):
     _write(tmp_path / "raw" / f"{DATE}.json", {"meetings": MEETINGS})
-    _submit(_batch_run(tmp_path))
+    _submit(client, _batch_run(tmp_path))
     _assert_sent(client, EXPECTED_PHASE1)
 
 
@@ -138,7 +140,7 @@ def test_batch_phase2_submits_only_allowlisted_params(client, tmp_path):
             "phase2_batch_id": None})
     _write(tmp_path / "batch" / DATE / "phase1_results.json",
            {"grouping": GROUPING, "outcomes": {}})
-    _submit(_batch_run(tmp_path))
+    _submit(client, _batch_run(tmp_path))
     _assert_sent(client, EXPECTED_PHASE2)
 
 
@@ -160,7 +162,7 @@ def bulk_paths(tmp_path, monkeypatch):
 
 
 def test_bulk_phase1_submits_only_allowlisted_params(client, bulk_paths):
-    _submit(lambda: bulk_batch.run_pipeline(model=MODEL, phase1_only=True))
+    _submit(client, lambda: bulk_batch.run_pipeline(model=MODEL, phase1_only=True))
     _assert_sent(client, EXPECTED_PHASE1)
 
 
@@ -171,5 +173,5 @@ def test_bulk_phase2_submits_only_allowlisted_params(client, bulk_paths):
     _write(bulk_paths / "batch" / "phase1_results.json",
            {"grouping": GROUPING, "outcomes": {}})
     _write(bulk_paths / "batch" / "date_meetings.json", {DATE: MEETINGS})
-    _submit(lambda: bulk_batch.run_pipeline(model=MODEL))
+    _submit(client, lambda: bulk_batch.run_pipeline(model=MODEL))
     _assert_sent(client, EXPECTED_PHASE2)
