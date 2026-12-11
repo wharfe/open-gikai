@@ -1,0 +1,47 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-10",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_015amyv6rXoktY7Rjmq3NXWj",
+      "submitted_at": "2026-12-11T10:58:57Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "kantei_2026-12-10",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_b465a895d84e_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "ロシアで拘束された今井裕紀記者の勾留延長と政府対応",
+            "topicTag": "邦人拘束",
+            "topicColor": "#06b6d4",
+            "summary": "モスクワ地裁の勾留延長決定を受け、総理が遺憾の意と早期解放への決意を表明",
+            "contextDescription": "北海道新聞の今井裕紀記者がロシアで拘束され、裁判所が勾留延長を決定した事案への政府対応。",
+            "legislationName": null,
+            "speechOrders": [
+              1,
+              2
+            ]
+          },
+          "speechOrders": [
+            1,
+            2
+          ],
+          "input_hash": "sha256:921c903662c94ebba38ec03fb936b01a5ed7fba0ddf7a9f4c132c1681b1a37da"
+        }
+      ]
+    }
+  ]
+}
