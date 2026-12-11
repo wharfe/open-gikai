@@ -982,3 +982,61 @@ def test_the_record_step_stops_when_the_checkout_tip_was_already_removed(tmp_pat
     assert "::error::" in proc.stdout
     assert "does not contain" in proc.stdout
     assert "RUN_START_OID=" not in env_file.read_text(encoding="utf-8")
+
+
+def _record_step_run():
+    yaml = pytest.importorskip("yaml")
+    path = os.path.join(REPO_ROOT, ".github", "workflows", "daily-batch.yml")
+    with open(path, encoding="utf-8") as fh:
+        steps = yaml.safe_load(fh.read())["jobs"]["fetch-and-summarize"]["steps"]
+    return next(s for s in steps
+                if s.get("name") == "Record the remote tip this run started from")["run"]
+
+
+def _run_record_step(repo, tmp_path):
+    """Run the record step for real; return (proc, recorded OID or None)."""
+    env_file = tmp_path / "github_env"
+    env_file.write_text("", encoding="utf-8")
+    proc = subprocess.run(
+        ["bash", "-e", "-c", _record_step_run()], cwd=str(repo),
+        capture_output=True, text=True, timeout=60,
+        env=dict(os.environ, GITHUB_REF_NAME="main", GITHUB_ENV=str(env_file),
+                 **GIT_ENV))
+    recorded = [l.split("=", 1)[1] for l in env_file.read_text(encoding="utf-8").splitlines()
+                if l.startswith("RUN_START_OID=")]
+    return proc, (recorded[0] if recorded else None)
+
+
+def test_a_tip_seen_ahead_at_the_start_is_part_of_the_baseline(tmp_path):
+    """checkout fetched B, but by the time the run starts main is already at E
+    (a child of B) and the record step verifies E. A later reset back to B
+    removes E — which this run observed — so it must stop, not compare against
+    the older tracking ref."""
+    remote, seed, ours, oid = _rewindable_clone(tmp_path)
+    e = _commit_on(remote, seed, oid["B"], "theirs.json", "[]", "theirs")
+    _set_main(remote, e)
+    proc, recorded = _run_record_step(ours, tmp_path)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    _set_main(remote, oid["B"])
+    log, bindir = _git_call_log(tmp_path)
+    proc = _run_push_env(ours, extra_env={"RUN_START_OID": recorded},
+                         path_prefix=bindir)
+    assert proc.returncode != 0, "a reset that removed the start tip was pushed over: " + proc.stdout
+    assert _pushes(log) == 0
+    assert _remote_tip(remote) == oid["B"]
+    assert "does not contain" in proc.stdout
+
+
+def test_a_tip_seen_ahead_at_the_start_still_publishes(tmp_path):
+    """The ordinary side of the same case: main was ahead of the checkout at
+    the start and stays there. That is a forward move and must publish."""
+    remote, seed, ours, oid = _rewindable_clone(tmp_path)
+    e = _commit_on(remote, seed, oid["B"], "theirs.json", "[]", "theirs")
+    _set_main(remote, e)
+    proc, recorded = _run_record_step(ours, tmp_path)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    proc = _run_push_env(ours, extra_env={"RUN_START_OID": recorded})
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    subjects = _remote_subjects(remote)
+    assert "chore(pipeline): data" in subjects and "theirs" in subjects
+    assert "::error::" not in proc.stdout

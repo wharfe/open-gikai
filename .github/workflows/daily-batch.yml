@@ -49,7 +49,8 @@ jobs:
 
       # #84. The final push checks that the remote still contains what this
       # run saw (see the commit step), and this is the earliest thing it saw:
-      # nothing has committed, pushed or fetched yet. Assigned on its own line
+      # nothing has committed or pushed yet. RUN_START_OID is the remote tip
+      # verified below, or the checked-out commit when the fetch failed. Assigned on its own line
       # rather than inside `echo "...=$(git rev-parse ...)"`, where a failure
       # would vanish into the echo and record an empty value.
       #
@@ -77,6 +78,10 @@ jobs:
               echo "::error::could not decide whether origin/${GITHUB_REF_NAME} contains ${RUN_START_OID}, the commit this run checked out (git merge-base --is-ancestor exited ${ANC_RC}). Stopping before any work."
               exit 1
             fi
+            # Record the verified tip, not the checkout: if main is already
+            # ahead of github.sha, that newer tip is something this run has
+            # observed, and a later reset that removes it must not pass.
+            RUN_START_OID=$(git rev-parse --verify "refs/daily-batch/remote-tip^{commit}")
           else
             LS_RC=0
             git ls-remote --exit-code origin "refs/heads/${GITHUB_REF_NAME}" >/dev/null || LS_RC=$?
@@ -527,13 +532,14 @@ jobs:
             # every push the fetched tip must still contain BASELINE; if not,
             # the step stops and restores nothing.
             #
-            # BASELINE is the newest origin/<branch> this checkout observed:
-            # the tip recorded right after checkout (RUN_START_OID), moved
-            # forward only by this run's own successful pushes (summarize.py's
-            # early sidecar pushes) — and, once the check below has verified a
-            # newer tip, that tip. Nothing in this job fetches before this
-            # point, so the tracking ref cannot have gone backwards — and if it
-            # does not contain RUN_START_OID, it is not trusted. Checking
+            # BASELINE is the newest origin/<branch> this run observed: the
+            # newer of the tip the record step verified (RUN_START_OID) and
+            # the tracking ref, which only this run's own successful pushes
+            # (summarize.py's early sidecar pushes) move forward — and, once
+            # the check below has verified a newer tip, that tip. Nothing in
+            # this job fetches into the tracking ref before this point, so it
+            # cannot have gone backwards; if neither observation contains the
+            # other, there is no baseline to trust. Checking
             # against RUN_START_OID alone would let a reset that removes only
             # a sidecar commit through. RUN_START_OID is absent only when this
             # tail runs outside the workflow (the tests), and then the
@@ -547,11 +553,26 @@ jobs:
                 echo "::error::RUN_START_OID=${RUN_START_OID} (recorded after checkout) is not a commit in this checkout, so there is nothing to check the remote against — NOT pushing. This run's data commit is LOCAL and dies with the runner."
                 exit 1
               fi
+              # The baseline is the newer of the two observations. The tip
+              # recorded at the start can be ahead of the tracking ref (main
+              # had moved past github.sha before the run started and this
+              # run's sidecar push lost to it), or behind it (the sidecar push
+              # landed). Neither containing the other means one of them was
+              # removed in between.
               START_RC=0
               git merge-base --is-ancestor "$RUN_START_OID" "$BASELINE" || START_RC=$?
               if [ "$START_RC" -eq 1 ]; then
-                echo "::error::origin/${GITHUB_REF_NAME} in this checkout is ${BASELINE}, which does not contain ${RUN_START_OID} (the tip recorded after checkout), so it cannot serve as the baseline — NOT pushing. This run's data commit is LOCAL and dies with the runner."
-                exit 1
+                BACK_RC=0
+                git merge-base --is-ancestor "$BASELINE" "$RUN_START_OID" || BACK_RC=$?
+                if [ "$BACK_RC" -eq 0 ]; then
+                  BASELINE="$RUN_START_OID"
+                  START_RC=0
+                elif [ "$BACK_RC" -eq 1 ]; then
+                  echo "::error::origin/${GITHUB_REF_NAME} in this checkout is ${BASELINE} and the tip recorded at the start is ${RUN_START_OID}; neither contains the other, so there is no baseline to check the remote against — NOT pushing. This run's data commit is LOCAL and dies with the runner."
+                  exit 1
+                else
+                  START_RC=$BACK_RC
+                fi
               fi
               if [ "$START_RC" -ne 0 ]; then
                 echo "::error::could not decide whether origin/${GITHUB_REF_NAME} in this checkout (${BASELINE}) contains ${RUN_START_OID}, the tip recorded after checkout (git merge-base --is-ancestor exited ${START_RC}) — NOT pushing. This run's data commit is LOCAL and dies with the runner."
