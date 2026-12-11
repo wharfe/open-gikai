@@ -1,6 +1,6 @@
 """Shared pytest fixtures: a fake Anthropic Batches client.
 
-The fake mimics only the surface summarize.py uses:
+The fake mimics only the surface summarize.py (and batch.py / bulk_batch.py) uses:
   client.messages.batches.create(requests=...)  -> object with .id / .processing_status
   client.messages.batches.retrieve(batch_id)    -> object with .processing_status / .request_counts
   client.messages.batches.results(batch_id)     -> iterable of result entries
@@ -104,6 +104,7 @@ class FakeBatches:
         self.results_by_id = {}     # batch_id -> list[_ResultEntry]
         self.expired_results = set()  # batch_ids whose results have expired
         self.cancelled = []
+        self.rejected_requests = []   # requests refused with a 400 (#51/#137)
 
     def create(self, requests):
         # Same 400 the synchronous fake raises, applied per request. The batch
@@ -111,9 +112,19 @@ class FakeBatches:
         # the fake only fails closed on the half of the layer an operator uses
         # by hand.
         for req in requests:
-            sampling = SAMPLING_PARAMS & set(req.get("params", {}))
+            params = set(req.get("params", {}))
+            sampling = SAMPLING_PARAMS & params
             if sampling:
+                self.rejected_requests.append(req)
                 raise _bad_request(sorted(sampling)[0])
+            # Allowlist, as in FakeMessages.create (#58), so the batch half
+            # fails closed on the NEXT param Claude 5 starts rejecting too, not
+            # only on the three the denylist names (#137). Every batch param
+            # goes into the HTTP body, so CLIENT_ONLY_PARAMS has no place here.
+            unknown = params - SUMMARY_LAYER_API_PARAMS
+            if unknown:
+                self.rejected_requests.append(req)
+                raise _unvetted_param(req["params"], unknown)
         self.created_requests.append(requests)
         bid = self.next_id
         self.statuses.setdefault(bid, "in_progress")
