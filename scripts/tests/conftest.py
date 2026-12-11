@@ -1,6 +1,6 @@
 """Shared pytest fixtures: a fake Anthropic Batches client.
 
-The fake mimics only the surface summarize.py uses:
+The fake mimics only the surface summarize.py (and batch.py / bulk_batch.py) uses:
   client.messages.batches.create(requests=...)  -> object with .id / .processing_status
   client.messages.batches.retrieve(batch_id)    -> object with .processing_status / .request_counts
   client.messages.batches.results(batch_id)     -> iterable of result entries
@@ -41,7 +41,7 @@ SUMMARY_LAYER_API_PARAMS = frozenset(
 CLIENT_ONLY_PARAMS = frozenset({"timeout"})
 
 
-def _unvetted_param(params: dict, unknown: set):
+def _unvetted_param(params: dict, unknown: set, batch: bool = False):
     """What the fake answers a param nobody added to the allowlist with.
 
     Not a faithful API response — a param like ``service_tier`` is valid on the
@@ -50,15 +50,20 @@ def _unvetted_param(params: dict, unknown: set):
     assertions on ``create_calls`` are what make that fail closed.
     """
     import anthropic
+    # A batch request has no client-only kwargs: every param is in the body.
+    where = ("SUMMARY_LAYER_API_PARAMS" if batch
+             else "SUMMARY_LAYER_API_PARAMS or CLIENT_ONLY_PARAMS")
+    url = ("https://api.anthropic.com/v1/messages/batches" if batch
+           else "https://api.anthropic.com/v1/messages")
     return anthropic.BadRequestError(
         message=(
             f"fake client: {sorted(unknown)} is not in the summary layer's "
-            f"param allowlist (#58) — add it to SUMMARY_LAYER_API_PARAMS or "
-            f"CLIENT_ONLY_PARAMS deliberately, with a test"
+            f"param allowlist (#58) — add it to {where} deliberately, "
+            f"with a test"
         ),
         response=httpx2.Response(
             400,
-            request=httpx2.Request("POST", "https://api.anthropic.com/v1/messages"),
+            request=httpx2.Request("POST", url),
         ),
         body=None,
     )
@@ -104,6 +109,7 @@ class FakeBatches:
         self.results_by_id = {}     # batch_id -> list[_ResultEntry]
         self.expired_results = set()  # batch_ids whose results have expired
         self.cancelled = []
+        self.rejected_requests = []   # requests refused with a 400 (#51/#137)
 
     def create(self, requests):
         # Same 400 the synchronous fake raises, applied per request. The batch
@@ -111,9 +117,19 @@ class FakeBatches:
         # the fake only fails closed on the half of the layer an operator uses
         # by hand.
         for req in requests:
-            sampling = SAMPLING_PARAMS & set(req.get("params", {}))
+            params = set(req.get("params", {}))
+            sampling = SAMPLING_PARAMS & params
             if sampling:
+                self.rejected_requests.append(req)
                 raise _bad_request(sorted(sampling)[0])
+            # Allowlist, as in FakeMessages.create (#58), so the batch half
+            # fails closed on the NEXT param Claude 5 starts rejecting too, not
+            # only on the three the denylist names (#137). Every batch param
+            # goes into the HTTP body, so CLIENT_ONLY_PARAMS has no place here.
+            unknown = params - SUMMARY_LAYER_API_PARAMS
+            if unknown:
+                self.rejected_requests.append(req)
+                raise _unvetted_param(req["params"], unknown, batch=True)
         self.created_requests.append(requests)
         bid = self.next_id
         self.statuses.setdefault(bid, "in_progress")

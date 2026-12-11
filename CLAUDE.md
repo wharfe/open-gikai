@@ -63,7 +63,10 @@ The summary pipeline (`scripts/summarize.py` + `scripts/pipeline/grouper.py` + `
    builders for real values, and separately AST-sweeps every summary-layer module for a hand-rolled request
    that bypassed them. The recurring failure is a sibling script drifting from the rule, so it also *imports*
    `batch.py` / `bulk_batch.py` — they had been dead on import for months while a source-reading test
-   reported them compliant.
+   reported them compliant. Since #137 `scripts/tests/test_batch_requests.py` also drives both scripts' `run`
+   up to each phase's submit against conftest's fake client, whose `batches.create` refuses any param outside
+   the allowlist — the AST sweep cannot follow a param added to a builder's output after the call
+   (`req["params"]["temperature"] = 0`), the wire check can.
 3. **Prompt-only behavior**: All summarization rules live in `prompts.py` and are open-source. No retrieval-augmented prompts, no examples sourced from prior runs.
 4. **No conversational UI inside OpenGIKAI's domain**: Chat answers are non-deterministic and break the "Claude AI summary" transparency label. External MCP server (separate Vercel project) is fine because clients bring their own LLM and we expose only deterministic JSON.
 
