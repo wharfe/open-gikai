@@ -980,8 +980,9 @@ jobs:
     # The job timeout must outlast the check's WORST case, not its sleeps: each
     # attempt can also spend its 30 s fetch timeout, so 31 x 30 s + 30 x 60 s
     # is ~46 min before setup. A job killed by its timeout never prints STALE/UNKNOWN,
-    # and a timed-out job may read as cancelled rather than failed to
-    # notify-on-failure's `failure()`. 55 covers it with setup to spare.
+    # and a timed-out job concludes cancelled rather than failed, which
+    # notify-downstream-failure's `result == 'failure'` does not report. 55
+    # covers it with setup to spare.
     timeout-minutes: 55
     permissions:
       contents: read
@@ -1004,31 +1005,45 @@ jobs:
         run: python3 scripts/check_site_freshness.py --attempts 31 --sleep 60
 
   # Surface hard job failures (NDL 403, Anthropic credit exhaustion, a failed
-  # MCP deploy, etc.) as a GitHub Issue so they don't sit silently until someone
-  # runs `gh run list`. Runs even when the fetch step itself dies, since it's a
-  # separate job.
+  # MCP deploy, a stale site, etc.) as a GitHub Issue so they don't sit silently
+  # until someone runs `gh run list`. Two jobs, split by #90:
+  #
+  # - notify-on-failure reports the PUBLISH. It used to need deploy-mcp and
+  #   verify-site as well, and `needs` waits for every listed job, so a publish
+  #   that died at minute 2 raised its issue only after those finished (~19 min
+  #   normally, up to ~46-60). Now it waits only for the publish and for
+  #   notify-stuck-batch (about a minute; see below).
+  # - notify-downstream-failure reports deploy-mcp and verify-site (#85, #102: a
+  #   stale MCP server or site answers 200 and looks like nothing but a red
+  #   check nobody opens).
+  #
+  # ONE MORNING, ONE ISSUE. Three jobs can open a `pipeline-failure` issue:
+  # notify-stuck-batch, then these two. Each looks for an open issue with the
+  # label and creates one only if there is none, so two of them running at the
+  # same moment can both see "none" and both create. `needs` chains them into a
+  # single order — stuck -> publish -> downstream — so each later one finds the
+  # earlier one's issue and comments on it. Runs are already serialized by the
+  # workflow-level `concurrency: daily-batch`. Job-level `concurrency` was
+  # rejected for this: a newer pending job cancels an older pending one, which
+  # would drop a notification silently once a third job joined the group.
+  #
+  # The create-or-update block is inlined in both jobs rather than shared
+  # through a reusable workflow on purpose: a mistake in a called workflow is a
+  # startup error for the WHOLE run, publish included, and pytest cannot see
+  # it. scripts/tests/test_notify_on_failure.py pins the two blocks
+  # byte-identical instead, and evaluates both `if:` conditions over a table of
+  # job results.
   notify-on-failure:
-    name: Notify on failure
-    # deploy-mcp too, not just the publish. #85 went unnoticed for three months
-    # because a stale MCP server looks like nothing: a red check nobody opens.
-    # `failure()` is true if EITHER needed job failed, so the morning that stops
-    # deploying the MCP server raises the same issue a failed publish does.
-    #
-    # The cost, paid knowingly: `needs` waits for BOTH, so a publish failure no
-    # longer raises its issue immediately — it waits out deploy-mcp, which is
-    # ~19 minutes on the measured normal path and up to its 60-minute timeout.
-    # Acceptable because this is a once-a-morning GitHub issue and not a page,
-    # and because the alternative — one notify job per needed job — duplicates
-    # the create-or-update logic and can file the same morning twice. #90 tracks
-    # decoupling the latency without losing either signal.
-    #
-    # verify-site joins for the same reason (#102): a site that stopped
-    # rebuilding answers 200 and looks like nothing. It runs alongside
-    # deploy-mcp, so it adds latency only when it is the slower of the two (up
-    # to ~46 minutes when the site really is behind or unreachable).
-    needs: [fetch-and-summarize, deploy-mcp, verify-site]
+    name: Notify on publish failure
+    # notify-stuck-batch is here for ORDER only (see above). The price: its
+    # own failure is an ancestor failure too, so `failure()` fires on a
+    # morning the publish was green but that notifier broke — the body says so.
+    # `failure()` is exact otherwise: no other ancestor can fail.
+    needs: [fetch-and-summarize, notify-stuck-batch]
     if: failure()
     runs-on: ubuntu-latest
+    # It holds the downstream notifier behind it; a hung gh must not.
+    timeout-minutes: 5
     permissions:
       issues: write
     steps:
@@ -1047,17 +1062,113 @@ jobs:
           # summary failure now reds the job too, and it is the one cause here
           # whose data is already committed — say so, or the first reaction is to
           # go looking for lost threads that are not lost.
-          # Two jobs can red this now, and they fail for unrelated reasons. Read
-          # WHICH job failed first: a Deploy MCP server failure says nothing
-          # about the day's threads (they are already pushed), and a publish
-          # failure says nothing about the MCP server.
-          BODY=$(printf '`Daily Batch` failed on %s.\n\nRun log: %s\n\nCheck which job went red first.\n\n**fetch-and-summarize** (the publish): NDL API 403 (datacenter IP block), Anthropic credit exhaustion, Anthropic batch timeout (summary phase), a fetcher schema change, or a date that produced nothing that reached the site — check the run summary for "Nothing reached the site on", "held for a human decision", or "Permanently lost". That covers a rejected request AND an answer that could not be assembled into a thread, so do not assume a 400; it publishes normally and only alerts. A held or abandoned sidecar can red the run with the Summarize step never running at all — check the Collect step annotations too.\n\n**deploy-mcp** (the MCP server, #85): what the MCP server is serving is unconfirmed — read the job to see whether the deploy failed or the freshness check did, and note the check has four outcomes and only ONE of them is staleness — "could not reach the server at all" and "could not read the committed data either" are the other two reds, and both say nothing about whether the server is old. Causes: the VERCEL_TOKEN secret missing, expired, or not scoped to the team that owns open-gikai-mcp (the CLI reports that last one as "Project not found"); or the deployed server genuinely disagreeing with the committed data. This job runs whether or not the publish above succeeded, so do not read a failure here as saying anything about the day threads either way.\n\n**verify-site** (the site on Cloudflare Workers, #102): the log says STALE or UNKNOWN. STALE means open-gikai.net answered with a thread index that disagrees with the committed data — its Cloudflare Workers Builds build failed or never started; check the Workers Builds history for open-gikai, and re-running the latest main build needs a human go-ahead. UNKNOWN means /__deployment.json could not be read at all; that is not evidence the site is behind.' "$DATE_TAG" "$RUN_URL")
+          DETAILS='**fetch-and-summarize** (the publish): NDL API 403 (datacenter IP block), Anthropic credit exhaustion, Anthropic batch timeout (summary phase), a fetcher schema change, or a date that produced nothing that reached the site — check the run summary for "Nothing reached the site on", "held for a human decision", or "Permanently lost". That covers a rejected request AND an answer that could not be assembled into a thread, so do not assume a 400; it publishes normally and only alerts. A held or abandoned sidecar can red the run with the Summarize step never running at all — check the Collect step annotations too.
+
+          If fetch-and-summarize is green in the run, the failure was **notify-stuck-batch** itself (it is a prerequisite of this notifier, for ordering): the stuck-batch check or its gh call broke, so a stuck batch may have gone unreported.
+
+          deploy-mcp and verify-site are reported separately, by "Notify on deploy/verify failure", in a comment of their own.'
+          # --- shared create-or-update: keep byte-identical in notify-on-failure and notify-downstream-failure ---
+          # DETAILS goes in as a %s argument, never into the format string.
+          BODY=$(printf '`Daily Batch` failed on %s.\n\nRun log: %s\n\n%s' "$DATE_TAG" "$RUN_URL" "$DETAILS")
           # Ensure the dedup label exists (no-op if already present).
           gh label create pipeline-failure \
             --color B60205 \
             --description "Daily batch pipeline failure" 2>/dev/null || true
-          EXISTING=$(gh issue list --state open --label pipeline-failure \
-            --json number --jq '.[0].number' 2>/dev/null || true)
+          # A failed lookup is not "no open issue": reading it that way opens a
+          # second issue on exactly the morning the API is flaky. Retry; only if
+          # every attempt fails, create anyway (a duplicate beats a lost
+          # notification) and say why.
+          EXISTING=""
+          LOOKED_UP=""
+          for attempt in 1 2 3; do
+            if OUT=$(gh issue list --state open --label pipeline-failure \
+                       --json number --jq '.[0].number'); then
+              EXISTING="$OUT"
+              LOOKED_UP=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep "${LOOKUP_RETRY_SLEEP:-10}"; fi
+          done
+          if [ -z "$LOOKED_UP" ]; then
+            echo "::warning::Could not list open pipeline-failure issues (3 attempts); opening a new one, which may duplicate an open issue."
+            BODY=$(printf '%s\n\n(Opened as a new issue because looking up the open one failed 3 times; check for a duplicate.)' "$BODY")
+          fi
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "Daily Batch failed" \
+              --label pipeline-failure --body "$BODY"
+          fi
+
+  notify-downstream-failure:
+    name: Notify on deploy/verify failure
+    # notify-on-failure is here for ORDER only: on a morning both the publish
+    # and a downstream job fail, this one looks for the issue after that one
+    # has opened it. Its result is read only to report the notifier itself
+    # failing (below), never to report the publish a second time.
+    needs: [notify-on-failure, deploy-mcp, verify-site]
+    # NOT `failure()`: that is true when ANY ancestor failed, and the publish is
+    # an ancestor, so it would report a publish failure a second time.
+    # `!cancelled()` replaces the implicit success(), which would skip this job
+    # whenever notify-on-failure was skipped (i.e. on every green publish).
+    # A job killed by its own timeout-minutes concludes `cancelled`, not
+    # `failure`, and is not reported here — the same as before #90.
+    #
+    # It also reports notify-on-failure ITSELF failing: that job's gh call is
+    # the only thing that says the publish failed, and nothing else would say
+    # it broke.
+    if: ${{ !cancelled() && (needs.deploy-mcp.result == 'failure' || needs.verify-site.result == 'failure' || needs.notify-on-failure.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update failure-tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DEPLOY_MCP_RESULT: ${{ needs.deploy-mcp.result }}
+          VERIFY_SITE_RESULT: ${{ needs.verify-site.result }}
+          NOTIFY_PUBLISH_RESULT: ${{ needs.notify-on-failure.result }}
+        run: |
+          DATE_TAG=$(date -u +%Y-%m-%d)
+          # Neither job says anything about the day's threads: by the time they
+          # run, the publish has pushed or failed on its own (and a publish
+          # failure is reported by "Notify on publish failure").
+          DETAILS="deploy-mcp: ${DEPLOY_MCP_RESULT} / verify-site: ${VERIFY_SITE_RESULT} / notify-on-failure: ${NOTIFY_PUBLISH_RESULT}
+
+          "'If **notify-on-failure** is the one that failed, the publish-failure notifier itself broke (its gh call): a failed fetch-and-summarize in this run may have gone unreported — open the run and check it.
+
+          **deploy-mcp** (the MCP server, #85): what the MCP server is serving is unconfirmed — read the job to see whether the deploy failed or the freshness check did, and note the check has four outcomes and only ONE of them is staleness — "could not reach the server at all" and "could not read the committed data either" are the other two reds, and both say nothing about whether the server is old. Causes: the VERCEL_TOKEN secret missing, expired, or not scoped to the team that owns open-gikai-mcp (the CLI reports that last one as "Project not found"); or the deployed server genuinely disagreeing with the committed data. This job runs whether or not the publish succeeded, so do not read a failure here as saying anything about the day threads either way.
+
+          **verify-site** (the site on Cloudflare Workers, #102): the log says STALE or UNKNOWN. STALE means open-gikai.net answered with a thread index that disagrees with the committed data — its Cloudflare Workers Builds build failed or never started; check the Workers Builds history for open-gikai, and re-running the latest main build needs a human go-ahead. UNKNOWN means /__deployment.json could not be read at all; that is not evidence the site is behind.'
+          # --- shared create-or-update: keep byte-identical in notify-on-failure and notify-downstream-failure ---
+          # DETAILS goes in as a %s argument, never into the format string.
+          BODY=$(printf '`Daily Batch` failed on %s.\n\nRun log: %s\n\n%s' "$DATE_TAG" "$RUN_URL" "$DETAILS")
+          # Ensure the dedup label exists (no-op if already present).
+          gh label create pipeline-failure \
+            --color B60205 \
+            --description "Daily batch pipeline failure" 2>/dev/null || true
+          # A failed lookup is not "no open issue": reading it that way opens a
+          # second issue on exactly the morning the API is flaky. Retry; only if
+          # every attempt fails, create anyway (a duplicate beats a lost
+          # notification) and say why.
+          EXISTING=""
+          LOOKED_UP=""
+          for attempt in 1 2 3; do
+            if OUT=$(gh issue list --state open --label pipeline-failure \
+                       --json number --jq '.[0].number'); then
+              EXISTING="$OUT"
+              LOOKED_UP=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep "${LOOKUP_RETRY_SLEEP:-10}"; fi
+          done
+          if [ -z "$LOOKED_UP" ]; then
+            echo "::warning::Could not list open pipeline-failure issues (3 attempts); opening a new one, which may duplicate an open issue."
+            BODY=$(printf '%s\n\n(Opened as a new issue because looking up the open one failed 3 times; check for a duplicate.)' "$BODY")
+          fi
           if [ -n "$EXISTING" ]; then
             gh issue comment "$EXISTING" --body "$BODY"
           else
@@ -1084,6 +1195,9 @@ jobs:
     # this pipeline keeps paying (#66); do not trade a warning for quiet.
     if: always()
     runs-on: ubuntu-latest
+    # notify-on-failure waits for this job (for ordering, #90), so a hang here
+    # would hold the publish-failure issue back by the default 360 minutes.
+    timeout-minutes: 10
     permissions:
       contents: read
       issues: write

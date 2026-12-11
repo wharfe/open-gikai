@@ -545,11 +545,15 @@ def test_only_the_default_branch_can_deploy_to_production():
 def test_a_failed_deploy_raises_an_issue_and_not_just_a_red_check():
     """#85 was invisible for three months. A red check is not a notification."""
     spec, _ = _deploy_job()
-    notify = spec["jobs"]["notify-on-failure"]
+    # Since #90 the deploy is reported by its own notifier, so a publish failure
+    # no longer waits out this job. test_notify_on_failure.py evaluates the
+    # condition over every combination of results; this is the #85 half of it.
+    notify = spec["jobs"]["notify-downstream-failure"]
     assert "deploy-mcp" in notify["needs"], (
         "a morning that stops deploying the MCP server must raise the same "
-        "issue a failed publish does")
-    assert notify["if"] == "failure()"
+        "pipeline-failure issue a failed publish does")
+    assert "needs.deploy-mcp.result == 'failure'" in notify["if"]
+    assert "!cancelled()" in notify["if"]
 
 
 def test_the_python_the_check_runs_on_is_pinned():

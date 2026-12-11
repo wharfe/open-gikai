@@ -527,7 +527,9 @@ because the watch paths skip sidecar-only pushes — leaves the old site answeri
 `scripts/check_site_freshness.py`, which reads `/__deployment.json` (per-date
 thread counts written at build time) and compares it with the committed
 `data/threads/` — 31 attempts, 60 s apart (30 minutes), up to ~46 minutes counting each
-fetch's own timeout; a red joins `notify-on-failure`. Its green
+fetch's own timeout; a red is reported by `notify-downstream-failure`, the
+notifier it shares with `deploy-mcp` — split from the publish's `notify-on-failure`
+in #90 so a publish failure no longer waits out these two. Its green
 has the same limit as `deploy-mcp`'s: **the site agrees with the branch tip**, not
 that today's threads exist (the publish's own red says that), and it stops at the
 first match — a stale build landing later that morning is caught only the next

@@ -328,11 +328,15 @@ def test_verify_site_waits_long_enough_for_a_build():
 def test_a_stale_site_raises_the_failure_issue():
     """A red check nobody opens is not a notification (#85, now for the site)."""
     spec, _ = _verify_job()
-    notify = spec["jobs"]["notify-on-failure"]
+    # Since #90 the site check is reported by its own notifier, so a publish
+    # failure no longer waits out this job. test_notify_on_failure.py evaluates
+    # the condition over every combination of results.
+    notify = spec["jobs"]["notify-downstream-failure"]
     assert "verify-site" in notify["needs"]
-    assert notify["if"] == "failure()"
+    assert "needs.verify-site.result == 'failure'" in notify["if"]
+    assert "!cancelled()" in notify["if"]
     body = next(s["run"] for s in notify["steps"] if "run" in s)
-    assert "verify-site" in body
+    assert "**verify-site**" in body
 
 
 def test_uptime_fails_when_the_sitemap_is_not_200():
