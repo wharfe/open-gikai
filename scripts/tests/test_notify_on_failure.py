@@ -106,7 +106,7 @@ def _evaluate_if(expr, jobs, name, results, run_cancelled):
 
 
 def _simulate(jobs, publish, stuck, deploy, verify, run_cancelled=False,
-              publish_notifier_breaks=False):
+              publish_notifier_breaks=None):
     """Which notifiers run, given the results of the jobs they depend on."""
     results = {PUBLISH: publish, STUCK: stuck,
                "deploy-mcp": deploy, "verify-site": verify}
@@ -117,7 +117,7 @@ def _simulate(jobs, publish, stuck, deploy, verify, run_cancelled=False,
         if not fired[name]:
             results[name] = "skipped"
         elif name == NOTIFY_PUBLISH and publish_notifier_breaks:
-            results[name] = "failure"
+            results[name] = publish_notifier_breaks  # "failure" or "cancelled"
         else:
             results[name] = "success"
     return fired
@@ -174,13 +174,16 @@ def test_the_downstream_notifier_fires_only_for_its_own_jobs():
     bare failure() is caught."""
     jobs = _jobs()
     for publish, stuck, deploy, verify, breaks in itertools.product(
-            RESULTS, RESULTS, RESULTS, RESULTS, (False, True)):
+            RESULTS, RESULTS, RESULTS, RESULTS, (None, "failure", "cancelled")):
         fired = _simulate(jobs, publish, stuck, deploy, verify,
                           publish_notifier_breaks=breaks)
-        # The one extra case: the publish notifier ran and ITS gh call failed.
-        # Nothing else would say the publish failure went unreported.
+        # The extra cases: a notifier before it broke. The publish notifier
+        # ran and failed or timed out (nothing else would say the publish
+        # failure went unreported), or the stuck notifier timed out (its
+        # failure is already the publish notifier's failure()).
         expected = ("failure" in (deploy, verify)
-                    or (breaks and fired[NOTIFY_PUBLISH]))
+                    or bool(breaks and fired[NOTIFY_PUBLISH])
+                    or stuck == "cancelled")
         assert fired[NOTIFY_DOWNSTREAM] == expected, (
             publish, stuck, deploy, verify, breaks, fired)
 
@@ -282,7 +285,10 @@ S={state}
 echo "$*" >> "$S/calls"
 case "$1 $2" in
   "label create") exit 0 ;;
-  "issue list")
+  "issue list") echo "search-backed lookup used" >&2; exit 1 ;;
+  "api repos/"*)
+    case "$2" in "repos/$GH_REPO/issues?"*"labels=pipeline-failure"*"state=open"*) ;;
+      *) echo "unexpected api call: $2" >&2; exit 1 ;; esac
     if [ -f "$S/list-fails" ]; then n=$(cat "$S/list-fails")
       if [ "$n" -gt 0 ]; then echo $((n-1)) > "$S/list-fails"; exit 1; fi
     fi
@@ -296,6 +302,8 @@ esac
 
 
 _EXPR_VALUES = {
+    "github.repository": "owner/repo",
+    "needs.notify-stuck-batch.result": "success",
     "needs.deploy-mcp.result": "failure",
     "needs.verify-site.result": "success",
     "needs.notify-on-failure.result": "success",
@@ -333,7 +341,9 @@ def test_a_morning_with_both_failures_opens_one_issue(tmp_path):
 
 def test_a_failed_lookup_is_retried_and_not_read_as_no_issue(tmp_path):
     """`|| true` on the lookup used to turn an API blip into "no open issue",
-    i.e. a second issue on the morning the API is flaky."""
+    i.e. a second issue on the morning the API is flaky. (The fake gh also
+    refuses `gh issue list`: that is search-backed and can miss the issue the
+    previous job created seconds earlier.)"""
     jobs = _jobs()
     bindir, state = _fake_gh(tmp_path)
     _run_notifier(jobs[NOTIFY_PUBLISH], bindir)

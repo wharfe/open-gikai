@@ -1022,7 +1022,10 @@ jobs:
   # label and creates one only if there is none, so two of them running at the
   # same moment can both see "none" and both create. `needs` chains them into a
   # single order — stuck -> publish -> downstream — so each later one finds the
-  # earlier one's issue and comments on it. Runs are already serialized by the
+  # earlier one's issue and comments on it (the two notifiers below look it up
+  # through REST, which sees a just-created issue; notify-stuck-batch, first in
+  # the order, still uses `gh issue list` and still reads a failed lookup as
+  # "none" — not changed here). Runs are already serialized by the
   # workflow-level `concurrency: daily-batch`. Job-level `concurrency` was
   # rejected for this: a newer pending job cancels an older pending one, which
   # would drop a notification silently once a third job joined the group.
@@ -1074,6 +1077,9 @@ jobs:
           gh label create pipeline-failure \
             --color B60205 \
             --description "Daily batch pipeline failure" 2>/dev/null || true
+          # REST, not `gh issue list --label`: that one goes through the search
+          # index, which can miss an issue created seconds ago — and since #90
+          # the job before this one may have created it seconds ago.
           # A failed lookup is not "no open issue": reading it that way opens a
           # second issue on exactly the morning the API is flaky. Retry; only if
           # every attempt fails, create anyway (a duplicate beats a lost
@@ -1081,8 +1087,8 @@ jobs:
           EXISTING=""
           LOOKED_UP=""
           for attempt in 1 2 3; do
-            if OUT=$(gh issue list --state open --label pipeline-failure \
-                       --json number --jq '.[0].number'); then
+            if OUT=$(gh api "repos/$GH_REPO/issues?labels=pipeline-failure&state=open&per_page=100" \
+                       --jq '[.[] | select(.pull_request == null)][0].number // empty'); then
               EXISTING="$OUT"
               LOOKED_UP=1
               break
@@ -1102,11 +1108,12 @@ jobs:
 
   notify-downstream-failure:
     name: Notify on deploy/verify failure
-    # notify-on-failure is here for ORDER only: on a morning both the publish
-    # and a downstream job fail, this one looks for the issue after that one
-    # has opened it. Its result is read only to report the notifier itself
-    # failing (below), never to report the publish a second time.
-    needs: [notify-on-failure, deploy-mcp, verify-site]
+    # notify-on-failure (and through it notify-stuck-batch) is here for ORDER:
+    # on a morning both the publish and a downstream job fail, this one looks
+    # for the issue after that one has opened it. Their results are read only
+    # to report a notifier itself breaking (below), never to report the
+    # publish a second time.
+    needs: [notify-on-failure, notify-stuck-batch, deploy-mcp, verify-site]
     # NOT `failure()`: that is true when ANY ancestor failed, and the publish is
     # an ancestor, so it would report a publish failure a second time.
     # `!cancelled()` replaces the implicit success(), which would skip this job
@@ -1114,10 +1121,12 @@ jobs:
     # A job killed by its own timeout-minutes concludes `cancelled`, not
     # `failure`, and is not reported here — the same as before #90.
     #
-    # It also reports notify-on-failure ITSELF failing: that job's gh call is
-    # the only thing that says the publish failed, and nothing else would say
-    # it broke.
-    if: ${{ !cancelled() && (needs.deploy-mcp.result == 'failure' || needs.verify-site.result == 'failure' || needs.notify-on-failure.result == 'failure') }}
+    # It also reports the two notifiers before it breaking: notify-on-failure
+    # failing or timing out (its gh call is the only thing that says the
+    # publish failed), and notify-stuck-batch timing out (its failure is
+    # already notify-on-failure's `failure()`, its timeout is not). Under
+    # `!cancelled()` a `cancelled` result can only be a job's own timeout.
+    if: ${{ !cancelled() && (needs.deploy-mcp.result == 'failure' || needs.verify-site.result == 'failure' || needs.notify-on-failure.result == 'failure' || needs.notify-on-failure.result == 'cancelled' || needs.notify-stuck-batch.result == 'cancelled') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -1131,14 +1140,15 @@ jobs:
           DEPLOY_MCP_RESULT: ${{ needs.deploy-mcp.result }}
           VERIFY_SITE_RESULT: ${{ needs.verify-site.result }}
           NOTIFY_PUBLISH_RESULT: ${{ needs.notify-on-failure.result }}
+          NOTIFY_STUCK_RESULT: ${{ needs.notify-stuck-batch.result }}
         run: |
           DATE_TAG=$(date -u +%Y-%m-%d)
           # Neither job says anything about the day's threads: by the time they
           # run, the publish has pushed or failed on its own (and a publish
           # failure is reported by "Notify on publish failure").
-          DETAILS="deploy-mcp: ${DEPLOY_MCP_RESULT} / verify-site: ${VERIFY_SITE_RESULT} / notify-on-failure: ${NOTIFY_PUBLISH_RESULT}
+          DETAILS="deploy-mcp: ${DEPLOY_MCP_RESULT} / verify-site: ${VERIFY_SITE_RESULT} / notify-on-failure: ${NOTIFY_PUBLISH_RESULT} / notify-stuck-batch: ${NOTIFY_STUCK_RESULT}
 
-          "'If **notify-on-failure** is the one that failed, the publish-failure notifier itself broke (its gh call): a failed fetch-and-summarize in this run may have gone unreported — open the run and check it.
+          "'If **notify-on-failure** failed or was cancelled (timed out), the publish-failure notifier itself broke: a failed fetch-and-summarize in this run may have gone unreported — open the run and check it. If **notify-stuck-batch** was cancelled, it timed out and a stuck summary batch may have gone unreported.
 
           **deploy-mcp** (the MCP server, #85): what the MCP server is serving is unconfirmed — read the job to see whether the deploy failed or the freshness check did, and note the check has four outcomes and only ONE of them is staleness — "could not reach the server at all" and "could not read the committed data either" are the other two reds, and both say nothing about whether the server is old. Causes: the VERCEL_TOKEN secret missing, expired, or not scoped to the team that owns open-gikai-mcp (the CLI reports that last one as "Project not found"); or the deployed server genuinely disagreeing with the committed data. This job runs whether or not the publish succeeded, so do not read a failure here as saying anything about the day threads either way.
 
@@ -1150,6 +1160,9 @@ jobs:
           gh label create pipeline-failure \
             --color B60205 \
             --description "Daily batch pipeline failure" 2>/dev/null || true
+          # REST, not `gh issue list --label`: that one goes through the search
+          # index, which can miss an issue created seconds ago — and since #90
+          # the job before this one may have created it seconds ago.
           # A failed lookup is not "no open issue": reading it that way opens a
           # second issue on exactly the morning the API is flaky. Retry; only if
           # every attempt fails, create anyway (a duplicate beats a lost
@@ -1157,8 +1170,8 @@ jobs:
           EXISTING=""
           LOOKED_UP=""
           for attempt in 1 2 3; do
-            if OUT=$(gh issue list --state open --label pipeline-failure \
-                       --json number --jq '.[0].number'); then
+            if OUT=$(gh api "repos/$GH_REPO/issues?labels=pipeline-failure&state=open&per_page=100" \
+                       --jq '[.[] | select(.pull_request == null)][0].number // empty'); then
               EXISTING="$OUT"
               LOOKED_UP=1
               break
