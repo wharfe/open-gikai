@@ -622,7 +622,9 @@ def test_a_rewind_with_a_new_commit_on_top_is_not_published_onto(tmp_path):
     proc = _run_push_env(ours, path_prefix=bindir)
     assert proc.returncode != 0, "published onto a reset remote: " + proc.stdout
     assert _remote_tip(remote) == d
-    assert "chore(pipeline): data" not in _remote_subjects(remote)
+    subjects = _remote_subjects(remote)
+    assert "chore(pipeline): data" not in subjects
+    assert "removed" not in subjects
     assert _pushes(log) == 0
     assert "does not contain" in proc.stdout
     assert "LOCAL" in proc.stdout
@@ -850,7 +852,8 @@ def test_the_checkout_tip_is_recorded_before_anything_can_move_it(tmp_path):
         env=dict(os.environ, GITHUB_REF_NAME="main", GITHUB_ENV=str(env_file),
                  **GIT_ENV))
     assert proc.returncode == 0, proc.stdout + proc.stderr
-    assert "RUN_START_OID=%s" % oid["B"] in env_file.read_text(encoding="utf-8")
+    assert ("RUN_START_OID=%s" % oid["B"]) in env_file.read_text(
+        encoding="utf-8").splitlines()
 
 
 def test_the_check_fetch_does_not_move_the_tracking_ref(tmp_path):
@@ -919,3 +922,63 @@ def test_an_undecidable_ancestry_stops_rather_than_pushing(tmp_path):
     assert _pushes(log) == 0
     assert "could not decide" in proc.stdout
     assert _remote_tip(remote) == oid["B"]
+
+
+def test_a_commit_taken_in_by_a_retry_and_then_removed_is_not_restored(tmp_path):
+    """BASELINE advances to every tip a check has verified. A retry that rebased
+    onto someone's E has observed E; if E is then removed (main reset to B),
+    a baseline frozen at the start (B) passes the next check and the push
+    publishes onto history that no longer has E."""
+    remote, seed, ours, oid = _rewindable_clone(tmp_path)
+    e = _commit_on(remote, seed, oid["B"], "theirs.json", "[]", "theirs")
+    _set_main(remote, e)
+    # Received pushes: the first post-rebase push (attempt 1) is refused.
+    _reject_pushes(remote, times=1)
+    real = shutil.which("git")
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    log = tmp_path / "git-calls.log"
+    count = tmp_path / "check-fetches"
+    # Before the 4th check fetch (attempt 2's pre-rebase check): reset to B.
+    (bindir / "git").write_text(
+        '#!/bin/sh\n'
+        'printf "%%s\\n" "$*" >> "%s"\n'
+        'case "$*" in *"--refmap="*)\n'
+        '  N=$(cat "%s" 2>/dev/null || echo 0); N=$((N+1)); echo "$N" > "%s"\n'
+        '  if [ "$N" -eq 4 ]; then "%s" -C "%s" update-ref refs/heads/main %s; fi;;\n'
+        'esac\n'
+        'exec "%s" "$@"\n' % (log, count, count, real, remote, oid["B"], real),
+        encoding="utf-8")
+    (bindir / "git").chmod(0o755)
+    proc = _run_push_env(ours, extra_env={"RUN_START_OID": oid["B"]},
+                         path_prefix=str(bindir))
+    assert proc.returncode != 0, "published onto a reset that removed E: " + proc.stdout
+    assert _remote_tip(remote) == oid["B"]
+    assert "chore(pipeline): data" not in _remote_subjects(remote)
+    assert "does not contain" in proc.stdout
+    assert e in proc.stdout
+
+
+def test_the_record_step_stops_when_the_checkout_tip_was_already_removed(tmp_path):
+    """checkout fetches github.sha — main as it was when the run was queued.
+    If main was reset past it before the run started, stop before an hour of
+    paid work (and before summarize.py's early push could put it back)."""
+    yaml = pytest.importorskip("yaml")
+    path = os.path.join(REPO_ROOT, ".github", "workflows", "daily-batch.yml")
+    with open(path, encoding="utf-8") as fh:
+        steps = yaml.safe_load(fh.read())["jobs"]["fetch-and-summarize"]["steps"]
+    run = next(s for s in steps
+               if s.get("name") == "Record the remote tip this run started from")["run"]
+    remote, _, ours, oid = _rewindable_clone(tmp_path)
+    _set_main(remote, oid["A"])
+    env_file = tmp_path / "github_env"
+    env_file.write_text("", encoding="utf-8")
+    proc = subprocess.run(
+        ["bash", "-e", "-c", run], cwd=str(ours), capture_output=True, text=True,
+        timeout=60,
+        env=dict(os.environ, GITHUB_REF_NAME="main", GITHUB_ENV=str(env_file),
+                 **GIT_ENV))
+    assert proc.returncode != 0, proc.stdout + proc.stderr
+    assert "::error::" in proc.stdout
+    assert "does not contain" in proc.stdout
+    assert "RUN_START_OID=" not in env_file.read_text(encoding="utf-8")
