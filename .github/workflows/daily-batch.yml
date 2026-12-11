@@ -81,7 +81,10 @@ jobs:
             # Record the verified tip, not the checkout: if main is already
             # ahead of github.sha, that newer tip is something this run has
             # observed, and a later reset that removes it must not pass.
-            RUN_START_OID=$(git rev-parse --verify "refs/daily-batch/remote-tip^{commit}")
+            if ! RUN_START_OID=$(git rev-parse --verify --quiet "refs/daily-batch/remote-tip^{commit}"); then
+              echo "::error::fetched origin/${GITHUB_REF_NAME} but cannot resolve the fetched tip. Stopping before any work."
+              exit 1
+            fi
           else
             LS_RC=0
             git ls-remote --exit-code origin "refs/heads/${GITHUB_REF_NAME}" >/dev/null || LS_RC=$?
@@ -532,11 +535,12 @@ jobs:
             # every push the fetched tip must still contain BASELINE; if not,
             # the step stops and restores nothing.
             #
-            # BASELINE is the newest origin/<branch> this run observed: the
-            # newer of the tip the record step verified (RUN_START_OID) and
-            # the tracking ref, which only this run's own successful pushes
-            # (summarize.py's early sidecar pushes) move forward — and, once
-            # the check below has verified a newer tip, that tip. Nothing in
+            # BASELINE is the newest origin/<branch> this run observed, and
+            # every place the job reads the remote feeds it: the tip the
+            # record step verified (RUN_START_OID), the tracking ref (moved
+            # forward only by this run's own successful pushes, i.e.
+            # summarize.py's early sidecar pushes), every tip the check below
+            # verifies, and the tip each retry's pull rebased onto. Nothing in
             # this job fetches into the tracking ref before this point, so it
             # cannot have gone backwards; if neither observation contains the
             # other, there is no baseline to trust. Checking
@@ -677,6 +681,16 @@ jobs:
                       echo "::error::could not clear the unmerged autostash re-apply — see the git output above. This run's data commit is LOCAL and dies with the runner."
                       exit 1
                     fi
+                  fi
+                  # #84: the pull's own fetch is the last place this step
+                  # reads the remote, and the rebase just took in whatever it
+                  # brought. Fold that tip into BASELINE (when it contains it)
+                  # so a reset that removes it before the push is caught by
+                  # the check below. If it does not contain BASELINE, leave
+                  # BASELINE alone — that check is what decides.
+                  if PULLED=$(git rev-parse --verify --quiet "refs/remotes/origin/${GITHUB_REF_NAME}^{commit}") \
+                      && git merge-base --is-ancestor "$BASELINE" "$PULLED"; then
+                    BASELINE="$PULLED"
                   fi
                 else
                   # Only a rebase left IN PROGRESS says the replay itself

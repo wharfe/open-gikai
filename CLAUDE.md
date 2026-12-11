@@ -433,8 +433,9 @@ Four properties of that loop are contracts, not style, and each was learned by g
   rebase and every push, the step fetches the tip and requires it to contain `BASELINE`: the newest
   `origin/<branch>` this run observed: the newer of `RUN_START_OID` (the tip the step right after
   checkout verified) and the tracking ref (moved forward by its own early sidecar pushes), then
-  every tip a check has since verified (a retry's rebase takes in other pushes, and removing one
-  of those later must not pass). Neither of the first two containing the other stops the step.
+  every tip a check has since verified and every tip a retry's `git pull` rebased onto (the rebase
+  takes those commits in, and removing one of them later must not pass). Those four are every
+  place the job reads the remote — a new one must feed `BASELINE` too. Neither of the first two containing the other stops the step.
   Checking against the checkout tip alone would let a reset that removes only a sidecar commit,
   or a tip seen ahead at the start, through. If not contained, or `git ls-remote --exit-code` returns 2 (branch gone),
   or the ancestry check cannot answer, it exits 1 and restores nothing. The check returns or exits

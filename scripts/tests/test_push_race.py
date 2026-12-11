@@ -1040,3 +1040,42 @@ def test_a_tip_seen_ahead_at_the_start_still_publishes(tmp_path):
     subjects = _remote_subjects(remote)
     assert "chore(pipeline): data" in subjects and "theirs" in subjects
     assert "::error::" not in proc.stdout
+
+
+def test_a_commit_the_pull_itself_took_in_and_then_removed_is_not_restored(tmp_path):
+    """The fourth and last place this step reads the remote: the retry's own
+    `git pull`. P lands on top of E right as the pull starts, the rebase takes
+    it in, and main is reset back to E before the check that follows. Against
+    a baseline that never saw P, that check passes and the push — HEAD now on
+    top of P — fast-forwards P back."""
+    remote, seed, ours, oid = _rewindable_clone(tmp_path)
+    e = _commit_on(remote, seed, oid["B"], "theirs.json", "[]", "theirs")
+    p = _commit_on(remote, seed, e, "pulled.json", "[]", "pulled-then-removed")
+    _set_main(remote, e)
+    real = shutil.which("git")
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    log = tmp_path / "git-calls.log"
+    count = tmp_path / "check-fetches"
+    mark = tmp_path / "pulled"
+    # Before the first pull: main -> P. Before the 3rd check fetch (attempt
+    # 1's post-rebase check): main back to E.
+    (bindir / "git").write_text(
+        '#!/bin/sh\n'
+        'printf "%%s\\n" "$*" >> "%s"\n'
+        'if [ "$1" = "pull" ] && [ ! -e "%s" ]; then : > "%s"; "%s" -C "%s" update-ref refs/heads/main %s; fi\n'
+        'case "$*" in *"--refmap="*)\n'
+        '  N=$(cat "%s" 2>/dev/null || echo 0); N=$((N+1)); echo "$N" > "%s"\n'
+        '  if [ "$N" -eq 3 ]; then "%s" -C "%s" update-ref refs/heads/main %s; fi;;\n'
+        'esac\n'
+        'exec "%s" "$@"\n'
+        % (log, mark, mark, real, remote, p, count, count, real, remote, e, real),
+        encoding="utf-8")
+    (bindir / "git").chmod(0o755)
+    proc = _run_push_env(ours, extra_env={"RUN_START_OID": oid["B"]},
+                         path_prefix=str(bindir))
+    assert mark.exists(), "the scenario never reached a pull"
+    assert proc.returncode != 0, "a commit the pull took in was published back: " + proc.stdout
+    assert _remote_tip(remote) == e
+    assert "pulled-then-removed" not in _remote_subjects(remote)
+    assert "does not contain" in proc.stdout
