@@ -407,7 +407,7 @@ other push during the ~1h run therefore made the push non-fast-forward and kille
 assembled threads their commit, with every other step green. So the push **rebases and retries**:
 one plain push, then up to three rebase-and-retry attempts.
 
-Three properties of that loop are contracts, not style, and each was learned by getting it wrong:
+Four properties of that loop are contracts, not style, and each was learned by getting it wrong:
 
 - **Rebase, never merge or force.** `--force-with-lease` would delete the other push. A merge is
   worse than it looks: the stalled-pipeline check further down the same workflow reads
@@ -427,10 +427,39 @@ Three properties of that loop are contracts, not style, and each was learned by 
   --rebase --autostash` still exits **0** — the rebase finished, the stash is kept, and an
   **unmerged index** is left behind, which makes every *later* `git pull` refuse outright. Carrying
   it spends the rest of the budget on a state that cannot resolve itself, so it is cleared.
+- **The remote must still contain what this run saw (#84).** Everything above assumes the remote
+  only moves forward. Reset it to an ancestor mid-run (to remove a commit on purpose) and the plain
+  push is an ordinary fast-forward that puts the removed commit back; delete the branch and the push
+  re-creates it. With a new commit on top of the reset tip the retry does **not** replay the
+  removed commit — `git pull --rebase` drops it via fork-point — but it publishes this run onto that
+  history under a green run; do not describe that case as "the commit comes back". So before every
+  rebase and every push, the step fetches the tip and requires it to contain `BASELINE`: the newest
+  `origin/<branch>` this run observed: the newer of `RUN_START_OID` (the tip the step right after
+  checkout verified) and the tracking ref (moved forward by its own early sidecar pushes), then
+  every tip a check has since verified and every tip a retry's `git pull` rebased onto (the rebase
+  takes those commits in, and removing one of them later must not pass). Those four are every
+  place the job reads the remote — a new one must feed `BASELINE` too. Neither of the first two containing the other stops the step.
+  Checking against the checkout tip alone would let a reset that removes only a sidecar commit,
+  or a tip seen ahead at the start, through. If not contained, or `git ls-remote --exit-code` returns 2 (branch gone),
+  or the ancestry check cannot answer, it exits 1 and restores nothing. The check returns or exits
+  — never `continue`s — so the second property still holds. The fetch is
+  `+refs/heads/<b>:refs/daily-batch/remote-tip` with `--refmap=`: without `+` a later check cannot
+  move its own ref backwards, fails, and pushes anyway; without `--refmap=` it also updates
+  `origin/<branch>`, which `git pull --rebase` uses as its fork-point input. A fetch that fails
+  for any other reason only **warns and pushes**: stopping would turn a network failure into a lost
+  day (and break the 4-push bound `test_a_fetch_failure_is_not_reported_as_a_conflict` pins). The
+  cost is real: if only the fetch fails and the push succeeds, the run publishes onto a reset
+  branch and stays green. The record step applies the same check once at the start, because
+  checkout fetches `github.sha` — the branch as it was when the run was *queued* — so a reset made
+  before the run started stops it before any paid work (when that fetch succeeds; if it fails, the
+  run warns and only the final check remains). What none of this covers: summarize.py's
+  own mid-run `git push` can put a removed commit back before the final check (it has no such
+  check), and the window between the last check and the push stays open (closing it needs
+  `--force-with-lease`).
 
-A rebase that stops part-way is the one thing that is *not* retried: it means something hand-edited
-the same generated file, which is a decision. Everything else — a fetch that timed out, expired
-credentials — is retried, and the annotations deliberately **name no cause they did not establish**,
+A rebase that stops part-way is *not* retried: it means something hand-edited the same generated
+file, which is a decision. Neither is a remote that no longer contains `BASELINE` (above). Everything
+else — a fetch that timed out, expired credentials — is retried, and the annotations deliberately **name no cause they did not establish**,
 for the same reason the exit-3 contract above does.
 
 ## Project Structure
