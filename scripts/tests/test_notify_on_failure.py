@@ -238,6 +238,9 @@ def test_the_create_or_update_logic_is_the_same_in_both_notifiers():
         tails.append(script[script.index(SHARED_MARKER):])
     assert tails[0] == tails[1]
     assert f"--label {LABEL}" in tails[0]
+    # /issues also returns pull requests and stops at one page: without
+    # --paginate an open issue on page 2 reads as "none", with no warning.
+    assert "gh api --paginate" in tails[0]
 
 
 @pytest.mark.parametrize("name", [NOTIFY_PUBLISH, NOTIFY_DOWNSTREAM])
@@ -286,9 +289,9 @@ echo "$*" >> "$S/calls"
 case "$1 $2" in
   "label create") exit 0 ;;
   "issue list") echo "search-backed lookup used" >&2; exit 1 ;;
-  "api repos/"*)
-    case "$2" in "repos/$GH_REPO/issues?"*"labels=pipeline-failure"*"state=open"*) ;;
-      *) echo "unexpected api call: $2" >&2; exit 1 ;; esac
+  "api --paginate")
+    case "$3" in "repos/$GH_REPO/issues?"*"labels=pipeline-failure"*"state=open"*) ;;
+      *) echo "unexpected api call: $3" >&2; exit 1 ;; esac
     if [ -f "$S/list-fails" ]; then n=$(cat "$S/list-fails")
       if [ "$n" -gt 0 ]; then echo $((n-1)) > "$S/list-fails"; exit 1; fi
     fi

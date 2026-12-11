@@ -1087,9 +1087,12 @@ jobs:
           EXISTING=""
           LOOKED_UP=""
           for attempt in 1 2 3; do
-            if OUT=$(gh api "repos/$GH_REPO/issues?labels=pipeline-failure&state=open&per_page=100" \
-                       --jq '[.[] | select(.pull_request == null)][0].number // empty'); then
-              EXISTING="$OUT"
+            # --paginate: /issues also returns pull requests and stops at one
+            # page, so an open issue on page 2 would otherwise read as "none".
+            # All pages are captured first (no `| head` under pipefail).
+            if OUT=$(gh api --paginate "repos/$GH_REPO/issues?labels=pipeline-failure&state=open&per_page=100" \
+                       --jq '.[] | select(.pull_request == null) | .number'); then
+              EXISTING=$(printf '%s\n' "$OUT" | sed -n 1p)
               LOOKED_UP=1
               break
             fi
@@ -1170,9 +1173,12 @@ jobs:
           EXISTING=""
           LOOKED_UP=""
           for attempt in 1 2 3; do
-            if OUT=$(gh api "repos/$GH_REPO/issues?labels=pipeline-failure&state=open&per_page=100" \
-                       --jq '[.[] | select(.pull_request == null)][0].number // empty'); then
-              EXISTING="$OUT"
+            # --paginate: /issues also returns pull requests and stops at one
+            # page, so an open issue on page 2 would otherwise read as "none".
+            # All pages are captured first (no `| head` under pipefail).
+            if OUT=$(gh api --paginate "repos/$GH_REPO/issues?labels=pipeline-failure&state=open&per_page=100" \
+                       --jq '.[] | select(.pull_request == null) | .number'); then
+              EXISTING=$(printf '%s\n' "$OUT" | sed -n 1p)
               LOOKED_UP=1
               break
             fi
