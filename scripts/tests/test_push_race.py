@@ -673,9 +673,10 @@ def test_a_rewind_that_lands_as_pull_starts_is_not_pushed(tmp_path):
     reset to A as the pull starts. The rebase replays this run onto A and a
     push would fast-forward it — only the check before the push stops it.
 
-    This is also the test that pins the fetch's `+`: it is the only one where
-    the check's own ref already exists and then has to move BACKWARDS. The
-    first check of a run creates the ref and succeeds without `+`."""
+    This is also the test that pins the fetch's `+`: in this harness (which
+    skips the record step) it is the only one where the check's own ref
+    already exists and then has to move BACKWARDS. In the workflow the record
+    step creates that ref, so every check depends on `+`."""
     remote, seed, ours, oid = _rewindable_clone(tmp_path)
     e = _commit_on(remote, seed, oid["B"], "theirs.json", "[]", "theirs")
     _set_main(remote, e)

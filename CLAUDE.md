@@ -448,7 +448,8 @@ Four properties of that loop are contracts, not style, and each was learned by g
   cost is real: if only the fetch fails and the push succeeds, the run publishes onto a reset
   branch and stays green. The record step applies the same check once at the start, because
   checkout fetches `github.sha` — the branch as it was when the run was *queued* — so a reset made
-  before the run started stops it before any paid work. What none of this covers: summarize.py's
+  before the run started stops it before any paid work (when that fetch succeeds; if it fails, the
+  run warns and only the final check remains). What none of this covers: summarize.py's
   own mid-run `git push` can put a removed commit back before the final check (it has no such
   check), and the window between the last check and the push stays open (closing it needs
   `--force-with-lease`).

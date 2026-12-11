@@ -588,10 +588,10 @@ jobs:
             # Returns, or exits the step. Never `continue`: the budget below
             # is counted in pushes, and a stop here is a stop, not a skip.
             #
-            # `+`: from the second check on, the check's own ref exists, and a
-            # reset tip is a non-fast-forward for that fetch too; without `+`
-            # the fetch fails, lands in "could not read" below, and the step
-            # pushes onto the reset history anyway. `--refmap=` and a ref of its
+            # `+`: the check's own ref already exists (the record step created
+            # it), and a reset tip is a non-fast-forward for that fetch too;
+            # without `+` the fetch fails, lands in "could not read" below,
+            # and the step pushes onto the reset history anyway. `--refmap=` and a ref of its
             # own: a fetch from a named remote otherwise ALSO updates
             # origin/<branch>, which `git pull --rebase` uses as its
             # fork-point input, so #82's replay would silently change.
