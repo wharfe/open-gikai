@@ -1,0 +1,509 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-24",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01B5x2U9myB4vsuvXhCdMV6a",
+      "submitted_at": "2026-12-12T11:08:39Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_法務委員会_2026-11-24_第7号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_055940ee6923_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "胎児傷害事件における刑法上の人の定義",
+            "topicTag": "胎児人定義",
+            "topicColor": "#6366f1",
+            "summary": "交通事故で脳損傷を負った胎児を刑法上「人」として保護すべきかが議論に",
+            "contextDescription": "刑法上、胎児は母体の一部として扱われ、出生前の損傷について被害者認定が困難な現状がある。",
+            "legislationName": null,
+            "speechOrders": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "speechOrders": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "input_hash": "sha256:a983c2503d9d0d94b3d7badf07ef944f988518c78cd00c036543c57220044e73"
+        },
+        {
+          "custom_id": "s_055940ee6923_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "皇室に対する誹謗中傷・名誉毀損対策",
+            "topicTag": "皇室誹謗",
+            "topicColor": "#6366f1",
+            "summary": "SNS上の皇室への誹謗中傷・虚偽情報への対応と告訴制度の課題を議論",
+            "contextDescription": "刑法232条2項は天皇等への名誉毀損・侮辱罪を内閣総理大臣が代理告訴できると規定している。",
+            "legislationName": null,
+            "speechOrders": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              19,
+              20
+            ]
+          },
+          "speechOrders": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20
+          ],
+          "input_hash": "sha256:262b85d41ebfa887a5281c0b5c41148a5f3c2a25f4f469801be6f94798d717ee"
+        },
+        {
+          "custom_id": "s_055940ee6923_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "取調べの録音・録画制度の拡充",
+            "topicTag": "取調可視化",
+            "topicColor": "#6366f1",
+            "summary": "少年や在宅被疑者を含む取調べ全件の録音・録画義務化を求める質疑",
+            "contextDescription": "2016年刑訴法改正で一部事件に録音・録画が義務化されたが、対象外事件は現場判断に委ねられている。",
+            "legislationName": "刑事訴訟法等の一部を改正する法律",
+            "speechOrders": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ]
+          },
+          "speechOrders": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "input_hash": "sha256:cd51331f0642031afa11493fe38f8e5af5f38366a9c1b2fc21fa933271c365a9"
+        },
+        {
+          "custom_id": "s_055940ee6923_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "児童虐待死事案の検証と日本版DBS",
+            "topicTag": "児童DBS",
+            "topicColor": "#8b5cf6",
+            "summary": "枚方市幼児虐待死事件を受け、国の検証体制と日本版DBSの代替手続を質疑",
+            "contextDescription": "日本版DBSは性犯罪歴確認制度。子供と接する職に就く者の性犯罪前科を事業者が確認できる仕組み。",
+            "legislationName": "こども性暴力防止法",
+            "speechOrders": [
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ]
+          },
+          "speechOrders": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "input_hash": "sha256:d27cfdd1f15efc79b26175838e060fdc155c35b2c9f8f9cdb26de92b755c404e"
+        },
+        {
+          "custom_id": "s_055940ee6923_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "性犯罪・性的ディープフェイク被害への対応",
+            "topicTag": "性被害対策",
+            "topicColor": "#8b5cf6",
+            "summary": "盗撮・性的ディープフェイク被害の実態調査と法整備、被害者救済を議論",
+            "contextDescription": "AIによる性的偽画像生成が新たな児童性被害として問題化し、現行法での対応の限界が指摘されている。",
+            "legislationName": "性的姿態撮影等処罰法",
+            "speechOrders": [
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              59
+            ]
+          },
+          "speechOrders": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            59
+          ],
+          "input_hash": "sha256:8379e9273dd80cd31e99c4a6d73748f68898c6cd86312dfc98846123ccaab82d"
+        },
+        {
+          "custom_id": "s_055940ee6923_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "法廷内の手錠・腰縄使用の運用見直し",
+            "topicTag": "法廷戒護",
+            "topicColor": "#6366f1",
+            "summary": "被告人の手錠・腰縄をつい立てで隠す新運用の経緯と効果を検証",
+            "contextDescription": "刑事被告人は法廷入廷時に手錠・腰縄を着用しており、その着脱方法が被告人の人権・無罪推定と関わる。",
+            "legislationName": null,
+            "speechOrders": [
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91
+            ]
+          },
+          "speechOrders": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91
+          ],
+          "input_hash": "sha256:499560c89a61ab4cd725cd1186416d68393c31a7e4a8a878a5834e2d9cc188f6"
+        },
+        {
+          "custom_id": "s_055940ee6923_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "DV被害者保護制度の実効性格差",
+            "topicTag": "DV保護",
+            "topicColor": "#8b5cf6",
+            "summary": "住民票DV支援措置と保護命令の件数に大差、共同親権下のDV認定を問う",
+            "contextDescription": "DV被害者保護には住民基本台帳の支援措置と裁判所の保護命令があり、件数に大きな開きがある。",
+            "legislationName": "配偶者暴力防止法",
+            "speechOrders": [
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              102
+            ]
+          },
+          "speechOrders": [
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            102
+          ],
+          "input_hash": "sha256:a4c96c0e121a0c04ef05e01e3d8edae183ee718836c6f98ef06e00b392bd8da9"
+        },
+        {
+          "custom_id": "s_055940ee6923_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "G7における移民の武器化問題と外交",
+            "topicTag": "移民外交",
+            "topicColor": "#06b6d4",
+            "summary": "移民を政治的圧力の手段とする「武器化」概念とG7での対応を質疑",
+            "contextDescription": "一部国家が移民の流入・流出を意図的に操作し他国を不安定化させる「移民の武器化」が国際的課題に。",
+            "legislationName": null,
+            "speechOrders": [
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111
+            ]
+          },
+          "speechOrders": [
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111
+          ],
+          "input_hash": "sha256:04981e6d4cd212a8663c3946ec17f428b166411a54683b32a92eebcafe93d15f"
+        },
+        {
+          "custom_id": "s_055940ee6923_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "BRICS諸国との法務協力とウクライナ汚職対策支援",
+            "topicTag": "法務外交",
+            "topicColor": "#06b6d4",
+            "summary": "再犯防止の国際戦略やウクライナ汚職対策タスクフォースの意義を確認",
+            "contextDescription": "法務省はBRICS諸国との再犯防止協力や、ウクライナの汚職対策を支援するタスクフォースを運営している。",
+            "legislationName": null,
+            "speechOrders": [
+              112,
+              113,
+              114,
+              115,
+              117
+            ]
+          },
+          "speechOrders": [
+            112,
+            113,
+            114,
+            115,
+            117
+          ],
+          "input_hash": "sha256:73d09e9c85756b9646a2855a9ae23b226e81fd7c97741ce95b95d2ab40672924"
+        },
+        {
+          "custom_id": "s_055940ee6923_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "金属盗対策とインフラ損壊への厳罰化",
+            "topicTag": "金属盗罰則",
+            "topicColor": "#6b7280",
+            "summary": "金属盗対策法施行後も被害は続き、法定刑引き上げの必要性を主張",
+            "contextDescription": "送電ケーブル等の金属窃盗がインフラ損壊を招く問題で、2025年に金属盗対策法が全面施行された。",
+            "legislationName": "金属盗対策法",
+            "speechOrders": [
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125
+            ]
+          },
+          "speechOrders": [
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125
+          ],
+          "input_hash": "sha256:22e55b426d5d378cbba21c8a7b5b8dbe941f05aaa574f04e63e16b8fdb88f4d4"
+        },
+        {
+          "custom_id": "s_055940ee6923_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "皇族への名誉毀損・侮辱罪の告訴体制整備",
+            "topicTag": "皇族告訴",
+            "topicColor": "#6366f1",
+            "summary": "天皇等以外の皇族への誹謗中傷に対する告訴主体の不明確さを問題視",
+            "contextDescription": "刑法232条2項は天皇等に限り内閣総理大臣の代理告訴を認めるが、それ以外の皇族は対象外。",
+            "legislationName": null,
+            "speechOrders": [
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              133,
+              135
+            ]
+          },
+          "speechOrders": [
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            133,
+            135
+          ],
+          "input_hash": "sha256:22347b23768bad7dda3f1abc48b01723be8022d0b849290ec69cea77ac9faf13"
+        },
+        {
+          "custom_id": "s_055940ee6923_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "法テラス報酬基準と国選弁護制度の充実",
+            "topicTag": "法テラス",
+            "topicColor": "#6366f1",
+            "summary": "司法ソーシャルワークの担い手不足と国選弁護報酬の低さの改善を要求",
+            "contextDescription": "法テラスは資力の乏しい人への法的支援を担うが、担い手の確保や報酬水準が長年の課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              146
+            ]
+          },
+          "speechOrders": [
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            146
+          ],
+          "input_hash": "sha256:08ec478cd4b43ed16f3e0589363b277fe640be3454679ef28f47b1eab434860a"
+        }
+      ]
+    },
+    {
+      "meeting_id": "衆議院_懲罰委員会_2026-11-24_第1号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": []
+    }
+  ]
+}
