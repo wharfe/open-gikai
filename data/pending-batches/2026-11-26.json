@@ -1,0 +1,788 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-26",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_016DCdznKppsVZjAxhFhL9v2",
+      "submitted_at": "2026-12-12T11:12:05Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_外交防衛委員会_2026-11-26_第6号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_006c48abb3f1_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "ASEAN・APEC関連首脳会議の外交成果",
+            "topicTag": "ASEAN外交",
+            "topicColor": "#06b6d4",
+            "summary": "ASEAN・APEC首脳会議における日本の多国間外交の成果と継続性を確認",
+            "contextDescription": "2025年11月のASEAN関連首脳会議・APEC首脳会議における日本の外交成果についての議論。",
+            "legislationName": null,
+            "speechOrders": [
+              6,
+              7,
+              8
+            ]
+          },
+          "speechOrders": [
+            6,
+            7,
+            8
+          ],
+          "input_hash": "sha256:3c77829cdfc65c7444f4b8eb9a0d054c423dbb9f7ce45461b0f0e724e2fb9820"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "日・バングラデシュ経済連携協定の内容",
+            "topicTag": "日バ協定",
+            "topicColor": "#3b82f6",
+            "summary": "バングラデシュとのEPAの市場アクセス改善や投資章規定、協力内容を審議",
+            "contextDescription": "日本とバングラデシュ間の経済連携協定（EPA）。関税撤廃や投資ルール整備等を定める。承認が本委員会の審議対象。",
+            "legislationName": "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定",
+            "speechOrders": [
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          "speechOrders": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "input_hash": "sha256:6c1fd487880fbdba4dfdb35aabe72670e12f303df8391b24294fe69a77f6d177"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "アフリカ等とのEPA交渉方針",
+            "topicTag": "EPA方針",
+            "topicColor": "#3b82f6",
+            "summary": "アフリカを含む今後のEPA交渉対象国・地域の方針について質疑",
+            "contextDescription": "日本が経済連携協定（EPA）交渉を進める対象国・地域の今後の方針に関する議論。",
+            "legislationName": null,
+            "speechOrders": [
+              14,
+              15,
+              16
+            ]
+          },
+          "speechOrders": [
+            14,
+            15,
+            16
+          ],
+          "input_hash": "sha256:f12993c011e28fd76c2fe96d845550252149e7ecb5e4072f911ffdf0aafde75b"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "バングラデシュ労働環境改善とEPA評価",
+            "topicTag": "労働環境",
+            "topicColor": "#3b82f6",
+            "summary": "ラナプラザ事故後のバングラデシュ労働環境改善とEPA締結の意義を議論",
+            "contextDescription": "2013年のラナプラザ縫製工場崩落事故を踏まえたバングラデシュの労働環境改善状況とEPAとの関連。",
+            "legislationName": "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定",
+            "speechOrders": [
+              17,
+              18,
+              19
+            ]
+          },
+          "speechOrders": [
+            17,
+            18,
+            19
+          ],
+          "input_hash": "sha256:865990f7fde307c236d321e21d8e5d309253899eb8015281fe314dfa810f6db6"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "トランプ大統領SNS投稿と皇室への対応",
+            "topicTag": "皇室対応",
+            "topicColor": "#06b6d4",
+            "summary": "トランプ大統領SNS投稿への外務省対応の曖昧さを野党が追及",
+            "contextDescription": "トランプ大統領の皇室に関するSNS投稿に対し、日本政府がどのような対応を取ったかが問題となった。",
+            "legislationName": null,
+            "speechOrders": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ]
+          },
+          "speechOrders": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "input_hash": "sha256:fe137dd457101a465c61387436a95ffa552b58d981e1ed650a54189c02035cbf"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "拒否力・安心供与の概念と安保三文書改定",
+            "topicTag": "拒否力",
+            "topicColor": "#ef4444",
+            "summary": "安保三文書改定で浮上した「拒否力」「安心供与」の定義・位置付けを追及",
+            "contextDescription": "国家安全保障戦略等の安保三文書改定に向け、防衛大臣が言及した「拒否力」「安心供与」概念の内容と専守防衛との関係。",
+            "legislationName": null,
+            "speechOrders": [
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "speechOrders": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "input_hash": "sha256:76dfea910a57bd876b9d9f3de7b41f22d5600122ae497d49633be953f583b67c"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "防衛費・安全保障関連経費の透明性",
+            "topicTag": "防衛費",
+            "topicColor": "#ef4444",
+            "summary": "防衛費・安保関連経費の定義が曖昧で合計額も不明瞭な点を野党が追及",
+            "contextDescription": "GDP比2%達成を掲げる防衛費・安全保障関連経費の定義や予算・支出の透明性が問題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              57,
+              58,
+              59,
+              60,
+              61
+            ]
+          },
+          "speechOrders": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            57,
+            58,
+            59,
+            60,
+            61
+          ],
+          "input_hash": "sha256:347b9d4a11feca2f75ac2b35e5eb78209c5196cb845a4041b00806d57c01c746"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "非核三原則の堅持と見直し議論",
+            "topicTag": "非核三原則",
+            "topicColor": "#ef4444",
+            "summary": "非核三原則「持ち込ませず」の解釈と見直し議論への懸念を提起",
+            "contextDescription": "核兵器を「持たず、作らず、持ち込ませず」とする非核三原則の堅持方針と、見直し論への政府の立場。",
+            "legislationName": null,
+            "speechOrders": [
+              63,
+              64,
+              66
+            ]
+          },
+          "speechOrders": [
+            63,
+            64,
+            66
+          ],
+          "input_hash": "sha256:9f3ba11ec2f428c08909b43892c6dca655bab022a8280aad7136b0681bf489bb"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "バングラデシュとの経済関係・サプライチェーン",
+            "topicTag": "バ経済",
+            "topicColor": "#3b82f6",
+            "summary": "バングラデシュのLDC卒業に伴う関税や在日労働者増加などの経済関係を議論",
+            "contextDescription": "後発開発途上国（LDC）からの卒業を目指すバングラデシュとの経済関係、関税制度、在日バングラデシュ人の状況。",
+            "legislationName": "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定",
+            "speechOrders": [
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75
+            ]
+          },
+          "speechOrders": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "input_hash": "sha256:333a241bd561738731b6bab8ee2035a3eddc94f485b040c489cf850153654bc1"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "米中ロ首脳会談と核リスク低減の評価",
+            "topicTag": "米中ロ",
+            "topicColor": "#06b6d4",
+            "summary": "APEC期間中の米中ロ首脳会談（核リスク低減対話）への日本の受け止めを質疑",
+            "contextDescription": "2025年11月のAPEC首脳会議の際に行われた米中ロ首脳会談と核拡散防止対話に関する日本政府の評価。",
+            "legislationName": null,
+            "speechOrders": [
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84
+            ]
+          },
+          "speechOrders": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84
+          ],
+          "input_hash": "sha256:146f243e6b647d585caa356b65b04bca80795acd5f89a6a559ca343bd68b7b18"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "日出生台戦車事故の原因と再発防止",
+            "topicTag": "戦車事故",
+            "topicColor": "#dc2626",
+            "summary": "陸自10式戦車の射撃訓練事故の原因調査結果と再発防止策を確認",
+            "contextDescription": "2025年4月、大分県日出生台演習場で発生した陸上自衛隊10式戦車の射撃訓練中の事故に関する調査結果。",
+            "legislationName": null,
+            "speechOrders": [
+              85,
+              86,
+              87,
+              88,
+              89
+            ]
+          },
+          "speechOrders": [
+            85,
+            86,
+            87,
+            88,
+            89
+          ],
+          "input_hash": "sha256:a02c6106ac2f57a0406b50fc2f6636ca61b40072fdf3e23a1acbc152ce192400"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "COP31の成果と海洋・気候変動課題",
+            "topicTag": "COP31",
+            "topicColor": "#22c55e",
+            "summary": "トルコで開催のCOP31が合意に至らず閉会、海洋分野の議論状況を確認",
+            "contextDescription": "トルコ・アンタルヤで開催された国連気候変動枠組条約第31回締約国会議（COP31）の成果に関する質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              89,
+              91,
+              93
+            ]
+          },
+          "speechOrders": [
+            89,
+            91,
+            93
+          ],
+          "input_hash": "sha256:dcbd97041eac45094283dbb0c6b58e4ec5b6903ea821aed770a6818fe0db346d"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "原子力潜水艦導入の課題",
+            "topicTag": "原潜",
+            "topicColor": "#ef4444",
+            "summary": "原子力潜水艦導入のコスト・人員・法制度面の課題を継続審議",
+            "contextDescription": "防衛力強化策として検討されている原子力潜水艦導入に関する法制度・コスト・人員確保等の課題。",
+            "legislationName": null,
+            "speechOrders": [
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100
+            ]
+          },
+          "speechOrders": [
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "input_hash": "sha256:1bb90258f38c3ae1da273341a0a7623cba118cb417569fe42c274eb88b7c8b61"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "EPAデジタル分野・自動車関税・港湾整備",
+            "topicTag": "EPA詳細",
+            "topicColor": "#3b82f6",
+            "summary": "電子送信関税不賦課規定の欠如や自動車関税、マタバリ港整備など協定詳細を質疑",
+            "contextDescription": "日・バングラデシュEPAにおけるデジタル貿易ルール、自動車分野の関税撤廃条件、港湾インフラ整備支援の内容。",
+            "legislationName": "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定",
+            "speechOrders": [
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108
+            ]
+          },
+          "speechOrders": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108
+          ],
+          "input_hash": "sha256:2311771e0f9733f053e19ee4412d65be0c6cc9bc93b864c9b9c2e8fbcf1db352"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "高市首相のASEAN・APEC外交とクアッド首脳会合",
+            "topicTag": "クアッド",
+            "topicColor": "#06b6d4",
+            "summary": "高市首相のASEAN・APEC外遊とクアッド首脳会合の意義を評価",
+            "contextDescription": "高市首相のフィリピン・中国訪問における日米豪印（クアッド）首脳会合など一連の外交成果に関する議論。",
+            "legislationName": null,
+            "speechOrders": [
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115
+            ]
+          },
+          "speechOrders": [
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "input_hash": "sha256:742c282f47f7eceaf03313c24eb64af22cc1cac5eb822c5bd2818a036f71f15e"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "中国での高市首相への儀典上の扱い",
+            "topicTag": "儀典問題",
+            "topicColor": "#06b6d4",
+            "summary": "深セン訪問時の中国側の儀典対応（タラップ等）を問題視し抗議",
+            "contextDescription": "APEC出席のため中国・深センを訪問した高市首相に対する中国側の礼遇・儀典上の扱いが問題視された。",
+            "legislationName": null,
+            "speechOrders": [
+              116,
+              117,
+              118,
+              120
+            ]
+          },
+          "speechOrders": [
+            116,
+            117,
+            118,
+            120
+          ],
+          "input_hash": "sha256:462b4f3e6da39274dc40bf126e2c08ffcaf61cbb0dd481148a18acb280be06f1"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "バングラデシュを巡る地政学とインド太平洋戦略",
+            "topicTag": "地政学",
+            "topicColor": "#ef4444",
+            "summary": "中国のバングラデシュ海軍基地建設などインド洋での影響力拡大に対応を議論",
+            "contextDescription": "中国のインフラ・軍事協力を通じたインド洋・バングラデシュへの影響力拡大と、日本の対応策。",
+            "legislationName": "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定",
+            "speechOrders": [
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128
+            ]
+          },
+          "speechOrders": [
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128
+          ],
+          "input_hash": "sha256:ab543cbbbe0f3864e838db270da678917632f4b774a6028258ceade95ea42d56"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "EPAにおける自然人移動と外国人受入れ",
+            "topicTag": "自然人移動",
+            "topicColor": "#3b82f6",
+            "summary": "EPAにおけるバングラデシュ人の入国規定と在日コミュニティへの共生支援を確認",
+            "contextDescription": "日・バングラデシュEPAにおける自然人（個人）の入国・滞在に関する規定と、外国人受入れ時の社会統合策。",
+            "legislationName": "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定",
+            "speechOrders": [
+              129,
+              130,
+              131,
+              132
+            ]
+          },
+          "speechOrders": [
+            129,
+            130,
+            131,
+            132
+          ],
+          "input_hash": "sha256:b95dbf9bc86e69fdc2c1565ca73614fdfbb2161c6c1f07679718c2d609845840"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "米中ロ首脳会談とICCの管轄権を巡る法の支配",
+            "topicTag": "ICC",
+            "topicColor": "#06b6d4",
+            "summary": "米中ロの平和宣言がICC管轄権を問題視したことへの政府の姿勢を追及",
+            "contextDescription": "米中ロ首脳会談での共同宣言がICC（国際刑事裁判所）の管轄権濫用を主張したことに対する日本政府の立場。",
+            "legislationName": null,
+            "speechOrders": [
+              133,
+              134,
+              135,
+              136,
+              137
+            ]
+          },
+          "speechOrders": [
+            133,
+            134,
+            135,
+            136,
+            137
+          ],
+          "input_hash": "sha256:d88c9ab3ed1a9c8c06e4b97fae3c54b4b457b51263f22d48ed3267b6d9c9c75e"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "COP31の評価と化石燃料・気候変動対策の後退",
+            "topicTag": "気候対策",
+            "topicColor": "#22c55e",
+            "summary": "COP31で化石燃料言及なく米国も離脱、気候変動対策の停滞を批判",
+            "contextDescription": "COP31が決定文書で合意に至らず閉会したことや、米国のパリ協定離脱による気候交渉の停滞に関する議論。",
+            "legislationName": null,
+            "speechOrders": [
+              138,
+              139
+            ]
+          },
+          "speechOrders": [
+            138,
+            139
+          ],
+          "input_hash": "sha256:bf55b5daede687e4f23851af0fb202a01aa053ed5e06979d63d79f081eaf1c4a"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "マタバリ石炭火力発電支援とJICAの環境配慮",
+            "topicTag": "石炭火力",
+            "topicColor": "#22c55e",
+            "summary": "JICA支援のマタバリ石炭火力がCO2大量排出・住民影響を懸念される",
+            "contextDescription": "JICAが支援するバングラデシュ・マタバリ地域の石炭火力発電所やLNG依存が気候変動目標と整合するかの議論。",
+            "legislationName": null,
+            "speechOrders": [
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151
+            ]
+          },
+          "speechOrders": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151
+          ],
+          "input_hash": "sha256:28b6f19c4d49b6ef7398c9a235a3042448aecf99645ef98144f7db397045430c"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_21",
+          "thread_idx": 21,
+          "thread_info": {
+            "topic": "核兵器禁止条約と日本の高官外遊での遅刻問題",
+            "topicTag": "核禁条約",
+            "topicColor": "#ef4444",
+            "summary": "核兵器禁止条約オブザーバー参加見送りと晩さん会遅刻の不可解さを追及",
+            "contextDescription": "核兵器禁止条約再検討会議への不参加方針と、高市首相のASEAN関連晩さん会への遅刻に関する疑問。",
+            "legislationName": null,
+            "speechOrders": [
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              162,
+              163,
+              164,
+              165
+            ]
+          },
+          "speechOrders": [
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            162,
+            163,
+            164,
+            165
+          ],
+          "input_hash": "sha256:21a5cc536206613a7d73318995b601492d1e19e46c54a6e9915946e60fdd6989"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_22",
+          "thread_idx": 22,
+          "thread_info": {
+            "topic": "中国脅威認識と防衛力増強の整合性",
+            "topicTag": "中国脅威",
+            "topicColor": "#ef4444",
+            "summary": "中国を脅威・侵略意図なしとしつつ軍拡を進める政府方針の矛盾を追及",
+            "contextDescription": "政府が中国を「脅威」と位置付けていない一方で防衛費を増大させていることの論理的整合性に関する議論。",
+            "legislationName": null,
+            "speechOrders": [
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              181,
+              182,
+              183,
+              184
+            ]
+          },
+          "speechOrders": [
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            181,
+            182,
+            183,
+            184
+          ],
+          "input_hash": "sha256:e66633f5ff455f44183d58ab9e8c9394d875e8fd56217b377bdab209381a7d5b"
+        },
+        {
+          "custom_id": "s_006c48abb3f1_23",
+          "thread_idx": 23,
+          "thread_info": {
+            "topic": "台湾有事シミュレーションと民間人被害",
+            "topicTag": "有事被害",
+            "topicColor": "#ef4444",
+            "summary": "防衛省の有事シミュレーションが民間人被害を想定していない点を批判",
+            "contextDescription": "台湾有事を念頭に置いた防衛力整備の検討において、民間人への被害想定が行われているかの議論。",
+            "legislationName": null,
+            "speechOrders": [
+              185,
+              187,
+              189,
+              190
+            ]
+          },
+          "speechOrders": [
+            185,
+            187,
+            189,
+            190
+          ],
+          "input_hash": "sha256:f9a52a898cec0b023af897684a6aed96fbd82cdd24dc08238a77b0c85295555c"
+        }
+      ]
+    }
+  ]
+}
