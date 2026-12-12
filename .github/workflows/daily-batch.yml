@@ -563,12 +563,12 @@ jobs:
             # tail runs outside the workflow (the tests), and then the
             # tracking ref alone is the baseline.
             if ! BASELINE=$(git rev-parse --verify --quiet "refs/remotes/origin/${GITHUB_REF_NAME}^{commit}"); then
-              echo "::error::cannot resolve origin/${GITHUB_REF_NAME} to check the remote against — NOT pushing. This run's data commit is LOCAL and dies with the runner."
+              echo "::error::cannot resolve origin/${GITHUB_REF_NAME} to check the remote against — NOT pushing. This run's data commit is LOCAL; the next steps try to save it as an artifact."
               exit 1
             fi
             if [ -n "${RUN_START_OID:-}" ]; then
               if ! git cat-file -e "${RUN_START_OID}^{commit}"; then
-                echo "::error::RUN_START_OID=${RUN_START_OID} (recorded after checkout) is not a commit in this checkout, so there is nothing to check the remote against — NOT pushing. This run's data commit is LOCAL and dies with the runner."
+                echo "::error::RUN_START_OID=${RUN_START_OID} (recorded after checkout) is not a commit in this checkout, so there is nothing to check the remote against — NOT pushing. This run's data commit is LOCAL, and without that starting point the next step cannot save it either."
                 exit 1
               fi
               # The baseline is the newer of the two observations. The tip
@@ -586,14 +586,14 @@ jobs:
                   BASELINE="$RUN_START_OID"
                   START_RC=0
                 elif [ "$BACK_RC" -eq 1 ]; then
-                  echo "::error::origin/${GITHUB_REF_NAME} in this checkout is ${BASELINE} and the tip recorded at the start is ${RUN_START_OID}; neither contains the other, so there is no baseline to check the remote against — NOT pushing. This run's data commit is LOCAL and dies with the runner."
+                  echo "::error::origin/${GITHUB_REF_NAME} in this checkout is ${BASELINE} and the tip recorded at the start is ${RUN_START_OID}; neither contains the other, so there is no baseline to check the remote against — NOT pushing. This run's data commit is LOCAL; the next steps try to save it as an artifact."
                   exit 1
                 else
                   START_RC=$BACK_RC
                 fi
               fi
               if [ "$START_RC" -ne 0 ]; then
-                echo "::error::could not decide whether origin/${GITHUB_REF_NAME} in this checkout (${BASELINE}) contains ${RUN_START_OID}, the tip recorded after checkout (git merge-base --is-ancestor exited ${START_RC}) — NOT pushing. This run's data commit is LOCAL and dies with the runner."
+                echo "::error::could not decide whether origin/${GITHUB_REF_NAME} in this checkout (${BASELINE}) contains ${RUN_START_OID}, the tip recorded after checkout (git merge-base --is-ancestor exited ${START_RC}) — NOT pushing. This run's data commit is LOCAL; the next steps try to save it as an artifact."
                 exit 1
               fi
             else
@@ -617,7 +617,7 @@ jobs:
               if git fetch --quiet --no-tags --refmap= origin \
                   "+refs/heads/${GITHUB_REF_NAME}:refs/daily-batch/remote-tip"; then
                 if ! TIP=$(git rev-parse --verify --quiet "refs/daily-batch/remote-tip^{commit}"); then
-                  echo "::error::fetched origin/${GITHUB_REF_NAME} but cannot resolve the fetched tip, so NOT pushing. This run's data commit is LOCAL and dies with the runner."
+                  echo "::error::fetched origin/${GITHUB_REF_NAME} but cannot resolve the fetched tip, so NOT pushing. This run's data commit is LOCAL; the next steps try to save it as an artifact."
                   exit 1
                 fi
                 ANC_RC=0
@@ -634,16 +634,16 @@ jobs:
                   git log --oneline "${TIP}..${BASELINE}" || echo "(could not list them)"
                   echo "Pending-batch files that differ between origin/${GITHUB_REF_NAME} and this run's HEAD:"
                   git diff --name-only "$TIP" HEAD -- data/pending-batches || echo "(could not list them)"
-                  echo "::error::origin/${GITHUB_REF_NAME} is at ${TIP}, which does not contain ${BASELINE} (the newest origin/${GITHUB_REF_NAME} this checkout had observed). Pushing would publish this run onto that history, so NOT pushing — nothing on origin is changed or restored (a rebase this step already ran stays local); whether that history is intended is a human decision. This run's data commit is LOCAL and dies with the runner."
+                  echo "::error::origin/${GITHUB_REF_NAME} is at ${TIP}, which does not contain ${BASELINE} (the newest origin/${GITHUB_REF_NAME} this checkout had observed). Pushing would publish this run onto that history, so NOT pushing — nothing on origin is changed or restored (a rebase this step already ran stays local); whether that history is intended is a human decision. This run's data commit is LOCAL; the next steps try to save it as an artifact."
                   exit 1
                 fi
-                echo "::error::could not decide whether origin/${GITHUB_REF_NAME} at ${TIP} contains ${BASELINE} (git merge-base --is-ancestor exited ${ANC_RC}), so NOT pushing unchecked history. This run's data commit is LOCAL and dies with the runner."
+                echo "::error::could not decide whether origin/${GITHUB_REF_NAME} at ${TIP} contains ${BASELINE} (git merge-base --is-ancestor exited ${ANC_RC}), so NOT pushing unchecked history. This run's data commit is LOCAL; the next steps try to save it as an artifact."
                 exit 1
               fi
               LS_RC=0
               git ls-remote --exit-code origin "refs/heads/${GITHUB_REF_NAME}" >/dev/null || LS_RC=$?
               if [ "$LS_RC" -eq 2 ]; then
-                echo "::error::origin answered and has no branch ${GITHUB_REF_NAME} (git ls-remote --exit-code returned 2). Pushing would create it, so NOT pushing; whether it should exist is a human decision. This run's data commit is LOCAL and dies with the runner."
+                echo "::error::origin answered and has no branch ${GITHUB_REF_NAME} (git ls-remote --exit-code returned 2). Pushing would create it, so NOT pushing; whether it should exist is a human decision. This run's data commit is LOCAL; the next steps try to save it as an artifact."
                 exit 1
               fi
               echo "::warning::could not read origin/${GITHUB_REF_NAME} to check it still contains ${BASELINE} (the fetch failed; git ls-remote --exit-code exited ${LS_RC}; see the git output above). Pushing anyway — a push that fails for the same reason still retries."
@@ -683,7 +683,7 @@ jobs:
                   # an index git cannot even read would answer "nothing
                   # conflicted" and walk straight into the state above.
                   if ! UNMERGED=$(git ls-files -u); then
-                    echo "::error::cannot read the index after rebasing onto origin/${GITHUB_REF_NAME} — see the git output above. This run's data commit is LOCAL and dies with the runner."
+                    echo "::error::cannot read the index after rebasing onto origin/${GITHUB_REF_NAME} — see the git output above. This run's data commit is LOCAL; the next steps try to save it as an artifact."
                     exit 1
                   fi
                   if [ -n "$UNMERGED" ]; then
@@ -692,7 +692,7 @@ jobs:
                     # a bare failure here is `bash -e` killing the step without
                     # ever saying the day is gone.
                     if ! git reset -q --hard HEAD; then
-                      echo "::error::could not clear the unmerged autostash re-apply — see the git output above. This run's data commit is LOCAL and dies with the runner."
+                      echo "::error::could not clear the unmerged autostash re-apply — see the git output above. This run's data commit is LOCAL; the next steps try to save it as an artifact."
                       exit 1
                     fi
                   fi
@@ -719,12 +719,12 @@ jobs:
                   if ! GIT_DIR_PATH=$(git rev-parse --git-dir); then
                     # Not `bash -e`'s to swallow: a bare assignment that fails
                     # would kill the step before it said why the day is gone.
-                    echo "::error::cannot inspect the git state after a failed rebase onto origin/${GITHUB_REF_NAME} — see the git output above. This run's data commit is LOCAL and dies with the runner."
+                    echo "::error::cannot inspect the git state after a failed rebase onto origin/${GITHUB_REF_NAME} — see the git output above. This run's data commit is LOCAL; the next steps try to save it as an artifact."
                     exit 1
                   fi
                   if [ -d "${GIT_DIR_PATH}/rebase-merge" ] || [ -d "${GIT_DIR_PATH}/rebase-apply" ]; then
                     git rebase --abort || true
-                    echo "::error::the rebase of this run's data commit onto origin/${GITHUB_REF_NAME} stopped part-way and an abort was issued (the git output above says whether the abort itself succeeded) — most likely a conflict with a push that landed during the run, i.e. something hand-edited the same generated file (see the git output above for what git actually said). The commit is still LOCAL and dies with the runner — nothing this run produced reached the site. Resolve by hand."
+                    echo "::error::the rebase of this run's data commit onto origin/${GITHUB_REF_NAME} stopped part-way and an abort was issued (the git output above says whether the abort itself succeeded) — most likely a conflict with a push that landed during the run, i.e. something hand-edited the same generated file (see the git output above for what git actually said). The commit is still LOCAL — nothing this run produced reached the site; the next steps try to save it as an artifact. Resolve by hand."
                     exit 1
                   fi
                   # No `continue`. The budget below is counted in PUSHES, and
@@ -753,12 +753,58 @@ jobs:
               # Do not name a cause here. Continuous pushes, branch protection
               # and expired credentials all arrive as the same rejection, and
               # asserting one of them picks the operator's search for them.
-              echo "::error::still could not push to ${GITHUB_REF_NAME} after 4 attempts, the last three each preceded by a rebase attempt — see the git output above for why each push was refused (continuous pushes, branch protection and lost credentials all look like this). This run's data commit is LOCAL and dies with the runner."
+              echo "::error::still could not push to ${GITHUB_REF_NAME} after 4 attempts, the last three each preceded by a rebase attempt — see the git output above for why each push was refused (continuous pushes, branch protection and lost credentials all look like this). This run's data commit is LOCAL; the next steps try to save it as an artifact."
               exit 1
             fi
           else
             echo "Nothing to push"
           fi
+
+      # ----- Keep what the step above committed but could not push (#149) -----
+      # The runner is the only place those commits exist, and they hold summary
+      # batches that are already paid for. Restoring is a human's job — whether
+      # the remote's history is intended is exactly what the step above refused
+      # to decide — so nothing here pushes. What is saved, what is not, and how
+      # to put it back: CLAUDE.md, "Restoring an unpushed daily-batch run".
+      #
+      # `always()` because a condition without a status function gets an
+      # implicit success(), and `failure()` is false when the job was cancelled
+      # or timed out during the push. `skipped` (the job died before the commit
+      # step) is deliberately not covered.
+      - name: Save unpushed commits
+        id: rescue
+        if: ${{ always() && (steps.commit.outcome == 'failure' || steps.commit.outcome == 'cancelled') }}
+        timeout-minutes: 5
+        run: bash scripts/rescue_unpushed.sh save "$RUNNER_TEMP/unpushed-commits"
+
+      # This repo is public, so anyone signed in to GitHub can download it. The
+      # path is that one directory and never all of runner.temp, where checkout
+      # may keep its credentials. 30 days: the batch results expire after ~29.
+      - name: Upload unpushed commits
+        id: upload_unpushed
+        if: ${{ always() && steps.rescue.outputs.saved == 'true' }}
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v7
+        with:
+          name: unpushed-commits-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/unpushed-commits/
+          if-no-files-found: error
+          retention-days: 30
+
+      # Only after the upload succeeded: until then nothing has been saved.
+      - name: Point at the saved commits
+        if: ${{ always() && steps.upload_unpushed.outcome == 'success' }}
+        env:
+          ARTIFACT: unpushed-commits-${{ github.run_id }}-${{ github.run_attempt }}
+          # A save that failed part-way is uploaded too, as far as it got.
+          RESCUE: ${{ steps.rescue.outcome }}
+        run: |
+          NOTE="This run's unpushed work is in the artifact ${ARTIFACT} (kept 30 days). Decide before the next daily run whether to restore it: CLAUDE.md, \"Restoring an unpushed daily-batch run\"."
+          if [ "$RESCUE" != success ]; then
+            NOTE="${NOTE} It is INCOMPLETE: the Save unpushed commits step failed part-way; its log says what is missing."
+          fi
+          echo "::notice::${NOTE}"
+          echo "${NOTE}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Notify IndexNow
         if: steps.metrics.outputs.new_threads != '0'

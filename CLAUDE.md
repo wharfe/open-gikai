@@ -429,7 +429,8 @@ unchanged, on a small fictional meeting, one real request each (a few yen per ru
 ### The final push is the publish (#82)
 
 The commit step's `git push` is the only thing that makes a run's work exist. The runner is
-ephemeral, so a commit that is not pushed is destroyed with it — and `AHEAD` is measured against the
+ephemeral, so a commit that is not pushed is destroyed with it (since #149 the steps after a failed
+push try to save its paid work as an artifact; see the next section) — and `AHEAD` is measured against the
 `origin/<branch>` **this checkout fetched**, which stays true while the real remote moves on. Any
 other push during the ~1h run therefore made the push non-fast-forward and killed the step under
 `bash -e`. That is not hypothetical: on 2026-08-23 a hand push during a recovery run cost 236
@@ -500,6 +501,66 @@ run), so `--ci-commit` by hand pushes unchecked. It is the one place that reads 
 so no push can restore it, and remembering it would lose the day whenever its author amends it. A
 failed fetch still pushes, as in the final push, even after an earlier call in the same run had
 found a rewind.
+
+### Restoring an unpushed daily-batch run
+
+When the commit step fails or is cancelled, `scripts/rescue_unpushed.sh save` writes what this run
+committed into an artifact, `unpushed-commits-<run id>-<attempt>`, kept 30 days (batch results
+expire after ~29). A notice and the run summary name it **only if the upload succeeded**, and
+say INCOMPLETE if saving failed part-way. Nothing restores it automatically: whether the remote's history is intended is the decision the push
+refused to take.
+
+| saved | not saved |
+|---|---|
+| threads whose ids this run added, in full | threads already in `RUN_START_OID`, and other people's commits |
+| the sidecar of each batch it submitted and had not collected | sidecars it collected (their results are the threads) or only marked held |
+| the `members.json` entry of everyone who speaks in those threads, whichever commit registered them | sitemap, feed, `status.json` (regenerate them); news and links added to older threads |
+| `MANIFEST.txt`: its commits, thread ids, unreadable files | work not committed yet, or a job that stopped before the commit step |
+
+It is data, not a bundle or patches, on purpose. After a reset `origin/main..HEAD` needs the removed
+commit to apply, and a patch or a whole file carries that commit's content into an artifact that
+anyone signed in to GitHub can download. `relatedThreads` is trimmed for the same reason: a link
+carries the other thread's topic.
+
+Two things can still bring a removed commit's content along, so look at the artifact before restoring
+when the reset was made to take content down. When this run resubmitted a batch that was already
+pending, its sidecar is saved whole, with the grouping it started from: without it the paid results
+cannot be collected. And this run's commits are told from others by the committer's email, so an
+earlier run's commit would pass as its own; runs are serialized and start from a verified tip, so
+that takes a failed fetch at the start and that commit being removed mid-run.
+
+One loss stays silent: if an early-pushed sidecar is the only thing a reset removed and the run has
+nothing else to push, the commit step takes "Nothing to push", the run is green and nothing is saved.
+
+To restore, before the next daily run (21:00 UTC) if possible — that run re-summarizes, and pays
+again for, any meeting it finds neither published nor pending:
+
+1. Decide whether main's history is what you want. If this run's output should stay off the site, stop here.
+2. On a new branch from an up-to-date main:
+   ```bash
+   gh run download <run id> -n unpushed-commits-<run id>-<attempt> -D /tmp/unpushed
+   bash scripts/rescue_unpushed.sh apply /tmp/unpushed
+   ```
+   It only writes files, and adds only what main lacks (a sidecar on main is replaced only when this
+   run resubmitted that same batch). Collect appends without comparing ids, so a meeting main already
+   has, or that a sidecar on main still holds, is skipped and named. Exit 1 means a date could not be
+   restored because one of its files is unreadable; the rest were. Fix that file and run it again.
+   If main was reset to before the script existed, take it from a commit that has it first:
+   `git checkout <commit> -- scripts/rescue_unpushed.sh scripts/pipeline/jsonio.py`.
+3. Read the skipped lines. For "still holds its meeting", check after the next run that it was
+   published. If it was not (the batch expired or is held), `git rm` that sidecar and apply again
+   while the artifact exists, but **only if apply said "every meeting it holds is in this artifact"**:
+   removing one that holds others loses their paid results.
+4. Read `git diff`, then regenerate and check:
+   ```bash
+   node scripts/validate-data.mjs --fix && node scripts/enrich-members.mjs
+   node scripts/generate-feeds.js && node scripts/generate-sitemap.mjs
+   python scripts/check_committable_json.py
+   ```
+5. Commit `data/` and `public/`, and push.
+
+`scripts/tests/test_run_rescue.py` runs the workflow's own steps against a reset remote and restores
+into a fresh clone from the saved files alone.
 
 ## Project Structure
 
