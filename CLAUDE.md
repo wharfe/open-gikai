@@ -483,9 +483,9 @@ refused to take.
 
 | saved | not saved |
 |---|---|
-| threads whose ids this run added, in full | anything already in `RUN_START_OID`, and other people's commits |
-| the sidecar of each batch it submitted and had not collected | sidecars it collected (their results are the threads) |
-| the `members.json` entries those threads refer to | sitemap, feed, `status.json` (regenerate them); news and links added to older threads |
+| threads whose ids this run added, in full | threads already in `RUN_START_OID`, and other people's commits |
+| the sidecar of each batch it submitted and had not collected | sidecars it collected (their results are the threads) or only marked held |
+| the `members.json` entry of everyone who speaks in those threads, whichever commit registered them | sitemap, feed, `status.json` (regenerate them); news and links added to older threads |
 | `MANIFEST.txt`: its commits, thread ids, unreadable files | work not committed yet, or a job that stopped before the commit step |
 
 It is data, not a bundle or patches, on purpose. After a reset `origin/main..HEAD` needs the removed
@@ -497,7 +497,7 @@ One loss stays silent: if an early-pushed sidecar is the only thing a reset remo
 nothing else to push, the commit step takes "Nothing to push", the run is green and nothing is saved.
 
 To restore, before the next daily run (21:00 UTC) if possible — that run re-summarizes, and pays
-again for, any date it finds without threads or a sidecar:
+again for, any meeting it finds neither published nor pending:
 
 1. Decide whether main's history is what you want. If this run's output should stay off the site, stop here.
 2. On a new branch from an up-to-date main:
@@ -505,11 +505,13 @@ again for, any date it finds without threads or a sidecar:
    gh run download <run id> -n unpushed-commits-<run id>-<attempt> -D /tmp/unpushed
    bash scripts/rescue_unpushed.sh apply /tmp/unpushed
    ```
-   It only writes files, and adds only what main lacks. Collect appends without comparing ids, so a
-   meeting main already has, or that a sidecar on main still holds, is skipped and named.
+   It only writes files, and adds only what main lacks (a sidecar on main is replaced only when this
+   run resubmitted that same batch). Collect appends without comparing ids, so a meeting main already
+   has, or that a sidecar on main still holds, is skipped and named. Exit 1 means a date could not be
+   restored because one of its files is unreadable; the rest were. Fix that file and run it again.
 3. Read the skipped lines. For "still holds its meeting", check after the next run that it was
    published. If it was not (the batch expired or is held), `git rm` that sidecar and apply again
-   while the artifact exists.
+   while the artifact exists — safe here, unlike elsewhere, because the artifact holds its results.
 4. Read `git diff`, then regenerate and check:
    ```bash
    node scripts/validate-data.mjs --fix && node scripts/enrich-members.mjs

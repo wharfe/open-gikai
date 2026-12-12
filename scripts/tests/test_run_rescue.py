@@ -425,17 +425,91 @@ def test_one_unreadable_file_does_not_cost_the_others(tmp_path):
     assert "data/threads/2026-05-13.json" in files["MANIFEST.txt"]
 
 
-def test_an_unreadable_file_on_main_stops_the_restore_before_it_writes(tmp_path):
+@pytest.mark.parametrize("path", [THREADS, SIDECAR])
+@pytest.mark.parametrize("body", ["{", '{"meetings": [{}], "attempts": []}'])
+def test_an_unreadable_file_on_main_costs_only_its_own_date(tmp_path, path, body):
+    """Neither damaged JSON nor a manifest with a missing key may stop the
+    other dates, and the operator has to be told which file it was."""
     run = Run(tmp_path)
     _commit(run.ours, "data: daily-batch run", {
         "data/threads/2026-05-13.json": [_thread("first")],
         THREADS: [_thread("published"), _thread("M")]})
     _, saved, _ = run.rescue()
     clone = run._clone("later")
-    _write(clone, THREADS, "{")
+    _write(clone, path, body)
+    before = (clone / THREADS).read_text(encoding="utf-8")
     _, proc = run.restore(saved, "later")
     assert proc.returncode != 0
-    assert not (clone / "data/threads/2026-05-13.json").exists()
+    assert path in proc.stdout
+    assert (clone / "data/threads/2026-05-13.json").exists()
+    assert (clone / THREADS).read_text(encoding="utf-8") == before
+
+
+def test_a_damaged_saved_sidecar_costs_only_itself(tmp_path):
+    run = Run(tmp_path)
+    _commit(run.ours, "data: daily-batch run", {
+        "data/pending-batches/2026-05-15.json": {
+            "attempts": [{"batch_id": "b1"}], "meetings": [{}]},
+        THREADS: [_thread("published"), _thread("M")]})
+    _, saved, _ = run.rescue()
+    clone, proc = run.restore(saved)
+    assert proc.returncode != 0
+    assert "2026-05-15.json" in proc.stdout
+    assert _ids(clone) == [_tid("published"), _tid("M")]
+
+
+def test_a_sidecar_the_run_only_marked_is_not_saved(tmp_path):
+    """Collect also commits a sidecar just to mark it held. Nothing new was
+    paid for, and its content is whatever the removed commit put there."""
+    run = Run(tmp_path, removed={SIDECAR: _sidecar(REMOVED)})
+    _commit(run.ours, "chore(pipeline): persist pending batch", {
+        SIDECAR: dict(_sidecar(REMOVED), blocked={"reason": "hash_mismatch"})})
+    _commit(run.ours, "data: daily-batch run", {
+        "data/threads/2026-05-13.json": [_thread("M")]})
+    proc, saved, _ = run.rescue()
+    _ok(proc)
+    assert not any(REMOVED in text for text in _files(saved).values())
+
+
+def test_an_interrupted_restore_does_not_lose_the_speakers(tmp_path):
+    """A second apply skips the threads the first one wrote, so whatever it had
+    not written yet must not be the only copy of their speakers' names."""
+    run = Run(tmp_path)
+    _commit(run.ours, "data: daily-batch run", {
+        THREADS: [_thread("published"), _thread("M", member="m_new")],
+        MEMBERS: {"m_old": {"id": "m_old", "name": "Old"},
+                  "m_new": {"id": "m_new", "name": "New"}}})
+    _, saved, _ = run.rescue()
+    clone = run._clone("later")
+    jsonio = clone / "scripts/pipeline/jsonio.py"
+    real = jsonio.read_text(encoding="utf-8")
+    jsonio.write_text(real + """
+_write, _calls = write_json_atomic, []
+def write_json_atomic(*args, **kwargs):
+    if _calls:
+        raise KeyboardInterrupt
+    _calls.append(1)
+    _write(*args, **kwargs)
+""", encoding="utf-8")
+    _, proc = run.restore(saved, "later")
+    assert proc.returncode != 0
+    jsonio.write_text(real, encoding="utf-8")
+    _ok(_apply(clone, saved))
+    assert _tid("M") in _ids(clone)
+    assert _read(clone, MEMBERS)["m_new"]["name"] == "New"
+
+
+def test_a_link_to_a_skipped_thread_is_dropped(tmp_path):
+    run = Run(tmp_path)
+    _commit(run.ours, "data: daily-batch run", {
+        THREADS: [_thread("published"), _thread("M"),
+                  _thread("N", related=[(_tid("M"), "M")])]})
+    _, saved, _ = run.rescue()
+    clone = run._clone("later")
+    _write(clone, THREADS, [_thread("published"), _thread("M", 7)])
+    _, proc = run.restore(saved, "later")
+    _ok(proc)
+    assert _read(clone, THREADS)[-1]["relatedThreads"] == []
 
 
 # ---------- the wiring ----------

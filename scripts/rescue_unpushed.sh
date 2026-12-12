@@ -32,6 +32,8 @@ THREADS = re.compile(r"^data/threads/(\d{4}-\d{2}-\d{2})\.json$")
 SIDECARS = re.compile(r"^data/pending-batches/(\d{4}-\d{2}-\d{2})\.json$")
 DATED = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 MEMBERS = "data/members.json"
+# Damaged JSON, or JSON of another shape. Costs the file it is in, not the rest.
+UNREADABLE = (ValueError, TypeError, KeyError, AttributeError)
 
 
 def git(*args, check=True):
@@ -112,7 +114,7 @@ def save(out):
                     added.setdefault(path, set()).update(after - before)
                 elif SIDECARS.match(path):
                     sidecar_dates.add(path)
-            except (ValueError, TypeError) as exc:
+            except UNREADABLE as exc:
                 unreadable.append(f"{path} at {oid}: {exc.__class__.__name__}")
 
     files = {}
@@ -120,7 +122,7 @@ def save(out):
     for path, ids in sorted(added.items()):
         try:
             kept = [t for t in at(tip, path, list) if t["id"] in ids]
-        except (ValueError, TypeError) as exc:
+        except UNREADABLE as exc:
             unreadable.append(f"{path} at {tip}: {exc.__class__.__name__}")
             continue
         if kept:
@@ -139,11 +141,16 @@ def save(out):
     for path in sorted(sidecar_dates):
         try:
             sidecar = at(tip, path, dict)
-        except (ValueError, TypeError) as exc:
+            # Gone at the tip = its results are already in the threads above.
+            # No new batch = Collect only marked it held: nothing was paid for,
+            # and the content is from before this run.
+            before = at(start, path, dict)
+            submitted = sidecar and (set(batch_ids(sidecar))
+                                     - set(batch_ids(before) if before else []))
+        except UNREADABLE as exc:
             unreadable.append(f"{path} at {tip}: {exc.__class__.__name__}")
             continue
-        # Gone at the tip = its results are already in the threads above.
-        if sidecar:
+        if submitted:
             files[f"sidecars/{SIDECARS.match(path).group(1)}.json"] = sidecar
     if threads:
         # A speech carries only a memberId. Every speaker, not just the ones
@@ -152,7 +159,7 @@ def save(out):
         try:
             files["members.json"] = {k: v for k, v in at(tip, MEMBERS, dict).items()
                                      if k in speakers}
-        except (ValueError, TypeError) as exc:
+        except UNREADABLE as exc:
             unreadable.append(f"{MEMBERS} at {tip}: {exc.__class__.__name__}")
 
     if not files and not unreadable:
@@ -185,6 +192,8 @@ def save(out):
     for name, value in files.items():
         path = os.path.join(out, name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        # Plain write, not write_json_atomic: a new file in a directory that is
+        # uploaded and never committed, and the checkout may predate that module.
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(value, fh, ensure_ascii=False, indent=2)
     print("\n".join(manifest))
@@ -205,18 +214,31 @@ def apply(src):
         names = sorted(os.listdir(folder)) if os.path.isdir(folder) else []
         return [n for n in names if DATED.match(n)]
 
-    # Everything is read and decided before anything is written, so an
-    # unreadable file on either side leaves the checkout untouched.
-    writes, report = [], []
+    # Everything is read and decided before anything is written. A file that
+    # cannot be read costs its own date only: one damaged sidecar must not keep
+    # every other date off the site.
+    writes, report, failed = [], [], []
+
+    def unreadable(what, name, exc):
+        failed.append(name)
+        report.append(f"NOT restored, {what} {name}: a file for that date cannot be read "
+                      f"({exc.__class__.__name__}: {exc}). Look at data/threads/{name}, "
+                      f"data/pending-batches/{name} and the saved copy.")
+
     restored = []
     for name in dated("threads"):
         target = f"data/threads/{name}"
-        current = on_disk(target, list)
-        here = {meeting_of(t["id"]) for t in current}
-        pending = on_disk(f"data/pending-batches/{name}", dict)
-        queued = meetings_in(pending) if pending else set()
+        try:
+            current = on_disk(target, list)
+            here = {meeting_of(t["id"]) for t in current}
+            pending = on_disk(f"data/pending-batches/{name}", dict)
+            queued = meetings_in(pending) if pending else set()
+            saved = on_disk(os.path.join(src, "threads", name), list)
+        except UNREADABLE as exc:
+            unreadable("threads of", name, exc)
+            continue
         new = []
-        for t in on_disk(os.path.join(src, "threads", name), list):
+        for t in saved:
             meeting = meeting_of(t["id"])
             if meeting in here:
                 report.append(f"skipped {t['id']}: its meeting is already in {target}")
@@ -232,17 +254,23 @@ def apply(src):
             report.append(f"added {len(new)} thread(s) to {target}")
     for name in dated("sidecars"):
         target = f"data/pending-batches/{name}"
-        saved = on_disk(os.path.join(src, "sidecars", name), dict)
-        current = on_disk(target, dict)
-        here = {meeting_of(t["id"]) for t in on_disk(f"data/threads/{name}", list)}
+        try:
+            saved = on_disk(os.path.join(src, "sidecars", name), dict)
+            current = on_disk(target, dict)
+            here = {meeting_of(t["id"]) for t in on_disk(f"data/threads/{name}", list)}
+            published = meetings_in(saved) & here
+            ours, theirs = batch_ids(saved), batch_ids(current) if current else []
+        except UNREADABLE as exc:
+            unreadable("pending batch of", name, exc)
+            continue
         if current == saved:
             report.append(f"skipped {target}: already there")
-        elif meetings_in(saved) & here:
+        elif published:
             report.append(f"skipped {target}: some of its meetings are already in "
                           f"data/threads/{name}, and collecting it would publish them twice")
-        elif current and batch_ids(saved)[:len(batch_ids(current))] != batch_ids(current):
+        elif ours[:len(theirs)] != theirs:
             report.append(f"skipped {target}: a different batch is pending there")
-        elif current and len(batch_ids(saved)) == len(batch_ids(current)):
+        elif current and ours == theirs:
             report.append(f"skipped {target}: the same batch is pending there with other "
                           "details; compare the two by hand")
         else:
@@ -261,7 +289,9 @@ def apply(src):
     missing = {k: v for k, v in saved_members.items()
                if k in speakers and k not in members}
     if missing:
-        writes.append((MEMBERS, {**members, **missing}))
+        # First: if this is interrupted, a second run skips the threads already
+        # written and would no longer know whose names they need.
+        writes.insert(0, (MEMBERS, {**members, **missing}))
         report.append(f"added {len(missing)} member(s) to {MEMBERS}")
 
     for path, value in writes:
@@ -269,7 +299,7 @@ def apply(src):
         write_json_atomic(path, value,
                           trailing_newline=not path.startswith("data/pending-batches/"))
     print("\n".join(report + ([] if writes else ["Nothing to add."])))
-    return 0
+    return 1 if failed else 0
 
 
 command, directory = sys.argv[1:]

@@ -554,7 +554,7 @@ jobs:
             fi
             if [ -n "${RUN_START_OID:-}" ]; then
               if ! git cat-file -e "${RUN_START_OID}^{commit}"; then
-                echo "::error::RUN_START_OID=${RUN_START_OID} (recorded after checkout) is not a commit in this checkout, so there is nothing to check the remote against — NOT pushing. This run's data commit is LOCAL; the next steps try to save it as an artifact."
+                echo "::error::RUN_START_OID=${RUN_START_OID} (recorded after checkout) is not a commit in this checkout, so there is nothing to check the remote against — NOT pushing. This run's data commit is LOCAL, and without that starting point the next step cannot save it either."
                 exit 1
               fi
               # The baseline is the newer of the two observations. The tip
