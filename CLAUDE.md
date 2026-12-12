@@ -397,6 +397,33 @@ An outage must be loud without blocking the publish. **Both halves have to move 
 `test_systemic_failure.py::test_the_workflow_tolerates_exactly_these_exit_codes` parses the YAML and fails if
 they drift.
 
+### The morning asks the API before it summarizes (#54)
+
+`test_determinism.py` and conftest's fake client know which params we send and which names were
+rejected so far. Neither can see the API start refusing one it accepted yesterday, which is what #51
+was. So `scripts/smoke_summary_request.py` runs right before Collect: the three builders' params,
+unchanged, on a small fictional meeting, one real request each (a few yen per run).
+
+| exit | meaning | run |
+|---|---|---|
+| 0 | all three accepted | green |
+| 5 | at least one 400 | publishes, then **red** |
+| 6 | no 400, but a 408/409/429/5xx or a network failure | publishes, green, with a warning |
+| anything else | nobody checked (credentials, model id, our own code, the 240s limit) | publishes, then **red** |
+
+- **It never stops the publish.** The smoke step only records the code; `Red the run on a smoke-test
+  failure`, second to last, acts on it. Stopping before Summarize (what #54 first proposed) would
+  also stop Collect's finished batches from reaching the site, and a fix that bumps `SCHEMA_VERSION`
+  needs those sidecars drained first. A red here skips the last step; its dates are still in the run
+  summary and in each step's annotations.
+- **A 400 is not proof of a refused param.** A spend limit set in the Console is a 400 as well. The
+  annotation carries the API's message; read it before changing a builder.
+- **A param the SDK's `create()` does not declare goes through `extra_body`.** Passed as a keyword,
+  `temperature` is a `TypeError` before anything is sent, while a batch carries it to the API.
+- **What it cannot see:** a refusal only the Batches endpoint makes, a refused `max_tokens` value the
+  builders do not use, and a change between this step and the summaries. The synchronous calls in
+  `grouper.py` write their params by hand; `test_smoke_summary_request.py` pins them to the builders'.
+
 ### The final push is the publish (#82)
 
 The commit step's `git push` is the only thing that makes a run's work exist. The runner is
