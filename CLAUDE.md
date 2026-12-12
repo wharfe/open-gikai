@@ -435,9 +435,10 @@ Four properties of that loop are contracts, not style, and each was learned by g
   history under a green run; do not describe that case as "the commit comes back". So before every
   rebase and every push, the step fetches the tip and requires it to contain `BASELINE`: the newest
   `origin/<branch>` this run observed: the newer of `RUN_START_OID` (the tip the step right after
-  checkout verified) and the tracking ref (moved forward by its own early sidecar pushes), then
+  checkout verified) and the tracking ref (moved forward by its own early sidecar pushes, and by
+  the check each of those now makes first, below), then
   every tip a check has since verified and every tip a retry's `git pull` rebased onto (the rebase
-  takes those commits in, and removing one of them later must not pass). Those four are every
+  takes those commits in, and removing one of them later must not pass). Those are every
   place the job reads the remote — a new one must feed `BASELINE` too. Neither of the first two containing the other stops the step.
   Checking against the checkout tip alone would let a reset that removes only a sidecar commit,
   or a tip seen ahead at the start, through. If not contained, or `git ls-remote --exit-code` returns 2 (branch gone),
@@ -452,10 +453,20 @@ Four properties of that loop are contracts, not style, and each was learned by g
   branch and stays green. The record step applies the same check once at the start, because
   checkout fetches `github.sha` — the branch as it was when the run was *queued* — so a reset made
   before the run started stops it before any paid work (when that fetch succeeds; if it fails, the
-  run warns and only the final check remains). What none of this covers: summarize.py's
-  own mid-run `git push` can put a removed commit back before the final check (it has no such
-  check), and the window between the last check and the push stays open (closing it needs
-  `--force-with-lease`).
+  run warns and only the final check remains). What none of this covers: the
+  window between the last check and the push stays open (closing it needs `--force-with-lease`).
+
+**The early sidecar push obeys the same rule (#148).** `summarize.py`'s `_early_push_refusal` is
+the Python half of `check_remote_contains_baseline`: same baseline, same fetch, same verdicts, so
+**change the two together**. When it refuses, the sidecar stays committed locally under an
+`::error::` and batch collection carries on; the final push then decides again. A tip it has
+verified is recorded by moving the tracking ref forward, because each date is a separate process
+and the final push is another step: that ref is the only thing all of them read. If that record
+cannot be written, it does not push. It checks only when `RUN_START_OID` is set (the record step
+sets it or stops the run), so `--ci-commit` by hand pushes unchecked. Two costs are accepted. A
+commit someone else pushed and then removed or amended mid-run now stops the final push if an
+early check happened to see it, where the run used to publish. And a failed fetch still pushes,
+even after an earlier call in the same run had found a rewind.
 
 A rebase that stops part-way is *not* retried: it means something hand-edited the same generated
 file, which is a decision. Neither is a remote that no longer contains `BASELINE` (above). Everything

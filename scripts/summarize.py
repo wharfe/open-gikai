@@ -107,11 +107,98 @@ def _write_github_output(**values: list) -> None:
             f.write(f"{key}={' '.join(sorted(set(dates)))}\n")
 
 
+def _git_exit(*args: str) -> int:
+    """Exit status of a git command; its messages go to the step log."""
+    return subprocess.run(["git", *args]).returncode
+
+
+def _resolve_commit(rev: str) -> str:
+    """The commit OID ``rev`` names in this checkout, or "" if it names none."""
+    proc = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", rev + "^{commit}"],
+        stdout=subprocess.PIPE, text=True)
+    return proc.stdout.strip() if proc.returncode == 0 else ""
+
+
+def _early_push_refusal(run_start: str, date_str: str) -> Optional[str]:
+    """Why the early sidecar push must not be sent, or None if it may be (#148).
+
+    The same rule as ``check_remote_contains_baseline`` in daily-batch.yml's
+    commit step (#84): origin must still contain the newest origin/<branch>
+    this run has seen. Otherwise someone removed a commit during the run, and
+    a plain push would put it back as an ordinary fast-forward. The two must
+    agree, so change them together.
+
+    A verified tip is recorded by moving the tracking ref forward to it. Both
+    the next call (usually another process) and the final push start from that
+    ref, which is how they learn what this one saw.
+    """
+    branch = os.environ.get("GITHUB_REF_NAME", "")
+    if not branch:
+        return "GITHUB_REF_NAME is not set, so there is no branch to check"
+    tracking_ref = f"refs/remotes/origin/{branch}"
+    tracking = _resolve_commit(tracking_ref)
+    start = _resolve_commit(run_start)
+    if not tracking or not start:
+        return (f"cannot resolve {tracking_ref} or RUN_START_OID={run_start} "
+                f"in this checkout, so there is nothing to check origin against")
+
+    # The newer of the two: the recorded start can be ahead of the tracking
+    # ref (main had moved before the run started) or behind it (an earlier
+    # sidecar push landed).
+    baseline = tracking
+    rc = _git_exit("merge-base", "--is-ancestor", start, tracking)
+    if rc == 1:
+        baseline = start
+        rc = _git_exit("merge-base", "--is-ancestor", tracking, start)
+        if rc == 1:
+            return (f"{tracking_ref} ({tracking}) and RUN_START_OID ({start}) "
+                    f"have diverged, so there is no baseline to check origin "
+                    f"against")
+    if rc != 0:
+        return (f"could not compare {tracking} with {start} "
+                f"(git merge-base exited {rc})")
+
+    # `+` so a reset tip can still be fetched; `--refmap=` so that only the
+    # verified update below ever moves the tracking ref.
+    if _git_exit("fetch", "--quiet", "--no-tags", "--refmap=", "origin",
+                 f"+refs/heads/{branch}:refs/daily-batch/remote-tip") != 0:
+        rc = _git_exit("ls-remote", "--exit-code", "origin",
+                       f"refs/heads/{branch}")
+        if rc == 2:
+            return (f"origin answered and has no branch {branch}; pushing "
+                    f"would create it")
+        # Unreadable is not evidence of a rewind.
+        message = (f"could not read origin/{branch} to check it still contains "
+                   f"{baseline} (git ls-remote exited {rc}); pushing the "
+                   f"{date_str} sidecar unchecked")
+        log.warning("Early sidecar push: %s", message)
+        _annotate("warning", f"Early sidecar push: {message}")
+        return None
+
+    tip = _resolve_commit("refs/daily-batch/remote-tip")
+    if not tip:
+        return f"fetched origin/{branch} but cannot resolve the fetched tip"
+    rc = _git_exit("merge-base", "--is-ancestor", baseline, tip)
+    if rc == 1:
+        return (f"origin/{branch} is at {tip}, which does not contain "
+                f"{baseline}, the newest tip this run had seen; whether that "
+                f"history is intended is a human decision")
+    if rc != 0:
+        return (f"could not decide whether origin/{branch} at {tip} contains "
+                f"{baseline} (git merge-base exited {rc})")
+    if tip != tracking and _git_exit(
+            "update-ref", tracking_ref, tip, tracking) != 0:
+        return (f"could not record {tip} as the newest origin/{branch} seen, "
+                f"so later checks would not know about it")
+    return None
+
+
 def _git_commit_sidecar(path: str, date_str: str) -> None:
     """Commit + push just the sidecar (CI only) so the in-flight batch survives
     a later kill or set -e failure before the run's final commit.
 
-    The three git steps fail for genuinely different reasons, so they are
+    The steps fail for genuinely different reasons, so they are
     reported separately rather than as one "commit failed":
 
     * ``add``/``commit`` failing means the net is not armed at all. The batch is
@@ -119,6 +206,13 @@ def _git_commit_sidecar(path: str, date_str: str) -> None:
       are unrecoverable — ``::error::``, matching the severity the stale-schema
       guard in collect_pending_batches already uses for an operator-must-act
       condition.
+    * the push being withheld because origin no longer contains what this run
+      saw, or because that cannot be decided (``_early_push_refusal``) —
+      ``::error::``: the final push applies the same rule, so unless origin is
+      put right the sidecar is lost with the runner. Only checked when
+      RUN_START_OID is set. The workflow always records it, or stops; a run by
+      hand has no recorded start and pushes as before. (The final push differs
+      here: without it, it still checks against the tracking ref.)
     * ``push`` failing (typically losing a race to a concurrent push) leaves the
       sidecar committed locally, and the workflow's final step pushes on "branch
       is ahead" rather than on "we just committed", so that commit still leaves
@@ -133,7 +227,7 @@ def _git_commit_sidecar(path: str, date_str: str) -> None:
     """
     try:
         subprocess.run(["git", "add", path], check=True)
-    except subprocess.CalledProcessError as e:
+    except (subprocess.CalledProcessError, OSError) as e:
         _report_dead_net("stage", date_str, e)
         return
 
@@ -142,13 +236,28 @@ def _git_commit_sidecar(path: str, date_str: str) -> None:
             ["git", "commit", "-m", f"chore(pipeline): persist pending batch {date_str}"],
             check=True,
         )
-    except subprocess.CalledProcessError as e:
+    except (subprocess.CalledProcessError, OSError) as e:
         _report_dead_net("commit", date_str, e)
         return
 
+    run_start = os.environ.get("RUN_START_OID", "")
+    if run_start:
+        try:
+            refusal = _early_push_refusal(run_start, date_str)
+        except Exception as e:  # never take batch collection down with it
+            refusal = f"the check itself failed ({type(e).__name__}: {e})"
+        if refusal:
+            message = (f"Early sidecar push withheld for {date_str}: {refusal}. "
+                       f"{path} is committed locally but has not left the "
+                       f"runner; the final push checks again, and if that "
+                       f"stops too the sidecar is lost with the runner")
+            log.error("%s", message)
+            _annotate("error", message)
+            return
+
     try:
         subprocess.run(["git", "push"], check=True)
-    except subprocess.CalledProcessError as e:
+    except (subprocess.CalledProcessError, OSError) as e:
         log.warning("Early sidecar push failed for %s (%s) — committed locally, "
                     "relying on the final push", date_str, e)
         _annotate("warning", f"Early sidecar push failed for {date_str} (committed locally)")
