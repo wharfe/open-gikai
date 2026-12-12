@@ -516,9 +516,12 @@ again for, any meeting it finds neither published nor pending:
    run resubmitted that same batch). Collect appends without comparing ids, so a meeting main already
    has, or that a sidecar on main still holds, is skipped and named. Exit 1 means a date could not be
    restored because one of its files is unreadable; the rest were. Fix that file and run it again.
+   If main was reset to before the script existed, take it from a commit that has it first:
+   `git checkout <commit> -- scripts/rescue_unpushed.sh scripts/pipeline/jsonio.py`.
 3. Read the skipped lines. For "still holds its meeting", check after the next run that it was
    published. If it was not (the batch expired or is held), `git rm` that sidecar and apply again
-   while the artifact exists — safe here, unlike elsewhere, because the artifact holds its results.
+   while the artifact exists, but **only if apply said "every meeting it holds is in this artifact"**:
+   removing one that holds others loses their paid results.
 4. Read `git diff`, then regenerate and check:
    ```bash
    node scripts/validate-data.mjs --fix && node scripts/enrich-members.mjs

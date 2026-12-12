@@ -74,7 +74,8 @@ def meeting_of(thread_id):
 
 
 def meetings_in(sidecar):
-    return {hashlib.sha256(m["meeting_id"].encode("utf-8")).hexdigest()[:6]
+    """{the hash a thread id carries: meeting id}"""
+    return {hashlib.sha256(m["meeting_id"].encode("utf-8")).hexdigest()[:6]: m["meeting_id"]
             for m in sidecar["meetings"]}
 
 
@@ -232,7 +233,7 @@ def apply(src):
             current = on_disk(target, list)
             here = {meeting_of(t["id"]) for t in current}
             pending = on_disk(f"data/pending-batches/{name}", dict)
-            queued = meetings_in(pending) if pending else set()
+            queued = meetings_in(pending) if pending else {}
             saved = on_disk(os.path.join(src, "threads", name), list)
         except UNREADABLE as exc:
             unreadable("threads of", name, exc)
@@ -250,6 +251,13 @@ def apply(src):
                 new.append(t)
         restored += new
         added_on[name] = new
+        waiting = {meeting_of(t["id"]) for t in saved} & set(queued)
+        if waiting:
+            elsewhere = [queued[m] for m in queued if m not in waiting]
+            report.append(f"  data/pending-batches/{name}: " + (
+                f"do NOT remove it: it also holds {', '.join(elsewhere)}, which this "
+                "artifact does not have" if elsewhere
+                else "every meeting it holds is in this artifact"))
         if new:
             writes.append((target, current + new))
             report.append(f"added {len(new)} thread(s) to {target}")
@@ -262,18 +270,25 @@ def apply(src):
             # Including the threads restored above: a meeting saved both ways
             # would be published a second time when the sidecar is collected.
             here |= {meeting_of(t["id"]) for t in added_on.get(name, [])}
-            published = meetings_in(saved) & here
+            # Collect and a resubmit both go by the manifest, so dropping a
+            # published meeting from it keeps the others collectable.
+            published = [i for m, i in meetings_in(saved).items() if m in here]
+            saved["meetings"] = [m for m in saved["meetings"]
+                                 if m["meeting_id"] not in published]
             ours, theirs = batch_ids(saved), batch_ids(current) if current else []
         except UNREADABLE as exc:
             unreadable("pending batch of", name, exc)
             continue
-        if current == saved:
+        if published:
+            report.append(f"left out of {target}, already in data/threads/{name}: "
+                          f"{', '.join(published)}")
+        if not saved["meetings"]:
+            report.append(f"skipped {target}: nothing is left to collect")
+        elif current == saved:
             report.append(f"skipped {target}: already there")
-        elif published:
-            report.append(f"skipped {target}: some of its meetings are in "
-                          f"data/threads/{name}, and collecting it would publish them twice")
         elif ours[:len(theirs)] != theirs:
-            report.append(f"skipped {target}: a different batch is pending there")
+            report.append(f"skipped {target}: a different batch is pending there; the saved "
+                          "one is NOT restored")
         elif current and ours == theirs:
             report.append(f"skipped {target}: the same batch is pending there with other "
                           "details; compare the two by hand")

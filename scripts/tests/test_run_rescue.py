@@ -269,13 +269,30 @@ def test_a_collected_batch_comes_back_as_threads_not_as_a_sidecar(tmp_path):
     assert not (clone / SIDECAR).exists()
 
 
+def _collect_m1(clone, fake_client):
+    """The next run's Collect, for real, with meeting M1's batch finished."""
+    import summarize
+    from tests.conftest import _ResultEntry
+    from tests.test_resume import _meeting
+
+    _write(clone, "raw/ndl-%s.json" % DAY, {"meetings": [_meeting()]})
+    batches = fake_client.messages.batches
+    batches.statuses["b1"] = "ended"
+    batches.results_by_id["b1"] = [_ResultEntry("s_abc_00", "succeeded", text=json.dumps(
+        {"speeches": [{"speechOrder": 1, "tension": "確認", "summaries":
+                       {"easy": "e", "teen": "t", "adult": "a"}}], "commitments": []}))]
+    summarize.collect_pending_batches(
+        fake_client, members={}, model="claude-x", raw_dir=str(clone / "raw"),
+        pending_dir=str(clone / "data/pending-batches"),
+        threads_dir=str(clone / "data/threads"),
+        budget_seconds=0, poll_seconds=0, ci_commit=False)
+
+
 def test_a_meeting_main_will_collect_itself_is_not_added(tmp_path, fake_client):
     """Early push landed, only the last push failed: main has the sidecar and
     the next Collect appends its threads without looking at ids. Run the real
     Collect after the restore — the meeting must be there once."""
-    import summarize
-    from tests.conftest import _ResultEntry
-    from tests.test_resume import _correct_hash, _meeting, _sidecar_with_one_thread
+    from tests.test_resume import _correct_hash, _sidecar_with_one_thread
 
     sidecar = _sidecar_with_one_thread(_correct_hash())
     run = Run(tmp_path)
@@ -289,19 +306,51 @@ def test_a_meeting_main_will_collect_itself_is_not_added(tmp_path, fake_client):
     assert "still holds" in proc.stdout
     assert _ids(clone) == [_tid("published")]
 
-    _write(clone, "raw/ndl-%s.json" % DAY, {"meetings": [_meeting()]})
-    batches = fake_client.messages.batches
-    batches.statuses["b1"] = "ended"
-    batches.results_by_id["b1"] = [_ResultEntry("s_abc_00", "succeeded", text=json.dumps(
-        {"speeches": [{"speechOrder": 1, "tension": "確認", "summaries":
-                       {"easy": "e", "teen": "t", "adult": "a"}}], "commitments": []}))]
-    summarize.collect_pending_batches(
-        fake_client, members={}, model="claude-x", raw_dir=str(clone / "raw"),
-        pending_dir=str(clone / "data/pending-batches"),
-        threads_dir=str(clone / "data/threads"),
-        budget_seconds=0, poll_seconds=0, ci_commit=False)
+    _collect_m1(clone, fake_client)
     hashes = [i.split("_")[2] for i in _ids(clone)]
     assert sorted(hashes) == sorted(i.split("_")[2] for i in (_tid("published"), _tid("M1")))
+
+
+def test_a_half_published_batch_comes_back_without_the_published_half(
+        tmp_path, fake_client):
+    """Meeting P of the batch is already on main, M1 is not. Skipping the whole
+    sidecar would lose M1's paid result; restoring it whole would publish P
+    twice. The real Collect must accept what is left."""
+    from tests.test_resume import _correct_hash, _sidecar_with_one_thread
+
+    sidecar = _sidecar_with_one_thread(_correct_hash())
+    sidecar["meetings"].insert(0, {"meeting_id": "P", "outcome": {}, "threads": []})
+    run = Run(tmp_path)
+    _commit(run.ours, "chore(pipeline): persist pending batch", {SIDECAR: sidecar})
+    _, saved, _ = run.rescue()
+    clone = run._clone("later")
+    _write(clone, THREADS, [_thread("P")])
+    _, proc = run.restore(saved, "later")
+    _ok(proc)
+    assert [m["meeting_id"] for m in _read(clone, SIDECAR)["meetings"]] == ["M1"]
+    assert "Nothing to add." in _ok(_apply(clone, saved)).stdout
+    _collect_m1(clone, fake_client)
+    assert [i.split("_")[2] for i in _ids(clone)] == [
+        _tid("P").split("_")[2], _tid("M1").split("_")[2]]
+
+
+@pytest.mark.parametrize("also_there, safe", [((), True), (("X",), False)])
+def test_the_operator_is_told_whether_the_pending_batch_can_go(
+        tmp_path, also_there, safe):
+    """CLAUDE.md has a person remove a sidecar whose batch never arrives. If it
+    also holds a meeting this artifact lacks, that loses a paid result."""
+    run = Run(tmp_path)
+    _commit(run.ours, "data: daily-batch run", {
+        THREADS: [_thread("published"), _thread("M")]})
+    _, saved, _ = run.rescue()
+    clone = run._clone("later")
+    pending = _sidecar("M")
+    pending["meetings"] += [{"meeting_id": m, "threads": []} for m in also_there]
+    _write(clone, SIDECAR, pending)
+    _, proc = run.restore(saved, "later")
+    _ok(proc)
+    assert ("every meeting it holds is in this artifact" in proc.stdout) == safe
+    assert ("do NOT remove it: it also holds X" in proc.stdout) == (not safe)
 
 
 def test_a_meeting_already_republished_is_not_added_again(tmp_path):
