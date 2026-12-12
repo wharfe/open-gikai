@@ -409,20 +409,22 @@ unchanged, on a small fictional meeting, one real request each (a few yen per ru
 | 0 | all three accepted | green |
 | 5 | at least one 400 | publishes, then **red** |
 | 6 | no 400, but a 408/409/429/5xx or a network failure | publishes, green, with a warning |
-| anything else | nobody checked (credentials, model id, our own code, the 240s limit) | publishes, then **red** |
+| anything else | at least one request was not checked (credentials, model id, our own code, the 240s limit) | publishes, then **red** |
 
 - **It never stops the publish.** The smoke step only records the code; `Red the run on a smoke-test
   failure`, second to last, acts on it. Stopping before Summarize (what #54 first proposed) would
   also stop Collect's finished batches from reaching the site, and a fix that bumps `SCHEMA_VERSION`
-  needs those sidecars drained first. A red here skips the last step; its dates are still in the run
-  summary and in each step's annotations.
+  needs those sidecars drained first. A red here skips the last step, so the 2+ suspect-date threshold
+  is not applied that morning: the dates are still in the run summary, with a line saying how to read
+  them, and the other causes are in each step's own annotations.
 - **A 400 is not proof of a refused param.** A spend limit set in the Console is a 400 as well. The
   annotation carries the API's message; read it before changing a builder.
 - **A param the SDK's `create()` does not declare goes through `extra_body`.** Passed as a keyword,
   `temperature` is a `TypeError` before anything is sent, while a batch carries it to the API.
 - **What it cannot see:** a refusal only the Batches endpoint makes, a refused `max_tokens` value the
   builders do not use, and a change between this step and the summaries. The synchronous calls in
-  `grouper.py` write their params by hand; `test_smoke_summary_request.py` pins them to the builders'.
+  `grouper.py` and `summarizer.py` write their params by hand; `test_smoke_summary_request.py` pins
+  the first request of each to the builders'.
 
 ### The final push is the publish (#82)
 

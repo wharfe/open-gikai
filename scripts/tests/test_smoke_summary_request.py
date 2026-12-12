@@ -111,7 +111,7 @@ def test_smoke_builders_match_what_the_daily_sync_calls_send(fake_client):
     arguments, not from the builders the smoke test uses. max_tokens is the one
     documented difference; anything else would let the smoke test pass on params
     the morning does not send."""
-    built = dict(smoke.build_requests(DEFAULT_MODEL))
+    built = {kind: smoke.build_params(kind, DEFAULT_MODEL) for kind in KINDS}
     fake_client.messages.create_text = '{"threads": []}'
     grouper.group_meeting(fake_client, smoke.MEETING, DEFAULT_MODEL)
     fake_client.messages.create_text = (
@@ -213,6 +213,19 @@ def test_smoke_is_not_checked_when_a_builder_has_nothing_to_ask(
     assert len(fake_client.messages.create_calls) == 2
 
 
+@pytest.mark.parametrize("kind", KINDS)
+def test_smoke_still_checks_the_others_when_one_builder_raises(
+        fake_client, monkeypatch, capsys, kind):
+    def broken(*args, **kwargs):
+        raise KeyError("placeholder")
+
+    monkeypatch.setattr(smoke, BUILDERS[kind], broken)
+    assert smoke.run(fake_client) == smoke.EXIT_NOT_CHECKED
+    assert len(fake_client.messages.create_calls) == 2
+    assert f"::error::Could not check the {kind} request: KeyError" \
+        in capsys.readouterr().out
+
+
 def test_smoke_does_not_accept_a_200_that_is_not_a_message():
     assert smoke.run(_sdk_client([], payload="<html></html>")) \
         == smoke.EXIT_NOT_CHECKED
@@ -311,6 +324,9 @@ def test_smoke_verdict_reds_the_run_unless_accepted_or_transient(tmp_path, rc, r
     assert ("::error::" in proc.stdout) is red
     assert bool(summary) is red
     assert ("rejected" in summary) is (rc == "5")
+    # This red skips the last step, the only place that says what several
+    # suspect dates in one run mean.
+    assert ("Two or more dates" in summary) is red
 
 
 def test_smoke_workflow_codes_match_the_script():

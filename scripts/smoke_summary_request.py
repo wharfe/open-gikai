@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import inspect
 import sys
-from typing import List, Optional, Tuple
+from typing import Optional, Tuple
 
 import anthropic
 import httpx2
@@ -66,15 +66,19 @@ MEETING = {
 THREAD = {"topic": "図書館の開館時間"}
 
 
-def build_requests(model: str) -> List[Tuple[str, Optional[dict]]]:
-    """(kind, params) for each builder; params is None if it had nothing to ask."""
-    requests = [
-        ("grouping", build_grouping_request(MEETING, "smoke-grouping", model)),
-        ("outcome", build_outcome_request(MEETING, "smoke-outcome", model)),
-        ("summary", build_summary_request(
-            MEETING, THREAD, MEETING["speeches"], "smoke-summary", model)),
-    ]
-    return [(kind, request and request["params"]) for kind, request in requests]
+KINDS = ("grouping", "outcome", "summary")
+
+
+def build_params(kind: str, model: str) -> Optional[dict]:
+    """The params the daily builder returns, or None if it had nothing to ask."""
+    if kind == "grouping":
+        request = build_grouping_request(MEETING, "smoke-grouping", model)
+    elif kind == "outcome":
+        request = build_outcome_request(MEETING, "smoke-outcome", model)
+    else:
+        request = build_summary_request(
+            MEETING, THREAD, MEETING["speeches"], "smoke-summary", model)
+    return request and request["params"]
 
 
 def call_kwargs(create, params: dict) -> dict:
@@ -95,12 +99,13 @@ def call_kwargs(create, params: dict) -> dict:
     return kwargs
 
 
-def check(client, params: Optional[dict]) -> Tuple[int, str]:
-    """Send one request. Returns (exit code for this request, what happened)."""
-    if params is None:
-        return EXIT_NOT_CHECKED, "the builder returned no request for the fixed input"
+def check(client, kind: str, model: str) -> Tuple[int, str]:
+    """Build and send one request. Returns (its exit code, what happened)."""
     create = client.messages.create
     try:
+        params = build_params(kind, model)
+        if params is None:
+            return EXIT_NOT_CHECKED, "the builder returned no request for the fixed input"
         response = create(**call_kwargs(create, params), timeout=TIMEOUT)
     except anthropic.BadRequestError as e:
         return EXIT_REJECTED, e.message
@@ -132,8 +137,8 @@ def report(kind: str, code: int, detail: str) -> None:
 
 def run(client, model: str = DEFAULT_MODEL) -> int:
     codes = set()
-    for kind, params in build_requests(model):
-        code, detail = check(client, params)
+    for kind in KINDS:
+        code, detail = check(client, kind, model)
         report(kind, code, detail)
         codes.add(code)
     for code in (EXIT_REJECTED, EXIT_NOT_CHECKED, EXIT_TRANSIENT):

@@ -857,9 +857,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       # Second to last on purpose: the publish above is done, so this reds the
-      # run without holding anything back. It skips the last step, whose dates
-      # are already in the run summary and in each step's own annotations. Not
-      # named "Fail the run ...": tests find the last step by that prefix.
+      # run without holding anything back. It skips the last step, so it says how
+      # to read the dates in the run summary that the last step would have
+      # judged. Not named "Fail the run ...": tests find the last step by that.
       - name: Red the run on a smoke-test failure
         env:
           SMOKE_RC: ${{ steps.smoke.outputs.rc }}
@@ -867,10 +867,13 @@ jobs:
           case "$SMOKE_RC" in
             0|6) exit 0 ;;  # accepted, or a transient failure (already a warning)
             5) WHAT="The API rejected a summary-layer request with a 400" ;;
-            *) WHAT="The summary request smoke test did not complete (exit ${SMOKE_RC:-none}), so nobody checked the params" ;;
+            *) WHAT="The summary request smoke test did not complete (exit ${SMOKE_RC:-none}), so not every request was checked" ;;
           esac
-          echo "- **Smoke test**: ${WHAT}. See the annotations of the \"Smoke-test the summary request params\" step." >> "$GITHUB_STEP_SUMMARY"
-          echo "::error::${WHAT}. The smoke step's annotations have the message. This did not stop the publish."
+          {
+            echo "- **Smoke test**: ${WHAT}. The log of the \"Smoke-test the summary request params\" step has the details."
+            echo "  The last step was skipped because of this. Two or more dates above under \"One meeting failed on an already-published date\" count as an outage, not as separate small failures."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::${WHAT}. The smoke step's log has the details. This did not stop the publish."
           exit 1
 
       # LAST step on purpose. Everything above has already run: the day's
