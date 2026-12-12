@@ -477,8 +477,8 @@ found a rewind.
 
 When the commit step fails or is cancelled, `scripts/rescue_unpushed.sh save` writes what this run
 committed into an artifact, `unpushed-commits-<run id>-<attempt>`, kept 30 days (batch results
-expire after ~29). A notice and the run summary name it **only if the upload succeeded**. Nothing
-restores it automatically: whether the remote's history is intended is the decision the push
+expire after ~29). A notice and the run summary name it **only if the upload succeeded**, and
+say INCOMPLETE if saving failed part-way. Nothing restores it automatically: whether the remote's history is intended is the decision the push
 refused to take.
 
 | saved | not saved |
@@ -492,6 +492,13 @@ It is data, not a bundle or patches, on purpose. After a reset `origin/main..HEA
 commit to apply, and a patch or a whole file carries that commit's content into an artifact that
 anyone signed in to GitHub can download. `relatedThreads` is trimmed for the same reason: a link
 carries the other thread's topic.
+
+Two things can still bring a removed commit's content along, so look at the artifact before restoring
+when the reset was made to take content down. When this run resubmitted a batch that was already
+pending, its sidecar is saved whole, with the grouping it started from: without it the paid results
+cannot be collected. And this run's commits are told from others by the committer's email, so an
+earlier run's commit would pass as its own; runs are serialized and start from a verified tip, so
+that takes a failed fetch at the start and that commit being removed mid-run.
 
 One loss stays silent: if an early-pushed sidecar is the only thing a reset removed and the run has
 nothing else to push, the commit step takes "Nothing to push", the run is green and nothing is saved.

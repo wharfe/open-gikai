@@ -499,6 +499,18 @@ def write_json_atomic(*args, **kwargs):
     assert _read(clone, MEMBERS)["m_new"]["name"] == "New"
 
 
+def test_a_meeting_saved_both_ways_comes_back_once(tmp_path):
+    """Collect would append the sidecar's results to the restored threads."""
+    run = Run(tmp_path)
+    _commit(run.ours, "data: daily-batch run", {
+        SIDECAR: _sidecar("M"), THREADS: [_thread("published"), _thread("M")]})
+    _, saved, _ = run.rescue()
+    clone, proc = run.restore(saved)
+    _ok(proc)
+    assert _tid("M") in _ids(clone)
+    assert not (clone / SIDECAR).exists()
+
+
 def test_a_link_to_a_skipped_thread_is_dropped(tmp_path):
     run = Run(tmp_path)
     _commit(run.ours, "data: daily-batch run", {
@@ -513,6 +525,23 @@ def test_a_link_to_a_skipped_thread_is_dropped(tmp_path):
 
 
 # ---------- the wiring ----------
+
+@pytest.mark.parametrize("outcome, incomplete", [("success", False), ("failure", True)])
+def test_a_partial_save_is_announced_as_partial(tmp_path, outcome, incomplete):
+    """What was written before a failure is uploaded too, so a green upload
+    alone does not mean everything is in it."""
+    point = next(s for s in _steps() if s.get("name") == "Point at the saved commits")
+    assert point["env"].get("RESCUE") == "${{ steps.rescue.outcome }}"
+    summary = tmp_path / "summary"
+    proc = _ok(subprocess.run(
+        ["bash", "-e", "-c", point["run"]], capture_output=True, text=True, timeout=30,
+        env=dict(os.environ, ARTIFACT="the-artifact", RESCUE=outcome,
+                 GITHUB_STEP_SUMMARY=str(summary))))
+    for text in (proc.stdout, summary.read_text(encoding="utf-8")):
+        assert "the-artifact" in text
+        assert ("INCOMPLETE" in text) == incomplete
+
+
 
 def test_the_steps_run_after_a_failed_commit_step():
     steps = _steps()

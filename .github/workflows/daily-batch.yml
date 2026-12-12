@@ -782,8 +782,13 @@ jobs:
         if: ${{ always() && steps.upload_unpushed.outcome == 'success' }}
         env:
           ARTIFACT: unpushed-commits-${{ github.run_id }}-${{ github.run_attempt }}
+          # A save that failed part-way is uploaded too, as far as it got.
+          RESCUE: ${{ steps.rescue.outcome }}
         run: |
           NOTE="This run's unpushed work is in the artifact ${ARTIFACT} (kept 30 days). Decide before the next daily run whether to restore it: CLAUDE.md, \"Restoring an unpushed daily-batch run\"."
+          if [ "$RESCUE" != success ]; then
+            NOTE="${NOTE} It is INCOMPLETE: the Save unpushed commits step failed part-way; its log says what is missing."
+          fi
           echo "::notice::${NOTE}"
           echo "${NOTE}" >> "$GITHUB_STEP_SUMMARY"
 

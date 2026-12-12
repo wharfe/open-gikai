@@ -225,7 +225,7 @@ def apply(src):
                       f"({exc.__class__.__name__}: {exc}). Look at data/threads/{name}, "
                       f"data/pending-batches/{name} and the saved copy.")
 
-    restored = []
+    restored, added_on = [], {}
     for name in dated("threads"):
         target = f"data/threads/{name}"
         try:
@@ -249,6 +249,7 @@ def apply(src):
             else:
                 new.append(t)
         restored += new
+        added_on[name] = new
         if new:
             writes.append((target, current + new))
             report.append(f"added {len(new)} thread(s) to {target}")
@@ -258,6 +259,9 @@ def apply(src):
             saved = on_disk(os.path.join(src, "sidecars", name), dict)
             current = on_disk(target, dict)
             here = {meeting_of(t["id"]) for t in on_disk(f"data/threads/{name}", list)}
+            # Including the threads restored above: a meeting saved both ways
+            # would be published a second time when the sidecar is collected.
+            here |= {meeting_of(t["id"]) for t in added_on.get(name, [])}
             published = meetings_in(saved) & here
             ours, theirs = batch_ids(saved), batch_ids(current) if current else []
         except UNREADABLE as exc:
@@ -266,7 +270,7 @@ def apply(src):
         if current == saved:
             report.append(f"skipped {target}: already there")
         elif published:
-            report.append(f"skipped {target}: some of its meetings are already in "
+            report.append(f"skipped {target}: some of its meetings are in "
                           f"data/threads/{name}, and collecting it would publish them twice")
         elif ours[:len(theirs)] != theirs:
             report.append(f"skipped {target}: a different batch is pending there")
