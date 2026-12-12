@@ -1,0 +1,112 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-11",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_019416mSYD26e1P78gWVb1TH",
+      "submitted_at": "2026-12-12T11:15:35Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "kantei_2026-12-11",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_8d1512d59a7b_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "安保関連三文書策定の方針説明",
+            "topicTag": "三文書",
+            "topicColor": "#ef4444",
+            "summary": "首相が防衛力強化に向けた安保関連三文書策定の指示内容と方針を説明した",
+            "contextDescription": "安全保障環境の変化を踏まえ、国家安全保障戦略など三つの基本文書を改定する政府方針。",
+            "legislationName": null,
+            "speechOrders": [
+              1
+            ]
+          },
+          "speechOrders": [
+            1
+          ],
+          "input_hash": "sha256:ec39b9aba488b96d19937b148dddfacdd54a8e7078d95807d9f4ce3a10947437"
+        },
+        {
+          "custom_id": "s_8d1512d59a7b_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "防衛費増額の追加財源と増税の是非",
+            "topicTag": "防衛財源",
+            "topicColor": "#3b82f6",
+            "summary": "防衛費増額に伴う4.6兆円の追加財源を歳出改革と税制措置でどう賄うか議論",
+            "contextDescription": "防衛力強化のための財源確保策を巡り、歳出改革と増税の割合や時期が焦点となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "speechOrders": [
+            2,
+            3,
+            6,
+            7
+          ],
+          "input_hash": "sha256:5dc1896c8762682f2c7d55bc756e62352b38c298a982bcb45627fdd89752caa7"
+        },
+        {
+          "custom_id": "s_8d1512d59a7b_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "防衛力整備計画対象経費の規模とGDP比、非核三原則",
+            "topicTag": "整備計画",
+            "topicColor": "#ef4444",
+            "summary": "防衛力整備計画対象経費66.3兆円の規模やGDP比目標、非核三原則の扱いを問う",
+            "contextDescription": "次期防衛力整備計画の予算規模とGDP比目標、非核三原則見直しの是非が論点。",
+            "legislationName": null,
+            "speechOrders": [
+              4,
+              5
+            ]
+          },
+          "speechOrders": [
+            4,
+            5
+          ],
+          "input_hash": "sha256:3c231ec3fc3f590fd30f3dfe4ec30f546e4c9d3a3eb077946a6d9da4a406709b"
+        },
+        {
+          "custom_id": "s_8d1512d59a7b_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "現行計画との金額比較",
+            "topicTag": "計画比較",
+            "topicColor": "#3b82f6",
+            "summary": "新計画の66.3兆円と現行・前政権計画の金額との対応関係を質問",
+            "contextDescription": "現行防衛力整備計画（40.5兆円）や岸田政権時の43兆円との比較で新計画の内訳を確認する議論。",
+            "legislationName": null,
+            "speechOrders": [
+              8,
+              9
+            ]
+          },
+          "speechOrders": [
+            8,
+            9
+          ],
+          "input_hash": "sha256:5a327ab572d7152780f575b33c468812618004f3bb4556901239f6800bcc250b"
+        }
+      ]
+    }
+  ]
+}
