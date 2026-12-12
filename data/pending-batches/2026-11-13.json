@@ -1,0 +1,1153 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-13",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01GaB7QNtVnhugJQ2cadvvFX",
+      "submitted_at": "2026-12-12T10:59:50Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_消費税・支援金法案に関する特別委員会_2026-11-13_第2号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_18b5776ea0d6_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "法案提案理由説明",
+            "topicTag": "提案理由",
+            "topicColor": "#3b82f6",
+            "summary": "飲食料品消費税率の時限的引下げと就業者負担軽減支援金の導入を提案",
+            "contextDescription": "中低所得の現役勤労者の負担軽減を目的とした消費税率引下げと支援金制度を定める法案の趣旨説明。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              6
+            ]
+          },
+          "speechOrders": [
+            6
+          ],
+          "input_hash": "sha256:78c880b247ba782e1003a5cf09034fdbc28466c69f659f1ef3433d66bec2c09d"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "法案の政策目的の一本化と評価指標",
+            "topicTag": "政策目的",
+            "topicColor": "#3b82f6",
+            "summary": "複数目的を一法案に盛り込むことの是非と具体的な評価指標の欠如を追及",
+            "contextDescription": "一つの政策目的には一つの手段という経済学の原則（ティンバーゲンの定理）に照らした法案構成の妥当性を巡る議論。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "speechOrders": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_hash": "sha256:988e227b7846403b51a934fc6eb84f7bb8c7ac84341a90ed413119ba403a9ea4"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "価格転嫁の実効性と現場負担",
+            "topicTag": "価格転嫁",
+            "topicColor": "#3b82f6",
+            "summary": "消費税率引下げが店頭価格に確実に反映されるか、レジ改修等の現場コストが焦点",
+            "contextDescription": "消費税率引下げ分が実際の販売価格に反映されるかどうか、及び事業者の対応コストに関する議論。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ]
+          },
+          "speechOrders": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "input_hash": "sha256:1efd1ae9a50a6d18ab5bb784a5097aa2bb09ca52ff63c1c9d508bb6e40a2253c"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "日銀の財務状況とETF売却",
+            "topicTag": "日銀財務",
+            "topicColor": "#3b82f6",
+            "summary": "金利上昇局面での日銀の逆ざやリスクとETF売却加速の是非を質疑",
+            "contextDescription": "日本銀行が保有する国債・ETFの収益構造と、金利上昇が日銀財務に与える影響についての議論。",
+            "legislationName": null,
+            "speechOrders": [
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32
+            ]
+          },
+          "speechOrders": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "input_hash": "sha256:75021ac5e5f3aa7b796097953a7624454b088ce2a82ddfa752d84f587131698c"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "政府・日銀アコードとデフレ脱却宣言",
+            "topicTag": "アコード",
+            "topicColor": "#3b82f6",
+            "summary": "2013年の政府・日銀共同声明の見直しとデフレ脱却宣言の是非を議論",
+            "contextDescription": "2013年に策定された政府・日銀の共同声明（アコード）が現在の物価状況に合っているかを問う議論。",
+            "legislationName": null,
+            "speechOrders": [
+              33,
+              34,
+              35,
+              36,
+              37
+            ]
+          },
+          "speechOrders": [
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "input_hash": "sha256:aa4bdc9a2e8e5b795fec5046220e4d5c6ae7a8d3d10d50be0ac3c9f75f3bde39"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "円安の進行要因と為替政策",
+            "topicTag": "円安",
+            "topicColor": "#3b82f6",
+            "summary": "総理就任後の急速な円安進行の要因と政府の対応姿勢を質疑",
+            "contextDescription": "高市政権発足以降の急激な円安進行の背景と、日米金利差・財政政策との関係を巡る議論。",
+            "legislationName": null,
+            "speechOrders": [
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          "speechOrders": [
+            39,
+            40,
+            41,
+            42
+          ],
+          "input_hash": "sha256:b365a3e604d96ad29481a92af83eb7c74157447434cb7ef2e3f8c02bbb89dc8e"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "減税財源と特例公債への依存回避",
+            "topicTag": "財源",
+            "topicColor": "#3b82f6",
+            "summary": "消費税減税・支援金の財源を特例公債に頼らず確保できるかが焦点",
+            "contextDescription": "消費税減税と支援金制度の財源をどう確保するか、国債発行への依存度に関する議論。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "speechOrders": [
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "input_hash": "sha256:ec939a230f7cb9a3cb84e32a55fda09a3db083b4e7adb87ec14c6da074eb1fcc"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "消費税減税の政策目的と給付の比較優位",
+            "topicTag": "給付比較",
+            "topicColor": "#3b82f6",
+            "summary": "消費税減税は高所得者にも恩恵が及ぶため給付の方が有利ではないかとの指摘",
+            "contextDescription": "消費税率引下げと現金給付のどちらが低中所得者支援として効果的かを比較する議論。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              48,
+              49,
+              50
+            ]
+          },
+          "speechOrders": [
+            48,
+            49,
+            50
+          ],
+          "input_hash": "sha256:e04e707ba2ad684dd12ae6b2b3b4859dc156a5e1ecd746b626d0df70c3cce641"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "支援金制度の対象者・金額の不明確さ",
+            "topicTag": "支援金詳細",
+            "topicColor": "#3b82f6",
+            "summary": "二年限定の意味と支援金の対象所得・人数・金額が政令任せで不透明と批判",
+            "contextDescription": "支援金の具体的な対象者範囲や給付額が法案審議時点で明示されず、政令委任となっている問題。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              52,
+              53,
+              54,
+              55,
+              56
+            ]
+          },
+          "speechOrders": [
+            52,
+            53,
+            54,
+            55,
+            56
+          ],
+          "input_hash": "sha256:d3bef7c08d865bb59d957ecd355b6870c2f7cd3e1897e7126d88185c552cd8c4"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "物価・賃金動向を巡る経済認識",
+            "topicTag": "賃金物価",
+            "topicColor": "#3b82f6",
+            "summary": "実質賃金や税収増の評価を巡り政府と野党の経済認識の相違が浮き彫りに",
+            "contextDescription": "近年の賃金上昇や税収増加の実態評価について、政府の楽観的見方への疑問が示された議論。",
+            "legislationName": null,
+            "speechOrders": [
+              57,
+              58,
+              59
+            ]
+          },
+          "speechOrders": [
+            57,
+            58,
+            59
+          ],
+          "input_hash": "sha256:d3ce53ef89c9f4a8c95786641f330aa5291df46b021bd46ec28b6443944cb005"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "財源確保への懸念と自民党内の反対",
+            "topicTag": "財源懸念",
+            "topicColor": "#3b82f6",
+            "summary": "約10兆円規模の財源確保に対する懸念、自民党内の退席者の存在を指摘",
+            "contextDescription": "消費税減税・支援金制度にかかる巨額財源の確保策について、与党内からも異論が出ている状況。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              60,
+              61
+            ]
+          },
+          "speechOrders": [
+            60,
+            61
+          ],
+          "input_hash": "sha256:fb477e68a5835966521ac6a0df4edaf084eb07a836f44a4f37c80239ea84f756"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "日本版DOGEによる歳出見直し",
+            "topicTag": "日本版DOGE",
+            "topicColor": "#f97316",
+            "summary": "米国DOGEを参考にした歳出見直し組織の実効性・体制の脆弱さが問われる",
+            "contextDescription": "財源確保の一環として設置された租税特別措置・補助金見直し室の実効性を巡る議論。米国のDOGE（政府効率化省）を参考にしたとされる。",
+            "legislationName": null,
+            "speechOrders": [
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70
+            ]
+          },
+          "speechOrders": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70
+          ],
+          "input_hash": "sha256:1eb91e2199312ca50f1d0b5dbec36051f0e2363ad9d5a12790ee89c8fbc1fa94"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "支援金制度の実効性と対象者規模",
+            "topicTag": "支援実効",
+            "topicColor": "#3b82f6",
+            "summary": "支援金が国民個々にどう届くか、支給対象割合（5割目標）の具体化を追及",
+            "contextDescription": "支援金制度の対象者をどこまで広げるか、支給額の規模感（約0.6兆円）を巡る具体的議論。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83
+            ]
+          },
+          "speechOrders": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "input_hash": "sha256:a4c13196009e541c44b4aa5927e2990b661b299cad7183f2d99f187e7d8e844f"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "農水大臣の政治資金問題",
+            "topicTag": "政治資金",
+            "topicColor": "#6366f1",
+            "summary": "武部農水大臣の後援会収支報告書の記載誤りと裏金疑惑の有無を追及",
+            "contextDescription": "農林水産大臣の政治資金収支報告書に過去の記載誤りが発覚し、その実態解明が求められている問題。",
+            "legislationName": null,
+            "speechOrders": [
+              84,
+              85,
+              86,
+              87
+            ]
+          },
+          "speechOrders": [
+            84,
+            85,
+            86,
+            87
+          ],
+          "input_hash": "sha256:db819e62385b2602ef0de310e2bf6eac79a41532ba60d15baae96c2aad73cd4a"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "農業・外食事業者への影響と支援策",
+            "topicTag": "農業外食",
+            "topicColor": "#3b82f6",
+            "summary": "消費税率変更に伴う農業者の仕入税額還付や外食産業への支援策を質疑",
+            "contextDescription": "消費税率を8%から1%に下げることで生じる農業者・外食事業者の資金繰り等の影響と対策に関する議論。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              89,
+              90,
+              91
+            ]
+          },
+          "speechOrders": [
+            89,
+            90,
+            91
+          ],
+          "input_hash": "sha256:61455fafb8b17fb382b3f7f0b100f2d7c84d1542cf51ff7370d2cd99b49339b7"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "便乗値上げと価格転嫁の境界",
+            "topicTag": "便乗値上",
+            "topicColor": "#3b82f6",
+            "summary": "税込み価格が変わらない可能性を認めさせ、値下げ圧力と便乗値上げの線引きを追及",
+            "contextDescription": "消費税率引下げ後も本体価格の上昇により税込み価格が変わらない可能性と、便乗値上げの判断基準を巡る議論。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114
+            ]
+          },
+          "speechOrders": [
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114
+          ],
+          "input_hash": "sha256:58f3b364a9ea8ec3da4f22369923ec40b1a51331c08c4be57a28eaa728b18e9c"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "消費税の逆進性と恒久減税・インボイス廃止の対案",
+            "topicTag": "逆進性",
+            "topicColor": "#3b82f6",
+            "summary": "消費税の逆進性を批判し、二年限定ではなく恒久的な5%減税とインボイス廃止を主張",
+            "contextDescription": "消費税制度そのものの不公平性を問題視し、時限的な引下げでなく恒久減税を求める野党の主張。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              115,
+              116,
+              117,
+              118,
+              121,
+              122,
+              123,
+              124,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132
+            ]
+          },
+          "speechOrders": [
+            115,
+            116,
+            117,
+            118,
+            121,
+            122,
+            123,
+            124,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132
+          ],
+          "input_hash": "sha256:90730a4f06def893f2efe78f863ba3e204d3ae8ed4bb0c13ab64d7f95cb31b97"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "公約としての消費税減税と財源確保の是非",
+            "topicTag": "公約財源",
+            "topicColor": "#3b82f6",
+            "summary": "選挙公約の履行姿勢を評価しつつ、輸出還付金見直し等の代替財源案を提示",
+            "contextDescription": "選挙公約の実現としての消費税減税を評価する一方、大企業への消費税還付金を財源とする代替案の是非。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141
+            ]
+          },
+          "speechOrders": [
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141
+          ],
+          "input_hash": "sha256:1b8de9069dc82d93a335c659368e5934e4e26e435888c1e47f4f4be2c77f4a44"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "支援金制度の意義と公平性",
+            "topicTag": "支援意義",
+            "topicColor": "#3b82f6",
+            "summary": "所得に応じたきめ細かな支援金制度の画期性と個人単位での支給設計を説明",
+            "contextDescription": "従来の一律給付と異なり、所得等に応じた恒久的な支援金制度を導入する意義についての与党側説明。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148
+            ]
+          },
+          "speechOrders": [
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148
+          ],
+          "input_hash": "sha256:05bbe0cd7c44f902d4aa99c141adcbbea328bfad039d29e5cd4cbeb00584cec0"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "簡易課税事業者・外食産業への具体的支援",
+            "topicTag": "事業者支援",
+            "topicColor": "#3b82f6",
+            "summary": "農林漁業者の仕入税額対応や外食と中食の税率差による需要減への対策を質疑",
+            "contextDescription": "消費税率引下げに伴い生じる簡易課税事業者の負担や、外食・中食間の税率差による影響への対応策。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              149,
+              150,
+              151,
+              152
+            ]
+          },
+          "speechOrders": [
+            149,
+            150,
+            151,
+            152
+          ],
+          "input_hash": "sha256:f25e3fcd3fbc97635f03822b5a041c642216863cbb5e5a602b4c09932249e3f9"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "支援金の受取方法と公金受取口座",
+            "topicTag": "受取方法",
+            "topicColor": "#3b82f6",
+            "summary": "支援金の受給手続きと公金受取口座・マイナンバーカード活用の拡大を議論",
+            "contextDescription": "支援金を円滑に受け取るための仕組みとして、公金受取口座登録制度の普及状況を確認する議論。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              153,
+              154,
+              155,
+              156,
+              157,
+              158
+            ]
+          },
+          "speechOrders": [
+            153,
+            154,
+            155,
+            156,
+            157,
+            158
+          ],
+          "input_hash": "sha256:e783dd1ba8bf370327e12d439ef5b79685bbf0f5c48352a2e2b213ad06073e80"
+        },
+        {
+          "custom_id": "s_18b5776ea0d6_21",
+          "thread_idx": 21,
+          "thread_info": {
+            "topic": "給付付き税額控除への移行",
+            "topicTag": "税額控除",
+            "topicColor": "#3b82f6",
+            "summary": "支援金制度を給付付き税額控除への橋渡しと位置づけ、将来の制度設計を議論",
+            "contextDescription": "現行の支援金制度を、将来的に導入予定の給付付き税額控除制度への移行措置として位置づける議論。",
+            "legislationName": "租税及び社会保険料による負担の軽減のための飲食料品に係る消費税率の臨時的な引下げ及び就業者負担軽減支援金の支給に関する法律案",
+            "speechOrders": [
+              159,
+              160,
+              161,
+              162,
+              163
+            ]
+          },
+          "speechOrders": [
+            159,
+            160,
+            161,
+            162,
+            163
+          ],
+          "input_hash": "sha256:bbd2f28f9350700bd99aa0707569628ff0e080b347093ca9b4b17743b0f7f85c"
+        }
+      ]
+    },
+    {
+      "meeting_id": "衆議院_政治改革に関する特別委員会_2026-11-13_第4号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_3660f8df2a5d_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "企業・団体献金規制をめぐる三法案の基本スタンス",
+            "topicTag": "献金規制",
+            "topicColor": "#6366f1",
+            "summary": "企業・団体献金の禁止・公開・規制強化を巡り各党の立場の違いと対立点を議論",
+            "contextDescription": "政治資金規正法に関する複数の改正法案を一括審議。企業・団体献金の是非が最大の争点。",
+            "legislationName": "政党等の政治資金の収入に関する制度の在り方に係る措置に関する法律案／政治資金規正法の一部を改正する法律案（落合貴之君外四名提出）／政治資金規正法の一部を改正する法律案（和田政宗君外三名提出）",
+            "speechOrders": [
+              3,
+              4,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          "speechOrders": [
+            3,
+            4,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "input_hash": "sha256:4e8a161c4a66cbe7793603f5a62832bea43e96ecf418bba453636a6d93004b13"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "政党交付金の在り方と所属議員1人政党への交付",
+            "topicTag": "政党交付金",
+            "topicColor": "#6366f1",
+            "summary": "少数政党への政党交付金の妥当性や個人献金拡大との関係を議論",
+            "contextDescription": "政党助成法に基づき税金から政党に交付される政党交付金の制度的課題。",
+            "legislationName": null,
+            "speechOrders": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          "speechOrders": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "input_hash": "sha256:3ba565e17a653ded387710c90d1efdc48dc08439e0ade10e5a5cac3cc94de1c3"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "企業・団体献金禁止の先送りと与党案への批判",
+            "topicTag": "先送り批判",
+            "topicColor": "#6366f1",
+            "summary": "3年続く政治と金の議論が先送りされていることへの批判と結論を求める声",
+            "contextDescription": "裏金問題発覚から約3年、企業・団体献金規制の結論が出ていない状況への議論。",
+            "legislationName": null,
+            "speechOrders": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              29,
+              30,
+              31,
+              32,
+              33
+            ]
+          },
+          "speechOrders": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "input_hash": "sha256:757cdf2137001967f3190925bca85c4e32550df9d8614302d60ed513f4c69d2f"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "政治資金監視委員会実施法の進捗",
+            "topicTag": "監視委員会",
+            "topicColor": "#6366f1",
+            "summary": "プログラム法に基づく政治資金監視委員会の実施法が2年間未整備である問題",
+            "contextDescription": "政治資金を監視する第三者機関設置を定めたプログラム法の具体化が進んでいない課題。",
+            "legislationName": null,
+            "speechOrders": [
+              34,
+              35,
+              36
+            ]
+          },
+          "speechOrders": [
+            34,
+            35,
+            36
+          ],
+          "input_hash": "sha256:ce34f8052d80149fe56b512e647fc6bcc7dfcec653b91d6cc46a5b45f077edb7"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "企業・団体献金の受皿となる政党支部規制",
+            "topicTag": "支部規制",
+            "topicColor": "#6366f1",
+            "summary": "企業・団体献金を受け取れる政党支部の範囲を都道府県単位に限定すべきかを議論",
+            "contextDescription": "献金の受け皿となる政党支部の数・範囲を規制することで献金の実質的制限を図る案。",
+            "legislationName": null,
+            "speechOrders": [
+              37,
+              38,
+              39
+            ]
+          },
+          "speechOrders": [
+            37,
+            38,
+            39
+          ],
+          "input_hash": "sha256:3c6748eb2c9886b71e57ed2451fdfa7c7bbed3d1cf560098283e456ff7e43f9b"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "各法案の具体的規定比較（政治団体経由献金・政党法等）",
+            "topicTag": "法案比較",
+            "topicColor": "#6366f1",
+            "summary": "中道・国民案、参政・みらい案、自民・維新案の規制内容と抜け穴を比較検証",
+            "contextDescription": "政治団体を経由した献金や政党法制など、各法案の細部規定の違いを検証する議論。",
+            "legislationName": null,
+            "speechOrders": [
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54
+            ]
+          },
+          "speechOrders": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "input_hash": "sha256:6b97394f9b5287ccbfa252e92a3430854b00bcde83e32717e9439d61796a8aca"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "第三者委員会の設置時期と結論期限",
+            "topicTag": "第三者委",
+            "topicColor": "#6366f1",
+            "summary": "自民・維新案が提案する中立的合議制組織の設置時期と結論期限を確認",
+            "contextDescription": "企業・団体献金の在り方を検討する第三者機関を設け、期限内に結論を得る仕組みの検証。",
+            "legislationName": null,
+            "speechOrders": [
+              55,
+              56,
+              57,
+              58
+            ]
+          },
+          "speechOrders": [
+            55,
+            56,
+            57,
+            58
+          ],
+          "input_hash": "sha256:5d202d0ee02208ec085b356458de13c854996c70945f5eb7bc7f757c734e5cb9"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "与野党幅広い合意形成の必要性",
+            "topicTag": "合意形成",
+            "topicColor": "#6366f1",
+            "summary": "政治資金制度改革は少数会派含む幅広い合意が必要との共通認識を確認",
+            "contextDescription": "政治資金制度という民主主義インフラの改革には与野党の広範な合意が不可欠との議論。",
+            "legislationName": null,
+            "speechOrders": [
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67
+            ]
+          },
+          "speechOrders": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ],
+          "input_hash": "sha256:6d1fe9382834a8e5362be0f118729c6f44c7b2f94d0781eb771ed12001d78b56"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "維新の企業・団体献金禁止スタンスの一貫性",
+            "topicTag": "維新の立場",
+            "topicColor": "#6366f1",
+            "summary": "野党時代と与党入り後で維新の企業・団体献金への発言トーンが変化したか追及",
+            "contextDescription": "日本維新の会が与党参画後も企業・団体献金禁止の原則を維持しているかを検証する議論。",
+            "legislationName": null,
+            "speechOrders": [
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77
+            ]
+          },
+          "speechOrders": [
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "input_hash": "sha256:b6814a2ac9797ff55612b29c15a731be78628ca77e5e652494fd30b7ac5c5d51"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "公共事業受注企業からの献金と政治の疑念",
+            "topicTag": "受注企業献金",
+            "topicColor": "#6366f1",
+            "summary": "公共事業受注企業からの献金が疑念を招く構造と確認責任の所在を議論",
+            "contextDescription": "公選法で禁止される国・自治体と請負関係にある企業からの選挙献金に関する実務上の課題。",
+            "legislationName": null,
+            "speechOrders": [
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93
+            ]
+          },
+          "speechOrders": [
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93
+          ],
+          "input_hash": "sha256:f76fad7eac004df2bdf861e5a02b0185f278bcb18d0d2cc285305201350c3ee3"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "維新の企業・団体献金禁止公約の将来性",
+            "topicTag": "公約の行方",
+            "topicColor": "#6366f1",
+            "summary": "第三者委員会の結論次第で維新が献金禁止公約を撤回するか、選挙制度改革との関連を追及",
+            "contextDescription": "日本維新の会の企業・団体献金禁止という党是が今後も維持されるかを問う質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105
+            ]
+          },
+          "speechOrders": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105
+          ],
+          "input_hash": "sha256:8fe9c26630caee831ea483826552d76190a01f5926c0b38a310a23eabbff504f"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "大臣による政治資金問題と政党支部ガバナンス",
+            "topicTag": "大臣献金疑惑",
+            "topicColor": "#6366f1",
+            "summary": "武部大臣など閣僚の公共事業受注企業からの献金問題と確認体制の不備を追及",
+            "contextDescription": "農水大臣の政党支部が公共事業受注企業から献金を受けていた疑惑を巡る議論。",
+            "legislationName": null,
+            "speechOrders": [
+              106,
+              107,
+              108,
+              109
+            ]
+          },
+          "speechOrders": [
+            106,
+            107,
+            108,
+            109
+          ],
+          "input_hash": "sha256:f4befd8a424105d080f95d3e10125cdde980a586385d6674e4d34899abfa26dc"
+        },
+        {
+          "custom_id": "s_3660f8df2a5d_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "高市政権下の閣僚政治資金疑惑と公選法・大臣規範",
+            "topicTag": "閣僚疑惑",
+            "topicColor": "#6366f1",
+            "summary": "複数閣僚の献金・裏金疑惑を受け、公選法・大臣規範の趣旨と実効性を追及",
+            "contextDescription": "公共事業受注企業からの献金禁止規定や大臣規範の趣旨に照らし、相次ぐ閣僚の政治とカネ問題を検証。",
+            "legislationName": null,
+            "speechOrders": [
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123
+            ]
+          },
+          "speechOrders": [
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123
+          ],
+          "input_hash": "sha256:605d8b0eda9099f29396d7cd9e23dbaba497d0fee51f0903ba62195583161be0"
+        }
+      ]
+    }
+  ]
+}
