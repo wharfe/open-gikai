@@ -115,8 +115,9 @@ import sys
 #   check covers the case where that regeneration itself failed.
 # * `data/pending-batches/*.json` — a corrupt sidecar aborts the Collect step
 #   first: `batch_state.load_sidecar` catches only `FileNotFoundError`. And a
-#   sidecar this run wrote is already committed AND pushed by summarize.py's own
-#   `_git_commit_sidecar`, so excluding it here cannot reach it either.
+#   sidecar this run wrote is already committed (and normally pushed) by
+#   summarize.py's own `_git_commit_sidecar`, so excluding it here cannot
+#   reach it either.
 #
 # The unreachable ones are kept rather than removed: they cost nothing, and the
 # reason they are unreachable is a separate amplification (a corrupt file

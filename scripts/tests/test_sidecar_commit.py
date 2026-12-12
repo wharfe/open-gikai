@@ -18,7 +18,6 @@ warnings a normal run already emits is how the original bug hid.
 import os
 import shutil
 import subprocess
-import sys
 
 import pytest
 
@@ -236,6 +235,7 @@ def test_a_rewound_remote_is_not_pushed_to(run, capsys):
     out = capsys.readouterr().out
     assert "::error::" in out
     assert run.base in out and run.removed in out
+    assert "batch id was logged at submission" in out
 
 
 def test_a_remote_rebuilt_with_another_commit_is_not_pushed_to(run, capsys):
@@ -249,7 +249,6 @@ def test_a_remote_rebuilt_with_another_commit_is_not_pushed_to(run, capsys):
 
     assert run.pushes() == []
     assert run.tip() == rebuilt
-    assert run.tracking() == run.removed, "an unverified tip was recorded"
     assert "::error::" in capsys.readouterr().out
 
 
@@ -299,31 +298,30 @@ def test_a_start_tip_newer_than_the_checkout_is_the_baseline(
     assert "::error::" in capsys.readouterr().out
 
 
-def test_a_tip_seen_mid_run_is_remembered_by_later_processes(run):
-    """Each date is its own process, and the final push is another step, so the
-    observation has to live in the checkout, not in memory."""
-    theirs = run.human_commit("theirs")
+def test_someone_elses_commit_seen_then_removed_does_not_cost_the_day(
+    run, capsys
+):
+    """It was never in this run's HEAD, so no push here can restore it. The
+    early check must not make the final push stop over it."""
+    run.human_commit("theirs")
     run.sidecar("2026-05-14")          # sees `theirs`, loses the push to it
-    assert run.tracking() == theirs
+    assert run.tracking() == run.removed
     run.rewind(run.removed)
+    run.human_commit("theirs-amended")
 
-    path = run.write_sidecar("2026-05-15")
-    subprocess.run(
-        [sys.executable, "-c",
-         "import summarize; summarize._git_commit_sidecar(%r, '2026-05-15')"
-         % path],
-        check=True, cwd=str(run.ours), env=dict(
-            os.environ, PYTHONPATH=os.path.dirname(summarize.__file__)))
-    assert run.committed("2026-05-15")
-    assert run.tip() == run.removed
-
+    run.sidecar("2026-05-15")
     final = run.final_push()
-    assert final.returncode == 1, final.stdout + final.stderr
-    assert run.tip() == run.removed
+
+    assert final.returncode == 0, final.stdout + final.stderr
+    assert "::error::" not in capsys.readouterr().out
+    files = run.git(run.remote, "ls-tree", "-r", "--name-only", "main").split()
+    assert "theirs-amended" in files and "theirs" not in files
+    for date in ("2026-05-14", "2026-05-15"):
+        assert "%s/%s.json" % (PENDING, date) in files
 
 
 def test_a_push_lost_to_someone_else_still_reaches_the_final_push(run, capsys):
-    """Advancing the tracking ref must not cost the final rebase a commit."""
+    """The early check must not cost the final rebase a commit."""
     run.sidecar("2026-05-14")
     run.git(run.human, "pull", "-q", "origin", "main")
     theirs = run.human_commit("theirs")
@@ -352,7 +350,7 @@ def test_a_failed_fetch_alone_warns_and_pushes(run, capsys):
     assert "::error::" not in out
 
 
-@pytest.mark.parametrize("which", ["baseline", "tip", "update-ref", "decode"])
+@pytest.mark.parametrize("which", ["baseline", "tip", "decode"])
 def test_an_undecidable_check_does_not_push_or_raise(run, capsys, which):
     start = run.removed
     theirs = run.human_commit("theirs")
@@ -361,7 +359,6 @@ def test_an_undecidable_check_does_not_push_or_raise(run, capsys, which):
         # missing guard on the other.
         "baseline": 'merge-base*"%s %s") exit 128;;' % (start, start),
         "tip": 'merge-base*"%s %s") exit 128;;' % (start, theirs),
-        "update-ref": "update-ref*) exit 1;;",
         "decode": "rev-parse*) printf '\\377\\376'; exit 0;;",
     }[which])
 
@@ -427,3 +424,23 @@ def test_git_that_cannot_start_does_not_raise(monkeypatch, step):
     monkeypatch.setattr(summarize.subprocess, "run", missing)
 
     summarize._git_commit_sidecar("data/pending-batches/x.json", "2026-05-14")
+
+
+def test_git_that_cannot_start_during_the_check_does_not_raise(
+    run, capsys, monkeypatch
+):
+    real = subprocess.run
+    calls = []
+
+    def no_fetch(argv, *args, **kwargs):
+        calls.append(argv[1])
+        if argv[1] == "fetch":
+            raise FileNotFoundError("git")
+        return real(argv, *args, **kwargs)
+
+    monkeypatch.setattr(summarize.subprocess, "run", no_fetch)
+
+    run.sidecar()
+
+    assert "fetch" in calls and "push" not in calls
+    assert "the check itself failed" in capsys.readouterr().out

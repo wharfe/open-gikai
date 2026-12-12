@@ -124,14 +124,15 @@ def _early_push_refusal(run_start: str, date_str: str) -> Optional[str]:
     """Why the early sidecar push must not be sent, or None if it may be (#148).
 
     The same rule as ``check_remote_contains_baseline`` in daily-batch.yml's
-    commit step (#84): origin must still contain the newest origin/<branch>
-    this run has seen. Otherwise someone removed a commit during the run, and
-    a plain push would put it back as an ordinary fast-forward. The two must
-    agree, so change them together.
+    commit step (#84): origin must still contain what this run is built on.
+    Otherwise someone removed a commit during the run, and a plain push would
+    put it back as an ordinary fast-forward. The two must agree, so change
+    them together.
 
-    A verified tip is recorded by moving the tracking ref forward to it. Both
-    the next call (usually another process) and the final push start from that
-    ref, which is how they learn what this one saw.
+    One deliberate difference: the tip verified here is not recorded for later
+    checks. A commit someone else pushed mid-run is not in this run's HEAD, so
+    no push here can restore it; remembering it would only stop the day's
+    publish when its author amends it.
     """
     branch = os.environ.get("GITHUB_REF_NAME", "")
     if not branch:
@@ -159,8 +160,8 @@ def _early_push_refusal(run_start: str, date_str: str) -> Optional[str]:
         return (f"could not compare {tracking} with {start} "
                 f"(git merge-base exited {rc})")
 
-    # `+` so a reset tip can still be fetched; `--refmap=` so that only the
-    # verified update below ever moves the tracking ref.
+    # `+` so a reset tip can still be fetched; `--refmap=` so that the fetch
+    # leaves the tracking ref, which the final push reads, where it was.
     if _git_exit("fetch", "--quiet", "--no-tags", "--refmap=", "origin",
                  f"+refs/heads/{branch}:refs/daily-batch/remote-tip") != 0:
         rc = _git_exit("ls-remote", "--exit-code", "origin",
@@ -182,15 +183,10 @@ def _early_push_refusal(run_start: str, date_str: str) -> Optional[str]:
     rc = _git_exit("merge-base", "--is-ancestor", baseline, tip)
     if rc == 1:
         return (f"origin/{branch} is at {tip}, which does not contain "
-                f"{baseline}, the newest tip this run had seen; whether that "
-                f"history is intended is a human decision")
+                f"{baseline}, which this run started from or pushed")
     if rc != 0:
         return (f"could not decide whether origin/{branch} at {tip} contains "
                 f"{baseline} (git merge-base exited {rc})")
-    if tip != tracking and _git_exit(
-            "update-ref", tracking_ref, tip, tracking) != 0:
-        return (f"could not record {tip} as the newest origin/{branch} seen, "
-                f"so later checks would not know about it")
     return None
 
 
@@ -198,8 +194,8 @@ def _git_commit_sidecar(path: str, date_str: str) -> None:
     """Commit + push just the sidecar (CI only) so the in-flight batch survives
     a later kill or set -e failure before the run's final commit.
 
-    The steps fail for genuinely different reasons, so they are
-    reported separately rather than as one "commit failed":
+    The steps fail for genuinely different reasons, so they are reported
+    separately rather than as one "commit failed":
 
     * ``add``/``commit`` failing means the net is not armed at all. The batch is
       already submitted and paid for, so if the job is then killed its results
@@ -207,12 +203,13 @@ def _git_commit_sidecar(path: str, date_str: str) -> None:
       guard in collect_pending_batches already uses for an operator-must-act
       condition.
     * the push being withheld because origin no longer contains what this run
-      saw, or because that cannot be decided (``_early_push_refusal``) —
-      ``::error::``: the final push applies the same rule, so unless origin is
-      put right the sidecar is lost with the runner. Only checked when
-      RUN_START_OID is set. The workflow always records it, or stops; a run by
-      hand has no recorded start and pushes as before. (The final push differs
-      here: without it, it still checks against the tracking ref.)
+      is built on, or because that cannot be decided
+      (``_early_push_refusal``) — ``::error::``: the final push applies the
+      same rule, and if it stops too the sidecar is lost with the runner.
+      Only checked when RUN_START_OID is set. The workflow always records it,
+      or stops; a run by hand has no recorded start and pushes as before. (The
+      final push differs here: without it, it still checks against the
+      tracking ref.)
     * ``push`` failing (typically losing a race to a concurrent push) leaves the
       sidecar committed locally, and the workflow's final step pushes on "branch
       is ahead" rather than on "we just committed", so that commit still leaves
@@ -249,8 +246,11 @@ def _git_commit_sidecar(path: str, date_str: str) -> None:
         if refusal:
             message = (f"Early sidecar push withheld for {date_str}: {refusal}. "
                        f"{path} is committed locally but has not left the "
-                       f"runner; the final push checks again, and if that "
-                       f"stops too the sidecar is lost with the runner")
+                       f"runner. The final push checks again; if that stops "
+                       f"too, or the job dies first, the sidecar is lost (its "
+                       f"batch id was logged at submission). Nothing on origin "
+                       f"was changed; whether its history is intended is a "
+                       f"human decision")
             log.error("%s", message)
             _annotate("error", message)
             return
