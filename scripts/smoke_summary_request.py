@@ -110,7 +110,15 @@ def check(client, kind: str, model: str) -> Tuple[int, str]:
     except anthropic.BadRequestError as e:
         return EXIT_REJECTED, e.message
     except anthropic.APIConnectionError as e:  # includes APITimeoutError
-        return EXIT_TRANSIENT, f"{type(e).__name__}: {e}"
+        # The SDK wraps anything raised while sending, our own mistakes too.
+        # A malformed key or base URL fails the same way every morning, so only
+        # what the network did counts as transient.
+        cause = e.__cause__
+        network = (isinstance(cause, httpx2.TransportError)
+                   and not isinstance(cause, (httpx2.LocalProtocolError,
+                                              httpx2.UnsupportedProtocol)))
+        return (EXIT_TRANSIENT if network else EXIT_NOT_CHECKED), \
+            f"{type(e).__name__}: {e} ({type(cause).__name__})"
     except anthropic.APIStatusError as e:
         transient = e.status_code in (408, 409, 429) or e.status_code >= 500
         return (EXIT_TRANSIENT if transient else EXIT_NOT_CHECKED), e.message

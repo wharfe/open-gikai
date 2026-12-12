@@ -187,12 +187,28 @@ def test_smoke_treats_a_transient_status_as_a_warning(
     assert "::warning::" in out and "::error::" not in out
 
 
-@pytest.mark.parametrize("cls", [
-    anthropic.APIConnectionError, anthropic.APITimeoutError])
-def test_smoke_treats_a_network_failure_as_a_warning(fake_client, monkeypatch, cls):
-    error = cls(request=httpx2.Request("POST", "https://api.anthropic.com"))
-    _answer(fake_client, monkeypatch, error, error, error)
-    assert smoke.run(fake_client) == smoke.EXIT_TRANSIENT
+@pytest.mark.parametrize("raised, expected", [
+    (httpx2.ConnectError("refused"), "EXIT_TRANSIENT"),
+    (httpx2.ReadError("reset"), "EXIT_TRANSIENT"),
+    (httpx2.RemoteProtocolError("disconnected"), "EXIT_TRANSIENT"),
+    (httpx2.ReadTimeout("slow"), "EXIT_TRANSIENT"),
+    (httpx2.ConnectTimeout("slow"), "EXIT_TRANSIENT"),
+    (httpx2.LocalProtocolError("Illegal header value"), "EXIT_NOT_CHECKED"),
+    (httpx2.UnsupportedProtocol("no scheme"), "EXIT_NOT_CHECKED"),
+    (RuntimeError("bug"), "EXIT_NOT_CHECKED"),
+], ids=lambda v: type(v).__name__ if isinstance(v, Exception) else v)
+def test_smoke_tells_a_network_failure_from_a_request_that_never_left(
+        raised, expected):
+    """The SDK wraps whatever the transport raises in an APIConnectionError, so
+    a key with a newline in it looks like an outage, and would stay a green
+    warning every morning. Raised in the transport to keep that wrapping."""
+    def handler(request):
+        raise raised
+
+    client = anthropic.Anthropic(
+        api_key="test-not-a-key", base_url="http://mock.invalid", max_retries=0,
+        http_client=httpx2.Client(transport=httpx2.MockTransport(handler)))
+    assert smoke.run(client) == getattr(smoke, expected)
 
 
 @pytest.mark.parametrize("error", [
