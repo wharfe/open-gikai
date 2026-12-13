@@ -1,0 +1,7 @@
+{
+  "name": "@open-gikai/vercel-cli",
+  "private": true,
+  "dependencies": {
+    "vercel": "59.3.0"
+  }
+}
