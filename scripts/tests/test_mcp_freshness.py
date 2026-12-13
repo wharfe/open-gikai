@@ -455,7 +455,8 @@ def _deploy_job():
 def test_the_deploy_checks_out_the_branch_tip_and_not_the_trigger_sha():
     """Since #88 it checks out neither: the ref is the commit the publish pushed.
     The branch tip could already be a later push this run never published
-    (test_deploy_mcp_sha.py follows the SHA from the commit step to here).
+    (test_deploy_mcp_sha.py follows the SHA from the commit step to here). The
+    name is older than that; what it still guards is the trigger SHA.
 
     The trigger SHA is the subtlest way this whole job becomes a no-op. On a scheduled run
     `github.sha` is main as it was when the run STARTED — before the data commit

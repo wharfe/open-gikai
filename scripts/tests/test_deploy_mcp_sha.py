@@ -104,11 +104,13 @@ def test_deploy_mcp_sha_is_not_a_push_that_landed_right_after_ours(tmp_path):
 def test_deploy_mcp_sha_is_absent_when_there_was_nothing_to_push(tmp_path):
     """Includes the morning whose only push was summarize.py's early sidecar
     one: the commit step then finds nothing ahead."""
-    _, ours = _diverged_clone(tmp_path)
+    remote, ours = _diverged_clone(tmp_path)
     _git(ours, "reset", "-q", "--hard", "origin/main")
+    tip = _remote_tip(remote)
     proc, outputs = _run_tail(ours, tmp_path / "out")
     assert proc.returncode == 0, proc.stderr
     assert outputs == {}
+    assert _remote_tip(remote) == tip
 
 
 def test_deploy_mcp_sha_is_absent_when_every_push_was_refused(tmp_path):

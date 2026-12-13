@@ -641,9 +641,10 @@ To retry a failed deploy, re-run **the `deploy-mcp` job alone**, and only while 
 later run has deployed: it deploys its own run's commit again, so an old run
 takes production back to old data and is green about it. "Re-run failed jobs" on
 a morning the publish was red too repeats the publish from the commit the run
-started at, summaries included, and can end with `deploy-mcp` skipped. For the
-same reason, removing a commit from main does not remove it from the MCP server;
-that takes a deploy of a commit without it.
+started at, summaries included, and can end with `deploy-mcp` skipped. Nothing
+checks that main still contains the commit either: one removed from main after
+the push is still deployed, under a green job, as long as GitHub serves it.
+Withdrawing content from the MCP server takes a deploy of a commit without it.
 
 **`VERCEL_TOKEN` lives in the `mcp-production` GitHub environment, whose
 deployment-branch policy allows `main` only — NOT as a repository secret**, and
@@ -674,7 +675,8 @@ bypassable.
 deploys the site outside this workflow, so a build that fails — or never starts,
 because the watch paths skip sidecar-only pushes — leaves the old site answering
 200. `verify-site` (which, unlike `deploy-mcp`, checks out the branch tip and runs
-even when this run pushed nothing, because the site is built from every push) runs
+even when this run pushed nothing, because the site is built from every push; do
+not align the two) runs
 `scripts/check_site_freshness.py`, which reads `/__deployment.json` (per-date
 thread counts written at build time) and compares it with the committed
 `data/threads/` — 31 attempts, 60 s apart (30 minutes), up to ~46 minutes counting each
