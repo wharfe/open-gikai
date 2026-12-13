@@ -523,8 +523,9 @@ jobs:
             #
             # A rebase that stops part-way is left aborted and the step fails
             # loudly: it means something hand-edited the same generated file,
-            # which is a human decision and not a retry. Everything else that
-            # goes wrong short of that is retried.
+            # which is a human decision and not a retry. So does a rebased tree
+            # that #83's check refuses (below). Everything else that goes
+            # wrong short of that is retried.
             #
             # Two shape rules, both load-bearing, both learned by getting them
             # wrong once. (1) The rebase comes FIRST in the loop body and the
@@ -687,7 +688,7 @@ jobs:
                     exit 1
                   fi
                   if [ -n "$UNMERGED" ]; then
-                    echo "::warning::the rebase finished but left an unmerged index — almost certainly the autostash failing to re-apply over the other push (see the git output above); discarding it. This run's commit is unaffected and is being pushed."
+                    echo "::warning::the rebase finished but left an unmerged index — almost certainly the autostash failing to re-apply over the other push (see the git output above); discarding it. This run's commit is unaffected."
                     # Guarded for the same reason as the `git rev-parse` below:
                     # a bare failure here is `bash -e` killing the step without
                     # ever saying the day is gone.
@@ -706,6 +707,127 @@ jobs:
                       && git merge-base --is-ancestor "$BASELINE" "$PULLED"; then
                     BASELINE="$PULLED"
                   fi
+                  # #83: the tree about to be pushed is now their push PLUS this
+                  # run's commits, and nobody has validated that combination:
+                  # both sides can be fine alone. Judge the COMMIT, exported,
+                  # and not the working tree, which is dirty by design (#75).
+                  # Never --fix: nothing rewrites data after the rebase.
+                  #
+                  # Two things refuse the push, when origin's tip is not like
+                  # that already: a thread file that is unreadable or not an
+                  # array, and a validator that stops part-way. Any other new
+                  # error (a missing member, an unstyled tension) still builds,
+                  # so it is pushed under an annotation — and the run stays
+                  # green. The exit code alone cannot decide any of this: it is
+                  # 1 for errors main already has, and 1 for a crash. A check
+                  # that cannot run warns and pushes (#82: that must not cost
+                  # the day).
+                  #
+                  # GOT: how far the validator got. 0 = died before it had read
+                  # the thread files, 1 = read them, +1 per "[n/m]" section
+                  # begun, 99 = printed its summary; empty = gave no result.
+                  # Read from stdout alone: errors quote text from the data,
+                  # and they go to stderr. Both sides run HEAD's validator, so
+                  # a difference is a difference in data.
+                  judge_tree() {
+                    GOT=""
+                    mkdir -p "$CHECK_DIR/$1" || return 0
+                    git archive --format=tar -o "$CHECK_DIR/$1.tar" "$2" || return 0
+                    tar -xf "$CHECK_DIR/$1.tar" -C "$CHECK_DIR/$1" || return 0
+                    [ -f "$CHECK_DIR/head/scripts/validate-data.mjs" ] || return 0
+                    VAL_RC=0
+                    # Without GITHUB_ACTIONS: the validator would otherwise
+                    # annotate errors that were on main before this run.
+                    (cd "$CHECK_DIR/$1" && env -u GITHUB_ACTIONS node "$CHECK_DIR/head/scripts/validate-data.mjs") \
+                      > "$CHECK_DIR/$1.out" 2> "$CHECK_DIR/$1.err" || VAL_RC=$?
+                    # An uncaught exception exits 1 too. Only the summary line
+                    # says it finished.
+                    if [ "$VAL_RC" -eq 0 ] || { [ "$VAL_RC" -eq 1 ] &&
+                        grep -qE '[0-9]+ warning\(s\), [0-9]+ error\(s\)$' "$CHECK_DIR/$1.out"; }; then
+                      GOT=99
+                    elif [ "$VAL_RC" -eq 1 ]; then
+                      GOT=$(grep -cE '^(Loaded [0-9]+ threads$|\[[0-9]+/[0-9]+\] )' "$CHECK_DIR/$1.out" || true)
+                    fi
+                    echo "validate-data on $1 ($2): exit ${VAL_RC}, progress ${GOT:-none}"
+                    # Prefixed: text from data must not start a log line, where
+                    # it could be read as a workflow command.
+                    sed 's/^/| /' "$CHECK_DIR/$1.out" "$CHECK_DIR/$1.err"
+                  }
+                  # One comparable line per finding. A thread file is its path
+                  # alone, whatever is wrong with it; a count becomes N; a
+                  # detail line carries its heading; "... and 3 more" is dropped.
+                  list_findings() {
+                    LC_ALL=C sed -nE \
+                      -e 's/^  ✗  (.*) (could not be read as JSON|is not a thread array).*/UNREADABLE \1/p;t' \
+                      -e '/^        (→|\.\.\. and )/d' \
+                      -e '/^  ✗  /{s/[0-9]+/N/g;h;p;d;}' \
+                      -e '/^        /{G;s/\n/ /;p;}' "$1"
+                  }
+                  # Sets DECISION. Called with `||`, so `bash -e` is off inside:
+                  # what must not be ignored returns 1, and that is "unchecked".
+                  compare_trees() {
+                    judge_tree head HEAD
+                    HEAD_GOT=$GOT
+                    [ -n "$HEAD_GOT" ] || return 1
+                    if [ "$VAL_RC" -eq 0 ]; then
+                      DECISION=ok
+                      return 0
+                    fi
+                    judge_tree origin "refs/remotes/origin/${GITHUB_REF_NAME}"
+                    if [ -z "$GOT" ]; then
+                      DECISION=uncompared
+                      return 0
+                    fi
+                    list_findings "$CHECK_DIR/head.err" > "$CHECK_DIR/after" || return 1
+                    list_findings "$CHECK_DIR/origin.err" > "$CHECK_DIR/before" || return 1
+                    LC_ALL=C grep -vxFf "$CHECK_DIR/before" "$CHECK_DIR/after" > "$CHECK_DIR/added" || [ "$?" -eq 1 ] || return 1
+                    UNREADABLE=$(sed -n -e 's/%/%25/g' -e 's/^UNREADABLE //p' "$CHECK_DIR/added") || return 1
+                    UNREADABLE=${UNREADABLE//$'\n'/ }
+                    if [ -n "$UNREADABLE" ] && [ "$GOT" -ge 1 ]; then
+                      DECISION=refuse
+                      REASON="it has thread files that are unreadable or not an array, and that are not reported for origin/${GITHUB_REF_NAME}: ${UNREADABLE}"
+                    elif [ "$HEAD_GOT" -lt "$GOT" ]; then
+                      DECISION=refuse
+                      REASON="validate-data stops part-way on it, earlier than it does on origin/${GITHUB_REF_NAME} if it stops there at all"
+                    elif [ "$GOT" -ne 99 ] || [ ! -s "$CHECK_DIR/after" ]; then
+                      DECISION=uncompared
+                    elif [ -s "$CHECK_DIR/added" ]; then
+                      DECISION=new
+                      echo "Reported on the tree about to be pushed and not on origin/${GITHUB_REF_NAME}:"
+                      sed 's/^/| /' "$CHECK_DIR/added"
+                    else
+                      DECISION=known
+                    fi
+                  }
+                  DECISION=unchecked
+                  REASON=""
+                  if CHECK_DIR=$(mktemp -d); then
+                    compare_trees || DECISION=unchecked
+                    rm -rf "$CHECK_DIR" || true
+                  fi
+                  case "$DECISION" in
+                    ok) ;;
+                    refuse)
+                      # Put the branch back to this run's commits from before
+                      # the rebase: the rescue step reads the branch tip, and
+                      # from the rebased one it could not read the very file
+                      # this refuses over (when the rebase is what broke it).
+                      # The reflog and not ORIG_HEAD, which
+                      # a failed autostash re-apply overwrites. If that entry
+                      # is an ancestor of HEAD nothing was rebased, and moving
+                      # there would drop this run's commits instead.
+                      if PRE=$(git rev-parse --verify --quiet "refs/heads/${GITHUB_REF_NAME}@{1}^{commit}") \
+                          && ! git merge-base --is-ancestor "$PRE" HEAD; then
+                        git reset -q --soft "$PRE" || echo "::warning::could not move ${GITHUB_REF_NAME} back to ${PRE}; the saved artifact may miss the file named below."
+                      fi
+                      echo "::error::validated the tree about to be pushed on top of origin/${GITHUB_REF_NAME}, and ${REASON} (see the output above). NOT pushing. This run's data commit is LOCAL; the next steps try to save it as an artifact."
+                      exit 1
+                      ;;
+                    new) echo "::error::validate-data reports errors on the tree about to be pushed that it does not report on origin/${GITHUB_REF_NAME} (listed above). Pushing anyway: none of them is an unreadable thread file. This run stays green, so this annotation is the only notice." ;;
+                    known) echo "::warning::validate-data fails on the tree about to be pushed, and shows nothing it does not also show on origin/${GITHUB_REF_NAME} (it lists at most 5 member ids, and counts are not compared). Pushing." ;;
+                    uncompared) echo "::warning::validate-data does not pass on the tree about to be pushed, and there is no usable result for origin/${GITHUB_REF_NAME} to compare with (see above), so whether this push adds the problem is unknown. Pushing." ;;
+                    *) echo "::warning::the tree about to be pushed was NOT validated: there is no usable validate-data result for it (see the output above). Pushing." ;;
+                  esac
                 else
                   # Only a rebase left IN PROGRESS says the replay itself
                   # stopped. Everything else that fails here — a fetch that
