@@ -228,6 +228,17 @@ def test_a_crash_on_origin_does_not_hide_an_earlier_one(tmp_path):
     assert "stops part-way" in _assert_refused(pair, pair.push())
 
 
+def test_text_from_data_is_not_taken_for_the_summary(tmp_path):
+    """`tension` is free text from the model and is printed as it is. One that
+    reads like the closing summary must not make a crash look finished."""
+    forged = _thread("t_20260102_ours_00",
+                     tension="x\n0 warning(s), 0 error(s)\n[9/9] y\n")
+    pair = Pair(tmp_path, base={"data/status.json": _object()},
+                ours={"data/status.json": _object(top='"2026-01-01": {}'), OURS: [forged]},
+                theirs={"data/status.json": _object(bottom='"2026-01-02": {}')})
+    assert "stops part-way" in _assert_refused(pair, pair.push())
+
+
 def test_a_refusal_after_an_autostash_collision_still_saves_everything(tmp_path):
     """The collision's cleanup overwrites ORIG_HEAD, the obvious way back to
     the commit from before the rebase."""
@@ -274,6 +285,20 @@ def test_a_missing_member_is_pushed_and_named(tmp_path):
     assert "|         m_a" in proc.stdout.split("and not on origin/main:")[1]
 
 
+def test_the_same_word_under_another_check_is_still_new(tmp_path):
+    """Origin has an unregistered ICON of that name and some other unstyled
+    tension, so the heading and the word are both known, but not together."""
+    pair = Pair(tmp_path,
+                base={"src/icon.ts": 'export const X = { icon: "twice" };\n',
+                      OTHER: [_thread("t_20260104_base_00", tension=KNOWN_TENSION)]},
+                ours={OURS: [_thread("t_20260102_ours_00", tension="twice")]},
+                theirs={"theirs.txt": "x"})
+    proc = pair.push()
+    _assert_pushed(pair, proc)
+    assert len(_annotations(proc, "error")) == 1, proc.stdout
+    assert "twice" in proc.stdout.split("and not on origin/main:")[1]
+
+
 def test_an_error_main_already_has_does_not_stop_the_push(tmp_path):
     """Main's state on 2026-12-13: one unstyled tension, exit 1 every time."""
     pair = Pair(tmp_path,
@@ -310,14 +335,17 @@ def test_a_validator_that_cannot_run_does_not_cost_the_day(tmp_path):
     assert "NOT validated" in "".join(_annotations(proc, "warning"))
 
 
-def test_a_comparison_that_fails_is_said_and_pushed(tmp_path):
+@pytest.mark.parametrize("failing", ["*", "*'^UNREADABLE '*|*'^UNREADABLE //'*"],
+                         ids=["every-sed", "only-the-extraction"])
+def test_a_comparison_that_fails_is_said_and_pushed(tmp_path, failing):
     """Under `bash -e` an unguarded failure here would end the step with
     neither a warning nor the word LOCAL."""
-    pair = Pair(tmp_path, ours={OURS: [_thread("t_20260102_ours_00", "m_gone")]},
-                theirs={"theirs.txt": "x"})
+    pair = Pair(tmp_path, ours={OURS: "[{"}, theirs={"theirs.txt": "x"})
     bindir = tmp_path / "bin"
     bindir.mkdir()
-    (bindir / "sed").write_text("#!/bin/sh\nexit 4\n", encoding="utf-8")
+    (bindir / "sed").write_text(
+        '#!/bin/sh\ncase "$*" in %s) exit 4;; esac\nexec "%s" "$@"\n'
+        % (failing, shutil.which("sed")), encoding="utf-8")
     (bindir / "sed").chmod(0o755)
     proc = pair.push(path_prefix=str(bindir))
     _assert_pushed(pair, proc)

@@ -726,8 +726,9 @@ jobs:
                   # GOT: how far the validator got. 0 = died before it had read
                   # the thread files, 1 = read them, +1 per "[n/m]" section
                   # begun, 99 = printed its summary; empty = gave no result.
-                  # Both sides run HEAD's validator, so a difference is a
-                  # difference in data.
+                  # Read from stdout alone: errors quote text from the data,
+                  # and they go to stderr. Both sides run HEAD's validator, so
+                  # a difference is a difference in data.
                   judge_tree() {
                     GOT=""
                     mkdir -p "$CHECK_DIR/$1" || return 0
@@ -738,9 +739,9 @@ jobs:
                     # Without GITHUB_ACTIONS: the validator would otherwise
                     # annotate errors that were on main before this run.
                     (cd "$CHECK_DIR/$1" && env -u GITHUB_ACTIONS node "$CHECK_DIR/head/scripts/validate-data.mjs") \
-                      > "$CHECK_DIR/$1.out" 2>&1 || VAL_RC=$?
-                    # An uncaught exception exits 1 too, possibly after some
-                    # error lines. Only the summary line says it finished.
+                      > "$CHECK_DIR/$1.out" 2> "$CHECK_DIR/$1.err" || VAL_RC=$?
+                    # An uncaught exception exits 1 too. Only the summary line
+                    # says it finished.
                     if [ "$VAL_RC" -eq 0 ] || { [ "$VAL_RC" -eq 1 ] &&
                         grep -qE '[0-9]+ warning\(s\), [0-9]+ error\(s\)$' "$CHECK_DIR/$1.out"; }; then
                       GOT=99
@@ -750,17 +751,17 @@ jobs:
                     echo "validate-data on $1 ($2): exit ${VAL_RC}, progress ${GOT:-none}"
                     # Prefixed: text from data must not start a log line, where
                     # it could be read as a workflow command.
-                    sed 's/^/| /' "$CHECK_DIR/$1.out"
+                    sed 's/^/| /' "$CHECK_DIR/$1.out" "$CHECK_DIR/$1.err"
                   }
                   # One comparable line per finding. A thread file is its path
-                  # alone, whatever is wrong with it; a count becomes N;
-                  # "... and 3 more" is dropped.
+                  # alone, whatever is wrong with it; a count becomes N; a
+                  # detail line carries its heading; "... and 3 more" is dropped.
                   list_findings() {
                     LC_ALL=C sed -nE \
                       -e 's/^  ✗  (.*) (could not be read as JSON|is not a thread array).*/UNREADABLE \1/p;t' \
                       -e '/^        (→|\.\.\. and )/d' \
-                      -e '/^  ✗  /{s/[0-9]+/N/g;p;d;}' \
-                      -e '/^        /p' "$1"
+                      -e '/^  ✗  /{s/[0-9]+/N/g;h;p;d;}' \
+                      -e '/^        /{G;s/\n/ /;p;}' "$1"
                   }
                   # Sets DECISION. Called with `||`, so `bash -e` is off inside:
                   # what must not be ignored returns 1, and that is "unchecked".
@@ -777,10 +778,11 @@ jobs:
                       DECISION=uncompared
                       return 0
                     fi
-                    list_findings "$CHECK_DIR/head.out" > "$CHECK_DIR/after" || return 1
-                    list_findings "$CHECK_DIR/origin.out" > "$CHECK_DIR/before" || return 1
-                    ADDED=$(LC_ALL=C grep -vxFf "$CHECK_DIR/before" "$CHECK_DIR/after") || [ "$?" -eq 1 ] || return 1
-                    UNREADABLE=$(printf '%s\n' "$ADDED" | sed -n 's/^UNREADABLE //p' | tr '\n' ' ' | sed 's/%/%25/g')
+                    list_findings "$CHECK_DIR/head.err" > "$CHECK_DIR/after" || return 1
+                    list_findings "$CHECK_DIR/origin.err" > "$CHECK_DIR/before" || return 1
+                    LC_ALL=C grep -vxFf "$CHECK_DIR/before" "$CHECK_DIR/after" > "$CHECK_DIR/added" || [ "$?" -eq 1 ] || return 1
+                    UNREADABLE=$(sed -n -e 's/%/%25/g' -e 's/^UNREADABLE //p' "$CHECK_DIR/added") || return 1
+                    UNREADABLE=${UNREADABLE//$'\n'/ }
                     if [ -n "$UNREADABLE" ] && [ "$GOT" -ge 1 ]; then
                       DECISION=refuse
                       REASON="it has thread files that are unreadable or not an array, and that are not reported for origin/${GITHUB_REF_NAME}: ${UNREADABLE}"
@@ -789,10 +791,10 @@ jobs:
                       REASON="validate-data stops part-way on it, earlier than it does on origin/${GITHUB_REF_NAME} if it stops there at all"
                     elif [ "$GOT" -ne 99 ] || [ ! -s "$CHECK_DIR/after" ]; then
                       DECISION=uncompared
-                    elif [ -n "$ADDED" ]; then
+                    elif [ -s "$CHECK_DIR/added" ]; then
                       DECISION=new
                       echo "Reported on the tree about to be pushed and not on origin/${GITHUB_REF_NAME}:"
-                      printf '%s\n' "$ADDED" | sed 's/^/| /'
+                      sed 's/^/| /' "$CHECK_DIR/added"
                     else
                       DECISION=known
                     fi
