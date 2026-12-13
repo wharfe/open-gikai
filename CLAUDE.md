@@ -437,7 +437,7 @@ other push during the ~1h run therefore made the push non-fast-forward and kille
 assembled threads their commit, with every other step green. So the push **rebases and retries**:
 one plain push, then up to three rebase-and-retry attempts.
 
-Four properties of that loop are contracts, not style, and each was learned by getting it wrong:
+Five properties of that loop are contracts, not style, and the first four were learned by getting them wrong:
 
 - **Rebase, never merge or force.** `--force-with-lease` would delete the other push. A merge is
   worse than it looks: the stalled-pipeline check further down the same workflow reads
@@ -485,9 +485,30 @@ Four properties of that loop are contracts, not style, and each was learned by g
   before the run started stops it before any paid work (when that fetch succeeds; if it fails, the
   run warns and the later checks remain). What none of this covers: the
   window between the last check and the push stays open (closing it needs `--force-with-lease`).
+- **A rebased tree is validated before it is pushed (#83).** It is their push plus this run's
+  commits, and both can be fine alone. After every successful pull the step exports `HEAD` (the
+  commit, not the dirty working tree) and runs `validate-data.mjs` on it without `--fix`; if that
+  fails, it runs the same validator on origin's tip and compares, because main can carry errors of
+  its own (on 2026-12-13 it did: an unstyled tension, exit 1 every time).
+
+  | on `HEAD`, and not on origin's tip | the step |
+  |---|---|
+  | a thread file that is unreadable or not an array; or the validator stops before its summary line | **refuses**, exit 1 |
+  | any other error (a missing member, an unstyled tension) | pushes with an `::error::`; the run stays **green** |
+  | nothing new; or either side could not be validated or compared | pushes with a `::warning::` |
+
+  The line is what stops the site: the build adds missing members (until then the MCP server
+  returns `member: null` for them) and an unstyled tension has a fallback. Before refusing, the
+  step moves the local branch back to the commit from before the rebase, because the rescue step
+  reads the branch tip and could not read the file the refusal is about. It finds that commit in
+  the branch's reflog; `ORIG_HEAD` is overwritten when the autostash fails to re-apply. The
+  comparison reads the validator's wording, so rewording its thread-file errors or summary line
+  means changing the step too (`test_rebased_tree.py` goes red). It validates a retry only, never
+  the first push, and does not see `data/*.json` files the validator does not read.
 
 A rebase that stops part-way is *not* retried: it means something hand-edited the same generated
-file, which is a decision. Neither is a remote that no longer contains `BASELINE` (above). Everything
+file, which is a decision. Neither is a remote that no longer contains `BASELINE`, nor a rebased tree
+that would stop the site (both above). Everything
 else — a fetch that timed out, expired credentials — is retried, and the annotations deliberately **name no cause they did not establish**,
 for the same reason the exit-3 contract above does.
 
