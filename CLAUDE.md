@@ -493,22 +493,25 @@ Five properties of that loop are contracts, not style, and the first four were l
 
   | on `HEAD`, and not on origin's tip | the step |
   |---|---|
-  | a thread file that is unreadable or not an array; or the validator stops before its summary line | **refuses**, exit 1 |
+  | a thread file that is unreadable or not an array; or the validator stops part-way, earlier than it does on origin's tip | **refuses**, exit 1 |
   | any other error (a missing member, an unstyled tension) | pushes with an `::error::`; the run stays **green** |
   | nothing new; or either side could not be validated or compared | pushes with a `::warning::` |
 
-  The line is what stops the site: the build adds missing members (until then the MCP server
-  returns `member: null` for them) and an unstyled tension has a fallback. Before refusing, the
+  The errors it pushes do not stop the site: the build adds missing members (until then the MCP
+  server returns `member: null` for them) and an unstyled tension has a fallback. The refusal is
+  slightly wider than "stops the site": it does not look at why the validator stopped, so a broken
+  `data/status.json`, which the build rebuilds, refuses too. Before refusing, the
   step moves the local branch back to the commit from before the rebase, because the rescue step
-  reads the branch tip and could not read the file the refusal is about. It finds that commit in
+  reads the branch tip and could not read a file the rebase broke (one this run's own commit
+  already broke is still not saved). It finds that commit in
   the branch's reflog; `ORIG_HEAD` is overwritten when the autostash fails to re-apply. The
-  comparison reads the validator's wording, so rewording its thread-file errors or summary line
+  comparison reads the validator's wording, so rewording its thread-file errors, section headers or summary line
   means changing the step too (`test_rebased_tree.py` goes red). It validates a retry only, never
   the first push, and does not see `data/*.json` files the validator does not read.
 
 A rebase that stops part-way is *not* retried: it means something hand-edited the same generated
 file, which is a decision. Neither is a remote that no longer contains `BASELINE`, nor a rebased tree
-that would stop the site (both above). Everything
+the validation refuses (both above). Everything
 else — a fetch that timed out, expired credentials — is retried, and the annotations deliberately **name no cause they did not establish**,
 for the same reason the exit-3 contract above does.
 
@@ -557,6 +560,8 @@ To restore, before the next daily run (21:00 UTC) if possible — that run re-su
 again for, any meeting it finds neither published nor pending:
 
 1. Decide whether main's history is what you want. If this run's output should stay off the site, stop here.
+   If the step refused the rebased tree (#83), its output names the file or shows where the validator
+   stopped: the two sides were combined there, so check that file again after step 2.
 2. On a new branch from an up-to-date main:
    ```bash
    gh run download <run id> -n unpushed-commits-<run id>-<attempt> -D /tmp/unpushed

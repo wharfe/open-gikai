@@ -4,9 +4,9 @@ This run validates its own data and the other push was fine on its own, but
 the rebase publishes the two TOGETHER, and nobody had looked at that tree.
 
 These run the commit step's own shell with real git and the real
-scripts/validate-data.mjs. Only what stops the site refuses the push (the
-owner's decision, 2026-12-13): a thread file that cannot be read, or a
-validator that no longer finishes, when origin's tip is not like that already.
+scripts/validate-data.mjs. Two things refuse the push (the owner's decision,
+2026-12-13): a thread file that is unreadable or not an array, and a validator
+that stops part-way, when origin's tip is not like that already.
 Everything else is pushed with an annotation, because main carries a validator
 error of its own and refusing on any error would stop every rebased push.
 """
@@ -205,7 +205,7 @@ def test_a_crash_is_seen_behind_an_error_main_already_has(tmp_path):
                 ours={MEMBERS: _object(top='"m_x": {}')},
                 theirs={MEMBERS: _object(bottom='"m_y": {}')})
     error = _assert_refused(pair, pair.push())
-    assert "stops before finishing" in error
+    assert "stops part-way" in error
     assert OTHER not in error
 
 
@@ -216,6 +216,16 @@ def test_a_crash_on_origin_does_not_hide_a_new_unreadable_file(tmp_path):
     pair = Pair(tmp_path, base={"data/status.json": "{"}, ours={OURS: "[{"},
                 theirs={"theirs.txt": "x"})
     assert OURS in _assert_refused(pair, pair.push())
+
+
+def test_a_crash_on_origin_does_not_hide_an_earlier_one(tmp_path):
+    """Origin stops at status.json, the rebased tree already at members.json:
+    two different broken files, so "both crash" must not be the comparison."""
+    pair = Pair(tmp_path, base={"data/status.json": "{", MEMBERS: _object(),
+                                "data/threads/2026-01-01.json": []},
+                ours={MEMBERS: _object(top='"m_x": {}')},
+                theirs={MEMBERS: _object(bottom='"m_y": {}')})
+    assert "stops part-way" in _assert_refused(pair, pair.push())
 
 
 def test_a_refusal_after_an_autostash_collision_still_saves_everything(tmp_path):
@@ -285,7 +295,7 @@ def test_a_crash_origin_has_too_cannot_be_blamed_on_this_push(tmp_path):
     _assert_pushed(pair, proc)
     assert _annotations(proc, "error") == []
     assert "no usable result" in "".join(_annotations(proc, "warning"))
-    assert "validate-data on head (HEAD): crashed" in proc.stdout
+    assert "validate-data on head (HEAD): exit 1, progress 2" in proc.stdout
 
 
 def test_a_validator_that_cannot_run_does_not_cost_the_day(tmp_path):
@@ -300,17 +310,31 @@ def test_a_validator_that_cannot_run_does_not_cost_the_day(tmp_path):
     assert "NOT validated" in "".join(_annotations(proc, "warning"))
 
 
+def test_a_comparison_that_fails_is_said_and_pushed(tmp_path):
+    """Under `bash -e` an unguarded failure here would end the step with
+    neither a warning nor the word LOCAL."""
+    pair = Pair(tmp_path, ours={OURS: [_thread("t_20260102_ours_00", "m_gone")]},
+                theirs={"theirs.txt": "x"})
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    (bindir / "sed").write_text("#!/bin/sh\nexit 4\n", encoding="utf-8")
+    (bindir / "sed").chmod(0o755)
+    proc = pair.push(path_prefix=str(bindir))
+    _assert_pushed(pair, proc)
+    assert "NOT validated" in "".join(_annotations(proc, "warning"))
+
+
 # ---------- pushed quietly ----------
 
 def test_a_valid_combination_is_pushed_as_before(tmp_path):
     """Also with a file #75 left unstaged: the commit is judged, not the
-    working tree. "ok" is there because silence would pass with no check."""
+    working tree. "exit 0" is there because silence would pass with no check."""
     pair = Pair(tmp_path, ours={OURS: [_thread("t_20260102_ours_00")]},
                 theirs={"theirs.txt": "x"})
     _write(pair.ours, {"data/threads/2026-01-01.json": "{{{"})
     proc = pair.push()
     _assert_pushed(pair, proc)
-    assert "validate-data on head (HEAD): ok" in proc.stdout
+    assert "validate-data on head (HEAD): exit 0" in proc.stdout
     assert _annotations(proc, "error") == []
     assert len(_annotations(proc, "warning")) == 1, "only the rejected push is announced"
 
