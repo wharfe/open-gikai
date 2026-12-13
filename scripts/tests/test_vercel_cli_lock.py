@@ -161,7 +161,8 @@ def test_only_the_deploy_step_can_read_a_secret():
 
 def test_the_deploy_runs_the_locked_binary():
     """(2) By its path: a bare `vercel` or `npm exec` can find another one. The
-    whole line is compared, so a failed deploy cannot be swallowed either."""
+    whole line and the end of its branch are compared, so that a failed deploy
+    still fails the job."""
     steps = _deploy_job()["steps"]
     step = steps[_deploy_index(steps)]
     lines = [line for line in _commands(step) if "deploy --prod" in line]
@@ -170,6 +171,10 @@ def test_the_deploy_runs_the_locked_binary():
         r'if ! (\S+) deploy --prod --yes --token "\$VERCEL_TOKEN"; then',
         lines[0])
     assert match, f"unexpected deploy command: {lines[0]}"
+    commands = _commands(step)
+    branch = commands[commands.index(lines[0]) + 1:]
+    assert branch[-2:] == ["exit 1", "fi"] and branch.count("fi") == 1, (
+        f"a failed deploy does not fail the step: {branch}")
     resolved = posixpath.normpath(
         posixpath.join(step["working-directory"], match.group(1)))
     assert resolved == CLI_BINARY, (
