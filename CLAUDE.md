@@ -633,18 +633,21 @@ because the endpoint answers 200 and `tools/list` works. **It was never broken,
 only old** — which is the failure mode uptime checks structurally cannot see,
 and `uptime.yml` never touched it anyway.
 
-So `daily-batch.yml`'s **`deploy-mcp`** job publishes it, every morning, right
-after the data commit. Read what a green `deploy-mcp` actually promises: **the
-server agrees with the checkout it deployed**, not that today's threads exist.
-It runs on `!cancelled()`, so on a morning the publish job died there was no
-data commit — and the job still goes green, because both sides of the freshness
-comparison come from that same unchanged checkout. The publish's own red is what
-says the day's data is missing; this job only ever says the two are in sync.
-Four things about it are load-bearing:
+So `daily-batch.yml`'s **`deploy-mcp`** job publishes it, right after the data
+commit, on every morning whose commit step pushed. Read what a green
+`deploy-mcp` actually promises: **the server agrees with the commit it
+deployed**, not that every date of the day is there: a publish job that fails
+after its push is still deployed (`!cancelled()`), and its own red says which
+dates are missing. Four things about it are load-bearing:
 
-- It checks out `github.ref_name`, **not** `github.sha`: on a scheduled run that
-  SHA is main as it was when the run started, i.e. before the data commit this
-  job exists to publish.
+- It checks out **the commit the publish pushed** (#88): the commit step writes
+  `published_sha` after a successful push, and the job both starts on it and
+  checks it out. **Not** `github.ref_name`: a push that landed in between would
+  go to production without this run having published it, and the freshness check
+  would agree with itself. **Not** `github.sha`: on a scheduled run that is main
+  as it was when the run started, i.e. before the data commit this job exists to
+  publish — and it is what an empty `ref` means to `actions/checkout`, so the
+  `if:` is what stops an empty SHA.
 - It runs `node apps/mcp/scripts/copy-data.mjs` **locally, before deploying**.
   `vercel deploy` uploads `apps/mcp` alone, so the repo-root `data/` is not
   there for the remote prebuild to copy from — it would only re-verify whatever
@@ -661,6 +664,21 @@ Four things about it are load-bearing:
   pipeline re-visits a 30-day window, so most mornings only backfill existing
   dates and a quiet Diet day adds none, and a newest-date check passes on all of
   them. Deploying is not the same as having deployed.
+
+When the commit step pushed nothing (the publish died, the push was refused, only
+the early sidecar push landed, or there was nothing to push), `deploy-mcp` is
+skipped: the server keeps what it has and its freshness is not checked. Whatever
+else is waiting — a deploy that failed the day before, a commit pushed to main by
+hand — goes out with the next run that pushes.
+
+To retry a failed deploy, re-run **the `deploy-mcp` job alone**, and only while no
+later run has deployed: it deploys its own run's commit again, so an old run
+takes production back to old data and is green about it. "Re-run failed jobs" on
+a morning the publish was red too repeats the publish from the commit the run
+started at, summaries included, and can end with `deploy-mcp` skipped. Nothing
+checks that main still contains the commit either: one removed from main after
+the push is still deployed, under a green job, as long as GitHub serves it.
+Withdrawing content from the MCP server takes a deploy of a commit without it.
 
 **`VERCEL_TOKEN` lives in the `mcp-production` GitHub environment, whose
 deployment-branch policy allows `main` only — NOT as a repository secret**, and
@@ -682,7 +700,8 @@ already pushed by then, so the red costs nothing but attention, and a warning
 nobody reads is precisely how this went stale for three months.
 
 The freshness comparison and the deploy wiring are fenced by
-`scripts/tests/test_mcp_freshness.py` — including the environment, because
+`scripts/tests/test_mcp_freshness.py` (the SHA from the push to the checkout by
+`test_deploy_mcp_sha.py`) — including the environment, because
 asserting the `if:` alone passes on the arrangement that is provably
 bypassable. How the CLI is installed and run is fenced by
 `scripts/tests/test_vercel_cli_lock.py`.
@@ -707,14 +726,16 @@ Commit both files. The real deploy is first exercised by the next `deploy-mcp`.
 **The site has the same check, `verify-site`** (#102). Cloudflare Workers Builds
 deploys the site outside this workflow, so a build that fails — or never starts,
 because the watch paths skip sidecar-only pushes — leaves the old site answering
-200. `verify-site` (same `if:`, same branch-tip checkout as `deploy-mcp`) runs
+200. `verify-site` (which, unlike `deploy-mcp`, checks out the branch tip and runs
+even when this run pushed nothing, because the site is built from every push; do
+not align the two) runs
 `scripts/check_site_freshness.py`, which reads `/__deployment.json` (per-date
 thread counts written at build time) and compares it with the committed
 `data/threads/` — 31 attempts, 60 s apart (30 minutes), up to ~46 minutes counting each
 fetch's own timeout; a red is reported by `notify-downstream-failure`, the
 notifier it shares with `deploy-mcp` — split from the publish's `notify-on-failure`
 in #90 so a publish failure no longer waits out these two. Its green
-has the same limit as `deploy-mcp`'s: **the site agrees with the branch tip**, not
+means only that **the site agrees with the branch tip**, not
 that today's threads exist (the publish's own red says that), and it stops at the
 first match — a stale build landing later that morning is caught only the next
 morning. Fenced by `scripts/tests/test_site_freshness.py`, which also pins the

@@ -32,6 +32,9 @@ jobs:
     outputs:
       held_dates: ${{ steps.collect.outputs.held_dates }}
       abandoned_dates: ${{ steps.collect.outputs.abandoned_dates }}
+      # The commit the commit step pushed, for deploy-mcp (#88). Empty when that
+      # step pushed nothing. A job that fails later still hands it over.
+      published_sha: ${{ steps.commit.outputs.published_sha }}
     env:
       # Route untrusted input through env so it never lands in a run: string
       # as a literal expression interpolation.
@@ -878,6 +881,14 @@ jobs:
               echo "::error::still could not push to ${GITHUB_REF_NAME} after 4 attempts, the last three each preceded by a rebase attempt — see the git output above for why each push was refused (continuous pushes, branch protection and lost credentials all look like this). This run's data commit is LOCAL; the next steps try to save it as an artifact."
               exit 1
             fi
+            # What deploy-mcp deploys (#88): HEAD, which the push above just
+            # sent, not the remote tip, which may already be someone else's.
+            # Assigned on its own line because inside the echo a failed
+            # rev-parse would write an empty value, and an empty value skips
+            # the deploy without telling anyone. /dev/null is for the tests
+            # that run this shell without a GITHUB_OUTPUT.
+            PUBLISHED_SHA=$(git rev-parse HEAD)
+            echo "published_sha=${PUBLISHED_SHA}" >> "${GITHUB_OUTPUT:-/dev/null}"
           else
             echo "Nothing to push"
           fi
@@ -1231,7 +1242,14 @@ jobs:
     # a systemic-summary date, long after it has pushed. Refusing to deploy then
     # would leave the MCP server a day behind the site every time one date
     # misbehaved.
-    if: ${{ !cancelled() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    #
+    # `published_sha != ''`: when the commit step pushed nothing, this job does
+    # not start and the server keeps what it has (#88). It has to be decided
+    # here: actions/checkout reads an empty `ref` as github.sha, i.e.
+    # yesterday's data. A skipped job notifies nobody, so a mistake in this
+    # chain of names would stop the deploys silently (#85);
+    # scripts/tests/test_deploy_mcp_sha.py follows it end to end.
+    if: ${{ !cancelled() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && needs.fetch-and-summarize.outputs.published_sha != '' }}
     runs-on: ubuntu-latest
     # 60, not 20, and the number is measured rather than chosen. This job's
     # first real run took 18m34s: the upload was 2 SECONDS and the build was
@@ -1258,11 +1276,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # THE tip of the branch, not `github.sha`. On a scheduled run that SHA
-          # is main as it was when the run started — BEFORE the data commit this
-          # job exists to publish. Checking it out would deploy yesterday's data
-          # every morning while reporting success.
-          ref: ${{ github.ref_name }}
+          # The commit the publish pushed (#88). Not the tip of the branch: a
+          # push that landed since would go to production from here, and the
+          # freshness check below would agree, because it reads this same
+          # checkout. Not `github.sha`: on a scheduled run that is main as it
+          # was when the run started, BEFORE the data commit, so it would deploy
+          # yesterday's data every morning while reporting success.
+          #
+          # A re-run of this job deploys this same commit again, even over a
+          # newer one. When to re-run: CLAUDE.md, the `deploy-mcp` section. If
+          # the commit can no longer be fetched, the checkout fails; it does not
+          # fall back to the tip.
+          ref: ${{ needs.fetch-and-summarize.outputs.published_sha }}
 
       - uses: actions/setup-node@v7
         with:
@@ -1357,9 +1382,13 @@ jobs:
   # with (`/__deployment.json`, written at build time) and compares them with
   # the committed data/threads/.
   #
-  # Same condition as deploy-mcp and for the same reasons: the publish job can
-  # red on its LAST step after it has pushed, and a workflow_dispatch from
-  # another branch would compare that branch's data with the production site.
+  # The condition: the publish job can red on its LAST step after it has pushed,
+  # and a workflow_dispatch from another branch would compare that branch's data
+  # with the production site. Unlike deploy-mcp it does not depend on
+  # `published_sha` and checks out the branch tip (#88): the site is built from
+  # every push to main, so it is compared with main even when this run pushed
+  # nothing. Do not align the two: deploy-mcp's condition here would drop that
+  # morning's check, and its `ref` alone would be empty then, i.e. github.sha.
   # On a morning the publish died before pushing, the checkout is yesterday's
   # main and the site should still agree with it — green there is correct; the
   # publish job's own red is what says today's data is missing.
@@ -1550,7 +1579,7 @@ jobs:
 
           "'If **notify-on-failure** failed or was cancelled (timed out), the publish-failure notifier itself broke: a failed fetch-and-summarize in this run may have gone unreported — open the run and check it. If **notify-stuck-batch** was cancelled, it timed out and a stuck summary batch may have gone unreported.
 
-          **deploy-mcp** (the MCP server, #85): what the MCP server is serving is unconfirmed — read the job to see whether the deploy failed or the freshness check did, and note the check has four outcomes and only ONE of them is staleness — "could not reach the server at all" and "could not read the committed data either" are the other two reds, and both say nothing about whether the server is old. Causes: the VERCEL_TOKEN secret missing, expired, or not scoped to the team that owns open-gikai-mcp (the CLI reports that last one as "Project not found"); or the deployed server genuinely disagreeing with the committed data. This job runs whether or not the publish succeeded, so do not read a failure here as saying anything about the day threads either way.
+          **deploy-mcp** (the MCP server, #85): what the MCP server is serving is unconfirmed — read the job to see whether the deploy failed or the freshness check did, and note the check has four outcomes and only ONE of them is staleness — "could not reach the server at all" and "could not read the committed data either" are the other two reds, and both say nothing about whether the server is old. Causes: the VERCEL_TOKEN secret missing, expired, or not scoped to the team that owns open-gikai-mcp (the CLI reports that last one as "Project not found"); or the deployed server genuinely disagreeing with the committed data. This job starts only after the commit step pushed (otherwise it is skipped), so if it failed, the commit of this run did reach main even if the publish job is red. To retry, re-run this job alone, and not once a later run has deployed: a re-run deploys the commit of its own run again.
 
           **verify-site** (the site on Cloudflare Workers, #102): the log says STALE or UNKNOWN. STALE means open-gikai.net answered with a thread index that disagrees with the committed data — its Cloudflare Workers Builds build failed or never started; check the Workers Builds history for open-gikai, and re-running the latest main build needs a human go-ahead. UNKNOWN means /__deployment.json could not be read at all; that is not evidence the site is behind.'
           # --- shared create-or-update: keep byte-identical in notify-on-failure and notify-downstream-failure ---

@@ -100,7 +100,7 @@ Two consequences worth knowing before a deploy:
 ### Where this project's server actually answers
 
 `https://open-gikai-mcp.vercel.app` — that is the address today, and it is the
-one `scripts/check_mcp_freshness.py` asks every morning.
+one `scripts/check_mcp_freshness.py` asks after every daily deploy.
 
 **No custom domain is attached yet.** `mcp.open-gikai.net` appears nowhere in
 DNS; it was written here as a plan and read since as a fact. Attaching one is

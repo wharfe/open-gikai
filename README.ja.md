@@ -102,7 +102,7 @@ MCP server のデプロイ詳細は [`apps/mcp/README.md`](./apps/mcp/README.md)
    - **採決抽出** — 会議ごとに同期呼び出し。委員長発言から採決結果・附帯決議を抽出。
 3. **ニュース付与**: Bing News でテーマ検索 → Claude Haiku ranker（`scripts/pipeline/news_ranker.py`）が候補から最も関連の高い 3 件を選別。これは補助情報レイヤー — 要約レイヤーとの境界は CLAUDE.md「Summary Layer Invariants」を参照。
 4. **静的生成**: `data/threads/*.json` と `data/members.json` を Next.js SSG が消費して静的 HTML を生成。
-5. **デプロイ**: ルートの SSG フロントエンドは push ごとに Cloudflare Workers Builds がビルドし、Workers の静的アセットとして配信。`apps/mcp`（動的 MCP server）は日次バッチが Vercel へデプロイする。どちらも日次バッチの後に、commit 済みのデータと一致するかを確かめる。
+5. **デプロイ**: ルートの SSG フロントエンドは push ごとに Cloudflare Workers Builds がビルドし、Workers の静的アセットとして配信。`apps/mcp`（動的 MCP server）は日次バッチが Vercel へデプロイする。日次バッチの後に、サイトは commit 済みのデータと、MCP server はデプロイした commit と一致するかを確かめる（バッチが何も push しなかった日は、MCP server のデプロイと確認を行わない）。
 6. **監視**: daily-batch のコミットメッセージに `(+N threads)` を付与。7 回連続で 0 が続くと CI warning を発火（緑チェックだけでは見えない fetcher リグレッションを構造的に検知）。ジョブ自体が失敗した場合（NDL API の 403、Anthropic クレジット切れなど）は `pipeline-failure` ラベルの GitHub Issue を起票/追記し、`gh run list` を見に行かずとも気づけるようにする。
 
 ## データパイプライン
