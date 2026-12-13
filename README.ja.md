@@ -66,6 +66,8 @@ MCP server のデプロイ詳細は [`apps/mcp/README.md`](./apps/mcp/README.md)
 ├── scripts/              # Python バッチ処理
 │   ├── sources/          # ソースアダプター（NDL・官邸・審議会など）
 │   └── pipeline/         # AI パイプライン（グルーピング・要約・ニュース ranker）
+├── tools/
+│   └── vercel-cli/       # MCP server のデプロイに使う Vercel CLI（lockfile で固定）
 ├── data/                 # SSG と MCP server 共有の生成済み JSON
 │   ├── threads/          # 日付別スレッドファイル
 │   └── members.json      # 蓄積される議員レジストリ

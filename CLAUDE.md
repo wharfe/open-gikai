@@ -437,7 +437,7 @@ other push during the ~1h run therefore made the push non-fast-forward and kille
 assembled threads their commit, with every other step green. So the push **rebases and retries**:
 one plain push, then up to three rebase-and-retry attempts.
 
-Four properties of that loop are contracts, not style, and each was learned by getting it wrong:
+Five properties of that loop are contracts, not style, and the first four were learned by getting them wrong:
 
 - **Rebase, never merge or force.** `--force-with-lease` would delete the other push. A merge is
   worse than it looks: the stalled-pipeline check further down the same workflow reads
@@ -485,9 +485,33 @@ Four properties of that loop are contracts, not style, and each was learned by g
   before the run started stops it before any paid work (when that fetch succeeds; if it fails, the
   run warns and the later checks remain). What none of this covers: the
   window between the last check and the push stays open (closing it needs `--force-with-lease`).
+- **A rebased tree is validated before it is pushed (#83).** It is their push plus this run's
+  commits, and both can be fine alone. After every successful pull the step exports `HEAD` (the
+  commit, not the dirty working tree) and runs `validate-data.mjs` on it without `--fix`; if that
+  fails, it runs the same validator on origin's tip and compares, because main can carry errors of
+  its own (on 2026-12-13 it did: an unstyled tension, exit 1 every time).
+
+  | on `HEAD`, and not on origin's tip | the step |
+  |---|---|
+  | a thread file that is unreadable or not an array; or the validator stops part-way, earlier than it does on origin's tip | **refuses**, exit 1 |
+  | any other error (a missing member, an unstyled tension) | pushes with an `::error::`; the run stays **green** |
+  | nothing new; or either side could not be validated or compared | pushes with a `::warning::` |
+
+  The errors it pushes do not stop the site: the build adds missing members (until then the MCP
+  server returns `member: null` for them) and an unstyled tension has a fallback. The refusal is
+  slightly wider than "stops the site": it does not look at why the validator stopped, so a broken
+  `data/status.json`, which the build rebuilds, refuses too. Before refusing, the
+  step moves the local branch back to the commit from before the rebase, because the rescue step
+  reads the branch tip and could not read a file the rebase broke (one this run's own commit
+  already broke is still not saved). It finds that commit in
+  the branch's reflog; `ORIG_HEAD` is overwritten when the autostash fails to re-apply. The
+  comparison reads the validator's wording, so rewording its thread-file errors, section headers or summary line
+  means changing the step too (`test_rebased_tree.py` goes red). It validates a retry only, never
+  the first push, and does not see `data/*.json` files the validator does not read.
 
 A rebase that stops part-way is *not* retried: it means something hand-edited the same generated
-file, which is a decision. Neither is a remote that no longer contains `BASELINE` (above). Everything
+file, which is a decision. Neither is a remote that no longer contains `BASELINE`, nor a rebased tree
+the validation refuses (both above). Everything
 else — a fetch that timed out, expired credentials — is retried, and the annotations deliberately **name no cause they did not establish**,
 for the same reason the exit-3 contract above does.
 
@@ -536,6 +560,8 @@ To restore, before the next daily run (21:00 UTC) if possible — that run re-su
 again for, any meeting it finds neither published nor pending:
 
 1. Decide whether main's history is what you want. If this run's output should stay off the site, stop here.
+   If the step refused the rebased tree (#83), its output names the file or shows where the validator
+   stopped: the two sides were combined there, so check that file again after step 2.
 2. On a new branch from an up-to-date main:
    ```bash
    gh run download <run id> -n unpushed-commits-<run id>-<attempt> -D /tmp/unpushed
@@ -576,6 +602,8 @@ into a fresh clone from the saved files alone.
 │   └── mcp/          MCP server (Vercel project, dynamic Node runtime)
 ├── scripts/          Python batch processing scripts
 │   └── sources/      Source adapters (NDL, kantei, council, etc.)
+├── tools/
+│   └── vercel-cli/   Locked Vercel CLI that `deploy-mcp` runs (package.json + lockfile only)
 ├── data/             Generated JSON data (consumed by both frontend SSG and MCP server)
 └── public/           Static assets
 ```
@@ -610,7 +638,7 @@ commit, on every morning whose commit step pushed. Read what a green
 `deploy-mcp` actually promises: **the server agrees with the commit it
 deployed**, not that every date of the day is there: a publish job that fails
 after its push is still deployed (`!cancelled()`), and its own red says which
-dates are missing. Three things about it are load-bearing:
+dates are missing. Four things about it are load-bearing:
 
 - It checks out **the commit the publish pushed** (#88): the commit step writes
   `published_sha` after a successful push, and the job both starts on it and
@@ -624,6 +652,12 @@ dates are missing. Three things about it are load-bearing:
   `vercel deploy` uploads `apps/mcp` alone, so the repo-root `data/` is not
   there for the remote prebuild to copy from — it would only re-verify whatever
   was last bundled, and succeed.
+- It deploys with the CLI locked in `tools/vercel-cli/`, not with npx (#89).
+  `npx vercel@X` pins the CLI only: it resolves the dependencies below it again
+  every morning and runs their install scripts in the step that holds
+  `VERCEL_TOKEN`. A step without the token runs `npm ci`; the deploy step runs
+  `node_modules/.bin/vercel` by path. It is not a devDependency of `apps/mcp`
+  because Vercel's build installs those too (28 → 314 packages).
 - It then runs `scripts/check_mcp_freshness.py`, which asks the live server for
   `list_dates` and compares **the whole index** — every date and its thread
   count — against the committed `data/threads/`. Not the newest date alone: the
@@ -669,7 +703,25 @@ The freshness comparison and the deploy wiring are fenced by
 `scripts/tests/test_mcp_freshness.py` (the SHA from the push to the checkout by
 `test_deploy_mcp_sha.py`) — including the environment, because
 asserting the `if:` alone passes on the arrangement that is provably
-bypassable.
+bypassable. How the CLI is installed and run is fenced by
+`scripts/tests/test_vercel_cli_lock.py`.
+
+**Raising the Vercel CLI version.** No CI job installs `tools/vercel-cli`, so the
+install is checked by hand, on Node 22 like the job:
+
+```bash
+cd tools/vercel-cli
+rm -rf node_modules   # so the lock is not derived from this machine's install
+npm install --package-lock-only --ignore-scripts --save-exact vercel@X.Y.Z
+# Review the lock BEFORE installing: new "hasInstallScript" entries, and that
+# @vercel/vc-native-linux-x64 is there at the new version.
+git diff package-lock.json
+npm ci && ./node_modules/.bin/vercel --version
+./node_modules/.bin/vercel deploy --help   # loads the CLI proper, --version does not; prints help and exits 2
+cd ../.. && python -m pytest scripts/tests/test_vercel_cli_lock.py
+```
+
+Commit both files. The real deploy is first exercised by the next `deploy-mcp`.
 
 **The site has the same check, `verify-site`** (#102). Cloudflare Workers Builds
 deploys the site outside this workflow, so a build that fails — or never starts,
