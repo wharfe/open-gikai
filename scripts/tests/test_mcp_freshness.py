@@ -454,8 +454,8 @@ def _deploy_job():
 
 def _deploy_step_index(job):
     """The one step that deploys. Found by `deploy --prod` and not by the CLI's
-    path, so a change of how the CLI is run is reported by the test about that
-    (test_vercel_cli_lock.py) and not by every test that needs this step."""
+    path, so a change of how the CLI is run fails the tests about that and not
+    every test that needs this step."""
     found = [i for i, s in enumerate(job["steps"])
              if any("deploy --prod" in line
                     and not line.strip().startswith("#")

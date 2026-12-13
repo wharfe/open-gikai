@@ -6,7 +6,7 @@ it, in the one step that has the production deploy token in its environment.
 
 Now the whole tree is locked in `tools/vercel-cli/`, `npm ci` installs it in a
 step without the token, and the deploy step only runs the installed binary.
-These tests pin that arrangement. They read files and never install or deploy.
+These tests pin that arrangement. They never install, deploy or use the network.
 
 What they cannot see: a wrapper script that resolves packages itself, or a
 locked version that is malicious. Nor is the separate step a sandbox — an
@@ -17,6 +17,8 @@ protection is the reviewed lockfile.
 import json
 import posixpath
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 # Not importorskip: a missing pyyaml must fail here, not skip the fence.
@@ -29,6 +31,8 @@ CLI_BINARY = f"{CLI_DIR}/node_modules/.bin/vercel"
 
 _RESOLVERS = re.compile(r"\b(npx|npm|pnpm|yarn|bunx?|corepack)\b")
 _SECRETS = re.compile(r"\$\{\{[^}]*\bsecrets\b[^}]*\}\}")
+# A message is not a command, unless it substitutes one.
+_PLAIN_ECHO = re.compile(r'echo "(?:(?!\$\(|`)[^"])*"')
 _EXACT = re.compile(r"\d+\.\d+\.\d+")
 
 
@@ -44,10 +48,12 @@ def _deploy_job():
 
 
 def _commands(step):
-    """The step's shell lines: continuations joined, comments dropped."""
-    text = str(step.get("run", "")).replace("\\\n", " ")
-    return [line.strip() for line in text.splitlines()
-            if line.strip() and not line.strip().startswith("#")]
+    """The step's shell lines: comments dropped, then continuations joined. In
+    that order, because a comment ending in a backslash does not continue."""
+    lines = [line for line in str(step.get("run", "")).splitlines()
+             if not line.strip().startswith("#")]
+    joined = "\n".join(lines).replace("\\\n", " ")
+    return [line.strip() for line in joined.splitlines() if line.strip()]
 
 
 def _strings(node):
@@ -132,7 +138,8 @@ def test_no_step_holding_the_token_resolves_packages():
     for workflow, job_id, step in steps:
         where = f"{workflow} / {job_id} / {step.get('name')}"
         assert "uses" not in step, f"{where}: an action is given VERCEL_TOKEN"
-        bad = [line for line in _commands(step) if _RESOLVERS.search(line)]
+        bad = [line for line in _commands(step)
+               if _RESOLVERS.search(line) and not _PLAIN_ECHO.fullmatch(line)]
         assert not bad, (
             f"{where} holds VERCEL_TOKEN and runs a package manager, so "
             f"packages are resolved and their install scripts run with the "
@@ -185,29 +192,30 @@ def test_the_cli_version_is_exact_and_locked():
     assert "vercel" in packages["node_modules/vercel"]["bin"]
 
 
-def _is_locked(packages, path, name):
-    """Whether `name`, required by the package at `path`, is in the lock: node
-    looks in the package's own node_modules, then in each one above it."""
-    while True:
-        if posixpath.join(path, "node_modules", name) in packages:
-            return True
-        if not path:
-            return False
-        path = path.rpartition("node_modules/")[0].rstrip("/")
+def test_the_lock_is_consistent(tmp_path):
+    """(3) `npm ci` refuses a lock with a missing or out-of-range entry, and no
+    CI job installs this one, so a bad merge or a partial regeneration would
+    first show up as a failed deploy in the morning. `npm ls` finds both from
+    the two files alone. A
+    missing optional package is not an error to it, hence the next test."""
+    for name in ("package.json", "package-lock.json"):
+        shutil.copy(REPO_ROOT / CLI_DIR / name, tmp_path)
+    result = subprocess.run(
+        ["npm", "ls", "--package-lock-only", "--all", "--offline",
+         "--logs-max=0"],
+        cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
 
 
-def test_the_lock_is_complete_and_hashed():
-    """(3) `npm ci` refuses a lock with a missing entry, and no CI job installs
-    this one, so a bad merge or a partial regeneration would first show up as a
-    failed deploy in the morning."""
+def test_the_lock_keeps_the_runner_platform_and_every_hash():
+    """(3) The linux-x64 package is optional and only used on opt-in, but a lock
+    without it at the CLI's version was regenerated for another platform."""
     packages = _locked_packages()
-    missing = [
-        f"{path} -> {name}" for path, entry in packages.items()
-        for kind in ("dependencies", "optionalDependencies")
-        for name in entry.get(kind, {})
-        if not _is_locked(packages, path, name)]
-    assert not missing, f"required but not in the lock: {missing}"
-
+    version = packages["node_modules/vercel"]["version"]
+    native = packages.get("node_modules/@vercel/vc-native-linux-x64", {})
+    assert native.get("version") == version, (
+        f"the lock has the linux-x64 package of the CLI at "
+        f"{native.get('version')}, not at {version}")
     unlocked = [
         path for path, entry in packages.items()
         if path and not (

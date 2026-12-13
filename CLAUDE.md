@@ -668,7 +668,9 @@ install is checked by hand, on Node 22 like the job:
 cd tools/vercel-cli
 rm -rf node_modules   # so the lock is not derived from this machine's install
 npm install --package-lock-only --ignore-scripts --save-exact vercel@X.Y.Z
-git diff package-lock.json   # review BEFORE installing; look for new "hasInstallScript"
+# Review the lock BEFORE installing: new "hasInstallScript" entries, and that
+# @vercel/vc-native-linux-x64 is there at the new version.
+git diff package-lock.json
 npm ci && ./node_modules/.bin/vercel --version
 ./node_modules/.bin/vercel deploy --help   # loads the CLI proper, --version does not; prints help and exits 2
 cd ../.. && python -m pytest scripts/tests/test_vercel_cli_lock.py
