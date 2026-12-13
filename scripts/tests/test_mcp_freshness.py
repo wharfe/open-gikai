@@ -452,6 +452,18 @@ def _deploy_job():
     return spec, spec["jobs"]["deploy-mcp"]
 
 
+def _deploy_step_index(job):
+    """The one step that deploys. Found by `deploy --prod` and not by the CLI's
+    path, so a change of how the CLI is run fails the tests about that and not
+    every test that needs this step."""
+    found = [i for i, s in enumerate(job["steps"])
+             if any("deploy --prod" in line
+                    and not line.strip().startswith("#")
+                    for line in str(s.get("run", "")).splitlines())]
+    assert len(found) == 1, f"expected exactly one deploy step, got {found}"
+    return found[0]
+
+
 def test_the_deploy_checks_out_the_branch_tip_and_not_the_trigger_sha():
     """The subtlest way this whole job becomes a no-op. On a scheduled run
     `github.sha` is main as it was when the run STARTED — before the data commit
@@ -492,7 +504,7 @@ def test_the_data_is_bundled_before_the_deploy_and_verified_after():
         return matches[0]
 
     bundle = _step_running("node ./scripts/copy-data.mjs")
-    deploy = next(i for i, r in enumerate(runs) if "vercel@" in r)
+    deploy = _deploy_step_index(job)
     verify = _step_running("python3 scripts/check_mcp_freshness.py")
     assert bundle < deploy < verify, names
 
@@ -501,7 +513,7 @@ def test_a_missing_token_fails_instead_of_skipping():
     """A warning nobody reads is how this went stale for three months. The
     publish happens in the job above, so a red here does not block the site."""
     _, job = _deploy_job()
-    step = next(s for s in job["steps"] if "vercel@" in str(s.get("run", "")))
+    step = job["steps"][_deploy_step_index(job)]
     run = step["run"]
     assert 'if [ -z "$VERCEL_TOKEN" ]' in run
     assert "::error::" in run and "exit 1" in run
@@ -571,12 +583,19 @@ def test_the_python_the_check_runs_on_is_pinned():
 
 def test_the_vercel_cli_is_pinned():
     """For the reason requirements.txt exists (#80): an unpinned tool that
-    re-resolves every morning changes production without a commit."""
+    re-resolves every morning changes production without a commit. The version
+    is in tools/vercel-cli/package.json since #89; that the deploy runs that
+    install, and that the lock agrees, is test_vercel_cli_lock.py's."""
     import re
     _, job = _deploy_job()
-    run = next(str(s.get("run", "")) for s in job["steps"]
-               if "vercel@" in str(s.get("run", "")))
-    assert re.search(r"vercel@\d+\.\d+\.\d+\b", run), (
+    run = job["steps"][_deploy_step_index(job)]["run"]
+    assert "tools/vercel-cli/" in run, (
+        "the deploy does not run the CLI that tools/vercel-cli pins")
+    manifest = json.loads(
+        (REPO_ROOT / "tools" / "vercel-cli" / "package.json").read_text(
+            encoding="utf-8"))
+    assert re.fullmatch(r"\d+\.\d+\.\d+",
+                        manifest["dependencies"]["vercel"]), (
         "the Vercel CLI must be pinned to an exact version")
 
 

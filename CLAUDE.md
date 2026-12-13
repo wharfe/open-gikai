@@ -576,6 +576,8 @@ into a fresh clone from the saved files alone.
 │   └── mcp/          MCP server (Vercel project, dynamic Node runtime)
 ├── scripts/          Python batch processing scripts
 │   └── sources/      Source adapters (NDL, kantei, council, etc.)
+├── tools/
+│   └── vercel-cli/   Locked Vercel CLI that `deploy-mcp` runs (package.json + lockfile only)
 ├── data/             Generated JSON data (consumed by both frontend SSG and MCP server)
 └── public/           Static assets
 ```
@@ -612,7 +614,7 @@ It runs on `!cancelled()`, so on a morning the publish job died there was no
 data commit — and the job still goes green, because both sides of the freshness
 comparison come from that same unchanged checkout. The publish's own red is what
 says the day's data is missing; this job only ever says the two are in sync.
-Three things about it are load-bearing:
+Four things about it are load-bearing:
 
 - It checks out `github.ref_name`, **not** `github.sha`: on a scheduled run that
   SHA is main as it was when the run started, i.e. before the data commit this
@@ -621,6 +623,12 @@ Three things about it are load-bearing:
   `vercel deploy` uploads `apps/mcp` alone, so the repo-root `data/` is not
   there for the remote prebuild to copy from — it would only re-verify whatever
   was last bundled, and succeed.
+- It deploys with the CLI locked in `tools/vercel-cli/`, not with npx (#89).
+  `npx vercel@X` pins the CLI only: it resolves the dependencies below it again
+  every morning and runs their install scripts in the step that holds
+  `VERCEL_TOKEN`. A step without the token runs `npm ci`; the deploy step runs
+  `node_modules/.bin/vercel` by path. It is not a devDependency of `apps/mcp`
+  because Vercel's build installs those too (28 → 314 packages).
 - It then runs `scripts/check_mcp_freshness.py`, which asks the live server for
   `list_dates` and compares **the whole index** — every date and its thread
   count — against the committed `data/threads/`. Not the newest date alone: the
@@ -650,7 +658,25 @@ nobody reads is precisely how this went stale for three months.
 The freshness comparison and the deploy wiring are fenced by
 `scripts/tests/test_mcp_freshness.py` — including the environment, because
 asserting the `if:` alone passes on the arrangement that is provably
-bypassable.
+bypassable. How the CLI is installed and run is fenced by
+`scripts/tests/test_vercel_cli_lock.py`.
+
+**Raising the Vercel CLI version.** No CI job installs `tools/vercel-cli`, so the
+install is checked by hand, on Node 22 like the job:
+
+```bash
+cd tools/vercel-cli
+rm -rf node_modules   # so the lock is not derived from this machine's install
+npm install --package-lock-only --ignore-scripts --save-exact vercel@X.Y.Z
+# Review the lock BEFORE installing: new "hasInstallScript" entries, and that
+# @vercel/vc-native-linux-x64 is there at the new version.
+git diff package-lock.json
+npm ci && ./node_modules/.bin/vercel --version
+./node_modules/.bin/vercel deploy --help   # loads the CLI proper, --version does not; prints help and exits 2
+cd ../.. && python -m pytest scripts/tests/test_vercel_cli_lock.py
+```
+
+Commit both files. The real deploy is first exercised by the next `deploy-mcp`.
 
 **The site has the same check, `verify-site`** (#102). Cloudflare Workers Builds
 deploys the site outside this workflow, so a build that fails — or never starts,

@@ -1146,10 +1146,21 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: apps/mcp/package-lock.json
+          cache-dependency-path: |
+            apps/mcp/package-lock.json
+            tools/vercel-cli/package-lock.json
 
       - name: Install MCP dependencies
         working-directory: apps/mcp
+        run: npm ci
+
+      # The CLI and everything below it come from a lockfile, and their install
+      # scripts run HERE, in a step that does not have VERCEL_TOKEN (#89). The
+      # separate step is not a sandbox — it could still change what later steps
+      # run — so the protection is that the lock is reviewed. Not a
+      # devDependency of apps/mcp: Vercel's build would install the CLI too.
+      - name: Install the locked Vercel CLI
+        working-directory: tools/vercel-cli
         run: npm ci
 
       # Must run HERE, not on Vercel. `vercel deploy` uploads `apps/mcp` alone,
@@ -1179,8 +1190,11 @@ jobs:
             echo "::error::VERCEL_TOKEN is not set, so nothing was deployed and nothing was compared — what the MCP server is currently serving is UNKNOWN from here, and this says nothing either way about whether the publish job above succeeded (this job runs even when it did not). Create a Vercel token with deploy access to open-gikai-mcp, scoped to the team that owns it, and add it as the VERCEL_TOKEN repository secret (#85). To find out the server's actual state: python3 scripts/check_mcp_freshness.py --attempts 1"
             exit 1
           fi
-          # Pinned for the reason requirements.txt exists: an unpinned tool that
-          # re-resolves every morning changes production without a commit (#80).
+          # The installed binary, by path, and nothing that can resolve packages
+          # (npx, npm exec): this step holds the token (#89). Its version and
+          # whole dependency tree are locked in tools/vercel-cli, because a tool
+          # that re-resolves every morning changes production without a commit
+          # (#80). scripts/tests/test_vercel_cli_lock.py pins both.
           #
           # The failure is caught so the annotation can name where to look. The
           # first run of this job died on `Error: Project not found` with BOTH
@@ -1190,7 +1204,7 @@ jobs:
           # hypotheses below are hypotheses; this step does not know which, and
           # says so rather than picking one (an operator sent to the wrong place
           # is the cost this pipeline keeps measuring).
-          if ! npx --yes vercel@59.3.0 deploy --prod --yes --token "$VERCEL_TOKEN"; then
+          if ! ../../tools/vercel-cli/node_modules/.bin/vercel deploy --prod --yes --token "$VERCEL_TOKEN"; then
             echo "::error::vercel deploy exited non-zero, so what the MCP server is now serving is UNCONFIRMED — most likely the previous bundle, though a deploy can also complete and then lose the connection (#85). The freshness step below does not run after this, so nothing here has compared it. If the CLI said 'Project not found', do not take that literally: VERCEL_PROJECT_ID/VERCEL_ORG_ID above are set from apps/mcp/.vercel/project.json, so check instead (a) that the VERCEL_TOKEN secret belongs to an account with access to the TEAM that owns open-gikai-mcp — a personal-scope token cannot see a team project and reports it as missing, and (b) that the ids still name a live project — read them off the Vercel dashboard for open-gikai-mcp, NOT off apps/mcp/.vercel/project.json, which is gitignored and exists only on whichever machine last ran vercel link. Verify the current state with: python3 scripts/check_mcp_freshness.py --attempts 1"
             exit 1
           fi

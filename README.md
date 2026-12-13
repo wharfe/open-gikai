@@ -65,6 +65,8 @@ See [`apps/mcp/README.md`](./apps/mcp/README.md) for MCP deployment details.
 ├── scripts/              # Python batch processing
 │   ├── sources/          # Source adapters (NDL, kantei, council, …)
 │   └── pipeline/         # AI pipeline (grouping, summarization, news ranker)
+├── tools/
+│   └── vercel-cli/       # Locked Vercel CLI used to deploy the MCP server
 ├── data/                 # Generated JSON consumed by both frontend SSG and MCP server
 │   ├── threads/          # Per-date thread files
 │   └── members.json      # Accumulated Diet member registry
