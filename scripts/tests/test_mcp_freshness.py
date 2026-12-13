@@ -453,7 +453,11 @@ def _deploy_job():
 
 
 def test_the_deploy_checks_out_the_branch_tip_and_not_the_trigger_sha():
-    """The subtlest way this whole job becomes a no-op. On a scheduled run
+    """Since #88 it checks out neither: the ref is the commit the publish pushed.
+    The branch tip could already be a later push this run never published
+    (test_deploy_mcp_sha.py follows the SHA from the commit step to here).
+
+    The trigger SHA is the subtlest way this whole job becomes a no-op. On a scheduled run
     `github.sha` is main as it was when the run STARTED — before the data commit
     the job exists to publish. Checking that out deploys yesterday's data every
     morning and reports success, and the freshness check would then be the only
@@ -461,8 +465,10 @@ def test_the_deploy_checks_out_the_branch_tip_and_not_the_trigger_sha():
     _, job = _deploy_job()
     checkout = next(s for s in job["steps"]
                     if str(s.get("uses", "")).startswith("actions/checkout"))
-    assert checkout.get("with", {}).get("ref") == "${{ github.ref_name }}", (
-        "the deploy must check out the tip of the branch, not the trigger SHA")
+    ref = checkout.get("with", {}).get("ref")
+    assert ref == "${{ needs.fetch-and-summarize.outputs.published_sha }}", (
+        "the deploy must check out the commit the publish pushed")
+    assert "github.sha" not in ref and "github.ref_name" not in ref
 
 
 def test_the_data_is_bundled_before_the_deploy_and_verified_after():
