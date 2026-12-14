@@ -2620,6 +2620,22 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122215206X00720261124"
         }
+      ],
+      "news": [
+        {
+          "title": "ウクライナ、汚職対策手引発表 日本が支援し資金拠出",
+          "url": "https://www.sankei.com/article/20261127-WLIJWXIAFFJFXOVF4ORN5NJ4R4/",
+          "source": "産経新聞",
+          "pubDate": "Fri, 27 Nov 2026 02:01:00 GMT",
+          "image": "https://www.sankei.com/resizer/v2/STSZTEORNFOJTOG4XOK5K6FWOM.jpg?auth=d79e55eb358264d1eeee99c2607ee3671e52e0cb6a8ff620a05d6e24be80a7dc&amp;quality=50&amp;smart=true&amp;width=1200&amp;height=675"
+        },
+        {
+          "title": "ウクライナ、汚職対策の手引発表 日本政府が支援",
+          "url": "https://news.infoseek.co.jp/article/kyodo_1498859501524353304/",
+          "source": "楽天Infoseek",
+          "pubDate": "Thu, 26 Nov 2026 17:32:00 GMT",
+          "image": "https://media.image.infoseek.co.jp/isnews/photos/kyodo/kyodo_1498859501524353304_0-enlarge.jpg"
+        }
       ]
     },
     "speeches": [

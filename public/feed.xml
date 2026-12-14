@@ -5,14 +5,14 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 13 Dec 2026 09:06:57 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:34:06 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>2026-W50 国会まとめ — 5件の議論</title>
+      <title>2026-W50 国会まとめ — 6件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W50</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W50</guid>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-      <description>5件のスレッド、2委員会の議論をまとめました。｢安保関連三文書策定｣に向けた今後の対応についての会見、ロシアにおける邦人拘束事案についての会見ほか。</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>6件のスレッド、3委員会の議論をまとめました。Ｇ２０マイアミ・サミット出席等についての会見、｢安保関連三文書策定｣に向けた今後の対応についての会見、ロシアにおける邦人拘束事案についての会見ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -38,6 +38,14 @@
       <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
       <description>188件のスレッド、16委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、沖縄・北方問題及び地方に関する特別委員会ほか。</description>
       <category>週次ダイジェスト</category>
+    </item>
+    <item>
+      <title>G20マイアミ・サミットへの出席目的と成果 — Ｇ２０マイアミ・サミット出席等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261213_f719dd_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261213_f719dd_01</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>総理が経済成長・エネルギー・イノベーション等を議題に日本の立場を発信する方針を表明（首相記者会見・2026.12.13・2発言）</description>
+      <category>Ｇ２０マイアミ・サミット出席等についての会見</category>
     </item>
     <item>
       <title>安保関連三文書策定の方針説明 — ｢安保関連三文書策定｣に向けた今後の対応についての会見</title>
@@ -429,14 +437,6 @@
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_80db60_12</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
       <description>海外派遣議員団の報告書を会議録に掲載することを決定（国会会議録・2026.11.25・1発言）</description>
-      <category>議院運営委員会</category>
-    </item>
-    <item>
-      <title>本日の議事運営の説明 — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_80db60_13</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_80db60_13</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>哀悼の件と法案採決を含む本日の議事進行を事務総長が説明（国会会議録・2026.11.25・1発言）</description>
       <category>議院運営委員会</category>
     </item>
   </channel>
