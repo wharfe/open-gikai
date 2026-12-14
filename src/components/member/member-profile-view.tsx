@@ -4,14 +4,15 @@ import Link from "next/link";
 import type { Member, Speech, Thread } from "@/types";
 import { useAppContext } from "@/components/providers/app-provider";
 import { RANK_BADGE, getTensionStyle, PARTY_STYLE } from "@/lib/config";
-import { getStyle } from "@/lib/utils";
+import { getStyle, speechAnchor } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 import { Avatar } from "@/components/ui/avatar";
 
 // A thread as the speech list renders it: the heading fields and only this
 // member's own speeches, each cut to what a row shows. All three summary
 // levels stay because the level is switched client-side (#104).
 export type MemberThread = Pick<Thread, "id" | "date" | "committee" | "topic" | "topicColor"> & {
-  speeches: Pick<Speech, "tension" | "summaries">[];
+  speeches: (Pick<Speech, "tension" | "summaries"> & { index: number })[];
 };
 
 type MemberProfileViewProps = {
@@ -26,6 +27,11 @@ export function MemberProfileView({
   ministry,
 }: MemberProfileViewProps) {
   const { follows, toggleFollow, level } = useAppContext();
+
+  // Opening the link from the browser's menu (or a long press) reaches neither
+  // handler, so the count is a lower bound.
+  const trackTranscriptOpen = (threadId: string) =>
+    trackEvent({ name: "view_raw_transcript", params: { thread_id: threadId, level } });
 
   const speeches = threads.flatMap((t) =>
     t.speeches.map((s) => ({ ...s, thread: t }))
@@ -208,41 +214,52 @@ export function MemberProfileView({
       {speeches.map((sp, i) => {
         const ts = getTensionStyle(sp.tension);
         return (
-          <Link
-            key={i}
-            href={`/t/${sp.thread.id}`}
-            className="block border-b border-x-border px-4 py-4 transition-colors hover:bg-x-hover"
-          >
-            <div className="flex flex-wrap items-center gap-1.5 text-[15px]">
-              <span className="font-bold text-x-text">
-                {sp.thread.committee}
-              </span>
-              <span className="text-x-secondary">·</span>
-              <span className="text-x-secondary">{sp.thread.date}</span>
-            </div>
+          <article key={i} className="border-b border-x-border transition-colors hover:bg-x-hover">
+            <Link href={`/t/${sp.thread.id}`} className="block px-4 pt-4">
+              <div className="flex flex-wrap items-center gap-1.5 text-[15px]">
+                <span className="font-bold text-x-text">
+                  {sp.thread.committee}
+                </span>
+                <span className="text-x-secondary">·</span>
+                <span className="text-x-secondary">{sp.thread.date}</span>
+              </div>
 
-            <div className="mt-2 flex items-center gap-2">
-              <span
-                className="rounded-full px-2.5 py-0.5 text-[13px] font-semibold"
-                style={{ color: ts.color, background: ts.bg }}
-              >
-                <span className="material-symbols-rounded" style={{ fontSize: 14 }}>{ts.icon}</span> {sp.tension}
-              </span>
-              <span
-                className="rounded-full px-2.5 py-0.5 text-[13px]"
-                style={{
-                  color: sp.thread.topicColor,
-                  background: `${sp.thread.topicColor}15`,
-                }}
-              >
-                {sp.thread.topic}
-              </span>
-            </div>
+              <div className="mt-2 flex items-center gap-2">
+                <span
+                  className="rounded-full px-2.5 py-0.5 text-[13px] font-semibold"
+                  style={{ color: ts.color, background: ts.bg }}
+                >
+                  <span className="material-symbols-rounded" style={{ fontSize: 14 }}>{ts.icon}</span> {sp.tension}
+                </span>
+                <span
+                  className="rounded-full px-2.5 py-0.5 text-[13px]"
+                  style={{
+                    color: sp.thread.topicColor,
+                    background: `${sp.thread.topicColor}15`,
+                  }}
+                >
+                  {sp.thread.topic}
+                </span>
+              </div>
 
-            <p className="mt-3 text-[15px] leading-[24px] text-x-text">
-              {sp.summaries[level]}
-            </p>
-          </Link>
+              <p className="mt-3 text-[15px] leading-[24px] text-x-text">
+                {sp.summaries[level]}
+              </p>
+            </Link>
+            {/* A sibling of the card link, not inside it: links cannot nest. */}
+            <Link
+              href={`/t/${sp.thread.id}#${speechAnchor(sp.index)}`}
+              prefetch={false}
+              onClick={() => trackTranscriptOpen(sp.thread.id)}
+              // A middle click opens a new tab and fires no click event.
+              onAuxClick={(e) => {
+                if (e.button === 1) trackTranscriptOpen(sp.thread.id);
+              }}
+              className="mx-2 mb-2 mt-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[13px] text-x-accent transition-colors hover:bg-x-accent/10"
+            >
+              <span className="material-symbols-rounded" style={{ fontSize: 16 }}>description</span> この発言の原文を読む
+            </Link>
+          </article>
         );
       })}
 

@@ -1,16 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { Level, Member, Speech, Thread } from "@/types";
 import { useAppContext } from "@/components/providers/app-provider";
 import { RANK_BADGE, getTensionStyle, PARTY_STYLE } from "@/lib/config";
-import { getStyle, buildSpeechShare } from "@/lib/utils";
+import { getStyle, buildSpeechShare, speechAnchor } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { Avatar } from "@/components/ui/avatar";
 import { ShareButton } from "@/components/ui/share-button";
 
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
 type SpeechRowProps = {
   speech: Speech;
+  index: number;
   member: Member;
   level: Level;
   thread: Thread;
@@ -21,6 +27,7 @@ type SpeechRowProps = {
 
 export function SpeechRow({
   speech,
+  index,
   member,
   level,
   thread,
@@ -28,7 +35,18 @@ export function SpeechRow({
   isLast = false,
   followed = false,
 }: SpeechRowProps) {
-  const [expanded, setExpanded] = useState(false);
+  const anchor = speechAnchor(index);
+  // Arriving through a link to this speech's transcript (member pages) opens
+  // it; after that the button decides. view_raw_transcript is sent by the
+  // click on that link, so opening by hash sends nothing: a reload or a shared
+  // URL is not another reader action.
+  const linkedTo = useSyncExternalStore(
+    subscribeToHash,
+    () => window.location.hash === `#${anchor}`,
+    () => false,
+  );
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const expanded = toggled ?? linkedTo;
   const { toggleFollow } = useAppContext();
   const tension = getTensionStyle(speech.tension);
   const ms = getStyle(member);
@@ -36,7 +54,8 @@ export function SpeechRow({
 
   return (
     <article
-      className={`relative flex gap-3 px-4 py-4 transition-colors hover:bg-x-hover ${isLast ? "border-b border-x-border" : ""}`}
+      id={anchor}
+      className={`relative flex scroll-mt-[106px] gap-3 md:scroll-mt-[53px] px-4 py-4 transition-colors hover:bg-x-hover ${isLast ? "border-b border-x-border" : ""}`}
       style={{ paddingLeft: 16 + depth * 12 }}
     >
       {/* Thread line */}
@@ -133,7 +152,7 @@ export function SpeechRow({
                   params: { thread_id: thread.id, level },
                 });
               }
-              setExpanded(!expanded);
+              setToggled(!expanded);
             }}
             className="flex cursor-pointer items-center gap-1.5 rounded-full border-none bg-transparent px-2 py-1.5 text-[13px] text-x-secondary transition-colors hover:bg-x-accent/10 hover:text-x-accent"
           >

@@ -165,3 +165,9 @@ export function buildThreadShare(
     `#OpenGIKAI #国会 #${thread.topicTag}`,
   ].join("\n");
 }
+
+// Element id of a speech on its thread page; index is its position in
+// thread.speeches.
+export function speechAnchor(index: number): string {
+  return `speech-${index}`;
+}

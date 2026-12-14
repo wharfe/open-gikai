@@ -139,10 +139,14 @@ function watchErrors(page: Page) {
 
 async function expectSpeechList(page: Page, rows: Row[]) {
   await expect(page.getByText(`${rows.length}件の発言`, { exact: true })).toBeVisible();
-  const items = page.locator('main a[href^="/t/"]');
+  const items = page.locator('main a[href^="/t/"]:not([href*="#"])');
   await expect(items).toHaveCount(rows.length);
   expect(await items.evaluateAll((els) => els.map((el) => el.getAttribute("href")))).toEqual(
     rows.map((r) => `/t/${r.thread.id}`),
+  );
+  // Each card also links to its own speech's transcript on the thread page.
+  expect(await page.locator('main a[href*="#speech-"]').evaluateAll((els) => els.map((el) => el.getAttribute("href")))).toEqual(
+    rows.map((r) => `/t/${r.thread.id}#speech-${r.thread.speeches.indexOf(r.speech)}`),
   );
   // Whole-text matches: "追及" must not pass for "再追及", nor 3 for 13.
   for (const [i, r] of rows.entries()) {
@@ -182,6 +186,59 @@ test.describe("Member profile speech list", () => {
     await page.waitForURL(`**/m/${id}`);
     expect(await page.evaluate(() => "__noFullReload" in window)).toBe(true);
     await expectSpeechList(page, rows);
+    expect(errors).toEqual([]);
+  });
+
+  test("the transcript link opens that speech's transcript and is counted once", async ({ page }) => {
+    test.skip(!!process.env.E2E_BASE_URL, "would send a real event to production GA4");
+    const { id, rows } = pickMember();
+    // A speech that is not the first in its thread, so scrolling is exercised
+    // and an index taken after filtering would open the wrong one.
+    const n = rows.findIndex((r) => r.thread.speeches.indexOf(r.speech) > 0);
+    expect(n).toBeGreaterThanOrEqual(0);
+    const { thread, speech } = rows[n];
+    const errors = watchErrors(page);
+    const opens = () =>
+      page.evaluate(() =>
+        ((window as unknown as { dataLayer?: ArrayLike<unknown>[] }).dataLayer ?? [])
+          .map((e) => Array.from(e))
+          .filter((e) => e[1] === "view_raw_transcript"),
+      );
+
+    await page.goto(`/m/${id}`);
+    await selectLevel(page, "easy");
+    const link = page.locator('main a[href*="#speech-"]').nth(n);
+    // A middle click opens a new tab: counted once, and this page stays.
+    const popup = page.context().waitForEvent("page");
+    await link.click({ button: "middle" });
+    await (await popup).close();
+    const sent = ["event", "view_raw_transcript", { thread_id: thread.id, level: "easy" }];
+    expect(await opens()).toEqual([sent]);
+
+    await link.click();
+    const anchor = `speech-${thread.speeches.indexOf(speech)}`;
+    await page.waitForURL(`**/t/${thread.id}#${anchor}`);
+
+    // Only that speech is open, it shows its own transcript, and it is on screen.
+    await expect(page.getByText("原文（議事録より）")).toHaveCount(1);
+    const row = page.locator(`#${anchor}`);
+    const squash = (s: string) => s.replace(/\s+/g, "");
+    expect(squash(await row.innerText())).toContain(squash(speech.raw));
+    // Its top must clear the sticky header, not just be somewhere in view.
+    const headerBottom = () =>
+      page.locator("main div.sticky").filter({ has: page.getByRole("heading", { level: 1 }) }).evaluate((el) => el.getBoundingClientRect().bottom);
+    const rowTop = () => row.evaluate((el) => el.getBoundingClientRect().top);
+    await expect.poll(async () => Math.round((await rowTop()) - (await headerBottom()))).toBeGreaterThanOrEqual(0);
+    expect(await rowTop()).toBeLessThan(page.viewportSize()!.height);
+    expect(await opens()).toEqual([sent, sent]);
+
+    await row.getByRole("button", { name: /閉じる/ }).click();
+    await expect(page.getByText("原文（議事録より）")).toHaveCount(0);
+
+    // The same URL opened directly opens it too, and is not counted as a click.
+    await page.reload();
+    await expect(row.getByText("原文（議事録より）")).toBeVisible();
+    expect(await opens()).toEqual([]);
     expect(errors).toEqual([]);
   });
 
