@@ -84,9 +84,11 @@ export default async function MemberPage({ params }: Props) {
       committee: t.committee,
       topic: t.topic,
       topicColor: t.topicColor,
-      speeches: t.speeches
-        .filter((s) => s.memberId === member.id)
-        .map((s) => ({ tension: s.tension, summaries: s.summaries })),
+      // index is the position in the whole thread, taken before filtering: the
+      // transcript link points at that speech on the thread page.
+      speeches: t.speeches.flatMap((s, index) =>
+        s.memberId === member.id ? [{ index, tension: s.tension, summaries: s.summaries }] : [],
+      ),
     }));
 
   const desc = [member.party, member.role].filter(Boolean).join("・");

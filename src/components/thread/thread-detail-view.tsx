@@ -152,6 +152,7 @@ export function ThreadDetailView({
         <SpeechRow
           key={i}
           speech={speech}
+          index={i}
           member={members[speech.memberId]}
           level={level}
           thread={thread}
