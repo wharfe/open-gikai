@@ -28,6 +28,11 @@ export function MemberProfileView({
 }: MemberProfileViewProps) {
   const { follows, toggleFollow, level } = useAppContext();
 
+  // Opening the link from the browser's menu (or a long press) reaches neither
+  // handler, so the count is a lower bound.
+  const trackTranscriptOpen = (threadId: string) =>
+    trackEvent({ name: "view_raw_transcript", params: { thread_id: threadId, level } });
+
   const speeches = threads.flatMap((t) =>
     t.speeches.map((s) => ({ ...s, thread: t }))
   );
@@ -245,12 +250,11 @@ export function MemberProfileView({
             <Link
               href={`/t/${sp.thread.id}#${speechAnchor(sp.index)}`}
               prefetch={false}
-              onClick={() =>
-                trackEvent({
-                  name: "view_raw_transcript",
-                  params: { thread_id: sp.thread.id, level },
-                })
-              }
+              onClick={() => trackTranscriptOpen(sp.thread.id)}
+              // A middle click opens a new tab and fires no click event.
+              onAuxClick={(e) => {
+                if (e.button === 1) trackTranscriptOpen(sp.thread.id);
+              }}
               className="mx-2 mb-2 mt-2 inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[13px] text-x-accent transition-colors hover:bg-x-accent/10"
             >
               <span className="material-symbols-rounded" style={{ fontSize: 16 }}>description</span> この発言の原文を読む

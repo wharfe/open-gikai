@@ -207,7 +207,15 @@ test.describe("Member profile speech list", () => {
 
     await page.goto(`/m/${id}`);
     await selectLevel(page, "easy");
-    await page.locator('main a[href*="#speech-"]').nth(n).click();
+    const link = page.locator('main a[href*="#speech-"]').nth(n);
+    // A middle click opens a new tab: counted once, and this page stays.
+    const popup = page.context().waitForEvent("page");
+    await link.click({ button: "middle" });
+    await (await popup).close();
+    const sent = ["event", "view_raw_transcript", { thread_id: thread.id, level: "easy" }];
+    expect(await opens()).toEqual([sent]);
+
+    await link.click();
     const anchor = `speech-${thread.speeches.indexOf(speech)}`;
     await page.waitForURL(`**/t/${thread.id}#${anchor}`);
 
@@ -216,8 +224,13 @@ test.describe("Member profile speech list", () => {
     const row = page.locator(`#${anchor}`);
     const squash = (s: string) => s.replace(/\s+/g, "");
     expect(squash(await row.innerText())).toContain(squash(speech.raw));
-    await expect(row).toBeInViewport();
-    expect(await opens()).toEqual([["event", "view_raw_transcript", { thread_id: thread.id, level: "easy" }]]);
+    // Its top must clear the sticky header, not just be somewhere in view.
+    const headerBottom = () =>
+      page.locator("main div.sticky").filter({ has: page.getByRole("heading", { level: 1 }) }).evaluate((el) => el.getBoundingClientRect().bottom);
+    const rowTop = () => row.evaluate((el) => el.getBoundingClientRect().top);
+    await expect.poll(async () => Math.round((await rowTop()) - (await headerBottom()))).toBeGreaterThanOrEqual(0);
+    expect(await rowTop()).toBeLessThan(page.viewportSize()!.height);
+    expect(await opens()).toEqual([sent, sent]);
 
     await row.getByRole("button", { name: /閉じる/ }).click();
     await expect(page.getByText("原文（議事録より）")).toHaveCount(0);

@@ -37,8 +37,9 @@ export function SpeechRow({
 }: SpeechRowProps) {
   const anchor = speechAnchor(index);
   // Arriving through a link to this speech's transcript (member pages) opens
-  // it; after that the button decides. The click that led here already sent
-  // view_raw_transcript, so opening by hash sends nothing.
+  // it; after that the button decides. view_raw_transcript is sent by the
+  // click on that link, so opening by hash sends nothing: a reload or a shared
+  // URL is not another reader action.
   const linkedTo = useSyncExternalStore(
     subscribeToHash,
     () => window.location.hash === `#${anchor}`,
