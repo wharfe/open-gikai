@@ -1,0 +1,57 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-18",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_012G64Rvx4aqZBnmznbh3LNb",
+      "submitted_at": "2026-12-15T15:22:05Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_政治改革に関する特別委員会_2026-11-18_第6号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_3e0dc07eb832_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "衆議院選挙制度改革法案（定数削減・比例配分見直し）に関する各会派意見表明",
+            "topicTag": "選挙改革",
+            "topicColor": "#6366f1",
+            "summary": "比例定数31削減等を盛り込む選挙制度改革法案への賛否を各党代表が表明",
+            "contextDescription": "自民・維新・国民の3党提出の衆院選挙制度見直し法案。比例定数削減などが柱で、議長下の協議会報告を踏まえたもの。",
+            "legislationName": "現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案",
+            "speechOrders": [
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17
+            ]
+          },
+          "speechOrders": [
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17
+          ],
+          "input_hash": "sha256:71542b97da71ad9f0eb37b6a22452b6c1b1b7926c483290c8d023af95b05217f"
+        }
+      ]
+    }
+  ]
+}
