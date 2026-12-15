@@ -4,7 +4,7 @@
  *
  * Checks:
  *   1. members.json has all memberIds referenced in threads (auto-fix)
- *   2. All tension values in threads have a TENSION_STYLE entry (warn)
+ *   2. All tension values in threads have a TENSION_STYLE entry (error, no auto-fix)
  *   3. status.json is up-to-date (auto-regenerate)
  *
  * Usage: node scripts/validate-data.mjs [--fix]
@@ -187,7 +187,10 @@ function checkTensions(threads) {
     for (const t of missing) {
       console.error(`        "${t}"`);
     }
-    console.error(`        → Add entries to TENSION_STYLE to prevent build failures`);
+    // New summaries are normalized by scripts/pipeline/tension.py (#160), so a
+    // value here is usually a stray in an old file: fix the value, do not style it.
+    console.error(`        → Fix the value in data/threads/ to an existing type. A new type needs`);
+    console.error(`          TENSION_STYLE and KNOWN_TENSIONS (scripts/pipeline/tension.py) together`);
   }
 }
 
