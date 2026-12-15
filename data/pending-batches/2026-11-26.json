@@ -1,0 +1,904 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-26",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_019k2tCvizWnyEZzJkv3tmeG",
+      "submitted_at": "2026-12-15T15:31:11Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_経済産業委員会_2026-11-26_第6号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_bf4859c5f73b_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "原油調達多角化法案の背景と制度概要",
+            "topicTag": "多角化背景",
+            "topicColor": "#3b82f6",
+            "summary": "ホルムズ海峡依存脱却に向けた調達先多角化支援と備蓄体制強化の方向性を議論",
+            "contextDescription": "中東情勢緊迫化でホルムズ海峡通過が困難になったことを受け、原油調達先・輸送経路の多角化を支援する法案。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案",
+            "speechOrders": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          "speechOrders": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "input_hash": "sha256:2d60adb50bbb461093dccce1467f4c8c2f31bfab50fb901fa07f17fbeb6bbd25"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "多角化法案の納付金・交付金制度の仕組み",
+            "topicTag": "納付交付金",
+            "topicColor": "#3b82f6",
+            "summary": "事業者から徴収する納付金を財源に調達多角化の追加費用を交付金で補填する制度設計",
+            "contextDescription": "指定石油製品の製造・輸入事業者から納付金を集め、調達先多角化の取組に交付金を支給する仕組み。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案",
+            "speechOrders": [
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "speechOrders": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "input_hash": "sha256:64b96c71e420a9dd6de9ff44fa429abb90f3c10ce74eb45e2ebb2150b3608d33"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "国家備蓄放出の経緯と輸送体制",
+            "topicTag": "備蓄放出",
+            "topicColor": "#3b82f6",
+            "summary": "初の大量国家備蓄放出に伴うカボタージュ規制下での輸送実務と課題を検証",
+            "contextDescription": "石油備蓄法に基づく国家備蓄原油が中東情勢を受けて史上初めて大量放出された経緯と輸送の課題。",
+            "legislationName": null,
+            "speechOrders": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ]
+          },
+          "speechOrders": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "input_hash": "sha256:85fbf5ca27af849f46179c4e08e431f1e6018a82e90574ac2de7b9398a1d069f"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "原油等輸送保険法案の制度趣旨とパブコメ対応",
+            "topicTag": "輸送保険",
+            "topicColor": "#3b82f6",
+            "summary": "外国制裁による再保険引受拒否リスクに備え政府が保険機能を補完する新法の検討経緯",
+            "contextDescription": "外国政府の制裁措置で民間再保険が確保できない場合に政府が代替機能を担う保険法案。",
+            "legislationName": "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案",
+            "speechOrders": [
+              40,
+              41,
+              42,
+              43,
+              44
+            ]
+          },
+          "speechOrders": [
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "input_hash": "sha256:71c1a8c1b1ee2fadc3dbbfab7b07b4d53c81e30f5b897d5aa35d6a3e19f5a067"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "中小企業向け基金・補助金の見直しと賃上げ税制",
+            "topicTag": "中小基金",
+            "topicColor": "#3b82f6",
+            "summary": "日本版DOGEによる基金見直しの中、中小企業支援の予見可能性確保と賃上げ促進税制の実効性を議論",
+            "contextDescription": "政府の基金・補助金の徹底見直し（日本版DOGE）が中小企業向け支援に与える影響をめぐる議論。",
+            "legislationName": null,
+            "speechOrders": [
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56
+            ]
+          },
+          "speechOrders": [
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ],
+          "input_hash": "sha256:4d5cec7c3587f8dbdc3b91c9db557f135ba08461d88593c96e48a6c3a1cc0698"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "原油調達多角化の目標設定と中東依存脱却の反省",
+            "topicTag": "脱中東",
+            "topicColor": "#3b82f6",
+            "summary": "原油の中東依存が続いた経緯への反省と、多角化の数値目標・実施指針の在り方を追及",
+            "contextDescription": "原油は中東依存度が高止まりしており、エネルギー基本計画の多角化方針との整合性が問われている。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案",
+            "speechOrders": [
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71
+            ]
+          },
+          "speechOrders": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          "input_hash": "sha256:0705796cde7674003ace4f3bc26ff0ac50108c44c26dafb21cb6d7e17df7aeea"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "輸送保険法案の立法事実と制裁国取引への懸念",
+            "topicTag": "制裁保険",
+            "topicColor": "#3b82f6",
+            "summary": "再保険禁止措置の実例とイラン等制裁国との取引に伴う外交的リスクを確認",
+            "contextDescription": "欧州等の制裁措置により再保険が付保されないリスクが顕在化したことを受けた保険法案の立法根拠。",
+            "legislationName": "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案",
+            "speechOrders": [
+              72,
+              73,
+              74,
+              75,
+              76
+            ]
+          },
+          "speechOrders": [
+            72,
+            73,
+            74,
+            75,
+            76
+          ],
+          "input_hash": "sha256:409a68043f48a5c67f68820dc62adcd0d75a04fd70284ecdf5daae57d5dcb329"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "輸送保険法案の交付金限度額と国民負担",
+            "topicTag": "保険限度額",
+            "topicColor": "#3b82f6",
+            "summary": "約8900億円の交付金限度額の算出根拠と国民負担の可能性を検証",
+            "contextDescription": "政府が再保険機能を代替する際の交付金総額の上限を定めた附則規定の妥当性が論点。",
+            "legislationName": "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案",
+            "speechOrders": [
+              77,
+              78,
+              79
+            ]
+          },
+          "speechOrders": [
+            77,
+            78,
+            79
+          ],
+          "input_hash": "sha256:37ee261ce7e1338480d5dc79191c259cd51e2a3facabbb0f7c154e8d95eca1bf"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "海外駐在員・プラント労働者の安全確保体制",
+            "topicTag": "邦人安全",
+            "topicColor": "#ef4444",
+            "summary": "海外プラント従事者の戦争リスクへの保険カバーと退避支援体制の強化を要請",
+            "contextDescription": "中東情勢緊迫化を受け、海外で働く日本人労働者の安全確保・保険適用範囲が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88
+            ]
+          },
+          "speechOrders": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88
+          ],
+          "input_hash": "sha256:e8e80023b8e04400a604754b19e54bc9d98b6652df8ad84d76cec51e4d571529"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "多角化法案のコスト負担と公平性・透明性",
+            "topicTag": "公平性",
+            "topicColor": "#3b82f6",
+            "summary": "調達コスト増の事業者負担や納付金・交付金の公平な運用、透明性確保の在り方を議論",
+            "contextDescription": "多角化に伴う追加コストの支援対象範囲や事業者間の公平性をどう担保するかが論点。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案",
+            "speechOrders": [
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107
+            ]
+          },
+          "speechOrders": [
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "input_hash": "sha256:85055c394feb930f4c5a510dad4f4c15f47d95591ebc3dfe56398a2810b545ba"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "多角化法案の交付金運用の実務的詳細",
+            "topicTag": "交付実務",
+            "topicColor": "#3b82f6",
+            "summary": "交付金総額の決定手順、過不足調整、支払時期など制度運用の実務面を精査",
+            "contextDescription": "納付金と交付金の収支をどう均衡させ、事業者の予見可能性を確保するかという運用上の課題。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案",
+            "speechOrders": [
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125
+            ]
+          },
+          "speechOrders": [
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125
+          ],
+          "input_hash": "sha256:b90b996a4f50b7eb656dcd6d468eda468f6e737de0ff4aaffc110fe4f6388086"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "輸送保険法案の再保険切替・損害確定の実務",
+            "topicTag": "保険実務",
+            "topicColor": "#3b82f6",
+            "summary": "政府補完から民間再保険への切替手順や損害金額確定、専門人材確保の課題を確認",
+            "contextDescription": "政府による保険機能補完の運用細則（手数料、契約終了時の扱い等）を具体的に検討。",
+            "legislationName": "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案",
+            "speechOrders": [
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136
+            ]
+          },
+          "speechOrders": [
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136
+          ],
+          "input_hash": "sha256:bbc3ac48332e37cab12628bc7e86979e4bcdff344c59a55b70f3ab602fa5a63c"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "再保険市場の構造と国際連携の必要性",
+            "topicTag": "再保険国際",
+            "topicColor": "#3b82f6",
+            "summary": "国内保険会社の引受能力の限界と米国DFC等海外制度・アジア諸国との連携可能性を検討",
+            "contextDescription": "海上保険の再保険は海外市場依存度が高く、財政負担とリスク管理のバランスが課題。",
+            "legislationName": "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案",
+            "speechOrders": [
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156
+            ]
+          },
+          "speechOrders": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156
+          ],
+          "input_hash": "sha256:d0a1eab4347d9865664c0e45d0534f899b51f09ba152a9c7819344a21f17979c"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "シャトル船輸送と指定水路の対象範囲",
+            "topicTag": "シャトル船",
+            "topicColor": "#3b82f6",
+            "summary": "ホルムズ海峡での積替え輸送（シャトル船）の実態と指定水路要件の適用範囲を確認",
+            "contextDescription": "ホルムズ海峡回避のため洋上で積み替える輸送形態があり、その保険・制度上の扱いが論点。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案",
+            "speechOrders": [
+              157,
+              158,
+              159,
+              160,
+              161
+            ]
+          },
+          "speechOrders": [
+            157,
+            158,
+            159,
+            160,
+            161
+          ],
+          "input_hash": "sha256:fecd075c69fa1f1e377aa3fddbdb276c587b86f5c3b54e382374455b2750c406"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "製油所設備改修支援とナフサ・ガソリン価格転嫁",
+            "topicTag": "製油所支援",
+            "topicColor": "#3b82f6",
+            "summary": "多角化に伴う製油所設備改修支援と、納付金の石油製品価格への転嫁懸念を議論",
+            "contextDescription": "多様な油種を扱うための製油所改修支援と、コスト負担が最終的に消費者価格に転嫁される懸念。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案",
+            "speechOrders": [
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170
+            ]
+          },
+          "speechOrders": [
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170
+          ],
+          "input_hash": "sha256:428026ee2c5382a5b7b01cb6f6790ed53ac44c8a98b69df311a4b8653a7a1152"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "輸送保険法案の手数料算定と予算措置",
+            "topicTag": "手数料予算",
+            "topicColor": "#3b82f6",
+            "summary": "再保険代替の手数料決定方法と、実際に交付金が必要となった場合の予算手当てを確認",
+            "contextDescription": "政府が担う保険機能の対価（手数料）の算定根拠と、支払発生時の財源確保の方法。",
+            "legislationName": "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案",
+            "speechOrders": [
+              171,
+              172,
+              173,
+              174,
+              175
+            ]
+          },
+          "speechOrders": [
+            171,
+            172,
+            173,
+            174,
+            175
+          ],
+          "input_hash": "sha256:e37d46322c4f050179f105d829900d231af0fcbdf3a8bcf7a6a16815f2ae9ba9"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "中東依存と非中東調達の価格差・指定水路解除要件",
+            "topicTag": "価格差検証",
+            "topicColor": "#3b82f6",
+            "summary": "中東産と非中東産の輸入価格差を検証し、指定水路解除の条件やナフサ国産維持を議論",
+            "contextDescription": "原油・ナフサの輸入価格データを基に多角化支援の対象範囲と国内精製能力維持の必要性を検討。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案",
+            "speechOrders": [
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188
+            ]
+          },
+          "speechOrders": [
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188
+          ],
+          "input_hash": "sha256:0bfd63e846a6ef9aa00bb40e7be1ac7c23a9b0740878a95ccb1c0196b0cb90ca"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "再エネ賦課金の急騰と国民負担",
+            "topicTag": "再エネ負担",
+            "topicColor": "#22c55e",
+            "summary": "再エネ賦課金が13年で約10倍に急増した要因と将来見通し、総額約23兆円の国民負担を追及",
+            "contextDescription": "FIT制度に基づき電気料金に上乗せされる再エネ賦課金の水準が大幅に上昇し国民負担が増大している。",
+            "legislationName": null,
+            "speechOrders": [
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209,
+              211,
+              212,
+              213,
+              214,
+              215,
+              216,
+              217,
+              218,
+              219
+            ]
+          },
+          "speechOrders": [
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219
+          ],
+          "input_hash": "sha256:8394410ecdea01551fbb59e1dba429825c9ca39c6593af238f8c6bd3c404e459"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "人手不足と働き方改革による労働力への影響",
+            "topicTag": "労働力不足",
+            "topicColor": "#8b5cf6",
+            "summary": "働き方改革による労働時間規制が人手不足・輸送力低下に与える影響を指摘",
+            "contextDescription": "2024年問題など働き方改革関連法の施行がトラック運送業等の人手不足に与える影響が懸念されている。",
+            "legislationName": null,
+            "speechOrders": [
+              220,
+              221,
+              222,
+              223,
+              225
+            ]
+          },
+          "speechOrders": [
+            220,
+            221,
+            222,
+            223,
+            225
+          ],
+          "input_hash": "sha256:211bde555e64c2ef436c30c3ab345604ba4b7ca76d103777a99fecaa0afff8c6"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "輸送保険法案の交付金上限額の算定根拠",
+            "topicTag": "上限根拠",
+            "topicColor": "#3b82f6",
+            "summary": "約8913億円という具体的上限額の算定方法を船舶数・貨物価格・船体価格から検証",
+            "contextDescription": "政府が保証する交付金限度額の具体的な積算根拠を国民に分かりやすく説明することが求められている。",
+            "legislationName": "特定貨物保険契約及び特定船舶保険契約の履行の確保に関する特別措置法案",
+            "speechOrders": [
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              232,
+              233,
+              234,
+              235,
+              236,
+              237,
+              238,
+              239
+            ]
+          },
+          "speechOrders": [
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239
+          ],
+          "input_hash": "sha256:e834a9b76c9f3872fb2f20407086efb40cac43ee428e242c7a2f679e65af0d7e"
+        },
+        {
+          "custom_id": "s_bf4859c5f73b_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "多角化法案の国民負担試算と納付金スキームの妥当性",
+            "topicTag": "負担妥当性",
+            "topicColor": "#3b82f6",
+            "summary": "価格転嫁時の国民負担（1リットル0.4～0.6円）試算と納付金・交付金スキーム選択の妥当性を検証",
+            "contextDescription": "補助金方式ではなく受益者負担の納付金・交付金方式を採用した理由と上限の法的担保を議論。",
+            "legislationName": "原油等の安定的な輸送の確保のための指定水路の利用の合理化に関する法律案",
+            "speechOrders": [
+              240,
+              241,
+              242,
+              243,
+              244,
+              245,
+              246,
+              247,
+              248,
+              249,
+              250,
+              251,
+              252,
+              253,
+              254,
+              255,
+              256
+            ]
+          },
+          "speechOrders": [
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256
+          ],
+          "input_hash": "sha256:528b5e836a35e3d007edaa167c109464db8742f890fb9746530757979087f8b6"
+        }
+      ]
+    },
+    {
+      "meeting_id": "衆議院_災害対策特別委員会_2026-11-26_第4号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_560b3d894a2c_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "豪雪地帯対策特別措置法改正案の起草",
+            "topicTag": "豪雪法",
+            "topicColor": "#dc2626",
+            "summary": "豪雪地帯対策の強化を図る改正案を委員会提案として起草し可決した",
+            "contextDescription": "豪雪地帯の振興や雪害対策を定める法律の改正。委員長提案の起草案として審議された。",
+            "legislationName": "豪雪地帯対策特別措置法の一部を改正する法律案",
+            "speechOrders": [
+              1
+            ]
+          },
+          "speechOrders": [
+            1
+          ],
+          "input_hash": "sha256:f3f10600b05c4392dbef18f0f47f503f6d357aff4a3a8bc0950be460ef76a118"
+        }
+      ]
+    }
+  ]
+}
