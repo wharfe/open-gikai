@@ -40,6 +40,8 @@ def test_known_tensions_match_tension_style():
         (" 答弁。", "答弁"),
         ("「確認」", "確認"),
         ("再追及", "再追及"),
+        ("\u00a0追及\u00a0", "追及"),
+        ("割込み ,\u2003", "割込み"),
     ],
 )
 def test_surrounding_punctuation_is_dropped(raw, expected):
@@ -96,3 +98,19 @@ def test_every_assembler_routes_tension_through_normalize(path):
             and isinstance(value.func, ast.Name)
             and value.func.id == "normalize_tension"
         ), f"{path.name}:{value.lineno} builds 'tension' without normalize_tension()"
+
+
+def test_fallback_is_annotated_in_actions(monkeypatch, capsys):
+    # A replaced label becomes a real category (確認) that validate-data can no
+    # longer see, so the replacement must reach the run summary, not only the log.
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert normalize_tension("答弁（補足）") == DEFAULT_TENSION
+    out = capsys.readouterr().out
+    assert out.startswith("::warning::")
+    assert "答弁（補足）" in out
+
+
+def test_stripping_alone_is_not_annotated(monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert normalize_tension("割込み,") == "割込み"
+    assert capsys.readouterr().out == ""

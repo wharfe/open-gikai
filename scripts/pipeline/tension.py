@@ -13,6 +13,7 @@ applied to every speech.
 from __future__ import annotations
 
 import logging
+import os
 
 log = logging.getLogger(__name__)
 
@@ -46,10 +47,20 @@ def normalize_tension(value: object) -> str:
     if value is None:
         return DEFAULT_TENSION
     if isinstance(value, str):
-        cleaned = value.strip(_STRIP_CHARS)
+        # str.strip() with no argument covers all Unicode whitespace (NBSP,
+        # em space, ...); alternate with the punctuation set until stable.
+        cleaned, previous = value, None
+        while cleaned != previous:
+            previous = cleaned
+            cleaned = cleaned.strip().strip(_STRIP_CHARS)
         if cleaned in KNOWN_TENSIONS:
             if cleaned != value:
                 log.warning("tension %r normalized to %r", value, cleaned)
             return cleaned
-    log.warning("unknown tension %r replaced with %r", value, DEFAULT_TENSION)
+    message = f"unknown tension {value!r} replaced with {DEFAULT_TENSION!r}"
+    log.warning(message)
+    # The replacement is a real category, so validate-data.mjs cannot see it
+    # afterwards: put it in the run summary, not only in the log.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::warning::{message}", flush=True)
     return DEFAULT_TENSION
