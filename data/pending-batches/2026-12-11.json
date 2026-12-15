@@ -1,0 +1,47 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-11",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_018iMvH4BaF9UDstxCfvfmnF",
+      "submitted_at": "2026-12-15T15:36:49Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_議院運営委員会_2026-12-11_第12号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_b1ca57e0a69e_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "会期延長の件",
+            "topicTag": "会期延長",
+            "topicColor": "#f97316",
+            "summary": "会期を12月13日から23日まで11日間延長することを賛成多数で決定",
+            "contextDescription": "国会の会期をどれだけ延長するかは議院運営委員会で協議・決定される手続き事項。",
+            "legislationName": null,
+            "speechOrders": [
+              1,
+              2
+            ]
+          },
+          "speechOrders": [
+            1,
+            2
+          ],
+          "input_hash": "sha256:b4784417bde657d8ff26a4441ff70314bedf9be0e058fe366f10dad99641ded6"
+        }
+      ]
+    }
+  ]
+}
