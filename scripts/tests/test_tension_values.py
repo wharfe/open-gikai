@@ -42,6 +42,8 @@ def test_known_tensions_match_tension_style():
         ("再追及", "再追及"),
         ("\u00a0追及\u00a0", "追及"),
         ("割込み ,\u2003", "割込み"),
+        ("《追及》", "追及"),
+        ("追及…", "追及"),
     ],
 )
 def test_surrounding_punctuation_is_dropped(raw, expected):
@@ -114,3 +116,17 @@ def test_stripping_alone_is_not_annotated(monkeypatch, capsys):
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     assert normalize_tension("割込み,") == "割込み"
     assert capsys.readouterr().out == ""
+
+
+def test_missing_label_is_annotated_too(monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert normalize_tension(None) == DEFAULT_TENSION
+    assert capsys.readouterr().out.startswith("::warning::")
+
+
+def test_stripping_never_touches_a_known_label():
+    # _strip_surrounding relies on every key starting and ending with a letter.
+    from pipeline.tension import _strip_surrounding
+
+    for label in KNOWN_TENSIONS:
+        assert _strip_surrounding(label) == label

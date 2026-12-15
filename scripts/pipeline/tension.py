@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import logging
 import os
+import unicodedata
 
 log = logging.getLogger(__name__)
 
@@ -28,31 +29,35 @@ KNOWN_TENSIONS = frozenset({
 # unknown after stripping. Same value the assemblers used before #160.
 DEFAULT_TENSION = "確認"
 
-# Whitespace and punctuation that can surround a label but never belong to one.
-_STRIP_CHARS = (
-    " \t\r\n　"
-    ",.;:!?'\"`"
-    "、。，．；：！？・"
-    "「」『』（）()［］[]【】"
-)
+# Unicode categories that can surround a label but never belong to one:
+# punctuation (P*), separators/whitespace (Z*), control chars such as \r\n (Cc)
+# and modifier symbols such as ` (Sk). Every key in KNOWN_TENSIONS starts and
+# ends with a letter, so stripping these never eats part of a real label.
+_STRIP_CATEGORIES = ("P", "Z", "Cc", "Sk")
+
+
+def _is_strippable(ch: str) -> bool:
+    return ch.isspace() or unicodedata.category(ch).startswith(_STRIP_CATEGORIES)
+
+
+def _strip_surrounding(value: str) -> str:
+    start, end = 0, len(value)
+    while start < end and _is_strippable(value[start]):
+        start += 1
+    while end > start and _is_strippable(value[end - 1]):
+        end -= 1
+    return value[start:end]
 
 
 def normalize_tension(value: object) -> str:
     """Return a label that has a TENSION_STYLE entry.
 
     Surrounding whitespace/punctuation is dropped first; a value still not in
-    KNOWN_TENSIONS (or not a string at all) becomes DEFAULT_TENSION with a
+    KNOWN_TENSIONS (or missing, or not a string) becomes DEFAULT_TENSION with a
     warning, so the speech is kept rather than lost.
     """
-    if value is None:
-        return DEFAULT_TENSION
     if isinstance(value, str):
-        # str.strip() with no argument covers all Unicode whitespace (NBSP,
-        # em space, ...); alternate with the punctuation set until stable.
-        cleaned, previous = value, None
-        while cleaned != previous:
-            previous = cleaned
-            cleaned = cleaned.strip().strip(_STRIP_CHARS)
+        cleaned = _strip_surrounding(value)
         if cleaned in KNOWN_TENSIONS:
             if cleaned != value:
                 log.warning("tension %r normalized to %r", value, cleaned)
