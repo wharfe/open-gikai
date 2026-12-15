@@ -49,6 +49,7 @@ from pipeline.members import (MembersUnreadable, extract_member, load_members,
 from pipeline.linker import link_threads
 from pipeline import batch_state as bs
 from pipeline.jsonio import write_json_atomic
+from pipeline.tension import normalize_tension
 from pipeline.thread_files import is_thread_file as _is_thread_file
 
 log = logging.getLogger("summarize")
@@ -650,7 +651,7 @@ def assemble_thread(
 
         assembled_speeches.append({
             "memberId": member_id,
-            "tension": ai_speech.get("tension", "確認"),
+            "tension": normalize_tension(ai_speech.get("tension")),
             "keywords": ai_speech.get("keywords", [])[:3],
             "quote": ai_speech.get("quote", ""),
             "raw": raw.get("speech", ""),

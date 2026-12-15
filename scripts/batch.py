@@ -37,6 +37,7 @@ from pipeline.summarizer import build_summary_request
 from pipeline.members import extract_member, load_members, save_members
 from pipeline.linker import link_threads
 from pipeline.jsonio import write_json_atomic
+from pipeline.tension import normalize_tension
 
 log = logging.getLogger("batch")
 
@@ -299,7 +300,7 @@ def assemble_all(
                     members[member["id"]] = member
                 assembled.append({
                     "memberId": member["id"],
-                    "tension": ai_speech.get("tension", "確認"),
+                    "tension": normalize_tension(ai_speech.get("tension")),
                     "keywords": ai_speech.get("keywords", [])[:3],
                     "quote": ai_speech.get("quote", ""),
                     "raw": raw.get("speech", ""),

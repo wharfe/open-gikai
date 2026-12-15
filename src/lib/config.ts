@@ -87,11 +87,12 @@ export const TENSION_STYLE: Record<string, TensionStyle> = {
   提案: { icon: "add", color: "#10b981", bg: "rgba(16,185,129,0.1)" },
 };
 
-// Neutral fallback for tension labels the summarizer may emit that aren't yet
-// styled above. The summarizer writes `tension` as free text, so an unexpected
-// value must degrade gracefully — a missing TENSION_STYLE entry would otherwise
-// crash static prerender at TENSION_STYLE[x].color. validate-data.mjs still
-// warns so we add a proper style later.
+// Keys must equal KNOWN_TENSIONS in scripts/pipeline/tension.py, which maps
+// whatever the summarizer returns onto these keys before it is saved (#160);
+// scripts/tests/test_tension_values.py fails if the two drift apart.
+// Neutral fallback for a label that still reaches the data unstyled (an old or
+// hand-edited file): a missing TENSION_STYLE entry would otherwise crash static
+// prerender at TENSION_STYLE[x].color. validate-data.mjs reports it as an error.
 const DEFAULT_TENSION_STYLE: TensionStyle = {
   icon: "chat_bubble",
   color: "#6b7280",
