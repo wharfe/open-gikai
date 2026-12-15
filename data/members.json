@@ -34613,5 +34613,227 @@
         "url": "https://www.google.com/search?q=%E9%AB%98%E6%9E%97%E5%AE%8F%E6%A8%B9+%E5%A4%96%E5%8B%99%E7%9C%81"
       }
     ]
+  },
+  "m_aa2dbbb1": {
+    "id": "m_aa2dbbb1",
+    "name": "松田昇剛",
+    "party": null,
+    "role": "デジタル庁審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "デジタル庁の発言者一覧",
+        "url": "/gov/digital"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%9D%BE%E7%94%B0%E6%98%87%E5%89%9B+%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E5%BA%81"
+      }
+    ]
+  },
+  "m_3c62a81f": {
+    "id": "m_3c62a81f",
+    "name": "吉住啓作",
+    "party": null,
+    "role": "こども家庭庁長官官房長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "こども家庭庁の発言者一覧",
+        "url": "/gov/cfa"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%90%89%E4%BD%8F%E5%95%93%E4%BD%9C+%E3%81%93%E3%81%A9%E3%82%82%E5%AE%B6%E5%BA%AD%E5%BA%81"
+      }
+    ]
+  },
+  "suzukijunji": {
+    "id": "suzukijunji",
+    "name": "鈴木淳司",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E9%88%B4%E6%9C%A8%E6%B7%B3%E5%8F%B8"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E9%88%B4%E6%9C%A8%E6%B7%B3%E5%8F%B8+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E9%88%B4%E6%9C%A8%E6%B7%B3%E5%8F%B8+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "ishikawaakimasa": {
+    "id": "ishikawaakimasa",
+    "name": "石川昭政",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E7%9F%B3%E5%B7%9D%E6%98%AD%E6%94%BF"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E7%9F%B3%E5%B7%9D%E6%98%AD%E6%94%BF+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E7%9F%B3%E5%B7%9D%E6%98%AD%E6%94%BF+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "m_ce54e3de": {
+    "id": "m_ce54e3de",
+    "name": "和田卓",
+    "party": null,
+    "role": "国土交通省大臣官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "国土交通省の発言者一覧",
+        "url": "/gov/mlit"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%92%8C%E7%94%B0%E5%8D%93+%E5%9B%BD%E5%9C%9F%E4%BA%A4%E9%80%9A%E7%9C%81"
+      }
+    ]
+  },
+  "m_98997fa6": {
+    "id": "m_98997fa6",
+    "name": "佐藤稔久",
+    "party": null,
+    "role": "会計検査院事務総局第三局長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "会計検査院の発言者一覧",
+        "url": "/gov/jbaudit"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E4%BD%90%E8%97%A4%E7%A8%94%E4%B9%85+%E4%BC%9A%E8%A8%88%E6%A4%9C%E6%9F%BB%E9%99%A2"
+      }
+    ]
+  },
+  "m_900b0f2f": {
+    "id": "m_900b0f2f",
+    "name": "奈良和美",
+    "party": null,
+    "role": "国土交通省大臣官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "国土交通省の発言者一覧",
+        "url": "/gov/mlit"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%A5%88%E8%89%AF%E5%92%8C%E7%BE%8E+%E5%9B%BD%E5%9C%9F%E4%BA%A4%E9%80%9A%E7%9C%81"
+      }
+    ]
+  },
+  "ootsukataku": {
+    "id": "ootsukataku",
+    "name": "大塚拓",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%A1%9A%E6%8B%93"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E5%A4%A7%E5%A1%9A%E6%8B%93+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E5%A4%A7%E5%A1%9A%E6%8B%93+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "m_1fc995bf": {
+    "id": "m_1fc995bf",
+    "name": "鷹箸博史",
+    "party": null,
+    "role": "会計検査院事務総局第二局長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "会計検査院の発言者一覧",
+        "url": "/gov/jbaudit"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E9%B7%B9%E7%AE%B8%E5%8D%9A%E5%8F%B2+%E4%BC%9A%E8%A8%88%E6%A4%9C%E6%9F%BB%E9%99%A2"
+      }
+    ]
+  },
+  "m_3b980488": {
+    "id": "m_3b980488",
+    "name": "南亜樹",
+    "party": null,
+    "role": "防衛装備庁技術戦略部長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "防衛装備庁の発言者一覧",
+        "url": "/gov/atla"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%8D%97%E4%BA%9C%E6%A8%B9+%E9%98%B2%E8%A1%9B%E8%A3%85%E5%82%99%E5%BA%81"
+      }
+    ]
   }
 }

@@ -5,38 +5,38 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 14 Dec 2026 09:34:06 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 15:45:11 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>2026-W50 国会まとめ — 6件の議論</title>
+      <title>2026-W50 国会まとめ — 7件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W50</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W50</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>6件のスレッド、3委員会の議論をまとめました。Ｇ２０マイアミ・サミット出席等についての会見、｢安保関連三文書策定｣に向けた今後の対応についての会見、ロシアにおける邦人拘束事案についての会見ほか。</description>
+      <description>7件のスレッド、4委員会の議論をまとめました。Ｇ２０マイアミ・サミット出席等についての会見、｢安保関連三文書策定｣に向けた今後の対応についての会見、議院運営委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W49 国会まとめ — 6件の議論</title>
+      <title>2026-W49 国会まとめ — 23件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W49</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W49</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>6件のスレッド、4委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、議院運営委員会、文部科学委員会ほか。</description>
+      <description>23件のスレッド、5委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、議院運営委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W48 国会まとめ — 70件の議論</title>
+      <title>2026-W48 国会まとめ — 105件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W48</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W48</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>70件のスレッド、5委員会の議論をまとめました。議院運営委員会、外交防衛委員会、北朝鮮による拉致問題等に関する特別委員会ほか。</description>
+      <description>105件のスレッド、8委員会の議論をまとめました。議院運営委員会、外交防衛委員会、経済産業委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W47 国会まとめ — 188件の議論</title>
+      <title>2026-W47 国会まとめ — 201件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W47</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W47</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
-      <description>188件のスレッド、16委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、沖縄・北方問題及び地方に関する特別委員会ほか。</description>
+      <description>201件のスレッド、17委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、沖縄・北方問題及び地方に関する特別委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -80,6 +80,14 @@
       <category>｢安保関連三文書策定｣に向けた今後の対応についての会見</category>
     </item>
     <item>
+      <title>会期延長の件 — 議院運営委員会</title>
+      <link>https://open-gikai.net/t/t_20261211_b1ca57_05</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261211_b1ca57_05</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>会期を12月13日から23日まで11日間延長することを賛成多数で決定（国会会議録・2026.12.11・2発言）</description>
+      <category>議院運営委員会</category>
+    </item>
+    <item>
       <title>ロシアで拘束された今井裕紀記者の勾留延長と政府対応 — ロシアにおける邦人拘束事案についての会見</title>
       <link>https://open-gikai.net/t/t_20261210_b465a8_01</link>
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261210_b465a8_01</guid>
@@ -102,6 +110,142 @@
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <description>恒久的支援制度の必要性を訴え、特例地方債創設による改正案に反対（国会会議録・2026.12.04・1発言）</description>
       <category>災害対策及び東日本大震災復興特別委員会</category>
+    </item>
+    <item>
+      <title>戦略三文書改定と防衛費の積算・財源 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_03</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>三文書改定を控え防衛費の所要額が未公表で与党にも示されず、財源確保も議論に（国会会議録・2026.12.04・7発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>防衛省のAI活用と技術的自律性 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_04</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>ディフェンスAIビジョンで海外AI依存からの脱却と主体的な運用継続能力確保を議論（国会会議録・2026.12.04・4発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>防衛費財源と核抑止をめぐる三文書の記述 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_05</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_05</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>防衛費の税制措置による財源確保と、拡大抑止・核政策の三文書への明記を議論（国会会議録・2026.12.04・8発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>小泉防衛大臣の企業献金・政治資金問題 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_06</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_06</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>選挙期間中の企業献金受領と返金、政治資金パーティーへの官僚招待の有無を追及（国会会議録・2026.12.04・13発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>米軍基地由来のPFAS汚染問題 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_07</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_07</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>嘉手納・普天間・横須賀基地周辺のPFAS汚染で米軍の汚染源認定情報を政府が非公表（国会会議録・2026.12.04・9発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>統合作戦司令部の意思決定支援システムと海外技術依存 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_08</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_08</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>意思決定支援システムの海外技術依存度と自律的運用能力確保の方策を質疑（国会会議録・2026.12.04・6発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>シンガポールとの防衛相会談・地域連携 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_09</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_09</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>シンガポール国防相との会談を踏まえ地政学的要衝との協力強化の意義を議論（国会会議録・2026.12.04・3発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>防衛力強化の必要性と所要額の積算根拠 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_10</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_10</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>物価・為替変動を踏まえた防衛費所要額の算定根拠と自衛官処遇改善を議論（国会会議録・2026.12.04・11発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>防衛予算の国会統制と制服組の説明責任 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_11</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_11</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>防衛予算の決定過程の透明性や、自衛隊幹部が国会で直接説明する仕組みの必要性を議論（国会会議録・2026.12.04・17発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>装備品の部品不足と可動率改善 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_12</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_12</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>P1哨戒機やF2戦闘機の部品調達遅延・可動率低下と改善状況を会計検査院報告から追及（国会会議録・2026.12.04・10発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>次期戦闘機GCAPの国際共同開発と費用開示 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_13</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_13</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>GCAPへのドイツ参加案や費用の国会への情報開示の必要性を議論（国会会議録・2026.12.04・7発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>先島諸島の住民避難と国民保護措置 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_14</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_14</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>武力攻撃予測事態における住民避難の輸送力不足と自治体への情報共有の在り方を議論（国会会議録・2026.12.04・6発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>次期防衛力整備計画の予算規模と財源 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_15</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_15</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>財務省・防衛省の予算規模の乖離と国債発行を含む財源確保の政策判断を追及（国会会議録・2026.12.04・15発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>防衛基礎研究の推進と研究成果公開 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_16</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_16</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>安全保障技術研究推進制度の基礎研究公表方針と機微技術の保全在り方を議論（国会会議録・2026.12.04・6発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>防衛大学校研究科の人材確保と大学院化 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_17</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_17</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>AI等新分野の人材育成強化へ防衛大学校研究科の定員確保と大学院化を提案（国会会議録・2026.12.04・11発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>戦闘車両のハイブリッド動力化技術 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_18</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_18</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>戦闘車両のハイブリッド動力化による隠密性・燃費向上と次期装備への活用を質疑（国会会議録・2026.12.04・4発言）</description>
+      <category>安全保障委員会</category>
+    </item>
+    <item>
+      <title>米兵交通事故と日米地位協定の構造的問題 — 安全保障委員会</title>
+      <link>https://open-gikai.net/t/t_20261204_29c858_19</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_19</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>執行猶予判決を受けた米兵の本国移送により被害者が賠償・裁判に関与できない問題を追及（国会会議録・2026.12.04・17発言）</description>
+      <category>安全保障委員会</category>
     </item>
     <item>
       <title>政治改革特別委員会報告に対する討論 — 議院運営委員会</title>
@@ -294,150 +438,6 @@
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
       <description>EPAにおけるバングラデシュ人の入国規定と在日コミュニティへの共生支援を確認（国会会議録・2026.11.26・4発言）</description>
       <category>外交防衛委員会</category>
-    </item>
-    <item>
-      <title>米中ロ首脳会談とICCの管轄権を巡る法の支配 — 外交防衛委員会</title>
-      <link>https://open-gikai.net/t/t_20261126_006c48_20</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261126_006c48_20</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>米中ロの平和宣言がICC管轄権を問題視したことへの政府の姿勢を追及（国会会議録・2026.11.26・5発言）</description>
-      <category>外交防衛委員会</category>
-    </item>
-    <item>
-      <title>COP31の評価と化石燃料・気候変動対策の後退 — 外交防衛委員会</title>
-      <link>https://open-gikai.net/t/t_20261126_006c48_21</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261126_006c48_21</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>COP31で化石燃料言及なく米国も離脱、気候変動対策の停滞を批判（国会会議録・2026.11.26・2発言）</description>
-      <category>外交防衛委員会</category>
-    </item>
-    <item>
-      <title>マタバリ石炭火力発電支援とJICAの環境配慮 — 外交防衛委員会</title>
-      <link>https://open-gikai.net/t/t_20261126_006c48_22</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261126_006c48_22</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>JICA支援のマタバリ石炭火力がCO2大量排出・住民影響を懸念される（国会会議録・2026.11.26・12発言）</description>
-      <category>外交防衛委員会</category>
-    </item>
-    <item>
-      <title>核兵器禁止条約と日本の高官外遊での遅刻問題 — 外交防衛委員会</title>
-      <link>https://open-gikai.net/t/t_20261126_006c48_23</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261126_006c48_23</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>核兵器禁止条約オブザーバー参加見送りと晩さん会遅刻の不可解さを追及（国会会議録・2026.11.26・13発言）</description>
-      <category>外交防衛委員会</category>
-    </item>
-    <item>
-      <title>中国脅威認識と防衛力増強の整合性 — 外交防衛委員会</title>
-      <link>https://open-gikai.net/t/t_20261126_006c48_24</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261126_006c48_24</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>中国を脅威・侵略意図なしとしつつ軍拡を進める政府方針の矛盾を追及（国会会議録・2026.11.26・18発言）</description>
-      <category>外交防衛委員会</category>
-    </item>
-    <item>
-      <title>台湾有事シミュレーションと民間人被害 — 外交防衛委員会</title>
-      <link>https://open-gikai.net/t/t_20261126_006c48_25</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261126_006c48_25</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>防衛省の有事シミュレーションが民間人被害を想定していない点を批判（国会会議録・2026.11.26・4発言）</description>
-      <category>外交防衛委員会</category>
-    </item>
-    <item>
-      <title>拉致被害者の政府主体による解決への取組と国際連携 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_01</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>拉致問題解決へ日本の主体的取組と国際社会との連携強化の必要性を議論（国会会議録・2026.11.25・5発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>拉致被害者救出のための自衛権行使の可否 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_02</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_02</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>在外自国民保護の国際法上の自衛権行使要件と拉致被害者救出への適用可能性を議論（国会会議録・2026.11.25・4発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>北朝鮮への働きかけと日中・日米関係における拉致問題 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_03</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_03</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>APEC首脳会談や日中関係の緊張が拉致問題解決に及ぼす影響と国際社会との連携を議論（国会会議録・2026.11.25・9発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>特定失踪者問題と拉致被害者救出法制定の是非 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_04</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_04</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>拉致の可能性がある特定失踪者800人超の調査と議員立法による救出法制定要求を議論（国会会議録・2026.11.25・4発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>北朝鮮の国際情勢認識とストックホルム合意・平壌宣言の現状評価 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_05</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_05</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>日朝平壌宣言やストックホルム合意への北朝鮮側の対応変化と北朝鮮経済状況を分析（国会会議録・2026.11.25・12発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>拉致問題啓発に関する地方自治体条例制定への政府支援 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_06</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_06</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>拉致問題啓発条例の制定促進に向け、政府が自治体へ積極的に働きかけるべきと要求（国会会議録・2026.11.25・7発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>国家情報局創設による拉致問題解決への情報活動強化 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_07</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_07</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>新設の国家情報局が拉致問題の情報収集・分析にどう貢献するか、組織体制を問う（国会会議録・2026.11.25・6発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>田中実氏・金田龍光氏の生存情報と国会での議論の意義 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_08</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_08</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>北朝鮮側伝達の生存情報への政府対応と、国会でこの問題を議論する意義を問う（国会会議録・2026.11.25・11発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>能登半島・石川県の拉致容疑事案（寺越事件・安達俊之氏）の認定 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_09</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_09</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>石川県で発生した寺越事件や安達俊之氏失踪事案の拉致認定に向けた課題を追及（国会会議録・2026.11.25・7発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>AI活用による捜査支援と拉致問題の国際的解決への展望 — 北朝鮮による拉致問題等に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_a22f6e_10</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_a22f6e_10</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>警察捜査へのAI活用や、スイス・スウェーデンなど関係国との連携強化による解決を模索（国会会議録・2026.11.25・5発言）</description>
-      <category>北朝鮮による拉致問題等に関する特別委員会</category>
-    </item>
-    <item>
-      <title>福田康夫元内閣総理大臣への哀悼 — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_80db60_11</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_80db60_11</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>逝去した福田康夫元首相に弔詞をささげることを決定（国会会議録・2026.11.25・1発言）</description>
-      <category>議院運営委員会</category>
-    </item>
-    <item>
-      <title>外国派遣議員の報告 — 議院運営委員会</title>
-      <link>https://open-gikai.net/t/t_20261125_80db60_12</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261125_80db60_12</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>海外派遣議員団の報告書を会議録に掲載することを決定（国会会議録・2026.11.25・1発言）</description>
-      <category>議院運営委員会</category>
     </item>
   </channel>
 </rss>
