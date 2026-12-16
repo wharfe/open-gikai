@@ -119,17 +119,21 @@ jobs:
           node-version: 22
           cache: npm
 
-      # The DIRECT versions this job runs on are pinned in requirements.txt, and
-      # that file's header says why — and is honest about what is still loose:
-      # 20 of the 29 packages resolved on 2026-08-23 were transitive and still
-      # re-resolve every run (#93). The short version: this step used to `pip install <bare
-      # names>`, so each morning re-resolved the latest release of everything,
-      # including the ones this repo imports directly. #80.
+      # Every version this job runs on — direct AND transitive — is the
+      # committed requirements.lock, the resolved closure of requirements.txt
+      # (#93; that file's header has the one line that regenerates it). Before
+      # #93 only the direct pins were fixed and the transitive ones re-resolved
+      # every morning; before #80 this step installed bare names, so each
+      # morning took the latest release of everything.
       #
-      # Do not add a package to this line. A name here is a version nothing
-      # pins, which is the whole failure.
+      # `--no-deps`: a line missing from the lock fails `pip check` here
+      # instead of being resolved to whatever PyPI has today.
+      # `--only-binary=:all:`: no sdist builds, whose build backend would be
+      # resolved fresh. Do not add a package to this line — a name here is a
+      # version nothing pins. scripts/tests/test_systemic_failure.py holds it to
+      # exactly this text.
       - name: Install Python dependencies
-        run: pip install -r requirements.txt
+        run: 'pip install --no-deps --only-binary=:all: -r requirements.lock && pip check'
 
       - name: Install Node dependencies
         run: npm ci

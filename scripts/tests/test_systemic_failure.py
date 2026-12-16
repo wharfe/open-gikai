@@ -1152,9 +1152,10 @@ def test_the_stuck_notifier_dedups_by_date_and_not_by_muting_itself():
     # CI must be able to run this file at all: these YAML guards importorskip,
     # so a missing pyyaml turns every one of them into a silent skip.
     #
-    # Followed through the requirements files rather than grepped off the
-    # `pip install` line, because since #80 that line is `-r
-    # requirements-dev.txt` and a grep for "pyyaml" there passes on nothing.
+    # Followed through the file the `pip install` line names rather than
+    # grepped off the line itself, because since #80 that line installs a file
+    # (since #93 `-r requirements-dev.lock`) and a grep for "pyyaml" there
+    # passes on nothing.
     # Resolved from what ci.yml actually installs, not from a hard-coded
     # filename, so pointing CI at a different file cannot leave this agreeing
     # with a file CI stopped using.
@@ -1182,11 +1183,19 @@ def test_the_stuck_notifier_dedups_by_date_and_not_by_muting_itself():
                           .split("~")[0].split("[")[0].strip().lower())
         return names
 
-    referenced = {tok for cmd in installs for tok in cmd.split()
-                  if tok.endswith((".txt",))}
+    # Every `-r` target, whatever its extension: since #93 CI installs
+    # requirements-dev.lock, whose pin lines read as declarations here too.
+    referenced = set()
+    for cmd in installs:
+        toks = cmd.replace("'", " ").replace('"', " ").split()
+        referenced |= {toks[i + 1] for i, t in enumerate(toks[:-1])
+                       if t in ("-r", "--requirement")}
     assert referenced, (
         "ci.yml installs by name again — see "
         "test_the_anthropic_pin_matches_what_the_summary_layer_imports")
+    for rel in referenced:
+        assert (REPO_ROOT / rel).is_file(), (
+            f"ci.yml installs from {rel}, which is gone (#93)")
     declared = set()
     for rel in referenced:
         declared |= _declared(rel)
@@ -1966,6 +1975,26 @@ def test_the_annotation_does_not_send_an_operator_after_a_summary_request(
 RUNTIME_REQUIREMENTS = "requirements.txt"
 DEV_REQUIREMENTS = "requirements-dev.txt"
 
+# What is INSTALLED since #93: the generated closure of each declaration file
+# above. The .txt files are where a human declares a pin; nothing installs them
+# directly any more, and a `pip install -r requirements.txt` is a red.
+RUNTIME_LOCK = "requirements.lock"
+DEV_LOCK = "requirements-dev.lock"
+CI_WORKFLOW = ".github/workflows/ci.yml"
+DAILY_WORKFLOW = ".github/workflows/daily-batch.yml"
+# The one install line each place may carry. `--no-deps` makes the lock the
+# only source (a missing line fails `pip check` instead of resolving to
+# latest); `--only-binary=:all:` stops an sdist build from resolving its build
+# backend fresh. In the workflows these are single-quoted YAML scalars, because
+# `:all: ` is a colon-space and an unquoted value with one does not parse.
+CI_INSTALL = f"pip install --no-deps --only-binary=:all: -r {DEV_LOCK} && pip check"
+DAILY_INSTALL = (
+    f"pip install --no-deps --only-binary=:all: -r {RUNTIME_LOCK} && pip check")
+# Which lock each workflow may install from. A workflow not named here may not
+# pip-install at all; the morning installing the dev lock is as wrong as it
+# installing a .txt.
+WORKFLOW_LOCKS = {CI_WORKFLOW: {DEV_LOCK}, DAILY_WORKFLOW: {RUNTIME_LOCK}}
+
 # Import name -> the distribution that provides it. Only the ones that differ;
 # everything else is assumed to match, and an unmapped import that is not
 # declared is a RED rather than a pass — a new dependency must be either pinned
@@ -2012,31 +2041,54 @@ def _pip_installs(script):
 
 
 def _assert_installs_only_from_our_requirements(where, cmd, ours):
-    """`cmd` may install from our requirements files and do nothing else.
+    """`cmd` may install from one of `ours` (lock files) and do nothing else.
 
     An ALLOWLIST, not a forbid-list. The earlier version kept anything that
     looked like a package name (`t[:1].isalpha()`) and let everything else
     through, so `pip install -r requirements.txt $EXTRA` passed — `$` is not
     alphabetic. What may legitimately appear here is a short, knowable set;
     anything else is a red a human resolves. Guards fail closed.
+
+    Since #93 the set is exact: `--no-deps` once, `--only-binary=:all:` once,
+    and one `-r <lock>` naming a lock `where` may use. The flags are REQUIRED,
+    not merely allowed: a lock installed without `--no-deps` quietly resolves
+    any line it is missing to the latest release, which is the hole the lock
+    closes; without `--only-binary=:all:` an sdist's build backend does.
     """
     tokens = cmd.replace("'", " ").replace('"', " ").split()
     after = tokens[tokens.index("install") + 1:]
     flags = {"-r", "--requirement"}
     assert flags & set(after), (
         f"{where} installs Python packages by name (`{cmd}`) instead of from "
-        f"{sorted(ours)} — a name here is a version nothing pins, which is the "
-        f"pre-#80 state this fence exists to keep out")
-    assert set(after) & ours, (
-        f"{where} installs from a requirements file this fence does not know "
-        f"(`{cmd}`) — teach it that file rather than leaving the pins "
-        f"unchecked")
-    extra = [t for t in after if t not in flags and t not in ours]
+        f"{sorted(ours) or 'nothing — it may not pip-install at all'} — a name "
+        f"here is a version nothing pins, which is the pre-#80 state this "
+        f"fence exists to keep out")
+    targets = [after[i + 1] for i, t in enumerate(after[:-1]) if t in flags]
+    assert len(targets) == 1 and len([t for t in after if t in flags]) == 1, (
+        f"{where} installs from more than one file, or names none after `-r` "
+        f"(`{cmd}`) — one lock per install")
+    target = targets[0]
+    assert target in ours, (
+        f"{where} installs from `{target}` (`{cmd}`), but may only install "
+        f"from {sorted(ours) or 'nothing'} — since #93 the .txt files are "
+        f"declarations and the generated locks are what runs; teach this "
+        f"fence a new file rather than leaving its pins unchecked")
+    assert (REPO_ROOT / target).is_file(), (
+        f"{where} installs from {target}, which is gone — re-point it, do not "
+        f"drop it (#93)")
+    for flag in ("--no-deps", "--only-binary=:all:"):
+        assert after.count(flag) == 1, (
+            f"{where} must install with `{flag}` exactly once (`{cmd}`) — "
+            f"without --no-deps a line missing from the lock re-resolves to "
+            f"the latest release, and without --only-binary=:all: an sdist's "
+            f"build backend does (#93)")
+    extra = [t for t in after
+             if t not in flags | {"--no-deps", "--only-binary=:all:", target}]
     assert not extra, (
         f"{where} puts {extra} on a requirements install (`{cmd}`) — a package "
         f"name is a version nothing pins, and anything the shell expands is a "
         f"version this fence cannot even read. Put it in "
-        f"{RUNTIME_REQUIREMENTS} instead, where something pins it")
+        f"{RUNTIME_REQUIREMENTS} and regenerate the locks instead")
 
 
 def _requirement_lines(rel):
@@ -2242,7 +2294,8 @@ def test_the_docs_do_not_teach_an_unpinned_install():
     """
     import re
 
-    ours = {RUNTIME_REQUIREMENTS, DEV_REQUIREMENTS}
+    # A human copying the command installs what CI installs (#93).
+    ours = {DEV_LOCK}
 
     def _commands(text):
         """Every `pip install` a reader could copy: fenced block lines and
@@ -2284,6 +2337,49 @@ def test_the_docs_do_not_teach_an_unpinned_install():
             _assert_installs_only_from_our_requirements(rel, command, ours)
 
 
+def test_the_install_steps_are_exactly_the_locked_lines():
+    """#93. The allowlist above sees each shell COMMAND on its own, because
+    `_pip_installs` splits on `&&`/`;`/`|` — so it cannot see `&& pip check`
+    being deleted, or a `| tee` swallowing the install's exit code. The two
+    places that install for real, and the command CLAUDE.md tells a human to
+    copy, are therefore held to one exact line each.
+
+    Its own test on purpose, not a line inside
+    test_the_anthropic_pin_matches_what_the_summary_layer_imports: the
+    mutation suite records which TEST rejected a case, and an exact-text check
+    running first would reject every CI-line case there before the allowlist,
+    the continuation handling or the coarse net got to — and the suite would
+    stay green with all three broken.
+    """
+    import yaml
+
+    for rel, line, job_key, name in (
+            (CI_WORKFLOW, CI_INSTALL, "python-tests", None),
+            (DAILY_WORKFLOW, DAILY_INSTALL, "fetch-and-summarize",
+             "Install Python dependencies")):
+        wf = yaml.safe_load((REPO_ROOT / rel).read_text(encoding="utf-8"))
+        steps = [(key, st) for key, job in wf["jobs"].items()
+                 for st in job.get("steps") or []
+                 if PIP_INSTALL_RE.search(str(st.get("run", "")))]
+        assert len(steps) == 1, (
+            f"{rel} has {len(steps)} pip-install steps; it must have exactly "
+            f"one, in {job_key} (#93)")
+        key, step = steps[0]
+        assert key == job_key and (name is None or step.get("name") == name), (
+            f"{rel} installs Python dependencies in {key}/{step.get('name')}, "
+            f"not in {job_key}/{name}")
+        assert step["run"] == line, (
+            f"{rel} installs with `{step['run']}`, not `{line}` — the lock "
+            f"must be installed with --no-deps --only-binary=:all: and "
+            f"followed by `pip check`, so a missing line is a red at install "
+            f"time rather than a silent re-resolve (#93)")
+
+    claude_md = (REPO_ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    assert claude_md.count(f"`{CI_INSTALL}`") == 1, (
+        f"CLAUDE.md must show exactly the CI install, `{CI_INSTALL}`, once, as "
+        f"one code span — a human following it then tests what CI tests (#93)")
+
+
 # Each entry mutates a COPY of the repo's fence inputs in one way that #80/#81
 # would come back through. Every one of them was a shape some version of this
 # fence approved — most of them at the same time, because a forbid-list waves
@@ -2295,7 +2391,12 @@ def _drop(path, prefix):
 
 
 def _sub(path, old, new):
-    path.write_text(path.read_text().replace(old, new))
+    # An anchor that is not there makes the mutation a no-op, and a no-op case
+    # "passes" on whatever the untouched copy does — the install line moving
+    # (#93) silently disarmed a third of these once already.
+    text = path.read_text()
+    assert old in text, f"mutation anchor not found in {path.name}: {old!r}"
+    path.write_text(text.replace(old, new))
 
 
 FENCE_TESTS = (
@@ -2303,12 +2404,20 @@ FENCE_TESTS = (
     "test_every_third_party_import_is_declared",
     "test_the_docs_do_not_teach_an_unpinned_install",
     "test_the_anthropic_pin_matches_what_the_summary_layer_imports",
+    "test_the_install_steps_are_exactly_the_locked_lines",
 )
 
 _PINNED = "test_every_dependency_is_pinned_exactly_and_declared_once"
 _IMPORTS = "test_every_third_party_import_is_declared"
 _DOCS = "test_the_docs_do_not_teach_an_unpinned_install"
 _ANTHROPIC = "test_the_anthropic_pin_matches_what_the_summary_layer_imports"
+_EXACT = "test_the_install_steps_are_exactly_the_locked_lines"
+
+# The anchors the cases below mutate, built from the same constants the fences
+# check, so moving the install line moves every anchor with it (#93).
+CI_STEP = f"      - run: '{CI_INSTALL}'\n"
+DAILY_STEP = f"        run: '{DAILY_INSTALL}'\n"
+CLAUDE_SPAN = f"`{CI_INSTALL}`"
 
 # Each entry names the test that MUST reject it. Asserting only that *something*
 # rejected is not enough and the difference is not theoretical: several of these
@@ -2318,19 +2427,18 @@ _ANTHROPIC = "test_the_anthropic_pin_matches_what_the_summary_layer_imports"
 # used to have no case that violated them ALONE.
 FENCE_EVASIONS = {
     "a shell-expanded extra on the install line":
-        (lambda r: _sub(r / ".github/workflows/ci.yml",
-                        "pip install -r requirements-dev.txt",
-                        "pip install -r requirements-dev.txt $EXTRA"), _ANTHROPIC),
+        (lambda r: _sub(r / ".github/workflows/ci.yml", CI_STEP,
+                        CI_STEP.replace(DEV_LOCK, DEV_LOCK + " $EXTRA")),
+         _ANTHROPIC),
     "a package on a backslash continuation line":
-        (lambda r: _sub(r / ".github/workflows/ci.yml",
-                        "      - run: pip install -r requirements-dev.txt",
+        (lambda r: _sub(r / ".github/workflows/ci.yml", CI_STEP,
                         "      - run: |\n"
-                        "          pip install -r requirements-dev.txt \\\n"
-                        "            anthropic"), _ANTHROPIC),
+                        "          pip install --no-deps --only-binary=:all: "
+                        f"-r {DEV_LOCK} \\\n"
+                        "            anthropic\n"), _ANTHROPIC),
     "a second install hidden behind && after an echo":
-        (lambda r: _sub(r / ".github/workflows/ci.yml",
-                        "      - run: pip install -r requirements-dev.txt",
-                        "      - run: echo installing && pip install requests"),
+        (lambda r: _sub(r / ".github/workflows/ci.yml", CI_STEP,
+                        "      - run: echo installing && pip install requests\n"),
          _ANTHROPIC),
     "a dependency loosened from == to a range":
         (lambda r: _sub(r / "requirements.txt", "requests==2.34.2",
@@ -2389,8 +2497,8 @@ FENCE_EVASIONS = {
     # readable install and never names the package.
     "an unpinned install inside a script the workflow calls":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: bash scripts/install-deps.sh\n"),
                     (r / "scripts/install-deps.sh").write_text(
                         "#!/usr/bin/env bash\nset -e\npip install requests\n")),
@@ -2399,8 +2507,8 @@ FENCE_EVASIONS = {
     # extension and no shebang, which no sweep of shell files can recognise.
     "an extension-less file handed to bash by the workflow":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: bash scripts/install-deps\n"),
                     (r / "scripts/install-deps").write_text(
                         "pip install requests\n")),
@@ -2418,23 +2526,23 @@ FENCE_EVASIONS = {
                         "pip install requests\n")), _ANTHROPIC),
     "an extension-less file handed to bash with a trailing -c":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: bash scripts/install-deps -c\n"),
                     (r / "scripts/install-deps").write_text(
                         "pip install requests\n")), _ANTHROPIC),
     # Round 3: a shell call behind a control keyword, and one inside `-c`.
     "an extension-less file handed to bash inside an if":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: if bash scripts/install-deps; then :; fi\n"),
                     (r / "scripts/install-deps").write_text(
                         "pip install requests\n")), _ANTHROPIC),
     "an extension-less file handed to bash inside bash -c":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: bash -c 'bash scripts/install-deps'\n"),
                     (r / "scripts/install-deps").write_text(
                         "pip install requests\n")), _ANTHROPIC),
@@ -2446,15 +2554,15 @@ FENCE_EVASIONS = {
             "pip install requests\n"), _ANTHROPIC),
     "an extension-less file handed to bash -cs":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: bash -cs 'bash scripts/install-deps'\n"),
                     (r / "scripts/install-deps").write_text(
                         "pip install requests\n")), _ANTHROPIC),
     "an extension-less file handed to bash inside a multi-line bash -c":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: |\n"
                          "          bash -c '\n"
                          "          bash scripts/install-deps\n"
@@ -2463,8 +2571,8 @@ FENCE_EVASIONS = {
                         "pip install requests\n")), _ANTHROPIC),
     "an extension-less file handed to bash through env -i":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: env -i bash scripts/install-deps\n"),
                     (r / "scripts/install-deps").write_text(
                         "pip install requests\n")), _ANTHROPIC),
@@ -2472,8 +2580,8 @@ FENCE_EVASIONS = {
     # read (another language's source) handed to a shell anyway.
     "a .py file handed to bash by the workflow":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: bash scripts/install_deps.py\n"),
                     # Valid as Python (string concatenation) and as shell.
                     (r / "scripts/install_deps.py").write_text(
@@ -2482,15 +2590,15 @@ FENCE_EVASIONS = {
     # from a read file that is not recognisably shell, and behind `-cs`.
     "a .md file run as a makefile by the workflow":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: make -f scripts/install.md\n"),
                     (r / "scripts/install.md").write_text(
                         "all:\n\tpip install requests\n")), _ANTHROPIC),
     "an extension-less file handing a .py file to bash":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: bash scripts/setup\n"),
                     (r / "scripts/setup").write_text(
                         "bash scripts/install_deps.py\n"),
@@ -2498,8 +2606,8 @@ FENCE_EVASIONS = {
                         '"pip" "install" "requests"\n')), _ANTHROPIC),
     "a .py file handed to bash -cs":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
-                         "      - run: pip install -r requirements-dev.txt\n"
+                         CI_STEP,
+                         f"{CI_STEP}"
                          "      - run: bash -cs 'bash scripts/install_deps.py'\n"),
                     (r / "scripts/install_deps.py").write_text(
                         '"pip" "install" "requests"\n')), _ANTHROPIC),
@@ -2508,11 +2616,11 @@ FENCE_EVASIONS = {
     # a `-r` install in some other file it happens to call.
     "an unreadable workflow install excused by a script's readable one":
         (lambda r: (_sub(r / ".github/workflows/ci.yml",
-                         "      - run: pip install -r requirements-dev.txt\n",
+                         CI_STEP,
                          "      - run: bash scripts/ok.sh\n"
                          "      - run: pip3.12 install anthropic\n"),
                     (r / "scripts/ok.sh").write_text(
-                        "pip install -r requirements-dev.txt\n")),
+                        f"{CI_INSTALL}\n")),
          _ANTHROPIC),
     # #92 (2). A file under scripts/tests/ is not on anyone's import path —
     # pytest adds `scripts/`, not `scripts/tests/` — but the old sweep pooled
@@ -2527,11 +2635,77 @@ FENCE_EVASIONS = {
                     _sub(r / "scripts/tests/conftest.py", "\nimport pytest\n",
                          "\nimport pytest\nimport foo\n")), _IMPORTS),
     "CLAUDE.md drifted back to naming packages":
-        (lambda r: _sub(r / "CLAUDE.md", "`pip install -r requirements-dev.txt`",
+        (lambda r: _sub(r / "CLAUDE.md", CLAUDE_SPAN,
                         "`pip install anthropic python-dotenv pytest`"), _DOCS),
     "CLAUDE.md naming a package alongside the approved -r":
-        (lambda r: _sub(r / "CLAUDE.md", "`pip install -r requirements-dev.txt`",
-                        "`pip install requests -r requirements-dev.txt`"), _DOCS),
+        (lambda r: _sub(r / "CLAUDE.md", CLAUDE_SPAN,
+                        CLAUDE_SPAN.replace("-r", "requests -r")), _DOCS),
+    # #93. Each install rule, broken alone. The allowlist ones go through
+    # CLAUDE.md as well as the workflows, because in a workflow the exact-line
+    # check rejects them too and could keep the suite green with the allowlist
+    # gone; `_EXACT` is a separate test, so a case naming `_ANTHROPIC` or
+    # `_DOCS` still needs that fence itself to say no.
+    "the CI install without --no-deps":
+        (lambda r: _sub(r / ".github/workflows/ci.yml", CI_STEP,
+                        CI_STEP.replace("--no-deps ", "")), _ANTHROPIC),
+    "the CI install without --only-binary=:all:":
+        (lambda r: _sub(r / ".github/workflows/ci.yml", CI_STEP,
+                        CI_STEP.replace("--only-binary=:all: ", "")), _ANTHROPIC),
+    "the CI install without pip check":
+        (lambda r: _sub(r / ".github/workflows/ci.yml", CI_STEP,
+                        CI_STEP.replace(" && pip check", "")), _EXACT),
+    "the CI install with pip check made unable to fail":
+        (lambda r: _sub(r / ".github/workflows/ci.yml", CI_STEP,
+                        CI_STEP.replace("pip check", "pip check || true")),
+         _EXACT),
+    "CI installing the declarations instead of the lock":
+        (lambda r: _sub(r / ".github/workflows/ci.yml", CI_STEP,
+                        CI_STEP.replace(DEV_LOCK, DEV_REQUIREMENTS)), _ANTHROPIC),
+    "CI installing the runtime lock, which lacks the test set":
+        (lambda r: _sub(r / ".github/workflows/ci.yml", CI_STEP,
+                        CI_STEP.replace(DEV_LOCK, RUNTIME_LOCK)), _ANTHROPIC),
+    "the morning installing the declarations instead of the lock":
+        (lambda r: _sub(r / ".github/workflows/daily-batch.yml", DAILY_STEP,
+                        DAILY_STEP.replace(RUNTIME_LOCK, RUNTIME_REQUIREMENTS)),
+         _ANTHROPIC),
+    "the morning installing the dev lock":
+        (lambda r: _sub(r / ".github/workflows/daily-batch.yml", DAILY_STEP,
+                        DAILY_STEP.replace(RUNTIME_LOCK, DEV_LOCK)), _ANTHROPIC),
+    "the morning install without pip check":
+        (lambda r: _sub(r / ".github/workflows/daily-batch.yml", DAILY_STEP,
+                        DAILY_STEP.replace(" && pip check", "")), _EXACT),
+    "the morning installing in a second step as well":
+        (lambda r: _sub(r / ".github/workflows/daily-batch.yml", DAILY_STEP,
+                        DAILY_STEP + "      - run: 'pip install --no-deps "
+                        f"--only-binary=:all: -r {RUNTIME_LOCK}'\n"), _EXACT),
+    "CLAUDE.md teaching an install of the declarations":
+        (lambda r: _sub(r / "CLAUDE.md", CLAUDE_SPAN,
+                        CLAUDE_SPAN.replace(DEV_LOCK, DEV_REQUIREMENTS)), _DOCS),
+    "CLAUDE.md teaching an install without --no-deps":
+        (lambda r: _sub(r / "CLAUDE.md", CLAUDE_SPAN,
+                        CLAUDE_SPAN.replace("--no-deps ", "")), _DOCS),
+    "CLAUDE.md teaching an install without --only-binary=:all:":
+        (lambda r: _sub(r / "CLAUDE.md", CLAUDE_SPAN,
+                        CLAUDE_SPAN.replace("--only-binary=:all: ", "")), _DOCS),
+    "CLAUDE.md teaching --no-deps twice":
+        (lambda r: _sub(r / "CLAUDE.md", CLAUDE_SPAN,
+                        CLAUDE_SPAN.replace("--no-deps", "--no-deps --no-deps")),
+         _DOCS),
+    "CLAUDE.md teaching an install from a lock that is gone":
+        (lambda r: (r / DEV_LOCK).unlink(), _DOCS),
+    "CLAUDE.md teaching an install that hides pip check's exit code":
+        (lambda r: _sub(r / "CLAUDE.md", CLAUDE_SPAN,
+                        CLAUDE_SPAN.replace("pip check", "pip check | tee log")),
+         _EXACT),
+    # #93 made `requirements.lock` a tracked pip lock, which used to satisfy
+    # the `rye sync` row of LOCK_STYLE by name alone.
+    "a rye sync step satisfied by the pip lock's name":
+        (lambda r: _sub(r / ".github/workflows/daily-batch.yml", DAILY_STEP,
+                        DAILY_STEP + "      - run: rye sync\n"), _ANTHROPIC),
+    "a script installing the declarations instead of a lock":
+        (lambda r: (r / "scripts/setup.sh").write_text(
+            f"pip install --no-deps --only-binary=:all: -r {RUNTIME_REQUIREMENTS}\n"),
+         _ANTHROPIC),
 }
 
 
@@ -2545,7 +2719,8 @@ def _fence_inputs_copied_to(tmp_path):
     shutil.copytree(
         REPO_ROOT / "scripts", root / "scripts",
         ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
-    for name in ("requirements.txt", "requirements-dev.txt", "CLAUDE.md"):
+    for name in ("requirements.txt", "requirements-dev.txt", RUNTIME_LOCK,
+                 DEV_LOCK, "CLAUDE.md"):
         shutil.copy(REPO_ROOT / name, root / name)
     return root
 
@@ -2615,8 +2790,10 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
     pinned in the 1.x line. Property 1 is therefore idle until someone imports
     bare `httpx` again, and the stale-prose branch at the bottom is live.
 
-    Versions now live only in requirements.txt / requirements-dev.txt, so this
-    fence guards four things. Each is a distinct way the outage comes back, and
+    Direct versions are DECLARED only in requirements.txt /
+    requirements-dev.txt; what is INSTALLED is the lock generated from them
+    (#93, whose agreement with these declarations is test_dependency_lock.py's
+    to check). So this fence guards four things. Each is a distinct way the outage comes back, and
     none of them implies another:
 
     1. **The ceiling.** While anything under `scripts/` imports bare `httpx`,
@@ -2630,7 +2807,8 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
        file. Two files declaring it is how CI and production drift apart again.
     3. **No package names in the workflows.** A name on a `pip install` line is
        a version nothing pins, which is precisely the pre-#80 state — so the
-       workflows must install from a requirements file and nothing else.
+       workflows must install from their lock (WORKFLOW_LOCKS) and nothing
+       else.
     4. **The dev set contains the runtime set.** requirements-dev.txt must
        `-r requirements.txt`. Without that, CI resolves its own `anthropic` and
        there is no longer any moment at which one side could catch what the
@@ -2699,7 +2877,11 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
         re.compile(r"\bpoetry\s+install\b"): "poetry.lock",
         re.compile(r"\bpipenv\s+(?:install|sync)\b"): "Pipfile.lock",
         re.compile(r"\bpdm\s+(?:install|sync)\b"): "pdm.lock",
-        re.compile(r"\brye\s+sync\b"): "requirements.lock",
+        # Refused rather than mapped to `requirements.lock`: since #93 that
+        # name is the pip lock this repo commits, which rye never wrote, so
+        # "the lock is tracked" would hold for a `rye sync` that re-resolves
+        # every run.
+        re.compile(r"\brye\s+sync\b"): None,
         re.compile(r"\b(?:conda|mamba)\s+install\b"): None,
     }
 
@@ -2809,7 +2991,11 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
     # than guessed. Its parser's misses are the residual — a `.md`/`.py` file
     # fed to a shell (or to `make -f`) through a call shape the parser does
     # not recognise.
-    ours = {RUNTIME, DEV}
+    # Since #93 what may be installed is a generated lock, never the .txt
+    # declarations. A workflow may install only the lock WORKFLOW_LOCKS gives
+    # it (none, if it is not listed); any other file the sweep reads may name
+    # either lock.
+    ours = {RUNTIME_LOCK, DEV_LOCK}
     repo = REPO_ROOT.resolve()
     shell_shebang = re.compile(r"^#!.*\b(?:ba|da|k|z)?sh\b")
     shell_suffixes = {".sh", ".bash", ".zsh", ".ksh", ".mk"}
@@ -2873,9 +3059,9 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
                     shell.add(entry)
         return read, shell
 
-    def _check_installers(where, text, installs, coarse=True):
-        """Property 3 for one text: every pip install names only our
-        requirements files, nothing resolves at run time, every lock-style
+    def _check_installers(where, text, installs, coarse=True, ours=ours):
+        """Property 3 for one text: every pip install names only a lock file
+        `ours` allows (WORKFLOW_LOCKS for a workflow; since #93 never a .txt), nothing resolves at run time, every lock-style
         install builds from a tracked lock — and, for a shell text, the coarse
         net (a requirements file or LICENSE naming anthropic is not one)."""
         for cmd in installs:
@@ -3048,7 +3234,8 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
                 wd = step.get("working-directory") or job_wd
                 bases = [REPO_ROOT / wd, REPO_ROOT] if wd else [REPO_ROOT]
                 _assert_shells_run_only_checked_files(rel, run, bases)
-        _check_installers(rel, text, installs)
+        _check_installers(rel, text, installs,
+                          ours=WORKFLOW_LOCKS.get(rel, set()))
 
     # Every other file by content, and for what it hands to a shell or make
     # (#92 review — a read file calling an unread one was the same hole one

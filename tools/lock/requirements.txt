@@ -1,0 +1,8 @@
+# The tool that writes requirements.lock / requirements-dev.lock (#93).
+#
+# Pinned for the reason the locks exist: a generator that re-resolves on every
+# run is the same hole one step earlier. The command at the top of
+# requirements.txt runs THIS version through `uvx --with-requirements`; the uv
+# that launches it is only the launcher. One requirement line, on purpose —
+# scripts/tests/test_dependency_lock.py holds it to that.
+uv==0.13.15
