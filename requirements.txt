@@ -24,7 +24,10 @@
 # to take transitive security fixes (a Python advisory, or monthly by hand) —
 # is this one line, run from the repo root (the uv it runs is pinned in
 # tools/lock/requirements.txt; resolution targets the linux x86_64 / Python
-# 3.12 runner even when run on a Mac):
+# 3.12 runner even when run on a Mac).
+# If the second half fails, the first half has already rewritten
+# requirements.lock: `git checkout -- requirements.lock requirements-dev.lock`
+# and look at why — never commit one lock without the other.
 #
 #   uvx --with-requirements tools/lock/requirements.txt uv pip compile --python-version 3.12 --python-platform x86_64-manylinux_2_28 --no-emit-index-url --upgrade --output-file requirements.lock requirements.txt && uvx --with-requirements tools/lock/requirements.txt uv pip compile --python-version 3.12 --python-platform x86_64-manylinux_2_28 --no-emit-index-url --upgrade --constraint requirements.lock --output-file requirements-dev.lock requirements-dev.txt
 #
@@ -32,11 +35,8 @@
 # says, so a re-run would neither take a security fix nor undo a hand edit.
 # The dev lock is constrained by the runtime one, so a package the morning
 # installs has the same version in CI and the runtime resolution decides it.
-# If the second half fails, the first half has already rewritten
-# requirements.lock: `git checkout -- requirements.lock requirements-dev.lock`
-# and look at why — never commit one lock without the other. Never edit a lock
-# line by hand either; scripts/tests/test_dependency_lock.py checks the locks
-# against these pins and against the installed metadata.
+# Never edit a lock line by hand; scripts/tests/test_dependency_lock.py checks
+# the locks against these pins and against the installed metadata.
 #
 # The versions here are not chosen, they are OBSERVED: each one is what the last
 # green run of daily-batch.yml / ci.yml actually installed, so adopting this file

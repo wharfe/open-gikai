@@ -12,7 +12,6 @@ exact-step check) — not repeated here.
 """
 
 import platform
-import re
 import sys
 from importlib import metadata
 from pathlib import Path
@@ -30,6 +29,9 @@ DEV_DECL = "requirements-dev.txt"
 RUNTIME_LOCK = "requirements.lock"
 DEV_LOCK = "requirements-dev.lock"
 TOOL_PIN = "tools/lock/requirements.txt"
+# The generator version, stated here as well as in TOOL_PIN on purpose: moving
+# the generator is a deliberate, reviewed act, like moving a direct pin.
+UV_PIN = "uv==0.13.15"
 
 # The one documented way to (re)generate both locks. It lives in the header of
 # requirements.txt and nowhere else; this constant is what keeps the header,
@@ -202,9 +204,10 @@ def test_the_lock_is_exactly_the_closure_of_its_declarations(decl, lock):
 
 def test_the_generator_is_pinned_and_documented_once():
     tool = _content_lines(TOOL_PIN)
-    assert len(tool) == 1 and re.fullmatch(r"uv==\d+\.\d+\.\d+", tool[0]), (
-        f"{TOOL_PIN} must pin exactly one uv version, got {tool} — an "
-        f"unpinned generator is the same hole one step earlier (#93)")
+    assert tool == [UV_PIN], (
+        f"{TOOL_PIN} must hold exactly `{UV_PIN}`, got {tool} — an unpinned "
+        f"generator is the same hole one step earlier (#93). Bumping uv is "
+        f"done here and in UV_PIN together, then regenerating both locks")
 
     header = [l.lstrip("#").strip() for l in
               (REPO_ROOT / RUNTIME_DECL).read_text(encoding="utf-8").splitlines()

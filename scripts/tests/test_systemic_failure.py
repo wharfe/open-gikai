@@ -2375,9 +2375,9 @@ def test_the_install_steps_are_exactly_the_locked_lines():
             f"time rather than a silent re-resolve (#93)")
 
     claude_md = (REPO_ROOT / "CLAUDE.md").read_text(encoding="utf-8")
-    assert f"`{CI_INSTALL}`" in claude_md, (
-        f"CLAUDE.md must show exactly the CI install, `{CI_INSTALL}`, as one "
-        f"code span — a human following it then tests what CI tests (#93)")
+    assert claude_md.count(f"`{CI_INSTALL}`") == 1, (
+        f"CLAUDE.md must show exactly the CI install, `{CI_INSTALL}`, once, as "
+        f"one code span — a human following it then tests what CI tests (#93)")
 
 
 # Each entry mutates a COPY of the repo's fence inputs in one way that #80/#81
@@ -3051,8 +3051,8 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
         return read, shell
 
     def _check_installers(where, text, installs, coarse=True, ours=ours):
-        """Property 3 for one text: every pip install names only our
-        requirements files, nothing resolves at run time, every lock-style
+        """Property 3 for one text: every pip install names only a lock file
+        `ours` allows (WORKFLOW_LOCKS for a workflow; since #93 never a .txt), nothing resolves at run time, every lock-style
         install builds from a tracked lock — and, for a shell text, the coarse
         net (a requirements file or LICENSE naming anthropic is not one)."""
         for cmd in installs:
