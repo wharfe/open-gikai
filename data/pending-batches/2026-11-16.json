@@ -1,0 +1,849 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-16",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_017UEHpAwpBkBSaRtpZT2FZT",
+      "submitted_at": "2026-12-16T09:30:40Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_消費税・支援金法案に関する特別委員会_2026-11-16_第3号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_c9dd54148c3d_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "基金の見直しと国庫返納・予見可能性の確保",
+            "topicTag": "基金見直",
+            "topicColor": "#3b82f6",
+            "summary": "消費税減税財源確保のための基金見直しで、滞留資金返納と企業支援の予見可能性確保が争点に",
+            "contextDescription": "各府省が所管する基金について、消費税減税の財源確保のため滞留資金の国庫返納などの見直しが検討されている。",
+            "legislationName": null,
+            "speechOrders": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              12,
+              13,
+              17,
+              18,
+              19,
+              20,
+              21,
+              76
+            ]
+          },
+          "speechOrders": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            12,
+            13,
+            17,
+            18,
+            19,
+            20,
+            21,
+            76
+          ],
+          "input_hash": "sha256:dcb580c802d954e18b26c251b8f82dab4752f3a427172ce464f7e3dcb5768003"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "支援金制度と給付付き税額控除の検討状況",
+            "topicTag": "支援金制度",
+            "topicColor": "#8b5cf6",
+            "summary": "支援金制度は給付付き税額控除導入の第一歩とされ、金融所得勘案など制度設計を検討中",
+            "contextDescription": "就業者負担軽減支援金は消費税減税のつなぎ措置で、将来的な給付付き税額控除導入を見据えた制度。",
+            "legislationName": "消費税・支援金法案",
+            "speechOrders": [
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "speechOrders": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "input_hash": "sha256:03ee115e8f30ffa98b090a1ba5f37ca8ef60a06ad48a332610536a30b9e823f5"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "農林漁業者への消費税減税の影響と給付支援",
+            "topicTag": "農業影響",
+            "topicColor": "#3b82f6",
+            "summary": "簡易課税・免税の農林漁業者は仕入れ税額が回収できず、個別売上高に応じた給付支援を検討",
+            "contextDescription": "飲食料品の消費税率引下げにより、簡易課税・免税事業者の農林漁業者は仕入れ税額控除ができず経営に影響が出る懸念がある。",
+            "legislationName": null,
+            "speechOrders": [
+              22,
+              23,
+              24,
+              25,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              185,
+              186,
+              187
+            ]
+          },
+          "speechOrders": [
+            22,
+            23,
+            24,
+            25,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            185,
+            186,
+            187
+          ],
+          "input_hash": "sha256:dba75ed34535f5bd9535560c848891d69b906994df8fdb0181e7e478ee6ff5a8"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "就業者負担軽減支援金の対象範囲・給付額設計",
+            "topicTag": "支給対象",
+            "topicColor": "#8b5cf6",
+            "summary": "支援金の対象者数・所得上限・給付額をめぐり、中間層排除や原資不足の懸念が議論に",
+            "contextDescription": "就業者負担軽減支援金は現役勤労者の五割以上を対象とする方向だが、所得上限や給付額の具体設計が焦点。",
+            "legislationName": "消費税・支援金法案",
+            "speechOrders": [
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ]
+          },
+          "speechOrders": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "input_hash": "sha256:13cb8e05ed50cb82213038b6444a46b66fbc3f4735ce7554e7ac46c523136c4f"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "武部農水大臣の政治資金・資料提出問題",
+            "topicTag": "武部献金",
+            "topicColor": "#6b7280",
+            "summary": "公共事業受注企業からの献金疑惑について資料提出と説明責任を求める",
+            "contextDescription": "農水大臣の政治資金をめぐり、公共事業受注企業からの選挙期間中の献金の合法性が問題視されている。",
+            "legislationName": null,
+            "speechOrders": [
+              47,
+              48,
+              49,
+              50
+            ]
+          },
+          "speechOrders": [
+            47,
+            48,
+            49,
+            50
+          ],
+          "input_hash": "sha256:40ce621bd973eaa5ba059f1e27e45003ebb343ebc06a53f03e15b7c1450f67b1"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "消費減税の実質負担軽減効果と灯油・ガソリン価格高騰対策",
+            "topicTag": "灯油高騰",
+            "topicColor": "#22c55e",
+            "summary": "減税で負担軽減を謳う一方、燃料油補助縮小で灯油・ガソリンが値上がりする矛盾を追及",
+            "contextDescription": "消費税減税の財源確保のため燃料油補助金が段階的縮小される中、北海道など寒冷地の灯油価格高騰が問題に。",
+            "legislationName": null,
+            "speechOrders": [
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              73,
+              74,
+              75
+            ]
+          },
+          "speechOrders": [
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            73,
+            74,
+            75
+          ],
+          "input_hash": "sha256:45a7988d4617932248d7c604a9f1f6161c12cbc2c513ad686cb45c57c63bb253"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "学校給食費への消費税減税の反映",
+            "topicTag": "給食費",
+            "topicColor": "#f59e0b",
+            "summary": "給食費基準額を増額要求した直後の減税で、減税分を給食費から差し引くのか答弁が曖昧",
+            "contextDescription": "学校給食無償化が進む中、物価高騰を受け給食費の国庫補助基準額が引き上げられたが、消費税減税との整合性が問われている。",
+            "legislationName": null,
+            "speechOrders": [
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              89,
+              90,
+              91,
+              92
+            ]
+          },
+          "speechOrders": [
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            89,
+            90,
+            91,
+            92
+          ],
+          "input_hash": "sha256:d56cc700ee916c35cb9ca3be977c9d69e0e9d16a8a9f0194745c48cb95df4760"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "関文科大臣のパーティー券・政治資金問題",
+            "topicTag": "関パー券",
+            "topicColor": "#6b7280",
+            "summary": "バイオ医薬品関係者を集めた政治資金パーティーへの官僚出席と会費の性質が疑惑に",
+            "contextDescription": "文部科学大臣が開催した政治資金パーティーに厚労省職員が出席し治験制度を説明した件の適法性が問われている。",
+            "legislationName": null,
+            "speechOrders": [
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              103,
+              106,
+              109,
+              112,
+              113,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121
+            ]
+          },
+          "speechOrders": [
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            103,
+            106,
+            109,
+            112,
+            113,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121
+          ],
+          "input_hash": "sha256:df1dd7b63a36419f31a273a5766253f7ee407434ae8e529eed3a66a562cb56f6"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "消費税減税財源と国債発行・つなぎ国債の妥当性",
+            "topicTag": "財源確保",
+            "topicColor": "#3b82f6",
+            "summary": "特例公債に頼らない財源確保の実現可能性と、つなぎ国債・ETF売却益活用の是非を追及",
+            "contextDescription": "消費税減税の財源は特例公債に頼らず歳出歳入見直しで確保するとされるが、具体策や国債活用の妥当性が議論に。",
+            "legislationName": "消費税・支援金法案",
+            "speechOrders": [
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143
+            ]
+          },
+          "speechOrders": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143
+          ],
+          "input_hash": "sha256:1bc09111ef7162afb9886cacef3dda41c3f49749d3bd10a2cbf7ad3d4d63919f"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "消費減税と支援金の政策目的の整合性・時限減税の是非",
+            "topicTag": "政策目的",
+            "topicColor": "#8b5cf6",
+            "summary": "時限的消費減税と支援金制度が同一目的か、崖のある減税が景気に悪影響との懸念",
+            "contextDescription": "2年間の時限的な消費税減税と将来の支援金本格導入の政策目的の関係性、減税終了時の影響が論点。",
+            "legislationName": "消費税・支援金法案",
+            "speechOrders": [
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155
+            ]
+          },
+          "speechOrders": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155
+          ],
+          "input_hash": "sha256:9ad7a32b8faa32bdd8137f7bf1d26039393d1464d5b29ef42d5fb505d8e22a87"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "住民税基礎控除の物価調整とインフレ税問題",
+            "topicTag": "住民税控除",
+            "topicColor": "#3b82f6",
+            "summary": "所得税基礎控除は引上げられたが住民税は据え置かれ、実質増税との指摘",
+            "contextDescription": "物価上昇下で控除額が据え置かれると実質的な増税（インフレ税）になるとして、住民税基礎控除の引上げが議論された。",
+            "legislationName": null,
+            "speechOrders": [
+              156,
+              157,
+              158,
+              159,
+              160
+            ]
+          },
+          "speechOrders": [
+            156,
+            157,
+            158,
+            159,
+            160
+          ],
+          "input_hash": "sha256:f016f98958478ea9968cd6f63e2c05d007f5792a1b07de01c1ad39f95caf697e"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "つなぎ措置の給付方式と時間的実現可能性",
+            "topicTag": "つなぎ案",
+            "topicColor": "#8b5cf6",
+            "summary": "一律給付なら半年で実施可能との提案に対し、政府の所得把握方式との整合性を議論",
+            "contextDescription": "支援金本格導入までのつなぎとして、一律給付方式なら迅速な実施が可能ではないかとの提案がなされた。",
+            "legislationName": null,
+            "speechOrders": [
+              161,
+              162
+            ]
+          },
+          "speechOrders": [
+            161,
+            162
+          ],
+          "input_hash": "sha256:6ce96b8d0693624fd828fd2be7ea2dbce52f8f75dca5fbbdbaef65caea92d2f9"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "支援金制度の先行実施と本格実施の関係・恒久財源",
+            "topicTag": "先行本格",
+            "topicColor": "#8b5cf6",
+            "summary": "先行実施と本格実施は目的同一だが要件は変わり得るとし、恒久財源確保の見通しが不透明",
+            "contextDescription": "2027年度からの先行的支援金と2029年度からの本格支援金の制度設計の関係性や恒久財源確保策が議論された。",
+            "legislationName": "消費税・支援金法案",
+            "speechOrders": [
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              179,
+              181,
+              182,
+              183
+            ]
+          },
+          "speechOrders": [
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            179,
+            181,
+            182,
+            183
+          ],
+          "input_hash": "sha256:5002f2e8cadb5a07acd20b6dfcec9493a6738a05f22c9bf2904b076f6915fda7"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "武部農水大臣の政治資金問題（農業影響質疑内）",
+            "topicTag": "武部説明",
+            "topicColor": "#6b7280",
+            "summary": "週刊誌報道の政治資金問題について説明責任を改めて求める",
+            "contextDescription": "農水大臣の政治活動に関する週刊誌報道について、国会で改めて説明責任が求められた。",
+            "legislationName": null,
+            "speechOrders": [
+              184
+            ]
+          },
+          "speechOrders": [
+            184
+          ],
+          "input_hash": "sha256:bfb29998d3c58fa7f7190d8dd0fb7c9a3ea23d7ff93c22cfc6296c6e72c4b02a"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "衆議院採決時の与党欠席と本格支援金の制度未確定批判",
+            "topicTag": "採決欠席",
+            "topicColor": "#6b7280",
+            "summary": "衆議院での与党欠席問題と、本格支援金の給付対象・金額が法案に未記載である点を批判",
+            "contextDescription": "衆議院での法案採決時に与党議員が多数欠席した問題と、本格導入される支援金の詳細が法案に示されていない問題。",
+            "legislationName": "消費税・支援金法案",
+            "speechOrders": [
+              188,
+              189,
+              190
+            ]
+          },
+          "speechOrders": [
+            188,
+            189,
+            190
+          ],
+          "input_hash": "sha256:6b61d1833555629f9cc3ab9c56cce098b6028684657764b6c07511cc358ca14c"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "2026年度物価高対策と給付の迅速性",
+            "topicTag": "物価対策",
+            "topicColor": "#3b82f6",
+            "summary": "燃料油支援や電気ガス支援は実施も、年度内給付は困難とされ迅速性に疑問",
+            "contextDescription": "2026年度内に実施する物価高対策として燃料油・電気ガス支援などが講じられているが、現金給付は困難とされている。",
+            "legislationName": null,
+            "speechOrders": [
+              191,
+              192,
+              193
+            ]
+          },
+          "speechOrders": [
+            191,
+            192,
+            193
+          ],
+          "input_hash": "sha256:f29e945b1baed4d130aa38de62144372ea963f5515a2d46f3a6237746d140c1f"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "賃上げ環境整備と医療・介護・福祉現場の処遇改善",
+            "topicTag": "賃上げ",
+            "topicColor": "#8b5cf6",
+            "summary": "継続的な賃上げに向けた環境整備と、疲弊する医療介護福祉現場の処遇改善の必要性",
+            "contextDescription": "物価高に負けない賃上げの継続のための環境整備と、医療・介護・障害福祉分野の処遇改善が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              195,
+              196,
+              197,
+              198
+            ]
+          },
+          "speechOrders": [
+            195,
+            196,
+            197,
+            198
+          ],
+          "input_hash": "sha256:b1a59b6862758eef92fddb8422ce462d6d08250e4dac1c2dfec092a7f1e2f3d8"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "給付付き税額控除の国際比較と導入時期",
+            "topicTag": "給付控除",
+            "topicColor": "#8b5cf6",
+            "summary": "諸外国の給付付き税額控除制度を参考にしつつ、日本での導入時期・効果は未確定",
+            "contextDescription": "所得税減税で引き切れない分を給付で補う給付付き税額控除は諸外国に例があるが、日本での具体的設計・時期は未定。",
+            "legislationName": null,
+            "speechOrders": [
+              199,
+              200,
+              201,
+              202,
+              203,
+              204
+            ]
+          },
+          "speechOrders": [
+            199,
+            200,
+            201,
+            202,
+            203,
+            204
+          ],
+          "input_hash": "sha256:5f5333f59e9ba368d955b08ebd24066fb9fd9e84fc30c475bcdbc92f67634f6b"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "中小企業・外食産業への消費税減税対応支援",
+            "topicTag": "中小支援",
+            "topicColor": "#3b82f6",
+            "summary": "レジシステム改修補助や外食事業者への資金繰り支援など、税率変更対応策を整備",
+            "contextDescription": "消費税率変更に伴うレジシステム改修など中小企業・小規模事業者、外食産業への実務的支援策が検討されている。",
+            "legislationName": null,
+            "speechOrders": [
+              205,
+              206,
+              207,
+              208,
+              209,
+              210
+            ]
+          },
+          "speechOrders": [
+            205,
+            206,
+            207,
+            208,
+            209,
+            210
+          ],
+          "input_hash": "sha256:db4aeb92df6da76fc14399a6ab1ced7552e3f8ad13c97784a80cf07077294c6e"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "関文科大臣への説明責任要求（給食質疑再開前）",
+            "topicTag": "説明責任",
+            "topicColor": "#6b7280",
+            "summary": "政治資金疑惑についてなお説明責任を十分果たしていないとの指摘",
+            "contextDescription": "文部科学大臣の政治資金パーティー疑惑について、国会での説明が不十分だとの批判が続いている。",
+            "legislationName": null,
+            "speechOrders": [
+              211,
+              212
+            ]
+          },
+          "speechOrders": [
+            211,
+            212
+          ],
+          "input_hash": "sha256:a245b5787a818145ef6c077cba65942b39f4300be76d302f1338857badb179c9"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "学校給食費への消費税減税反映（再質疑）",
+            "topicTag": "給食再質",
+            "topicColor": "#f59e0b",
+            "summary": "給食費予算確保への決意を改めて求め、必要な予算確保を約束",
+            "contextDescription": "学校給食費の国庫補助基準額をめぐり、消費税減税分を差し引かず予算を確保するよう改めて求めた。",
+            "legislationName": null,
+            "speechOrders": [
+              213,
+              214,
+              215,
+              216
+            ]
+          },
+          "speechOrders": [
+            213,
+            214,
+            215,
+            216
+          ],
+          "input_hash": "sha256:ab3a1234d0559ca5c516692e60cccf6322ec9b59e79afa50210b7c0007eb9da1"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_21",
+          "thread_idx": 21,
+          "thread_info": {
+            "topic": "2029年度本格支援金の対象・財源と2027年度先行実施との整合性",
+            "topicTag": "本格設計",
+            "topicColor": "#8b5cf6",
+            "summary": "本格支援金の対象者・給付額の規模感が不明確なまま、将来の負担増集中への懸念",
+            "contextDescription": "2029年度に消費税率が戻り負担増が集中する中、本格支援金の対象範囲・給付規模の具体像が定まっていない。",
+            "legislationName": "消費税・支援金法案",
+            "speechOrders": [
+              217,
+              218,
+              219,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              232,
+              233,
+              234
+            ]
+          },
+          "speechOrders": [
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234
+          ],
+          "input_hash": "sha256:37e42b6b00a9c13af4191962370735196c4c147b457bcb391ec8fbb4f42e5968"
+        },
+        {
+          "custom_id": "s_c9dd54148c3d_22",
+          "thread_idx": 22,
+          "thread_info": {
+            "topic": "年金額改定と恒久的歳出増加（防衛費等）による財政圧迫",
+            "topicTag": "年金防衛",
+            "topicColor": "#8b5cf6",
+            "summary": "物価変動に応じた年金改定の仕組みと、防衛費増額など恒久的歳出増が財政に与える影響",
+            "contextDescription": "消費税率変動による年金額改定の仕組みと、防衛費・米軍駐留経費増額など今後の恒久的歳出増加が懸念されている。",
+            "legislationName": null,
+            "speechOrders": [
+              235,
+              236,
+              237
+            ]
+          },
+          "speechOrders": [
+            235,
+            236,
+            237
+          ],
+          "input_hash": "sha256:d78744c2944f171e6c620321c1f693f12fccf2bf2246cabb8c5655ad3902740e"
+        }
+      ]
+    }
+  ]
+}
