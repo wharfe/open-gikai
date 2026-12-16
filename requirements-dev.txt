@@ -1,4 +1,7 @@
-# Test dependencies. Installed by ci.yml, and by a human following CLAUDE.md.
+# Test dependencies — the DECLARATIONS. ci.yml, and a human following
+# CLAUDE.md, install requirements-dev.lock (this file's whole resolved closure,
+# #93), never this file directly. After editing a pin here, regenerate both
+# locks with the one line at the top of requirements.txt.
 #
 # `-r requirements.txt` first, deliberately: it makes the test environment a
 # SUPERSET of the pipeline's, so CI cannot green-light a dependency set the

@@ -55,13 +55,20 @@ jobs:
       # failure step, the notify-stuck condition). They guard themselves with
       # importorskip, so without it they SKIP here — a fail-open guard in the one
       # place the regression would land.
-      # requirements-dev.txt starts with `-r requirements.txt`, so CI installs a
-      # SUPERSET of what the morning run installs. That is the point, not a
-      # convenience: #80 happened in the gap between two independently resolved
-      # dependency sets, where neither side could ever catch what the other was
-      # about to install. pyyaml is in there too — without it the
-      # workflow-contract tests `importorskip` themselves into silence.
-      - run: pip install -r requirements-dev.txt
+      # requirements-dev.lock is the whole resolved closure of
+      # requirements-dev.txt, which starts with `-r requirements.txt` and is
+      # generated constrained by requirements.lock — so CI installs a SUPERSET
+      # of what the morning run installs, at the same versions. That is the
+      # point, not a convenience: #80 happened in the gap between two
+      # independently resolved dependency sets, where neither side could ever
+      # catch what the other was about to install. pyyaml is in there too.
+      #
+      # `--no-deps` makes the lock the only source: a line missing from it is
+      # not quietly resolved to the latest release, it fails `pip check`.
+      # `--only-binary=:all:` keeps pip from building an sdist, whose build
+      # backend would be resolved fresh from PyPI. #93. Keep this one line —
+      # scripts/tests/test_systemic_failure.py holds it to exactly this text.
+      - run: 'pip install --no-deps --only-binary=:all: -r requirements-dev.lock && pip check'
       - run: cd scripts && python -m pytest -q
 
   e2e:

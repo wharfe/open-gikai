@@ -4,26 +4,46 @@
 # `pip install <bare names>`, so every morning re-resolved the latest release of
 # everything — production changed without a commit.
 #
-# Read the reach literally: these are the DIRECT dependencies. Observed
-# 2026-12-08 on Python 3.12 (the version CI uses), after the #80 migration, the
-# resolved environment was 30 packages of which 9 are named here and in
-# requirements-dev.txt — so 21 transitive ones (httpcore2, truststore,
-# opentelemetry-api, pydantic, certifi, soupsieve, jiter …) still
-# re-resolve on every run. Those counts are a measurement, not a constant: they
-# move on their own, because nothing pins them. That is the point. So "production cannot change without a commit" is NOT
-# true yet — a breaking release of a transitive dependency reaches the morning
-# exactly the way #80 did. What this file removes is the specific class that bit
-# us: a library this repo imports itself, changing major under us. #93 tracks
-# locking the whole closure. On 2026-08-20 `anthropic`
-# 1.0.0 did exactly that: it moved its HTTP layer to the `httpx2` fork and
-# stopped installing the library our `summarizer.sync_call_kwargs` imported, which
-# took every meeting down for three mornings. See #80. The pipeline now imports
-# `httpx2` itself, matching the SDK it runs on.
+# These are the DIRECT dependencies — what a human declares and edits. What CI
+# and the morning run actually INSTALL is requirements.lock /
+# requirements-dev.lock: the whole resolved closure (direct + transitive),
+# generated from this file and committed (#93). Before #93 only the 9 direct
+# pins were fixed and the other ~21 packages (pydantic, httpcore2, certifi …)
+# re-resolved every morning, so a breaking transitive release could reach
+# production without a commit — exactly the way #80 did. The workflows install
+# the lock with `--no-deps --only-binary=:all:` and then `pip check`, so a line
+# missing from the lock is a red at install time, not a silent re-resolve.
+#
+# The direct pins still matter on their own: on 2026-08-20 `anthropic` 1.0.0
+# moved its HTTP layer to the `httpx2` fork and stopped installing the library
+# our `summarizer.sync_call_kwargs` imported, which took every meeting down for
+# three mornings. See #80. The pipeline now imports `httpx2` itself, matching
+# the SDK it runs on.
+#
+# Updating the locks — after editing a pin here or in requirements-dev.txt, or
+# to take transitive security fixes (a Python advisory, or monthly by hand) —
+# is this one line, run from the repo root (the uv it runs is pinned in
+# tools/lock/requirements.txt; resolution targets the linux x86_64 / Python
+# 3.12 runner even when run on a Mac):
+#
+#   uvx --with-requirements tools/lock/requirements.txt uv pip compile --python-version 3.12 --python-platform x86_64-manylinux_2_28 --no-emit-index-url --upgrade --output-file requirements.lock requirements.txt && uvx --with-requirements tools/lock/requirements.txt uv pip compile --python-version 3.12 --python-platform x86_64-manylinux_2_28 --no-emit-index-url --upgrade --constraint requirements.lock --output-file requirements-dev.lock requirements-dev.txt
+#
+# `--upgrade` is not optional: without it uv keeps whatever the existing lock
+# says, so a re-run would neither take a security fix nor undo a hand edit.
+# The dev lock is constrained by the runtime one, so a package the morning
+# installs has the same version in CI and the runtime resolution decides it.
+# If the second half fails, the first half has already rewritten
+# requirements.lock: `git checkout -- requirements.lock requirements-dev.lock`
+# and look at why — never commit one lock without the other. Never edit a lock
+# line by hand either; scripts/tests/test_dependency_lock.py checks the locks
+# against these pins and against the installed metadata.
 #
 # The versions here are not chosen, they are OBSERVED: each one is what the last
 # green run of daily-batch.yml / ci.yml actually installed, so adopting this file
-# changed nothing about what runs. Bump them in a commit, with the test suite as
-# the evidence — that commit is the thing whose absence caused the outage.
+# changed nothing about what runs. (The same held for the locks: the 24 packages
+# requirements.lock first pinned are exactly what the green daily-batch of
+# 2026-12-15 installed.) Bump them in a commit — together with the regenerated
+# locks — with the test suite as the evidence — that commit is the thing whose absence caused the outage.
 # (Exception, recorded: `anthropic` 1.17.0 and `httpx2` 2.18.1 were chosen by the
 # #80 migration — the last 1.x release and the `httpx2` it resolves to on Python
 # 3.12 — with the suite as the evidence. 2.x exists and is a separate bump.)

@@ -787,15 +787,18 @@ Anything requiring a runtime belongs under `apps/`.
 - 受け入れ基準（機械判定）: `npm run lint && npm run validate`。
   `scripts/` の Python を触ったら `python -m pytest scripts/tests`（resume/batch_state の
   ユニットテストがある — フロントには無い）。表示に影響する変更は `npm run test:e2e` を追加実行。
-  **依存は `requirements-dev.txt` から入れる**（`pip install -r requirements-dev.txt`）。
-  ci.yml が走らせるのと同じ1行で、`-r requirements.txt` を含むので**パイプライン本体の依存の
-  上位集合**になる。**Python は 3.12**（CI と同じ）。既定の `python` が 3.8 の環境では
-  pin した版が解決できないので `python3.12 -m venv` を切ること — ここがずれていると
+  **依存は `requirements-dev.lock` から入れる**（`pip install --no-deps --only-binary=:all: -r requirements-dev.lock && pip check`）。
+  ci.yml が走らせるのと同じ1行で、推移依存まで含めた閉包を固定した lock なので、`--no-deps` でも
+  欠けがあれば `pip check` で落ちる。dev の lock は本番の `requirements.lock` を制約にして生成
+  するので、**パイプライン本体の依存の上位集合**を同じ版で含む（#93）。
+  **Python は 3.12**（CI と同じ）。既定の `python` が 3.8 の環境では pin した版が解決できないので `python3.12 -m venv` を切ること — ここがずれていると
   「ローカルは緑、CI は赤」ではなく**「両方緑だが違うものを検査している」**になる。
   pyyaml が入っていないと daily-batch.yml を読む契約テスト群が `importorskip` で
   **静かに skip** され、緑のまま「exit コード契約・held/abandoned の扱い・action バージョンの
   下限」が検査されない。ローカルで skip 数が出ていたら、それは合格ではなく計測していない意味。
-  **バージョンは requirements.txt / requirements-dev.txt にしか書かない**。ワークフローの
+  **直接依存の版は requirements.txt / requirements-dev.txt に書き、lock は手で直さない**。
+  pin を変えたら、`requirements.txt` 先頭の `uvx` の1行で両方の lock を作り直して同じコミットに
+  入れる（間接依存のセキュリティ修正を取り込むときも同じ1行）。ワークフローの
   `pip install` 行にパッケージ名を足さないこと（名前を書いた瞬間、それは誰も pin していない
   バージョンになる ＝ #80 そのもの）。`anthropic` の上限を守るのは
   `test_the_anthropic_pin_matches_what_the_summary_layer_imports` で、
