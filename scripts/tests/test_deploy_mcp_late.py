@@ -151,11 +151,26 @@ if cmd == "inspect":
                                  "readyState": item}) + "\n")
     sys.exit(1 if item in ("ERROR", "CANCELED") else 0)
 if cmd == "list":
-    own = "-m" in argv or "--meta" in argv
-    key = "list_own" if own else "list_prev"
-    val = sc.get(key, {"deployments": []})
+    metas = [argv[i + 1] for i, a in enumerate(argv[:-1]) if a in ("-m", "--meta")]
+    own = any(m.startswith("ghRunId=") for m in metas)
+    status = argv[argv.index("--status") + 1] if "--status" in argv else None
+    if own:
+        val = sc.get("list_own", {"deployments": []})
+    elif status is not None and "list_running" in sc:
+        val = sc["list_running"]
+    else:
+        val = sc.get("list_prev", {"deployments": []})
     if val == "FAIL":
         sys.stderr.write("Error: fetch failed\n"); sys.exit(1)
+    if isinstance(val, dict) and not own:
+        # What the API does with -m and --status: filter server-side.
+        deps = val.get("deployments", [])
+        for m in metas:
+            k, v = m.split("=", 1)
+            deps = [d for d in deps if (d.get("meta") or {}).get(k) == v]
+        if status is not None:
+            deps = [d for d in deps if d.get("state") in status.split(",")]
+        val = {**val, "deployments": deps}
     sys.stdout.write(json.dumps(val) + "\n")
     sys.exit(0)
 violation("unexpected CLI call " + json.dumps(argv))
@@ -659,8 +674,13 @@ def test_every_cli_call_is_scoped_and_the_deploy_is_tagged(tree):
     d = deploys[0]
     assert d[:2] == ["deploy", "--prod"] and "--no-wait" in d and "--json" in d
     metas = {d[i + 1] for i, a in enumerate(d[:-1]) if a == "--meta"}
-    assert metas == {"ogDeploy=mcp", f"ghRunId={RUN_ID}",
-                     f"ghRunAttempt={ATTEMPT}"}
+    until = [m for m in metas if m.startswith("ogPollUntil=")]
+    assert len(until) == 1 and int(until[0].split("=")[1]) > 0
+    assert metas - set(until) == {"ogDeploy=mcp", f"ghRunId={RUN_ID}",
+                                  f"ghRunAttempt={ATTEMPT}"}
+    lists = [c for c in r["calls"] if c[:1] == ["list"]]
+    assert all("ogDeploy=mcp" in c for c in lists[:2]), lists
+    assert any("--status" in c for c in lists), lists
     assert any(c[:1] == ["list"] for c in r["calls"])
     assert all("--scope" in c for c in r["calls"] if c[:1] == ["inspect"])
     assert not any("--scope" in c for c in r["calls"] if c[:1] != ["inspect"])
@@ -685,10 +705,10 @@ def test_the_budgets_fit_inside_the_timeouts():
         b = mds.Budget()
     finally:
         os.environ.update(saved)
-    worst_helper = (b.snapshot_timeout + 2 * mds.LIST_ATTEMPTS
-                    * (b.list_timeout + b.poll_interval) + b.create_timeout
-                    + b.poll_budget + b.inspect_timeout)
-    assert worst_helper < _minutes(deploy["timeout-minutes"]), worst_helper
+    # Every CLI call is clamped to the step deadline, so the helper ends by
+    # then plus one call's overrun at most (a timeout fires on the clamp).
+    assert (b.step_deadline + b.inspect_timeout
+            < _minutes(deploy["timeout-minutes"])), b.step_deadline
     freshness_worst = 6 * 30 + 5 * 15
     assert (b.job_deadline + b.inspect_timeout + freshness_worst + 60
             < _minutes(job["timeout-minutes"]))
@@ -766,6 +786,47 @@ def test_classify_previous(entries, verdict):
     got = mds.classify_previous(json.dumps(_list(*entries)), RUN_ID, ATTEMPT,
                                 NOW, 72000)
     assert got["verdict"] == verdict, got
+
+
+def test_unverified_reads_when_its_own_run_stopped_polling():
+    """Gate3 r2 (codex): a run whose setup ate 30 minutes polled for ~23, not
+    35. A deployment READY 25 minutes in was not seen by it, and the next
+    pending morning must count it as unverified. The run records when it
+    stopped (`ogPollUntil`) instead of the next run assuming 35 minutes."""
+    dep = _dep("p", "READY", 24, ready_after_min=25)
+    dep["meta"]["ogPollUntil"] = str(int(dep["createdAt"] / 1000 + 23 * 60))
+    got = mds.classify_previous(json.dumps(_list(dep)), RUN_ID, ATTEMPT, NOW,
+                                72000, unverified_after=2100)
+    assert got["verdict"] == "unverified", got
+    dep["meta"]["ogPollUntil"] = str(int(dep["createdAt"] / 1000 + 30 * 60))
+    got = mds.classify_previous(json.dumps(_list(dep)), RUN_ID, ATTEMPT, NOW,
+                                72000, unverified_after=2100)
+    assert got["verdict"] == "ok", got
+
+
+def test_a_stuck_build_past_the_page_is_still_found():
+    """Gate3 r2 (codex): the main list is one page, and a READY in it resolves
+    older failures but not an older build still running. The stuck check
+    reads the in-progress list, which is complete — or `unread`."""
+    page = _list(_dep("r", "READY", 1), _dep("e", "ERROR", 2))
+    running = _list(_dep("old", "BUILDING", 900))
+    got = mds.classify_previous(json.dumps(page), RUN_ID, ATTEMPT, NOW, 72000,
+                                limit=2, in_progress_json=json.dumps(running))
+    assert got["verdict"] == "stuck" and got["id"] == "old", got
+    full = _list(*[_dep(f"b{i}", "BUILDING", 1) for i in range(2)])
+    got = mds.classify_previous(json.dumps(page), RUN_ID, ATTEMPT, NOW, 72000,
+                                limit=2, in_progress_json=json.dumps(full))
+    assert got["verdict"] == "unread", got
+    got = mds.classify_previous(json.dumps(page), RUN_ID, ATTEMPT, NOW, 72000,
+                                limit=2, in_progress_json="")
+    assert got["verdict"] == "unread", got
+
+
+def test_a_failed_in_progress_list_reds_a_pending_morning(tree):
+    r = _run_job(tree, {**_created(), "inspect": ["BUILDING"],
+                        "list_prev": _list(_dep("dpl_old", "READY", 24)),
+                        "list_running": "FAIL"})
+    assert r["deploy_rc"] == 1, r["deploy_out"]
 
 
 def test_an_older_failure_is_not_hidden_by_a_newer_pending():

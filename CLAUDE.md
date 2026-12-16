@@ -642,8 +642,9 @@ day is there: a publish job that fails after its push is still deployed
 green can also mean less: **the deployment was still in progress when the job
 stopped waiting** (a `::warning::` says so, and says production was NOT
 verified), and no earlier tagged deployment was left ERROR/CANCELED with no
-READY after it, stuck for 20 hours, or unreadable — nor was the previous one
-itself unverified (READY only after the polling budget): two unverified
+tagged READY after it (a hand deploy does not count), stuck for 20 hours, or
+unreadable — nor was the previous one itself unverified (READY only after its
+own run stopped polling, which it records as `ogPollUntil`): two unverified
 mornings in a row are red, because the served data was not compared on either. The next run that deploys reads how that
 deployment ended. Five things about it are load-bearing:
 
@@ -743,7 +744,7 @@ git diff package-lock.json
 npm ci && ./node_modules/.bin/vercel --version
 ./node_modules/.bin/vercel deploy --help   # loads the CLI proper, --version does not; prints help and exits 2
 # #94's helper depends on these too: deploy --no-wait/--json/--meta,
-# inspect --json/--scope, list --environment/--json/--limit/-m.
+# inspect --json/--scope, list --environment/--json/--limit/-m/--status.
 ./node_modules/.bin/vercel inspect --help && ./node_modules/.bin/vercel list --help
 cd ../.. && python -m pytest scripts/tests/test_vercel_cli_lock.py scripts/tests/test_deploy_mcp_late.py
 ```

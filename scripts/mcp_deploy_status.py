@@ -16,9 +16,10 @@ So the success of a deploy is no longer inferred from how long our CLI waited:
   a warning, and the next run of this job reads that deployment's final state.
 * Every deployment is tagged (`--meta ogDeploy=mcp`, run id, attempt), so the
   next run can find them in `vercel list` and red if one ended ERROR/CANCELED
-  with nothing newer READY, or has been in progress for 20 hours — or, on a
+  with no newer tagged READY, or has been in progress for 20 hours — or, on a
   morning that is itself pending, if the previous one was unverified too (READY
-  only after the polling budget): the served data was then compared on neither.
+  only after its own run stopped polling): the served data was then compared
+  on neither.
   Vercel's own deployment list is the record; nothing is stored in the repo.
 * If not one read of the state succeeds (`unreadable`), the job is red: the CLI
   or its configuration cannot answer, and nothing else could follow up on the
@@ -81,6 +82,10 @@ class Budget:
         # 6 x 30s HTTP + 5 x 15s sleep) minus 2 minutes of slack.
         self.job_deadline = _env_seconds("MCP_DEPLOY_JOB_DEADLINE_SECONDS", 3180)
         self.snapshot_timeout = _env_seconds("MCP_DEPLOY_SNAPSHOT_TIMEOUT_SECONDS", 30)
+        # The Deploy step's own `timeout-minutes` (50) minus 2 minutes: the
+        # helper's three list reads, the create and the polling all fit under
+        # it, so a slow list cannot push the step into a `cancelled`.
+        self.step_deadline = _env_seconds("MCP_DEPLOY_STEP_DEADLINE_SECONDS", 2880)
 
     def deadline(self, poll_start, job_started_epoch):
         """When polling must stop: our own budget, or the job's, whichever is
@@ -191,8 +196,13 @@ def _truncated(list_json, entries, limit):
     return len(entries) >= limit or bool(isinstance(page, dict) and page.get("next"))
 
 
+POLL_UNTIL_KEY = "ogPollUntil"
+IN_PROGRESS_STATUS = ",".join(sorted(IN_PROGRESS))
+
+
 def classify_previous(list_json, run_id, attempt, now, stuck_after,
-                      limit=LIST_LIMIT, unverified_after=2100):
+                      limit=LIST_LIMIT, unverified_after=2100,
+                      in_progress_json=None, unverified_slack=45):
     """What became of the deployments EARLIER runs tagged.
 
     Returns `{"verdict": ..., ...}` with verdict one of
@@ -206,7 +216,21 @@ def classify_previous(list_json, run_id, attempt, now, stuck_after,
     than the newest READY in the list is unresolved — however many in-progress
     deployments came after it. And the list is one page: when it was cut short
     and holds no READY at all, what lies beyond it is unknown, so that is
-    `unread`, never `none`.
+    `unread`, never `none`. A failure older than the page's newest READY is
+    resolved whatever the page holds, so a page with a READY in it is enough.
+
+    `stuck` is not like that: a READY does not resolve an older build that is
+    still running (it can still finish and take the production alias). So the
+    stuck check reads `in_progress_json` — the tagged deployments in an
+    in-progress state, all of them — and a cut-short one is `unread`. Without
+    it (the pure tests) the main list stands in.
+
+    `unverified` reads `ogPollUntil`, the moment that deployment's own run
+    stopped polling, which the helper records on the deployment when it creates
+    it. A READY later than that minus `unverified_slack` (one poll interval and
+    one inspect: a READY just before the end may not have been read) was not
+    seen by its run. Without the tag (deployments from before it existed) the
+    polling budget from creation stands in.
     """
     entries = _list_entries(list_json)
     if entries is None:
@@ -232,6 +256,19 @@ def classify_previous(list_json, run_id, attempt, now, stuck_after,
         if meta.get("ghRunId") == run_id and meta.get("ghRunAttempt") == attempt:
             continue
         tagged.append(dep)
+    in_progress = None
+    if in_progress_json is not None:
+        in_progress = _list_entries(in_progress_json)
+        if in_progress is None:
+            return {"verdict": "unread",
+                    "why": "the list of deployments in progress could not be read"}
+        if any(_created(d) is None for d in in_progress):
+            return {"verdict": "unread", "why": "a deployment in progress has "
+                                                "no readable createdAt"}
+        if _truncated(in_progress_json, in_progress, limit):
+            return {"verdict": "unread",
+                    "why": (f"{len(in_progress)} tagged deployments are in "
+                            f"progress, and the list goes on past them")}
     readies = [_created(d) for d in entries if d.get("state") == "READY"]
     newest_ready = max(readies) if readies else None
     if newest_ready is None and _truncated(list_json, entries, limit):
@@ -249,7 +286,11 @@ def classify_previous(list_json, run_id, attempt, now, stuck_after,
     # A stale build hiding behind a newer one (say a manual re-run in between)
     # is still a deploy nobody saw finish, so it is looked for in the whole
     # list, not only in the newest entry.
-    for dep in sorted(tagged, key=_created):
+    candidates = tagged if in_progress is None else [
+        d for d in in_progress if _is_ours(d) and not (
+            d["meta"].get("ghRunId") == run_id
+            and d["meta"].get("ghRunAttempt") == attempt)]
+    for dep in sorted(candidates, key=_created):
         if dep.get("state") in IN_PROGRESS and now - _created(dep) >= stuck_after:
             return {"verdict": "stuck", **_info(dep)}
 
@@ -259,10 +300,17 @@ def classify_previous(list_json, run_id, attempt, now, stuck_after,
         info = _info(prev)
         # How long it took to become READY says whether ITS run could have
         # seen it READY, i.e. whether the served data was compared that
-        # morning. Past the polling budget it was a pending morning: READY now,
+        # morning. Past its polling it was a pending morning: READY now,
         # but never verified. Two such mornings in a row are `unverified`.
-        after = info.get("ready_after_seconds")
-        if after is not None and after > unverified_after:
+        ready = prev.get("ready")
+        until = _poll_until(prev)
+        if until is not None and isinstance(ready, (int, float)) \
+                and not isinstance(ready, bool):
+            late = ready / 1000.0 > until - unverified_slack
+        else:
+            after = info.get("ready_after_seconds")
+            late = after is not None and after > unverified_after
+        if late:
             return {"verdict": "unverified", **info}
         return {"verdict": "ok", **info}
     if state in ("ERROR", "CANCELED"):
@@ -376,6 +424,14 @@ def _cli(cli, args, timeout):
     return proc.returncode, proc.stdout, proc.stderr
 
 
+def _poll_until(dep):
+    raw = (dep.get("meta") or {}).get(POLL_UNTIL_KEY)
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        return None
+
+
 def _required_deploy_argv_problem(deploy_argv):
     """Why the deploy argv is not the one this helper's guarantees rest on."""
     if "--token" in deploy_argv or any(a.startswith("--token=") for a in deploy_argv):
@@ -395,6 +451,8 @@ def _required_deploy_argv_problem(deploy_argv):
     keys = {m.split("=", 1)[0] for m in metas if "=" in m}
     if f"{META_KEY}={META_VALUE}" not in metas or not {"ghRunId", "ghRunAttempt"} <= keys:
         return "it lacks the ogDeploy / ghRunId / ghRunAttempt metadata"
+    if POLL_UNTIL_KEY in keys:
+        return f"{POLL_UNTIL_KEY} is the helper's to set, not the caller's"
     return None
 
 
@@ -494,21 +552,33 @@ def cmd_run(args, clock=time.time, sleep=time.sleep):
     # Nothing in this helper may run past the job's own deadline, not only the
     # polling: a call cut short here is a read failure we can report, a job
     # cut short by GitHub is a `cancelled` nobody is told about.
-    hard_deadline = (job_started + budget.job_deadline if job_started is not None
-                     else started + budget.snapshot_timeout + 2 * LIST_ATTEMPTS
-                     * budget.list_timeout + budget.create_timeout
-                     + budget.poll_budget)
+    hard_deadline = started + budget.step_deadline
+    if job_started is not None:
+        hard_deadline = min(hard_deadline, job_started + budget.job_deadline)
 
     pre = _snapshot(args.url, args.pre_index,
                     max(1.0, min(budget.snapshot_timeout, hard_deadline - clock())))
     print(f"Before deploying, the MCP server answered: {pre['status']}")
 
-    out = _list(args, ["--limit", str(LIST_LIMIT)], budget, hard_deadline,
-                clock, sleep)
+    tagged = ["-m", f"{META_KEY}={META_VALUE}", "--limit", str(LIST_LIMIT)]
+    out = _list(args, tagged, budget, hard_deadline, clock, sleep)
+    running = (_list(args, ["--status", IN_PROGRESS_STATUS, *tagged], budget,
+                     hard_deadline, clock, sleep) if out is not None else None)
     previous = classify_previous(out, run_id, attempt, clock(), budget.stuck_after,
-                                 unverified_after=budget.poll_budget)
+                                 unverified_after=budget.poll_budget,
+                                 # "" (unreadable), never None (= not
+                                 # asked): a failed read must not fall back.
+                                 in_progress_json=running if running is not None else "",
+                                 unverified_slack=budget.poll_interval
+                                 + budget.inspect_timeout)
     print(f"Previous tagged deployment: {previous['verdict']}")
 
+    # When polling stops is decided now and recorded on the deployment, so the
+    # next run can tell whether this one saw it READY (`unverified`). The
+    # create's own time comes out of the polling, not on top of it.
+    poll_deadline = min(budget.deadline(clock(), job_started), hard_deadline)
+    deploy_argv = [*deploy_argv, "--meta",
+                   f"{POLL_UNTIL_KEY}={int(poll_deadline)}"]
     rc, out, err = _cli(args.cli, deploy_argv,
                         min(budget.create_timeout, hard_deadline - clock()))
     if err:
@@ -562,7 +632,7 @@ def cmd_run(args, clock=time.time, sleep=time.sleep):
     print(f"Deployment {dep_id}{where} created; asking for its readyState.")
 
     poll_start = clock()
-    deadline = min(budget.deadline(poll_start, job_started), hard_deadline)
+    deadline = min(int(poll_deadline), hard_deadline)
     last_read = None
     failed_in_a_row = 0
     first_error = ""
@@ -636,7 +706,7 @@ def cmd_run(args, clock=time.time, sleep=time.sleep):
         elif previous["verdict"] == "unverified":
             print(f"::error::{msg} And the previous tagged deployment "
                   f"{previous.get('id')} (run {previous.get('run')}) was not "
-                  f"READY within the polling budget either, so the served data "
+                  f"READY before its own run stopped polling either, so the served data "
                   f"has not been compared with the committed data on two runs in "
                   f"a row. This red says the check is not happening, not that "
                   f"the server is stale: python3 scripts/check_mcp_freshness.py "

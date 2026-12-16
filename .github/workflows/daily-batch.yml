@@ -1349,7 +1349,7 @@ jobs:
       #   ERROR                       -> red
       #   still in progress at budget -> green + warning (red if an earlier
       #                                  tagged deployment ended ERROR/CANCELED
-      #                                  with nothing newer READY, sat in progress
+      #                                  with no newer tagged READY, sat in progress
       #                                  for 20h, could not be read, or was
       #                                  itself READY only after the budget —
       #                                  two unverified mornings in a row)
