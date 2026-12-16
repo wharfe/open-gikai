@@ -705,10 +705,13 @@ def cmd_run(args, clock=time.time, sleep=time.sleep):
             print(f"::error::{msg} And {prev_line}")
         elif previous["verdict"] == "unverified":
             print(f"::error::{msg} And the previous tagged deployment "
-                  f"{previous.get('id')} (run {previous.get('run')}) was not "
-                  f"READY before its own run stopped polling either, so the served data "
-                  f"has not been compared with the committed data on two runs in "
-                  f"a row. This red says the check is not happening, not that "
+                  f"{previous.get('id')} (run {previous.get('run')}) became "
+                  f"READY only after, or within one poll of the end of, its own "
+                  f"run's polling — so that run may not have seen it READY, and "
+                  f"the served data may not have been compared with the committed "
+                  f"data on two runs in a row (its log says whether it was: look "
+                  f"for its Verify step). This red says the check may not be "
+                  f"happening, not that "
                   f"the server is stale: python3 scripts/check_mcp_freshness.py "
                   f"--attempts 1 answers that.")
         elif previous["verdict"] == "unread":
