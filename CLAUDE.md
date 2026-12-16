@@ -641,8 +641,10 @@ day is there: a publish job that fails after its push is still deployed
 (`!cancelled()`), and its own red says which dates are missing. Since #94 a
 green can also mean less: **the deployment was still in progress when the job
 stopped waiting** (a `::warning::` says so, and says production was NOT
-verified), and the previous tagged deployment was not left ERROR/CANCELED,
-stuck for 20 hours, or unreadable. The next run that deploys reads how that
+verified), and no earlier tagged deployment was left ERROR/CANCELED with no
+READY after it, stuck for 20 hours, or unreadable — nor was the previous one
+itself unverified (READY only after the polling budget): two unverified
+mornings in a row are red, because the served data was not compared on either. The next run that deploys reads how that
 deployment ended. Five things about it are load-bearing:
 
 - It checks out **the commit the publish pushed** (#88): the commit step writes

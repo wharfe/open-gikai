@@ -1347,10 +1347,12 @@ jobs:
       # hold the decision table; in short:
       #   READY                       -> the freshness step decides
       #   ERROR                       -> red
-      #   still in progress at budget -> green + warning (red if the previous
+      #   still in progress at budget -> green + warning (red if an earlier
       #                                  tagged deployment ended ERROR/CANCELED
       #                                  with nothing newer READY, sat in progress
-      #                                  for 20h, or could not be read)
+      #                                  for 20h, could not be read, or was
+      #                                  itself READY only after the budget —
+      #                                  two unverified mornings in a row)
       #   CANCELED / state unreadable -> the served data decides, and a count
       #                                  match counts only if the counts moved
       #   not one state read succeeded -> red (the CLI cannot answer; the
@@ -1391,7 +1393,7 @@ jobs:
           # the helper adds it there only.
           # Kept on ONE line, and last, so `set -e` turns its exit into the
           # step's.
-          python3 "$GITHUB_WORKSPACE/scripts/mcp_deploy_status.py" run --cli ../../tools/vercel-cli/node_modules/.bin/vercel --scope "$VERCEL_ORG_ID" --threads-dir ../../data/threads --pre-index "$RUNNER_TEMP/mcp-pre-index.json" --decision "$RUNNER_TEMP/mcp-deploy-decision.json" -- deploy --prod --yes --no-wait --json --meta ogDeploy=mcp --meta "ghRunId=$GITHUB_RUN_ID" --meta "ghRunAttempt=$GITHUB_RUN_ATTEMPT"
+          python3 "$GITHUB_WORKSPACE/scripts/mcp_deploy_status.py" run --cli ../../tools/vercel-cli/node_modules/.bin/vercel --scope "$VERCEL_ORG_ID" --pre-index "$RUNNER_TEMP/mcp-pre-index.json" --decision "$RUNNER_TEMP/mcp-deploy-decision.json" -- deploy --prod --yes --no-wait --json --meta ogDeploy=mcp --meta "ghRunId=$GITHUB_RUN_ID" --meta "ghRunAttempt=$GITHUB_RUN_ATTEMPT"
 
       # Deploying is not the same as having deployed, and this is also the
       # freshness monitor. Its comparison — what the server answers vs what is

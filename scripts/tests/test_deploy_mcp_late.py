@@ -259,9 +259,12 @@ def _list(*deps):
     return {"deployments": list(deps)}
 
 
-def _dep(dep_id, state, age_hours, run="1000", attempt="1", tagged=True):
+def _dep(dep_id, state, age_hours, run="1000", attempt="1", tagged=True,
+         ready_after_min=None):
     d = {"id": dep_id, "state": state, "target": "production",
          "createdAt": NOW_MS - int(age_hours * HOUR_MS)}
+    if ready_after_min is not None:
+        d["ready"] = d["createdAt"] + int(ready_after_min * 60 * 1000)
     if tagged:
         d["meta"] = {"ogDeploy": "mcp", "ghRunId": run, "ghRunAttempt": attempt}
     return d
@@ -428,6 +431,31 @@ def test_pending_at_the_budget_is_green_with_a_warning(tree):
 def test_pending_after_a_ready_previous_is_green(tree):
     r = _run_job(tree, {**_created(), "inspect": ["BUILDING"],
                         "list_prev": _list(_dep("dpl_old", "READY", 24))})
+    assert r["green"]
+
+
+def test_two_unverified_mornings_in_a_row_are_red(tree):
+    """Gate3 (Claude review): on a pending morning the served data is not
+    compared. If the previous run was pending too (its deployment became READY
+    only after the polling budget), nothing has compared it for two runs: the
+    #85 failure would be invisible for as long as the queue stays slow."""
+    r = _run_job(tree, {**_created(), "inspect": ["BUILDING"],
+                        "list_prev": _list(_dep("dpl_old", "READY", 24,
+                                                ready_after_min=40))})
+    assert r["deploy_rc"] == 1
+    assert "two runs in a row" in r["deploy_out"]
+    assert "not that the server is stale" in r["deploy_out"]
+
+
+def test_one_slow_read_at_the_end_does_not_turn_building_into_unknown(tree):
+    """Gate3 (Claude review): BUILDING, then a read that hangs to the end of
+    the budget. That BUILDING is stale by then; read again before deciding,
+    or a still-building deploy goes to the served-data judge and reds."""
+    r = _run_job(tree, {**_created(),
+                        "inspect": ["BUILDING", "HANG", "HANG", "BUILDING"]},
+                 env={"MCP_DEPLOY_INSPECT_TIMEOUT_SECONDS": "0.6",
+                      "MCP_DEPLOY_POLL_BUDGET_SECONDS": "1"})
+    assert r["outputs"]["state"] == "pending", r["deploy_out"]
     assert r["green"]
 
 
@@ -725,7 +753,9 @@ NOW = NOW_MS / 1000.0
     ([_dep("p", "ERROR", 24), _dep("q", "READY", 30, tagged=False)], "failed"),
     ([_dep("p", "CANCELED", 24)], "failed"),
     ([_dep("p", "BUILDING", 20)], "stuck"),
-    ([_dep("p", "QUEUED", 19.9)], "pending"),
+    ([_dep("p", "QUEUED", 19.9)], "unverified"),
+    ([_dep("p", "READY", 24, ready_after_min=10)], "ok"),
+    ([_dep("p", "READY", 24, ready_after_min=40)], "unverified"),
     ([_dep("p", "WEIRD", 1)], "unread"),
     ([{**_dep("p", "READY", 1), "createdAt": None}], "unread"),
     ([_dep("own", "ERROR", 0, run=RUN_ID, attempt=ATTEMPT)], "none"),
@@ -736,6 +766,37 @@ def test_classify_previous(entries, verdict):
     got = mds.classify_previous(json.dumps(_list(*entries)), RUN_ID, ATTEMPT,
                                 NOW, 72000)
     assert got["verdict"] == verdict, got
+
+
+def test_an_older_failure_is_not_hidden_by_a_newer_pending():
+    """Gate3 (codex): A ends ERROR after its budget, B is still building on the
+    next morning (B's run reds on A), and on the third morning C is building
+    too. The newest tagged deployment is B, pending — but A is still
+    unresolved: no READY came after it. Looking at the newest entry alone made
+    that third morning green."""
+    got = mds.classify_previous(json.dumps(_list(
+        _dep("B", "BUILDING", 2, run="2"), _dep("A", "ERROR", 26, run="1"),
+        _dep("old", "READY", 50, run="0"))), RUN_ID, ATTEMPT, NOW, 72000)
+    assert got["verdict"] == "failed" and got["id"] == "A", got
+
+
+def test_a_cut_short_list_without_a_ready_is_unread_not_none():
+    """Gate3 (codex): the list is one page. When it is full and holds no READY,
+    a tagged failure may sit just past it — `none` would make a pending
+    morning green over it."""
+    untagged = [_dep(f"u{i}", "BUILDING", 1 + i / 100, tagged=False)
+                for i in range(3)]
+    got = mds.classify_previous(json.dumps(_list(*untagged)), RUN_ID, ATTEMPT,
+                                NOW, 72000, limit=3)
+    assert got["verdict"] == "unread", got
+    paged = {**_list(untagged[0]), "pagination": {"next": 123}}
+    got = mds.classify_previous(json.dumps(paged), RUN_ID, ATTEMPT, NOW, 72000)
+    assert got["verdict"] == "unread", got
+    # A READY inside the page resolves everything older than it.
+    got = mds.classify_previous(json.dumps(_list(
+        _dep("r", "READY", 1, tagged=False), *untagged)), RUN_ID, ATTEMPT,
+        NOW, 72000, limit=4)
+    assert got["verdict"] == "none", got
 
 
 def test_classify_previous_unreadable_list():
@@ -759,7 +820,7 @@ def test_settle_takes_only_a_fresh_in_progress_read():
     ("CANCELED", "failed", (0, True, True)),
     ("pending", "none", (0, False, False)),
     ("pending", "ok", (0, False, False)),
-    ("pending", "pending", (0, False, False)),
+    ("pending", "unverified", (1, False, False)),
     ("pending", "failed", (1, False, False)),
     ("pending", "stuck", (1, False, False)),
     ("pending", "unread", (1, False, False)),
