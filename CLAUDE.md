@@ -635,10 +635,18 @@ and `uptime.yml` never touched it anyway.
 
 So `daily-batch.yml`'s **`deploy-mcp`** job publishes it, right after the data
 commit, on every morning whose commit step pushed. Read what a green
-`deploy-mcp` actually promises: **the server agrees with the commit it
-deployed**, not that every date of the day is there: a publish job that fails
-after its push is still deployed (`!cancelled()`), and its own red says which
-dates are missing. Four things about it are load-bearing:
+`deploy-mcp` actually promises. Usually: **the server agrees with the commit it
+deployed** (per-date thread counts, not content), not that every date of the
+day is there: a publish job that fails after its push is still deployed
+(`!cancelled()`), and its own red says which dates are missing. Since #94 a
+green can also mean less: **the deployment was still in progress when the job
+stopped waiting** (a `::warning::` says so, and says production was NOT
+verified), and no earlier tagged deployment was left ERROR/CANCELED with no
+tagged READY after it (a hand deploy does not count), stuck for 20 hours, or
+unreadable — nor was the previous one itself unverified (READY only after its
+own run stopped polling, which it records as `ogPollUntil`): two unverified
+mornings in a row are red, because the served data was not compared on either. The next run that deploys reads how that
+deployment ended. Five things about it are load-bearing:
 
 - It checks out **the commit the publish pushed** (#88): the commit step writes
   `published_sha` after a successful push, and the job both starts on it and
@@ -658,7 +666,22 @@ dates are missing. Four things about it are load-bearing:
   `VERCEL_TOKEN`. A step without the token runs `npm ci`; the deploy step runs
   `node_modules/.bin/vercel` by path. It is not a devDependency of `apps/mcp`
   because Vercel's build installs those too (28 → 314 packages).
-- It then runs `scripts/check_mcp_freshness.py`, which asks the live server for
+- It decides from **the deployment's own state, not from how long it waited**
+  (#94). `scripts/mcp_deploy_status.py` creates the deployment with
+  `--no-wait`, reads its `readyState` with `vercel inspect` until it is final or
+  the budget ends (35 minutes, and never past 53 minutes after the job's first
+  step), and tags it with `--meta` so the next run can find it in `vercel list`.
+  Killing or losing the CLI never cancelled the remote build, so the old "exit 1
+  on a non-zero CLI" reported deploys that landed late as red. The decision
+  table is in the helper and in `scripts/tests/test_deploy_mcp_late.py`; the
+  edges worth knowing: still in progress at the budget is a green warning; not
+  one successful state read is red (the CLI or `--scope` is broken, and the
+  annotation quotes its first error); CANCELED, or a stale in-progress read,
+  is left to the served data, where a count match only counts if the counts
+  moved during this deploy.
+- It then runs `scripts/check_mcp_freshness.py` (skipped only on that
+  in-progress warning — the server still answers with the previous deployment
+  then), which asks the live server for
   `list_dates` and compares **the whole index** — every date and its thread
   count — against the committed `data/threads/`. Not the newest date alone: the
   pipeline re-visits a 30-day window, so most mornings only backfill existing
@@ -679,6 +702,8 @@ started at, summaries included, and can end with `deploy-mcp` skipped. Nothing
 checks that main still contains the commit either: one removed from main after
 the push is still deployed, under a green job, as long as GitHub serves it.
 Withdrawing content from the MCP server takes a deploy of a commit without it.
+A re-run creates a new deployment and does not wait for the previous one to
+finish; it does read how the previous tagged one ended, as every run does.
 
 **`VERCEL_TOKEN` lives in the `mcp-production` GitHub environment, whose
 deployment-branch policy allows `main` only — NOT as a repository secret**, and
@@ -718,8 +743,19 @@ npm install --package-lock-only --ignore-scripts --save-exact vercel@X.Y.Z
 git diff package-lock.json
 npm ci && ./node_modules/.bin/vercel --version
 ./node_modules/.bin/vercel deploy --help   # loads the CLI proper, --version does not; prints help and exits 2
-cd ../.. && python -m pytest scripts/tests/test_vercel_cli_lock.py
+# #94's helper depends on these too: deploy --no-wait/--json/--meta,
+# inspect --json/--scope, list --environment/--json/--limit/-m/--status.
+./node_modules/.bin/vercel inspect --help && ./node_modules/.bin/vercel list --help
+cd ../.. && python -m pytest scripts/tests/test_vercel_cli_lock.py scripts/tests/test_deploy_mcp_late.py
 ```
+
+The fake CLI in `test_deploy_mcp_late.py` encodes what 59.3.0 prints, and a
+new version can change it without any test noticing: `deploy --json` gives
+`.id` (or `.deployment.id`), `inspect --json` gives `readyState` and exits 1
+*with* JSON on ERROR/CANCELED, `list --json` gives `deployments[].state`,
+`createdAt` (ms) and `meta`; `inspect` ignores `VERCEL_ORG_ID` (hence its
+`--scope`). Re-read those in the new `dist/` before committing. If the JSON
+shape moves, every morning becomes "not one read succeeded" — red, not silent.
 
 Commit both files. The real deploy is first exercised by the next `deploy-mcp`.
 

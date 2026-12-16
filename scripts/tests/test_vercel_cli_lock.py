@@ -8,8 +8,10 @@ Now the whole tree is locked in `tools/vercel-cli/`, `npm ci` installs it in a
 step without the token, and the deploy step only runs the installed binary.
 These tests pin that arrangement. They never install, deploy or use the network.
 
-What they cannot see: a wrapper script that resolves packages itself, or a
-locked version that is malicious. Nor is the separate step a sandbox — an
+What they cannot see: a wrapper script that resolves packages itself (the one
+the deploy runs since #94, scripts/mcp_deploy_status.py, is read for package
+managers by name — a check of its text, not of what it does), or a locked
+version that is malicious. Nor is the separate step a sandbox — an
 install script can still change what later steps of the same job run. The
 protection is the reviewed lockfile.
 """
@@ -159,26 +161,68 @@ def test_only_the_deploy_step_can_read_a_secret():
         ("daily-batch.yml", "deploy-mcp", deploy["name"])]
 
 
+HELPER = REPO_ROOT / "scripts" / "mcp_deploy_status.py"
+
+
 def test_the_deploy_runs_the_locked_binary():
-    """(2) By its path: a bare `vercel` or `npm exec` can find another one. The
-    whole line and the end of its branch are compared, so that a failed deploy
-    still fails the job."""
+    """(2) By its path: a bare `vercel` or `npm exec` can find another one.
+
+    Since #94 the CLI is started by scripts/mcp_deploy_status.py, which is
+    handed the path with `--cli` and the deploy argv after `--` (it then asks
+    the deployment for its state instead of trusting the CLI's wait). The
+    replacement of the old exact-line regex was approved by a human on
+    2026-12-16; it keeps the four properties that regex stood for:
+
+    * the locked binary, by path;
+    * the token step resolves no packages — the step's text (test above) and
+      now the helper's own source, which is the "wrapper script" the module
+      docstring says a text check cannot see into;
+    * the token reaches the CLI through the step's env only, never an argv;
+    * a failed deploy fails the step: the line is not swallowed (`|| true`),
+      not inside an `if`/`||`/`&&`, and is the step's last command under
+      `set -e`, so the helper's exit is the step's.
+    """
     steps = _deploy_job()["steps"]
     step = steps[_deploy_index(steps)]
-    lines = [line for line in _commands(step) if "deploy --prod" in line]
-    assert len(lines) == 1, lines
-    match = re.fullmatch(
-        r'if ! (\S+) deploy --prod --yes --token "\$VERCEL_TOKEN"; then',
-        lines[0])
-    assert match, f"unexpected deploy command: {lines[0]}"
     commands = _commands(step)
-    branch = commands[commands.index(lines[0]) + 1:]
-    assert branch[-2:] == ["exit 1", "fi"] and branch.count("fi") == 1, (
-        f"a failed deploy does not fail the step: {branch}")
+    lines = [line for line in commands if "deploy --prod" in line]
+    assert len(lines) == 1, lines
+    line = lines[0]
+    raw = [r for r in str(step["run"]).splitlines() if "deploy --prod" in r]
+    assert len(raw) == 1 and not raw[0].rstrip().endswith("\\"), (
+        "keep the deploy invocation on one physical line, so these checks read "
+        "the whole of it")
+
+    match = re.fullmatch(
+        r'python3 "\$GITHUB_WORKSPACE/scripts/mcp_deploy_status\.py" run '
+        r'--cli (\S+) (.*) -- (deploy --prod .*)', line)
+    assert match, f"unexpected deploy command: {line}"
     resolved = posixpath.normpath(
         posixpath.join(step["working-directory"], match.group(1)))
     assert resolved == CLI_BINARY, (
         f"the deploy runs {resolved}, not the locked CLI at {CLI_BINARY}")
+
+    deploy_argv = match.group(3).split()
+    for flag in ("--no-wait", "--json"):
+        assert flag in deploy_argv, f"the deploy lacks {flag}: {line}"
+    assert "--token" not in line and "VERCEL_TOKEN" not in line, (
+        f"the token is on an argv: {line}")
+    assert step["env"]["VERCEL_TOKEN"] == "${{ secrets.VERCEL_TOKEN }}"
+
+    assert commands[0] == "set -e", commands[:1]
+    assert commands[-1] == line, (
+        f"the deploy is not the step's last command, so its exit is not the "
+        f"step's: {commands[-3:]}")
+    assert not re.search(r"\|\||&&|;\s*$|^\s*(if|!)\b", line), (
+        f"the deploy's exit is consumed by a shell construct: {line}")
+
+    source = HELPER.read_text(encoding="utf-8")
+    code = "\n".join(l for l in source.splitlines()
+                     if not l.lstrip().startswith("#"))
+    assert not re.search(r"""["'](npx|npm|pnpm|yarn|bunx?|corepack)["']""",
+                         code), (
+        "the deploy helper starts a package manager while holding the token")
+    assert "shell=True" not in code, "the helper runs the CLI through a shell"
 
 
 def test_the_cli_version_is_exact_and_locked():

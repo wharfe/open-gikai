@@ -1255,21 +1255,24 @@ jobs:
     # scripts/tests/test_deploy_mcp_sha.py follows it end to end.
     if: ${{ !cancelled() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && needs.fetch-and-summarize.outputs.published_sha != '' }}
     runs-on: ubuntu-latest
-    # 60, not 20, and the number is measured rather than chosen. This job's
-    # first real run took 18m34s: the upload was 2 SECONDS and the build was
-    # everything else, because it was queued. This Vercel account builds one at a
-    # time and the frontend project — which the very same data commit triggers —
-    # takes 10-11 minutes on its own (OGP images, 3400+ threads). So the MCP
-    # build queues behind the site build every single morning, and 20 minutes
-    # was "red the moment the site build gets a minute slower". Runner minutes
-    # are free on a public repo; a timeout that fires on the normal path is not.
+    # An outer bound, NOT the success criterion (#94). Whether the deploy worked
+    # is read from the deployment itself (its readyState, then the served data);
+    # how long we waited decides nothing. Killing this job would not cancel the
+    # remote build anyway, which is exactly how the old "red at minute 61, having
+    # succeeded" false red happened.
     #
-    # 60 is headroom over ONE measurement, not a known ceiling: nothing here has
-    # established how long Vercel will queue a build under load. And note what
-    # this timeout does NOT do — killing the CLI does not cancel the remote
-    # build, so a deploy that lands at minute 61 is reported red having actually
-    # succeeded. #94 tracks asking the deployment for its state instead of
-    # inferring it from our own wait.
+    # History of the number: the first real run took 18m34s, nearly all of it
+    # queued behind the frontend's Vercel build. That project was deleted on
+    # 2026-11-10 (docs/cloudflare-cutover.md), so the queue it explained is gone;
+    # how long Vercel queues a build under load is still not established.
+    #
+    # The budgets inside have to fit under it, and
+    # scripts/tests/test_deploy_mcp_late.py checks the arithmetic: the helper
+    # stops polling at 53 minutes after the job's first step (or 35 minutes of
+    # polling, whichever is sooner), which leaves the freshness check's worst
+    # case (~4m15s) and two minutes of slack. A job that still runs out — a
+    # checkout or `npm ci` that eats the hour — concludes `cancelled`, which
+    # notify-downstream-failure deliberately does not report.
     timeout-minutes: 60
     # No write scope. A deploy credential and `contents: write` do not belong in
     # one job, and nothing here writes to the repo.
@@ -1278,6 +1281,11 @@ jobs:
     # Where VERCEL_TOKEN actually lives. See the comment above the `if:`.
     environment: mcp-production
     steps:
+      # First, before checkout, so the deploy helper's deadline is measured
+      # from (nearly) the same moment as this job's timeout-minutes (#94).
+      - name: Record when this job started
+        run: echo "MCP_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v7
         with:
           # The commit the publish pushed (#88). Not the tip of the branch: a
@@ -1322,8 +1330,41 @@ jobs:
         working-directory: apps/mcp
         run: node ./scripts/copy-data.mjs
 
+      # Pinned like everything else this workflow runs on (#80). Before the
+      # deploy since #94: the deploy step's helper is Python too. Stdlib-only,
+      # so `ubuntu-latest`'s default python3 would work today — which is
+      # exactly the argument that stopped being good enough on 2026-08-20. The
+      # version a job runs on is not the runner image's to choose.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # #94: success is read from the deployment, not from how long the CLI
+      # waited. scripts/mcp_deploy_status.py creates the deployment with
+      # `--no-wait`, asks Vercel for its readyState until it is final or the
+      # budget ends, and tags it (`--meta`) so the NEXT run can read how the
+      # previous one ended. Its docstring and scripts/tests/test_deploy_mcp_late.py
+      # hold the decision table; in short:
+      #   READY                       -> the freshness step decides
+      #   ERROR                       -> red
+      #   still in progress at budget -> green + warning (red if an earlier
+      #                                  tagged deployment ended ERROR/CANCELED
+      #                                  with no newer tagged READY, sat in progress
+      #                                  for 20h, could not be read, or was
+      #                                  itself READY only after the budget —
+      #                                  two unverified mornings in a row)
+      #   CANCELED / state unreadable -> the served data decides, and a count
+      #                                  match counts only if the counts moved
+      #   not one state read succeeded -> red (the CLI cannot answer; the
+      #                                  first error line and the --scope
+      #                                  guidance are in the annotation)
+      #   no deployment id at all     -> red (UNCONFIRMED, never "not created")
       - name: Deploy to Vercel
+        id: deploy
         working-directory: apps/mcp
+        # A backstop for the helper itself hanging; it normally returns long
+        # before this, and every CLI call inside it has its own timeout.
+        timeout-minutes: 50
         env:
           # Identifiers, not secrets — kept literal so the wiring stays visible
           # in the repo. `.vercel/` is gitignored, so the CLI needs them here.
@@ -1338,44 +1379,45 @@ jobs:
           # publish already happened in the job above, so this red does not block
           # the site.
           if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::error::VERCEL_TOKEN is not set, so nothing was deployed and nothing was compared — what the MCP server is currently serving is UNKNOWN from here, and this says nothing either way about whether the publish job above succeeded (this job runs even when it did not). Create a Vercel token with deploy access to open-gikai-mcp, scoped to the team that owns it, and add it as the VERCEL_TOKEN repository secret (#85). To find out the server's actual state: python3 scripts/check_mcp_freshness.py --attempts 1"
+            echo "::error::VERCEL_TOKEN is not set, so nothing was deployed and nothing was compared — what the MCP server is currently serving is UNKNOWN from here, and this says nothing either way about whether the publish job above succeeded (this job runs even when it did not). Create a Vercel token with deploy access to open-gikai-mcp, scoped to the team that owns it, and add it as the VERCEL_TOKEN secret of the mcp-production ENVIRONMENT — not as a repository secret, which would re-open the branch hole described above this job (#85). To find out the server's actual state: python3 scripts/check_mcp_freshness.py --attempts 1"
             exit 1
           fi
-          # The installed binary, by path, and nothing that can resolve packages
-          # (npx, npm exec): this step holds the token (#89). Its version and
-          # whole dependency tree are locked in tools/vercel-cli, because a tool
-          # that re-resolves every morning changes production without a commit
-          # (#80). scripts/tests/test_vercel_cli_lock.py pins both.
-          #
-          # The failure is caught so the annotation can name where to look. The
-          # first run of this job died on `Error: Project not found` with BOTH
-          # ids echoed back — and they are the right ids, byte-for-byte what
-          # `apps/mcp/.vercel/project.json` holds. A reader who trusts the CLI's
-          # wording goes hunting for a deleted project that exists. The
-          # hypotheses below are hypotheses; this step does not know which, and
-          # says so rather than picking one (an operator sent to the wrong place
-          # is the cost this pipeline keeps measuring).
-          if ! ../../tools/vercel-cli/node_modules/.bin/vercel deploy --prod --yes --token "$VERCEL_TOKEN"; then
-            echo "::error::vercel deploy exited non-zero, so what the MCP server is now serving is UNCONFIRMED — most likely the previous bundle, though a deploy can also complete and then lose the connection (#85). The freshness step below does not run after this, so nothing here has compared it. If the CLI said 'Project not found', do not take that literally: VERCEL_PROJECT_ID/VERCEL_ORG_ID above are set from apps/mcp/.vercel/project.json, so check instead (a) that the VERCEL_TOKEN secret belongs to an account with access to the TEAM that owns open-gikai-mcp — a personal-scope token cannot see a team project and reports it as missing, and (b) that the ids still name a live project — read them off the Vercel dashboard for open-gikai-mcp, NOT off apps/mcp/.vercel/project.json, which is gitignored and exists only on whichever machine last ran vercel link. Verify the current state with: python3 scripts/check_mcp_freshness.py --attempts 1"
-            exit 1
-          fi
-
-      # Pinned like everything else this workflow runs on (#80). The check is
-      # stdlib-only, so `ubuntu-latest`'s default python3 would work today —
-      # which is exactly the argument that stopped being good enough on
-      # 2026-08-20. The version a job runs on is not the runner image's to
-      # choose.
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
+          # The installed binary, by path (`--cli`), and nothing that can
+          # resolve packages (npx, npm exec): this step holds the token (#89).
+          # Its version and whole dependency tree are locked in tools/vercel-cli
+          # (#80); scripts/tests/test_vercel_cli_lock.py pins both. The token
+          # reaches the CLI through this step's environment only — never an
+          # argv, which the helper refuses. The deploy (and `list`) carry no
+          # --scope: they resolve the project from the two ids above, as the
+          # deploy always has; `inspect` ignores those ids and does need it, so
+          # the helper adds it there only.
+          # Kept on ONE line, and last, so `set -e` turns its exit into the
+          # step's.
+          python3 "$GITHUB_WORKSPACE/scripts/mcp_deploy_status.py" run --cli ../../tools/vercel-cli/node_modules/.bin/vercel --scope "$VERCEL_ORG_ID" --pre-index "$RUNNER_TEMP/mcp-pre-index.json" --decision "$RUNNER_TEMP/mcp-deploy-decision.json" -- deploy --prod --yes --no-wait --json --meta ogDeploy=mcp --meta "ghRunId=$GITHUB_RUN_ID" --meta "ghRunAttempt=$GITHUB_RUN_ATTEMPT"
 
       # Deploying is not the same as having deployed, and this is also the
       # freshness monitor. Its comparison — what the server answers vs what is
       # committed — is the only one that can see "200, correct tools, three
       # months old". Kept in a script rather than inline shell so it is unit
       # tested (scripts/tests/test_mcp_freshness.py).
+      #
+      # Skipped only when the deploy step says so (`run_freshness == false`),
+      # i.e. a deployment still in progress at the end of the budget: then the
+      # server still answers with the previous deployment, so a disagreement
+      # would be no evidence of anything (#94). `!= 'false'`, not `== 'true'`:
+      # a missing output runs the check rather than skipping it.
+      # `require_index_change` routes the result through the helper's `judge`
+      # when the deployment was never seen READY (see the deploy step).
       - name: Verify the MCP server serves the committed data
-        run: python3 scripts/check_mcp_freshness.py
+        if: ${{ steps.deploy.outputs.run_freshness != 'false' }}
+        env:
+          REQUIRE_INDEX_CHANGE: ${{ steps.deploy.outputs.require_index_change }}
+        run: |
+          python3 scripts/check_mcp_freshness.py && rc=0 || rc=$?
+          if [ "$REQUIRE_INDEX_CHANGE" = false ]; then
+            exit "$rc"
+          fi
+          python3 scripts/mcp_deploy_status.py judge --freshness-rc "$rc" --threads-dir data/threads --pre-index "$RUNNER_TEMP/mcp-pre-index.json" --decision "$RUNNER_TEMP/mcp-deploy-decision.json"
 
   # The site's counterpart of deploy-mcp's freshness step (#102). The site is no
   # longer deployed from here: Cloudflare Workers Builds builds open-gikai.net
@@ -1583,7 +1625,7 @@ jobs:
 
           "'If **notify-on-failure** failed or was cancelled (timed out), the publish-failure notifier itself broke: a failed fetch-and-summarize in this run may have gone unreported — open the run and check it. If **notify-stuck-batch** was cancelled, it timed out and a stuck summary batch may have gone unreported.
 
-          **deploy-mcp** (the MCP server, #85): what the MCP server is serving is unconfirmed — read the job to see whether the deploy failed or the freshness check did, and note the check has four outcomes and only ONE of them is staleness — "could not reach the server at all" and "could not read the committed data either" are the other two reds, and both say nothing about whether the server is old. Causes: the VERCEL_TOKEN secret missing, expired, or not scoped to the team that owns open-gikai-mcp (the CLI reports that last one as "Project not found"); or the deployed server genuinely disagreeing with the committed data. This job starts only after the commit step pushed (otherwise it is skipped), so if it failed, the commit of this run did reach main even if the publish job is red. To retry, re-run this job alone, and not once a later run has deployed: a re-run deploys the commit of its own run again.
+          **deploy-mcp** (the MCP server, #85): what the MCP server is serving is unconfirmed — read the job to see whether the deploy failed or the freshness check did, and note the check has four outcomes and only ONE of them is staleness — "could not reach the server at all" and "could not read the committed data either" are the other two reds, and both say nothing about whether the server is old. Causes: the VERCEL_TOKEN secret missing, expired, or not scoped to the team that owns open-gikai-mcp (the CLI reports that last one as "Project not found"); or the deployed server genuinely disagreeing with the committed data. Since #94 the deploy step reads the deployment state itself and says which it saw: readyState ERROR, a deployment id or state it could not read, or a PREVIOUS run deployment that ended ERROR/CANCELED or stayed in progress for 20 hours; it never infers a failure from how long it waited, and a deployment still in progress when it stopped waiting is a warning, not this issue. This job starts only after the commit step pushed (otherwise it is skipped), so if it failed, the commit of this run did reach main even if the publish job is red. To retry, re-run this job alone, and not once a later run has deployed: a re-run deploys the commit of its own run again.
 
           **verify-site** (the site on Cloudflare Workers, #102): the log says STALE or UNKNOWN. STALE means open-gikai.net answered with a thread index that disagrees with the committed data — its Cloudflare Workers Builds build failed or never started; check the Workers Builds history for open-gikai, and re-running the latest main build needs a human go-ahead. UNKNOWN means /__deployment.json could not be read at all; that is not evidence the site is behind.'
           # --- shared create-or-update: keep byte-identical in notify-on-failure and notify-downstream-failure ---
