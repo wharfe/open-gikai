@@ -5,7 +5,7 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 15 Dec 2026 15:45:11 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 09:47:18 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>2026-W50 国会まとめ — 7件の議論</title>
@@ -16,11 +16,11 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W49 国会まとめ — 23件の議論</title>
+      <title>2026-W49 国会まとめ — 24件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W49</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W49</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>23件のスレッド、5委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、議院運営委員会ほか。</description>
+      <description>24件のスレッド、6委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、議院運営委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -32,11 +32,11 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W47 国会まとめ — 201件の議論</title>
+      <title>2026-W47 国会まとめ — 224件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W47</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W47</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
-      <description>201件のスレッド、17委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、沖縄・北方問題及び地方に関する特別委員会ほか。</description>
+      <description>224件のスレッド、18委員会の議論をまとめました。議院運営委員会国会法改正等及び国会改革に関する小委員会、北朝鮮による拉致問題等に関する特別委員会、沖縄・北方問題及び地方に関する特別委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -272,6 +272,14 @@
       <category>文部科学委員会</category>
     </item>
     <item>
+      <title>原油等安定輸送・特定貨物保険関連法案の採決と附帯決議 — 経済産業委員会</title>
+      <link>https://open-gikai.net/t/t_20261201_5621c2_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261201_5621c2_04</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原油輸送関連法案が可決され、全会派共同提案の附帯決議が付された（国会会議録・2026.12.01・2発言）</description>
+      <category>経済産業委員会</category>
+    </item>
+    <item>
       <title>沖縄及び北方問題に関する大臣・副大臣所信表明と挨拶 — 沖縄及び北方問題に関する特別委員会</title>
       <link>https://open-gikai.net/t/t_20261130_1d3d07_01</link>
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261130_1d3d07_01</guid>
@@ -429,14 +437,6 @@
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261126_006c48_18</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
       <description>中国のバングラデシュ海軍基地建設などインド洋での影響力拡大に対応を議論（国会会議録・2026.11.26・8発言）</description>
-      <category>外交防衛委員会</category>
-    </item>
-    <item>
-      <title>EPAにおける自然人移動と外国人受入れ — 外交防衛委員会</title>
-      <link>https://open-gikai.net/t/t_20261126_006c48_19</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261126_006c48_19</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>EPAにおけるバングラデシュ人の入国規定と在日コミュニティへの共生支援を確認（国会会議録・2026.11.26・4発言）</description>
       <category>外交防衛委員会</category>
     </item>
   </channel>

@@ -34835,5 +34835,26 @@
         "url": "https://www.google.com/search?q=%E5%8D%97%E4%BA%9C%E6%A8%B9+%E9%98%B2%E8%A1%9B%E8%A3%85%E5%82%99%E5%BA%81"
       }
     ]
+  },
+  "m_b690fac4": {
+    "id": "m_b690fac4",
+    "name": "中澤信吾",
+    "party": null,
+    "role": "内閣府大臣官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "内閣府の発言者一覧",
+        "url": "/gov/cao"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E4%B8%AD%E6%BE%A4%E4%BF%A1%E5%90%BE+%E5%86%85%E9%96%A3%E5%BA%9C"
+      }
+    ]
   }
 }

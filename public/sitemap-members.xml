@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://open-gikai.net/m/morimotoshinji</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -254,7 +254,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/kagoshimaakihiro</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1730,7 +1730,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/akazawaryousei</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2018,7 +2018,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/hondaakiko</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2030,7 +2030,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/katsubekenji</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2306,7 +2306,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/uenokenichirou</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2888,7 +2888,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/m_d057d039</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3788,7 +3788,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/kobayashikouichirou</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3800,7 +3800,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/shibashinichi</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3830,7 +3830,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/uedaisamu</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6242,7 +6242,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/takebearata</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6536,7 +6536,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/m_2fe32135</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -6578,7 +6578,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/hasegawagaku</loc>
-    <lastmod>2025-12-16</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7760,7 +7760,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/m_f20b659b</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7772,7 +7772,7 @@
   </url>
   <url>
     <loc>https://open-gikai.net/m/m_53fefcef</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9201,6 +9201,12 @@
   <url>
     <loc>https://open-gikai.net/m/m_3b980488</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://open-gikai.net/m/m_b690fac4</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
