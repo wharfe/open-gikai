@@ -608,18 +608,18 @@ def test_the_vercel_cli_is_pinned():
 
 def test_the_deploy_job_allows_for_the_build_queue():
     """Measured, not chosen. This job's first real run took 18m34s — a 2-second
-    upload and then a queued build, because Vercel Hobby builds one at a time
-    and the frontend project, triggered by the very same data commit, takes
-    10-11 minutes by itself. `timeout-minutes: 20` was therefore "red as soon as
-    the site build gets a minute slower", on the NORMAL path. A timeout that
-    fires when nothing is wrong is the kind of alarm that gets switched off, and
-    runner minutes are free on a public repo.
+    upload and then a queued build, behind the frontend's Vercel build that the
+    same data commit triggered. That frontend project was deleted on 2026-11-10
+    (docs/cloudflare-cutover.md), and since #94 the timeout no longer decides
+    whether a deploy succeeded — the deployment's own state does. The floor
+    stays because the helper's budget (35 minutes of polling, cut at 53 minutes
+    after the job's first step) has to fit inside it; test_deploy_mcp_late.py
+    checks that arithmetic.
     """
     _, job = _deploy_job()
     assert job["timeout-minutes"] >= 45, (
-        f"timeout-minutes is {job['timeout-minutes']}, but the MCP build queues "
-        f"behind an 10-11 minute frontend build every morning (observed: 18m34s "
-        f"end to end)")
+        f"timeout-minutes is {job['timeout-minutes']}, which leaves no room for "
+        f"the deploy helper's polling budget and the freshness check (#94)")
 
 
 def test_a_blip_before_a_mismatch_is_not_reported_as_doubt_about_it(
