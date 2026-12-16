@@ -2697,6 +2697,11 @@ FENCE_EVASIONS = {
         (lambda r: _sub(r / "CLAUDE.md", CLAUDE_SPAN,
                         CLAUDE_SPAN.replace("pip check", "pip check | tee log")),
          _EXACT),
+    # #93 made `requirements.lock` a tracked pip lock, which used to satisfy
+    # the `rye sync` row of LOCK_STYLE by name alone.
+    "a rye sync step satisfied by the pip lock's name":
+        (lambda r: _sub(r / ".github/workflows/daily-batch.yml", DAILY_STEP,
+                        DAILY_STEP + "      - run: rye sync\n"), _ANTHROPIC),
     "a script installing the declarations instead of a lock":
         (lambda r: (r / "scripts/setup.sh").write_text(
             f"pip install --no-deps --only-binary=:all: -r {RUNTIME_REQUIREMENTS}\n"),
@@ -2872,7 +2877,11 @@ def test_the_anthropic_pin_matches_what_the_summary_layer_imports():
         re.compile(r"\bpoetry\s+install\b"): "poetry.lock",
         re.compile(r"\bpipenv\s+(?:install|sync)\b"): "Pipfile.lock",
         re.compile(r"\bpdm\s+(?:install|sync)\b"): "pdm.lock",
-        re.compile(r"\brye\s+sync\b"): "requirements.lock",
+        # Refused rather than mapped to `requirements.lock`: since #93 that
+        # name is the pip lock this repo commits, which rye never wrote, so
+        # "the lock is tracked" would hold for a `rye sync` that re-resolves
+        # every run.
+        re.compile(r"\brye\s+sync\b"): None,
         re.compile(r"\b(?:conda|mamba)\s+install\b"): None,
     }
 
