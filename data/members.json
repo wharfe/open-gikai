@@ -34856,5 +34856,51 @@
         "url": "https://www.google.com/search?q=%E4%B8%AD%E6%BE%A4%E4%BF%A1%E5%90%BE+%E5%86%85%E9%96%A3%E5%BA%9C"
       }
     ]
+  },
+  "ishidamasatoshi": {
+    "id": "ishidamasatoshi",
+    "name": "石田真敏",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E7%9F%B3%E7%94%B0%E7%9C%9F%E6%95%8F"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E7%9F%B3%E7%94%B0%E7%9C%9F%E6%95%8F+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E7%9F%B3%E7%94%B0%E7%9C%9F%E6%95%8F+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "m_9b8bf80c": {
+    "id": "m_9b8bf80c",
+    "name": "永井雅規",
+    "party": null,
+    "role": "内閣府健康・医療戦略推進事務局次長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "内閣府の発言者一覧",
+        "url": "/gov/cao"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%B0%B8%E4%BA%95%E9%9B%85%E8%A6%8F+%E5%86%85%E9%96%A3%E5%BA%9C"
+      }
+    ]
   }
 }
