@@ -1,0 +1,669 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-04",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01PfntdrhVa4zAaq7puT2DAT",
+      "submitted_at": "2026-12-17T01:49:29Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_文部科学委員会_2026-12-04_第6号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_0fce5af4118b_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "長期休業期間の見直しと教育格差",
+            "topicTag": "長期休業",
+            "topicColor": "#f59e0b",
+            "summary": "夏休み等長期休業による家庭負担・教育格差の是正へ抜本的な検討を求める質疑",
+            "contextDescription": "学校の長期休業期間中の保護者負担や学習機会の格差が社会変化の中で課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              4,
+              5,
+              6
+            ]
+          },
+          "speechOrders": [
+            4,
+            5,
+            6
+          ],
+          "input_hash": "sha256:10461aaccf2d7776ef2aeecc96fef20c7e7f795302dd4344fc9c8b4cd1619681"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "人口減少と大学経営・国立大学の在り方",
+            "topicTag": "大学経営",
+            "topicColor": "#f59e0b",
+            "summary": "18歳人口減少を見据え、国立大学再編など高等教育の構造改革を迫る質疑",
+            "contextDescription": "少子化で2040年に18歳人口が3割減少する見通しの中、大学経営の持続可能性が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              7,
+              8
+            ]
+          },
+          "speechOrders": [
+            7,
+            8
+          ],
+          "input_hash": "sha256:f51c56a51c99cd174867e8f17b285f648f075737a16035325ad345622706ac4c"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "次期学習指導要領と価値観教育・主権者教育",
+            "topicTag": "指導要領",
+            "topicColor": "#f59e0b",
+            "summary": "日本の価値観や主権者教育を次期学習指導要領にどう具体的に落とし込むか議論",
+            "contextDescription": "次期学習指導要領の改訂に向け、教育基本法に基づく価値観教育の在り方が検討されている。",
+            "legislationName": null,
+            "speechOrders": [
+              9,
+              10,
+              12,
+              13
+            ]
+          },
+          "speechOrders": [
+            9,
+            10,
+            12,
+            13
+          ],
+          "input_hash": "sha256:48b0521c96b354592459fd4b5c6816e766bfc461874904a40b195c94621edecc"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "関大臣の政治資金パーティー問題（開催実態・会費）",
+            "topicTag": "政治資金",
+            "topicColor": "#6366f1",
+            "summary": "関文科大臣の政治資金パーティーの開催実態、会費の不一致、資料提出を巡る追及",
+            "contextDescription": "関文科大臣が主催する政治資金パーティーの収支や実態に疑義が指摘されている問題。",
+            "legislationName": null,
+            "speechOrders": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              23,
+              24,
+              25,
+              27,
+              28,
+              29
+            ]
+          },
+          "speechOrders": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29
+          ],
+          "input_hash": "sha256:7286f29c33d85266e8e99047d98af18e86285a52e5f080fa3af50f517e214e17"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "創薬ベンチャー支援と官僚招致パーティーの癒着疑惑",
+            "topicTag": "創薬癒着",
+            "topicColor": "#6366f1",
+            "summary": "補助金所管官僚を招いた政経バイオフォーラムの政官業癒着疑惑を追及",
+            "contextDescription": "創薬ベンチャー支援の補助金を所管する官僚が大臣の政治資金パーティーに招かれていた問題。",
+            "legislationName": null,
+            "speechOrders": [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ]
+          },
+          "speechOrders": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "input_hash": "sha256:71b39e310483d26539ddd449f4a8f08151be2c7199c411aff18cb2e164c02dde"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "関大臣の政治資金問題の道義的責任と企業名非公表",
+            "topicTag": "道義責任",
+            "topicColor": "#6366f1",
+            "summary": "参加企業名の非公表や道義的・社会的責任の有無を巡る大臣との応酬",
+            "contextDescription": "関大臣の政治資金パーティーを巡る国民の疑念と大臣の説明責任が問われている。",
+            "legislationName": null,
+            "speechOrders": [
+              43,
+              44,
+              45,
+              48,
+              49,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              62,
+              63
+            ]
+          },
+          "speechOrders": [
+            43,
+            44,
+            45,
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            62,
+            63
+          ],
+          "input_hash": "sha256:efaca0a3ec92d783c491da20b970a25c231efba0ffd93ea1360c6d02f8b64a26"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "2021年政経フォーラムの収支記録と高市氏出席問題",
+            "topicTag": "過去収支",
+            "topicColor": "#6366f1",
+            "summary": "2021年開催パーティーの収支記録不在と高市氏出席の経緯を追及する質疑",
+            "contextDescription": "過去の政治資金パーティーの収支報告書の記載内容や出席者について疑義が示されている。",
+            "legislationName": null,
+            "speechOrders": [
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              77
+            ]
+          },
+          "speechOrders": [
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            77
+          ],
+          "input_hash": "sha256:268da0e7129bdfe03d2e8960b4901e518ffb194f2176937424ccb0c9ef0235ef"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "コロナ罹患後症状（後遺症）の児童生徒支援",
+            "topicTag": "コロナ後遺症",
+            "topicColor": "#8b5cf6",
+            "summary": "コロナ罹患後症状による長期欠席児童への配慮やペーシング周知を求める質疑",
+            "contextDescription": "新型コロナ罹患後症状で長期欠席する児童生徒への学校現場での対応が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              78,
+              79,
+              80,
+              81,
+              82,
+              83
+            ]
+          },
+          "speechOrders": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "input_hash": "sha256:f99a40253f67b09367a4e5160a9d6e326b2074d136b4272a3cb39f4ebfea787d"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "H3ロケット民間移管と宇宙探査機の成果",
+            "topicTag": "宇宙開発",
+            "topicColor": "#3b82f6",
+            "summary": "H3ロケットの民間移管や水星探査機「みお」成功など宇宙開発の進展を評価",
+            "contextDescription": "日本の宇宙産業競争力強化に向け、H3ロケットの打ち上げ業務を民間へ移管する取組。",
+            "legislationName": null,
+            "speechOrders": [
+              85,
+              86,
+              87
+            ]
+          },
+          "speechOrders": [
+            85,
+            86,
+            87
+          ],
+          "input_hash": "sha256:81dfd759a970e2b5316a76e9e8180e1ffe2ed4e152e83d92651aa9b914fbc8b5"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "教員定数の基礎定数化と特別支援学級算定",
+            "topicTag": "教員定数",
+            "topicColor": "#f59e0b",
+            "summary": "教員配置の安定化へ基礎定数化推進と特別支援学級の算定基準見直しを求める",
+            "contextDescription": "教員の安定的配置のため、加配定数の基礎定数化や学級編制基準の在り方が議論されている。",
+            "legislationName": null,
+            "speechOrders": [
+              88,
+              89,
+              90,
+              91
+            ]
+          },
+          "speechOrders": [
+            88,
+            89,
+            90,
+            91
+          ],
+          "input_hash": "sha256:3bb1895b3cd46136f258d2180ebbe1dd5cfd903473d8d6be0a62b34c72d13fd6"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "文科省職員の会合出席ルールと政治資金パーティー対応",
+            "topicTag": "職員出席",
+            "topicColor": "#f97316",
+            "summary": "議員主催会合への職員出席の判断基準や事後確認体制の整備を求める質疑",
+            "contextDescription": "議員からの依頼で職員が会合に出席する際の法令遵守や判断基準の在り方が問われている。",
+            "legislationName": null,
+            "speechOrders": [
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119
+            ]
+          },
+          "speechOrders": [
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119
+          ],
+          "input_hash": "sha256:15f9563579e8e66e3e5001c0c765d5ff992d0b7f94b3f5405444982201be0b33"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "学校施設の木材利用促進",
+            "topicTag": "木造校舎",
+            "topicColor": "#22c55e",
+            "summary": "学校施設の木造化・木質化を進めるための財政支援や自治体連携の在り方を議論",
+            "contextDescription": "まちの木造化推進法を背景に、学校施設での木材利用促進と国産材活用が課題となっている。",
+            "legislationName": "都市の木造化推進法",
+            "speechOrders": [
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128
+            ]
+          },
+          "speechOrders": [
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128
+          ],
+          "input_hash": "sha256:b95a14cce56899186a9c229fba7a013646364d4a92f118afeebbb21912f243e2"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "教員採用倍率低下と定年延長後の処遇",
+            "topicTag": "教員処遇",
+            "topicColor": "#f59e0b",
+            "summary": "教員採用倍率の低下分析と定年延長後の給与水準・職責の整合性を問う",
+            "contextDescription": "教員不足が深刻化する中、採用状況の分析や定年延長後の処遇改善が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138
+            ]
+          },
+          "speechOrders": [
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "input_hash": "sha256:49b56fafa712b830676a0f257e6f59ac4bb9a5c75a35dbbbcca61bed0cfeb473"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "関大臣の消費税審議への影響と補助金企業との関係",
+            "topicTag": "補助金企業",
+            "topicColor": "#6366f1",
+            "summary": "補助金を受けた企業の政治資金パーティー参加有無と影響力行使の疑念を追及",
+            "contextDescription": "政治資金パーティーへの参加企業が国の補助金交付先と重なる疑惑が指摘されている。",
+            "legislationName": null,
+            "speechOrders": [
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              152
+            ]
+          },
+          "speechOrders": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            152
+          ],
+          "input_hash": "sha256:d6a3134ce180568724edcaba81997943e33748579aab50fb492c780f3892c687"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "神社・宗教法人の減少と地域コミュニティー機能",
+            "topicTag": "神社減少",
+            "topicColor": "#6b7280",
+            "summary": "神社の減少や宗教法人格の不正利用対策、地域における役割を議論",
+            "contextDescription": "後継者不足による宗教法人の活動停止や法人格の不正利用リスクが課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              153,
+              154,
+              155,
+              156
+            ]
+          },
+          "speechOrders": [
+            153,
+            154,
+            155,
+            156
+          ],
+          "input_hash": "sha256:105a33604546c4eaf78f4cf7f6819022994e82067cca697da84f85c40bab13d1"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "地域留学・高校魅力化と多様な背景の教員採用",
+            "topicTag": "地域留学",
+            "topicColor": "#f59e0b",
+            "summary": "高校生の地域留学推進と多様な専門性を持つ人材の教員採用促進策を議論",
+            "contextDescription": "高校教育改革の一環で地域留学や、理系・海外経験者など多様な教員確保が検討されている。",
+            "legislationName": null,
+            "speechOrders": [
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              166,
+              167
+            ]
+          },
+          "speechOrders": [
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            166,
+            167
+          ],
+          "input_hash": "sha256:0283e34d193cff696d3883147247384c784359a656bbf1d46f6c517f7235eada"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "次期学習指導要領における士業連携と学校防災機能",
+            "topicTag": "士業防災",
+            "topicColor": "#f59e0b",
+            "summary": "社労士等外部人材活用の充実と避難所指定校の防災設備補助率格差を質す",
+            "contextDescription": "学習指導要領での実務専門家活用促進と、公立学校の避難所としての防災機能強化が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176
+            ]
+          },
+          "speechOrders": [
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176
+          ],
+          "input_hash": "sha256:2db313ad9223870ee0f62479ced9c94fbbf97733551768ad0675c214fb181765"
+        },
+        {
+          "custom_id": "s_0fce5af4118b_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "関大臣の説明責任とパーティー収益・党内ルール化",
+            "topicTag": "説明責任",
+            "topicColor": "#6366f1",
+            "summary": "大臣の反省と寄附対応を踏まえ、党全体でのパーティールール化を求める質疑",
+            "contextDescription": "一連の政治資金問題を受け、大臣個人の対応に留まらない党全体のルール整備が求められている。",
+            "legislationName": null,
+            "speechOrders": [
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185
+            ]
+          },
+          "speechOrders": [
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185
+          ],
+          "input_hash": "sha256:5fb272a56f5ead76d07519b26b5004e75277b1ae19504683c0bf7249f072609d"
+        }
+      ]
+    },
+    {
+      "meeting_id": "衆議院_議院運営委員会国会法改正等及び国会改革に関する小委員会_2026-12-04_第7号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": []
+    }
+  ]
+}
