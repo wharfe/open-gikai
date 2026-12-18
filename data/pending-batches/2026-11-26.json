@@ -1,0 +1,68 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-26",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01U8tUETGZSi1Dn7uZiKUfrN",
+      "submitted_at": "2026-12-18T00:26:34Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_本会議_2026-11-26_第10号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_ed274254657d_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "フュージョンエネルギー研究開発推進法案の趣旨説明",
+            "topicTag": "核融合",
+            "topicColor": "#22c55e",
+            "summary": "核融合エネルギーの早期実現と産業発展、脱炭素社会実現を目指す基本法案を提案",
+            "contextDescription": "フュージョンエネルギーの研究開発・利用推進に関する基本理念や計画策定を定める法案。",
+            "legislationName": "フュージョンエネルギーの研究開発及び利用の推進に関する法律案",
+            "speechOrders": [
+              4,
+              5
+            ]
+          },
+          "speechOrders": [
+            4,
+            5
+          ],
+          "input_hash": "sha256:998d3d28be3bbe8c0f2d7d266b88efcced1ec9da98fcf39791812b813b853d16"
+        },
+        {
+          "custom_id": "s_ed274254657d_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "官公庁施設建設法改正案の趣旨説明",
+            "topicTag": "官庁施設",
+            "topicColor": "#f97316",
+            "summary": "国家機関建築物に環境負荷低減規定を追加し庁舎構造規定を合理化する改正案を説明",
+            "contextDescription": "国家機関の建築物に関する法律を改正し、環境配慮規定の追加や構造規定の見直しを行う法案。",
+            "legislationName": "官公庁施設の建設等に関する法律の一部を改正する法律案",
+            "speechOrders": [
+              10,
+              11
+            ]
+          },
+          "speechOrders": [
+            10,
+            11
+          ],
+          "input_hash": "sha256:30b5a8956ef55d7eb5a86276792c5fe606808dff5a3ad8028e68e48eb7dbe7c8"
+        }
+      ]
+    }
+  ]
+}
