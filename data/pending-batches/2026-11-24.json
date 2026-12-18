@@ -1,0 +1,100 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-24",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01D9aRRZqyfkXL2d437TqSLc",
+      "submitted_at": "2026-12-18T00:24:22Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_懲罰委員会_2026-11-24_第1号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": []
+    },
+    {
+      "meeting_id": "衆議院_本会議_2026-11-24_第9号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_79244e08837a_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "福田康夫元首相への弔意表明",
+            "topicTag": "弔詞",
+            "topicColor": "#6b7280",
+            "summary": "逝去した福田康夫元首相に対し弔詞を贈呈することを決定し朗読した",
+            "contextDescription": "元内閣総理大臣・自由民主党総裁の福田康夫氏が逝去したことを受けた院としての弔意表明。",
+            "legislationName": null,
+            "speechOrders": [
+              2,
+              3
+            ]
+          },
+          "speechOrders": [
+            2,
+            3
+          ],
+          "input_hash": "sha256:68df915f39cb53c4f4ada502dcf80fa56552eb3062b4f139eeea69e6eae93330"
+        },
+        {
+          "custom_id": "s_79244e08837a_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "エネルギー・金属鉱物資源機構法改正案の審議結果",
+            "topicTag": "資源機構法",
+            "topicColor": "#3b82f6",
+            "summary": "国際情勢変化を踏まえ資源の安定供給確保へ機構の業務強化を図る改正案が可決",
+            "contextDescription": "独立行政法人エネルギー・金属鉱物資源機構の業務に石油輸送関連支援等を追加し、資源確保支援を強化する法案。",
+            "legislationName": "独立行政法人エネルギー・金属鉱物資源機構法の一部を改正する法律案",
+            "speechOrders": [
+              4,
+              5,
+              7
+            ]
+          },
+          "speechOrders": [
+            4,
+            5,
+            7
+          ],
+          "input_hash": "sha256:f9db1e5218a4f5463843bbc7fe22ce896f28073f2b873bcf6e8fb9e73a00009e"
+        },
+        {
+          "custom_id": "s_79244e08837a_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "土地利用規制法改正案等の一括審議",
+            "topicTag": "土地規制法",
+            "topicColor": "#ef4444",
+            "summary": "重要施設周辺の土地利用規制強化と法人実質的支配者情報把握制度創設の三法案を報告",
+            "contextDescription": "重要施設・国境離島周辺の土地利用規制を強化する改正案と、法人の実質的支配者情報を把握する新制度創設に関する法案。",
+            "legislationName": "重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律の一部を改正する法律案／法人等の実質的支配者に係る情報の把握等に関する法律案／法人等の実質的支配者に係る情報の把握等に関する法律の施行に伴う関係法律の整備等に関する法律案",
+            "speechOrders": [
+              8,
+              9
+            ]
+          },
+          "speechOrders": [
+            8,
+            9
+          ],
+          "input_hash": "sha256:7f50e816fbc02858f390ec28969fd382691194742c6d33c0717e3a4ac57729a8"
+        }
+      ]
+    }
+  ]
+}
