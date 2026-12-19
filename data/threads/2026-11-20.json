@@ -849,6 +849,27 @@
         "topic": "沖縄強盗殺人事件を受けた所信表明",
         "committee": "沖縄・北方問題及び地方に関する特別委員会",
         "date": "2026.10.28"
+      },
+      {
+        "threadId": "t_20261209_80d99f_19",
+        "relationship": "関連議論",
+        "topic": "OISTの成果と役割",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
+      },
+      {
+        "threadId": "t_20261209_80d99f_21",
+        "relationship": "関連議論",
+        "topic": "沖縄の認可外保育施設・放課後児童クラブ支援",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
+      },
+      {
+        "threadId": "t_20261209_80d99f_28",
+        "relationship": "関連議論",
+        "topic": "令和9年度沖縄振興予算の確保",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -970,6 +991,13 @@
         "topic": "北方領土・竹島問題への対応",
         "committee": "外交防衛委員会",
         "date": "2026.10.27"
+      },
+      {
+        "threadId": "t_20261209_80d99f_25",
+        "relationship": "関連議論",
+        "topic": "北方領土元島民のオーラルヒストリー収集",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -1732,6 +1760,20 @@
         "topic": "米中ロ首脳会談とICCの管轄権を巡る法の支配",
         "committee": "外交防衛委員会",
         "date": "2026.11.26"
+      },
+      {
+        "threadId": "t_20261209_80d99f_13",
+        "relationship": "関連議論",
+        "topic": "ロシアでの邦人拘束事件",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
+      },
+      {
+        "threadId": "t_20261209_80d99f_15",
+        "relationship": "関連議論",
+        "topic": "北方墓参の再開",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -2146,6 +2188,13 @@
         "topic": "原油調達多角化の目標設定と中東依存脱却の反省",
         "committee": "経済産業委員会",
         "date": "2026.11.26"
+      },
+      {
+        "threadId": "t_20261209_80d99f_15",
+        "relationship": "関連議論",
+        "topic": "北方墓参の再開",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -2226,6 +2275,13 @@
         "topic": "北海道新聞記者のロシア拘束事案",
         "committee": "沖縄・北方問題及び地方に関する特別委員会",
         "date": "2026.11.20"
+      },
+      {
+        "threadId": "t_20261209_80d99f_12",
+        "relationship": "関連議論",
+        "topic": "政治資金パーティーに関する確認",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -2912,6 +2968,13 @@
         "topic": "米国のICC制裁と日本の対応",
         "committee": "外務委員会",
         "date": "2026.10.28"
+      },
+      {
+        "threadId": "t_20261209_80d99f_15",
+        "relationship": "関連議論",
+        "topic": "北方墓参の再開",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -3037,6 +3100,13 @@
         "topic": "日ロ漁業協定の現状と安全操業問題",
         "committee": "沖縄・北方問題及び地方に関する特別委員会",
         "date": "2025.12.05"
+      },
+      {
+        "threadId": "t_20261209_80d99f_26",
+        "relationship": "同一法案",
+        "topic": "日ロ漁業協定と安全操業の再開",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -4494,6 +4564,13 @@
         "topic": "陸上大会エントリーミスによる出場機会喪失",
         "committee": "文教科学委員会",
         "date": "2026.10.27"
+      },
+      {
+        "threadId": "t_20261209_80d99f_30",
+        "relationship": "関連議論",
+        "topic": "沖縄子供の居場所でのAI学習環境整備",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -5429,6 +5506,13 @@
         "topic": "沖縄及び北方問題に関する大臣・副大臣所信表明と挨拶",
         "committee": "沖縄及び北方問題に関する特別委員会",
         "date": "2026.11.30"
+      },
+      {
+        "threadId": "t_20261209_80d99f_15",
+        "relationship": "関連議論",
+        "topic": "北方墓参の再開",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -5622,6 +5706,34 @@
         "topic": "沖縄振興・米軍施設共同使用",
         "committee": "予算委員会",
         "date": "2026.10.13"
+      },
+      {
+        "threadId": "t_20261209_80d99f_07",
+        "relationship": "関連議論",
+        "topic": "古謝沖縄県知事誕生と国県連携",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
+      },
+      {
+        "threadId": "t_20261209_80d99f_19",
+        "relationship": "関連議論",
+        "topic": "OISTの成果と役割",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
+      },
+      {
+        "threadId": "t_20261209_80d99f_21",
+        "relationship": "関連議論",
+        "topic": "沖縄の認可外保育施設・放課後児童クラブ支援",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
+      },
+      {
+        "threadId": "t_20261209_80d99f_28",
+        "relationship": "関連議論",
+        "topic": "令和9年度沖縄振興予算の確保",
+        "committee": "沖縄及び北方問題に関する特別委員会",
+        "date": "2026.12.09"
       }
     ]
   },
@@ -5980,6 +6092,13 @@
         "topic": "灯油・燃料油価格高騰への対応と激変緩和措置",
         "committee": "経済産業委員会",
         "date": "2026.11.19"
+      },
+      {
+        "threadId": "t_20261125_8e194e_32",
+        "relationship": "関連議論",
+        "topic": "北海道の灯油価格高騰対策",
+        "committee": "経済産業委員会",
+        "date": "2026.11.25"
       }
     ]
   },
@@ -10635,6 +10754,13 @@
         "topic": "中東情勢下での民間事業者の貢献と灯油供給の目詰まり",
         "committee": "経済産業委員会",
         "date": "2026.11.19"
+      },
+      {
+        "threadId": "t_20261125_8e194e_32",
+        "relationship": "関連議論",
+        "topic": "北海道の灯油価格高騰対策",
+        "committee": "経済産業委員会",
+        "date": "2026.11.25"
       }
     ]
   },
@@ -12444,6 +12570,13 @@
         "topic": "指定水路の利用合理化という制度趣旨と経済合理性の調整",
         "committee": "経済産業委員会",
         "date": "2026.11.19"
+      },
+      {
+        "threadId": "t_20261125_8e194e_33",
+        "relationship": "関連議論",
+        "topic": "石油備蓄とアジア石油安全保障の連携",
+        "committee": "経済産業委員会",
+        "date": "2026.11.25"
       },
       {
         "threadId": "t_20261126_006c48_22",
@@ -15818,6 +15951,13 @@
         "topic": "麻生コンクリートのJIS不適合製品問題",
         "committee": "国土交通委員会",
         "date": "2026.11.25"
+      },
+      {
+        "threadId": "t_20261125_8e194e_41",
+        "relationship": "続き",
+        "topic": "麻生セメント生コン工場のJIS規格違反・水質汚濁問題",
+        "committee": "経済産業委員会",
+        "date": "2026.11.25"
       }
     ]
   },
@@ -16372,6 +16512,13 @@
         "topic": "パワーGXとアジア連携（AZEC・パワー・アジア）による強靱化",
         "committee": "経済産業委員会",
         "date": "2026.11.19"
+      },
+      {
+        "threadId": "t_20261125_8e194e_33",
+        "relationship": "関連議論",
+        "topic": "石油備蓄とアジア石油安全保障の連携",
+        "committee": "経済産業委員会",
+        "date": "2026.11.25"
       },
       {
         "threadId": "t_20261126_bf4859_26",
@@ -17111,6 +17258,13 @@
         "relationship": "関連議論",
         "topic": "造船業の競争力強化と支援策",
         "committee": "国土交通委員会",
+        "date": "2026.11.25"
+      },
+      {
+        "threadId": "t_20261125_8e194e_42",
+        "relationship": "関連議論",
+        "topic": "産業用地確保に向けた規制緩和と省庁連携",
+        "committee": "経済産業委員会",
         "date": "2026.11.25"
       },
       {
@@ -17876,6 +18030,14 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204080X00720261120"
         }
+      ],
+      "news": [
+        {
+          "title": "Building IIoT Systems to Serve as the Foundations of DX and GX with Beyond 5G/6G and More Advanced IoT Devices (Part 1)",
+          "url": "https://www.mynewsdesk.com/murata/blog_posts/building-iiot-systems-to-serve-as-the-foundations-of-dx-and-gx-with-beyond-5g-slash-6g-and-more-advanced-iot-devices-part-1-112414",
+          "source": "mynewsdesk.com",
+          "pubDate": "Tue, 21 Feb 2023 16:00:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -18260,6 +18422,14 @@
         {
           "label": "独立行政法人エネルギー・金属鉱物資源機構法（法令検索）",
           "url": "https://www.google.com/search?q=%E7%8B%AC%E7%AB%8B%E8%A1%8C%E6%94%BF%E6%B3%95%E4%BA%BA%E3%82%A8%E3%83%8D%E3%83%AB%E3%82%AE%E3%83%BC%E3%83%BB%E9%87%91%E5%B1%9E%E9%89%B1%E7%89%A9%E8%B3%87%E6%BA%90%E6%A9%9F%E6%A7%8B%E6%B3%95+site%3Alaws.e-gov.go.jp"
+        }
+      ],
+      "news": [
+        {
+          "title": "JOGMEC法改正案を閣議決定、資源獲得を支援－7月1日施行へ",
+          "url": "https://www.bloomberg.com/jp/news/articles/2010-02-12/KXPHIU0D9L3501",
+          "source": "Bloomberg",
+          "pubDate": "Thu, 11 Feb 2010 18:07:00 GMT"
         }
       ]
     },

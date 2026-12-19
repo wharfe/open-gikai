@@ -359,6 +359,13 @@
         "topic": "防衛費財源と核抑止をめぐる三文書の記述",
         "committee": "安全保障委員会",
         "date": "2026.12.04"
+      },
+      {
+        "threadId": "t_20261218_174a3d_01",
+        "relationship": "関連議論",
+        "topic": "安全保障関連三文書の改定（防衛費・原潜導入・非核三原則）",
+        "committee": "安全保障関連「三文書」閣議決定等についての会見",
+        "date": "2026.12.18"
       }
     ]
   },
@@ -510,6 +517,13 @@
         "topic": "防衛力強化の必要性と所要額の積算根拠",
         "committee": "安全保障委員会",
         "date": "2026.12.04"
+      },
+      {
+        "threadId": "t_20261218_174a3d_01",
+        "relationship": "関連議論",
+        "topic": "安全保障関連三文書の改定（防衛費・原潜導入・非核三原則）",
+        "committee": "安全保障関連「三文書」閣議決定等についての会見",
+        "date": "2026.12.18"
       }
     ]
   },
@@ -611,6 +625,20 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122214103X00120261211"
+        }
+      ],
+      "news": [
+        {
+          "title": "【県議会】戒告処分の県企画理事に対する集中審査 議員のパワハラ問題は初の「政治倫理審査会」設置",
+          "url": "https://news.yahoo.co.jp/articles/0f6e02a026dbd2ddc56a458705575e7d6dbc62e2",
+          "source": "Yahoo!ニュース",
+          "pubDate": "Fri, 23 Oct 2026 03:09:00 GMT"
+        },
+        {
+          "title": "“カラ出張疑惑”甲子園観戦の県企画理事 県議会決算特別委員会で集中審査【岩手】",
+          "url": "https://news.yahoo.co.jp/articles/ac149ad9a769f65164eb83b8921cc85d33b23ceb",
+          "source": "Yahoo!ニュース",
+          "pubDate": "Fri, 23 Oct 2026 04:22:00 GMT"
         }
       ]
     },

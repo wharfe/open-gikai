@@ -80,6 +80,13 @@
         "topic": "本会議の議事日程と採決結果の報告",
         "committee": "議院運営委員会",
         "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261202_6f43ce_01",
+        "relationship": "続き",
+        "topic": "土地利用規制法及び実質的支配者情報関連法案の審議運営",
+        "committee": "議院運営委員会",
+        "date": "2026.12.02"
       }
     ]
   },
@@ -2422,6 +2429,28 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122215206X00720261124"
+        }
+      ],
+      "news": [
+        {
+          "title": "Trump has left the G7 early - what are his options for dealing with Iran?",
+          "url": "https://www.bbc.com/news/articles/cx23e4pzjg3o",
+          "source": "BBC",
+          "pubDate": "Mon, 16 Jun 2025 23:59:00 GMT",
+          "image": "https://ichef.bbci.co.uk/news/1024/branded_news/c608/live/7eaa8df0-4b57-11f0-86d5-3b52b53af158.jpg"
+        },
+        {
+          "title": "G7 foreign ministers discuss air defense, long-range weapons supplies to Ukraine",
+          "url": "https://tass.com/world/2216629",
+          "source": "TASS",
+          "pubDate": "Wed, 11 Nov 2026 06:46:00 GMT",
+          "image": "https://tass.com/img/blocks/common/tass_logo_share_eng.png"
+        },
+        {
+          "title": "「北朝鮮の“最後の逃げ道”を断ち切れ！」G7外相、完全非核化は絶対譲らず…ロシアに武器を供給する北・イラン・中国を痛烈非難",
+          "url": "https://www.msn.com/ja-jp/politics/international-relations/%E5%8C%97%E6%9C%9D%E9%AE%AE%E3%81%AE-%E6%9C%80%E5%BE%8C%E3%81%AE%E9%80%83%E3%81%92%E9%81%93-%E3%82%92%E6%96%AD%E3%81%A1%E5%88%87%E3%82%8C-g7%E5%A4%96%E7%9B%B8-%E5%AE%8C%E5%85%A8%E9%9D%9E%E6%A0%B8%E5%8C%96%E3%81%AF%E7%B5%B6%E5%AF%BE%E8%AD%B2%E3%82%89%E3%81%9A-%E3%83%AD%E3%82%B7%E3%82%A2%E3%81%AB%E6%AD%A6%E5%99%A8%E3%82%92%E4%BE%9B%E7%B5%A6%E3%81%99%E3%82%8B%E5%8C%97-%E3%82%A4%E3%83%A9%E3%83%B3-%E4%B8%AD%E5%9B%BD%E3%82%92%E7%97%9B%E7%83%88%E9%9D%9E%E9%9B%A3/ar-AA1QlIZG",
+          "source": "MSN",
+          "pubDate": "Wed, 12 Nov 2025 23:08:00 GMT"
         }
       ]
     },
@@ -4920,6 +4949,13 @@
         "topic": "フュージョンエネルギー研究開発推進法案の趣旨説明",
         "committee": "本会議",
         "date": "2026.11.26"
+      },
+      {
+        "threadId": "t_20261218_174a3d_01",
+        "relationship": "関連議論",
+        "topic": "安全保障関連三文書の改定（防衛費・原潜導入・非核三原則）",
+        "committee": "安全保障関連「三文書」閣議決定等についての会見",
+        "date": "2026.12.18"
       }
     ]
   },
@@ -7550,6 +7586,13 @@
         "topic": "本会議の議事日程と採決結果の報告",
         "committee": "議院運営委員会",
         "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261202_6f43ce_01",
+        "relationship": "同一法案",
+        "topic": "土地利用規制法及び実質的支配者情報関連法案の審議運営",
+        "committee": "議院運営委員会",
+        "date": "2026.12.02"
       }
     ]
   },
@@ -7674,6 +7717,13 @@
         "topic": "本会議の議事日程と採決結果の報告",
         "committee": "議院運営委員会",
         "date": "2026.11.10"
+      },
+      {
+        "threadId": "t_20261202_6f43ce_01",
+        "relationship": "同一法案",
+        "topic": "土地利用規制法及び実質的支配者情報関連法案の審議運営",
+        "committee": "議院運営委員会",
+        "date": "2026.12.02"
       }
     ]
   }
