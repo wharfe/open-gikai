@@ -17,6 +17,14 @@ import pytest
 # Make `pipeline` importable exactly as summarize.py does.
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+# Workflow steps under test call a bare `python`, which CI gets from
+# actions/setup-python. Locally `.venv/bin/python -m pytest` leaves that name
+# unresolved (macOS has no `python`) or pointing at an interpreter without the
+# pinned deps, and the steps die with exit 127. Put the interpreter running
+# pytest first on PATH so every subprocess sees the same one.
+os.environ["PATH"] = (os.path.dirname(sys.executable) + os.pathsep
+                      + os.environ.get("PATH", ""))
+
 
 # Sampling params. claude-sonnet-5 answers any of these with a 400
 # (`temperature` is deprecated for this model) — #51, which took a whole daily
