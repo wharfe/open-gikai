@@ -1,0 +1,95 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-18",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01SN4dPzmaVazKoToLZSmJ9s",
+      "submitted_at": "2026-12-19T00:38:29Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "kantei_2026-12-18",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_174a3d0947e0_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "安全保障関連三文書の改定（防衛費・原潜導入・非核三原則）",
+            "topicTag": "三文書",
+            "topicColor": "#ef4444",
+            "summary": "国家安保戦略等三文書を閣議決定、防衛費増額や原潜導入検討、非核三原則は堅持",
+            "contextDescription": "国家安全保障戦略・国家防衛戦略・防衛力整備計画の「三文書」改定。防衛費増額や新装備導入を検討。",
+            "legislationName": null,
+            "speechOrders": [
+              1,
+              2,
+              3
+            ]
+          },
+          "speechOrders": [
+            1,
+            2,
+            3
+          ],
+          "input_hash": "sha256:42d4c1e9150118007bea84670d4ee60695ffcc1b34bef04c5e702f766b184c78"
+        },
+        {
+          "custom_id": "s_174a3d0947e0_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "食料品の消費税減税の期限",
+            "topicTag": "消費減税",
+            "topicColor": "#3b82f6",
+            "summary": "食料品消費税減税は2年限定、期限後は税率を元に戻す方針を確認",
+            "contextDescription": "物価高対策として検討されている食料品への消費税減税措置とその期限に関する議論。",
+            "legislationName": null,
+            "speechOrders": [
+              4,
+              5
+            ]
+          },
+          "speechOrders": [
+            4,
+            5
+          ],
+          "input_hash": "sha256:a467879ec2061161491aa8b90d38e43099c0718a18d0a636de050362e15bb3c6"
+        },
+        {
+          "custom_id": "s_174a3d0947e0_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "幹部自衛官死亡事件と情報伝達・シビリアンコントロール",
+            "topicTag": "自衛官死亡",
+            "topicColor": "#ef4444",
+            "summary": "自衛官死亡事件の総理への報告遅延を巡り、情報伝達の適否と責任が問われた",
+            "contextDescription": "陸上幕僚長には情報が上がっていたが総理への報告が2か月半後だった幹部自衛官死亡事案。",
+            "legislationName": null,
+            "speechOrders": [
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "speechOrders": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "input_hash": "sha256:6cbd5e90c2470161cd6a1a8a85ca6466d2d2f7c183e9a4c7ec7196e304736529"
+        }
+      ]
+    }
+  ]
+}
