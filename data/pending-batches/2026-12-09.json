@@ -1,0 +1,846 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-09",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01QFyzT2yoF1ie3ytLnXwTsT",
+      "submitted_at": "2026-12-19T00:33:21Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_沖縄及び北方問題に関する特別委員会_2026-12-09_第3号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_80d99f2475df_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "沖縄不発弾等処理交付金の予算確保",
+            "topicTag": "不発弾",
+            "topicColor": "#6b7280",
+            "summary": "住宅開発での磁気探査申請が想定超過し交付金予算が不足、追加支援が課題に",
+            "contextDescription": "沖縄に残る不発弾の探査・処理費用を国が県に交付する制度。開発需要増で予算不足が生じている。",
+            "legislationName": null,
+            "speechOrders": [
+              4,
+              5,
+              6
+            ]
+          },
+          "speechOrders": [
+            4,
+            5,
+            6
+          ],
+          "input_hash": "sha256:26928f7c7fdcbdcfbb27e41ac7573c7144ced9a49695eef8c6ef5a753be9909f"
+        },
+        {
+          "custom_id": "s_80d99f2475df_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "辺野古ゲート周辺テント占拠問題",
+            "topicTag": "ゲート占拠",
+            "topicColor": "#ef4444",
+            "summary": "基地建設反対派のテントが道路法違反の状態にあり、法に基づく厳格対応を求める",
+            "contextDescription": "普天間代替施設建設に反対する団体が道路区域にテントを設置し続けている問題。道路法違反が指摘されている。",
+            "legislationName": null,
+            "speechOrders": [
+              7,
+              8
+            ]
+          },
+          "speechOrders": [
+            7,
+            8
+          ],
+          "input_hash": "sha256:a61e57826300a185f85d5f9a8741463c9b20899a01ccbc555f00a3ac6917de07"
+        },
+        {
+          "custom_id": "s_80d99f2475df_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "久辺三区・北部地域の振興",
+            "topicTag": "北部振興",
+            "topicColor": "#3b82f6",
+            "summary": "基地問題と地域振興が一体であるべきとし、セクショナリズム解消と北部振興を要望",
+            "contextDescription": "名護市周辺の久辺三区を含む沖縄北部地域で、産業振興や定住促進を図る施策の現状と課題。",
+            "legislationName": null,
+            "speechOrders": [
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "speechOrders": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "input_hash": "sha256:e2462a5ad5ab05c36b480bcb011a03b53858e1016e66576d0d3e36a538993b20"
+        },
+        {
+          "custom_id": "s_80d99f2475df_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "沖縄の医療人材不足（歯科医師・薬剤師）",
+            "topicTag": "医療人材",
+            "topicColor": "#8b5cf6",
+            "summary": "歯学部・薬学部不在により歯科医師・薬剤師が地域偏在、離島医療の深刻な課題",
+            "contextDescription": "沖縄県内に歯学部・薬学部がなく、北部・離島地域で歯科医師や薬剤師が不足している問題。",
+            "legislationName": null,
+            "speechOrders": [
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "speechOrders": [
+            13,
+            14,
+            15,
+            16
+          ],
+          "input_hash": "sha256:5a1be6449a1667481fa23b39280b51addb86435173010474f6a0d60beda9813c"
+        },
+        {
+          "custom_id": "s_80d99f2475df_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "首里城復元の意義",
+            "topicTag": "首里城",
+            "topicColor": "#f59e0b",
+            "summary": "2019年焼失の首里城正殿が復元完成、沖縄の歴史文化の象徴として式典開催",
+            "contextDescription": "2019年の火災で焼失した首里城正殿が復元され、2026年11月に完成式典・一般公開が行われた。",
+            "legislationName": null,
+            "speechOrders": [
+              18,
+              19
+            ]
+          },
+          "speechOrders": [
+            18,
+            19
+          ],
+          "input_hash": "sha256:4bec7be9c49c006ee9fdabe36f17e8d67e2d607305a71f816c5a8b39fe39c77a"
+        },
+        {
+          "custom_id": "s_80d99f2475df_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "普天間飛行場の返還時期と地盤改良工事",
+            "topicTag": "普天間返還",
+            "topicColor": "#ef4444",
+            "summary": "返還時期の明確化を求める声に対し、辺野古代替施設工事は地盤改良が遅延、総工費も超過懸念",
+            "contextDescription": "普天間飛行場の返還は辺野古代替施設完成が前提。工事の遅延や費用増大が返還時期の不透明感を招いている。",
+            "legislationName": null,
+            "speechOrders": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92
+            ]
+          },
+          "speechOrders": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92
+          ],
+          "input_hash": "sha256:82c9fef4f9fc31206476dc04010dfcc00f5e0624ea50082514f756f707f8a613"
+        },
+        {
+          "custom_id": "s_80d99f2475df_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "古謝沖縄県知事誕生と国県連携",
+            "topicTag": "知事誕生",
+            "topicColor": "#6b7280",
+            "summary": "新知事誕生を機に国と県の建設的対話・協調関係の構築に期待",
+            "contextDescription": "2026年9月の沖縄県知事選挙で古謝玄太氏が当選。国との対話路線を掲げている。",
+            "legislationName": null,
+            "speechOrders": [
+              26,
+              27
+            ]
+          },
+          "speechOrders": [
+            26,
+            27
+          ],
+          "input_hash": "sha256:887ab231825aaab5b6505f8e827240e43500aa179763beca6f26a60e09a28359"
+        },
+        {
+          "custom_id": "s_80d99f2475df_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "跡地利用による新産業創出（ゲートウェー2050）",
+            "topicTag": "跡地開発",
+            "topicColor": "#3b82f6",
+            "summary": "那覇空港と駐留軍用地跡地を活用した先端医療・航空宇宙等の新産業創出戦略",
+            "contextDescription": "基地返還後の跡地を活用し沖縄の自立型経済を構築する政府プロジェクト「ゲートウェー2050」。",
+            "legislationName": null,
+            "speechOrders": [
+              28,
+              29
+            ]
+          },
+          "speechOrders": [
+            28,
+            29
+          ],
+          "input_hash": "sha256:c4c3ffbc9d3c2acc61b48d186f8c9ed963c41c23200ac31d99c83b1104b9a130"
+        },
+        {
+          "custom_id": "s_80d99f2475df_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "沖縄の子供の貧困対策",
+            "topicTag": "子供貧困",
+            "topicColor": "#8b5cf6",
+            "summary": "高い出生率の一方で深刻な子供の貧困率、支援員配置や居場所づくりの拡充を議論",
+            "contextDescription": "沖縄県は出生率が高い一方、子供の相対的貧困率が全国より高く、対策事業が実施されている。",
+            "legislationName": null,
+            "speechOrders": [
+              30,
+              31
+            ]
+          },
+          "speechOrders": [
+            30,
+            31
+          ],
+          "input_hash": "sha256:88c223a7258ecb5e04565706e6a72ee9006b6e4fd84193ea0b36973721e93fe4"
+        },
+        {
+          "custom_id": "s_80d99f2475df_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "分蜜糖製糖工場への支援拡充",
+            "topicTag": "製糖支援",
+            "topicColor": "#3b82f6",
+            "summary": "離島のサトウキビ産業を支える製糖工場の老朽化対策に高補助率を適用",
+            "contextDescription": "沖縄離島の基幹産業であるサトウキビ・分蜜糖製造業の施設老朽化への財政支援策。",
+            "legislationName": null,
+            "speechOrders": [
+              32,
+              33
+            ]
+          },
+          "speechOrders": [
+            32,
+            33
+          ],
+          "input_hash": "sha256:bdeba464aabcb62ea74b8322382a60b447d4d34b51800ecc4ba4ed6e7c49485e"
+        },
+        {
+          "custom_id": "s_80d99f2475df_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "沖縄の揮発油税軽減措置延長",
+            "topicTag": "ガソリン税",
+            "topicColor": "#3b82f6",
+            "summary": "物価高騰下での沖縄ガソリン税軽減措置、来年の期限延長を強く要望",
+            "contextDescription": "沖縄復帰以来続く揮発油税等の軽減措置。2027年5月に期限を迎え、延長が焦点となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              34,
+              35,
+              36
+            ]
+          },
+          "speechOrders": [
+            34,
+            35,
+            36
+          ],
+          "input_hash": "sha256:e459f04e6f9f9a824bc15c51446ebd594ebe6135eefffe12b5e1bf59b7e3cf15"
+        },
+        {
+          "custom_id": "s_80d99f2475df_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "政治資金パーティーに関する確認",
+            "topicTag": "政治資金",
+            "topicColor": "#6366f1",
+            "summary": "大臣の政治資金規正法該当パーティー開催の有無を確認",
+            "contextDescription": "政治資金規正法第8条の2に基づくセミナー・パーティー開催の有無についての質疑。",
+            "legislationName": "政治資金規正法",
+            "speechOrders": [
+              38,
+              39,
+              40,
+              42
+            ]
+          },
+          "speechOrders": [
+            38,
+            39,
+            40,
+            42
+          ],
+          "input_hash": "sha256:8226fcb54320feff46eef6ac65e7550dcb78e7d13f5fb902862d021b7f3ae78d"
+        },
+        {
+          "custom_id": "s_80d99f2475df_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "ロシアでの邦人拘束事件",
+            "topicTag": "邦人拘束",
+            "topicColor": "#06b6d4",
+            "summary": "サハリンで拘束された邦人の領事対応と政府の断固たる対応姿勢を確認",
+            "contextDescription": "10月にロシア・サハリン州で邦人が拘束され、モスクワに移送された事案への外交対応。",
+            "legislationName": null,
+            "speechOrders": [
+              43,
+              44,
+              45,
+              46
+            ]
+          },
+          "speechOrders": [
+            43,
+            44,
+            45,
+            46
+          ],
+          "input_hash": "sha256:8c8bc76671beec8c3b4f8bb013f10f83260af212d3337a2f0582452ac8e4f54d"
+        },
+        {
+          "custom_id": "s_80d99f2475df_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "JTロシア現地法人の接収問題",
+            "topicTag": "JT接収",
+            "topicColor": "#06b6d4",
+            "summary": "ロシア大統領令によるJT現地法人の一時管理下移行に抗議、撤回を要求",
+            "contextDescription": "ロシア政府がJTグループの現地法人を一時管理下に置く大統領令を発出、日本企業保護が課題に。",
+            "legislationName": null,
+            "speechOrders": [
+              47,
+              48,
+              49
+            ]
+          },
+          "speechOrders": [
+            47,
+            48,
+            49
+          ],
+          "input_hash": "sha256:4b1e668b67e8f99f4dac44764b27e8912db9728fd80016f48da64e41d80de045"
+        },
+        {
+          "custom_id": "s_80d99f2475df_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "北方墓参の再開",
+            "topicTag": "北方墓参",
+            "topicColor": "#06b6d4",
+            "summary": "高齢化する元島民のため、北方四島への墓参再開を人道問題として働きかけ",
+            "contextDescription": "コロナ禍とウクライナ侵攻後中断している北方四島への元島民による墓参の再開問題。",
+            "legislationName": null,
+            "speechOrders": [
+              50,
+              51,
+              52,
+              53,
+              54,
+              113,
+              114
+            ]
+          },
+          "speechOrders": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            113,
+            114
+          ],
+          "input_hash": "sha256:d5752d26e3a7ade6863fe4473bab1c6336529569850d8cfd237ece313c520c51"
+        },
+        {
+          "custom_id": "s_80d99f2475df_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "北方対策融資制度の拡充",
+            "topicTag": "北対協融資",
+            "topicColor": "#06b6d4",
+            "summary": "元島民後継者育成のための北対協融資、対象拡大と担い手確保が課題",
+            "contextDescription": "北方四島の旧漁業権者・元居住者の生活安定を目的とした融資制度。後継者不足が問題視される。",
+            "legislationName": null,
+            "speechOrders": [
+              55,
+              56
+            ]
+          },
+          "speechOrders": [
+            55,
+            56
+          ],
+          "input_hash": "sha256:1a3e714f40673a6521c78bed6be487f0b11cb8937e658f26fd5fb29ce8abead2"
+        },
+        {
+          "custom_id": "s_80d99f2475df_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "北方領土学習・修学旅行の推進",
+            "topicTag": "北方学習",
+            "topicColor": "#f59e0b",
+            "summary": "北方領土隣接地域への修学旅行支援を拡充し若年層の関心喚起を図る",
+            "contextDescription": "北方領土の現地視察や元島民との交流を促す修学旅行への補助事業の現状と拡充策。",
+            "legislationName": null,
+            "speechOrders": [
+              57,
+              58,
+              59,
+              60,
+              61,
+              64,
+              65
+            ]
+          },
+          "speechOrders": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            64,
+            65
+          ],
+          "input_hash": "sha256:f90917822e1ef1182bc217130a84bc313193eb48b16be3c7650712a84d37783e"
+        },
+        {
+          "custom_id": "s_80d99f2475df_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "沖縄北部地域のインフラ整備（道路・鉄路）",
+            "topicTag": "北部道路",
+            "topicColor": "#3b82f6",
+            "summary": "北部への道路ネットワーク整備進展、鉄路導入は費用対効果の課題が残る",
+            "contextDescription": "那覇空港から沖縄北部への移動時間短縮に向けた道路整備事業と、鉄道導入構想の検討状況。",
+            "legislationName": null,
+            "speechOrders": [
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72
+            ]
+          },
+          "speechOrders": [
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72
+          ],
+          "input_hash": "sha256:d22414ddf34572e90101eb13694a9d62fb75396cbaa2245abd70bb2284b4939e"
+        },
+        {
+          "custom_id": "s_80d99f2475df_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "OISTの成果と役割",
+            "topicTag": "OIST",
+            "topicColor": "#3b82f6",
+            "summary": "沖縄科学技術大学院大学が研究成果とスタートアップ創出で地域貢献を拡大",
+            "contextDescription": "沖縄に設立された国際的研究大学OIST。開学時は賛否あったが現在は産学連携の成果を上げている。",
+            "legislationName": null,
+            "speechOrders": [
+              73,
+              74,
+              75,
+              76,
+              126,
+              127,
+              128
+            ]
+          },
+          "speechOrders": [
+            73,
+            74,
+            75,
+            76,
+            126,
+            127,
+            128
+          ],
+          "input_hash": "sha256:541089a3145cbb3dea273a8d81883fbda8bb265d6597fd684173bdc4c0850fed"
+        },
+        {
+          "custom_id": "s_80d99f2475df_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "米軍人による強盗殺人事件と再発防止",
+            "topicTag": "米兵事件",
+            "topicColor": "#ef4444",
+            "summary": "沖縄で発生した米軍人強盗殺人事件を受け、日米四者協議で再発防止策を検討",
+            "contextDescription": "10月に沖縄で米軍人が強盗殺人罪で起訴された事件を受けた日米間の再発防止協議。",
+            "legislationName": null,
+            "speechOrders": [
+              78,
+              79,
+              80,
+              81
+            ]
+          },
+          "speechOrders": [
+            78,
+            79,
+            80,
+            81
+          ],
+          "input_hash": "sha256:062363de78c3fcb51ab9f6d76fcc0e53956b923bb36a808be1b8986c4e0f19be"
+        },
+        {
+          "custom_id": "s_80d99f2475df_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "沖縄の認可外保育施設・放課後児童クラブ支援",
+            "topicTag": "保育支援",
+            "topicColor": "#8b5cf6",
+            "summary": "認可外保育施設の役割評価と閉鎖施設の放課後児童クラブへの転用支援を検討",
+            "contextDescription": "多様な就労形態を支える沖縄の認可外保育施設の位置づけと、待機児童対策としての活用策。",
+            "legislationName": null,
+            "speechOrders": [
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100
+            ]
+          },
+          "speechOrders": [
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "input_hash": "sha256:45065bb77871309aa4cccdd785806eceb988cfa2391d26349f0ab2e08840aade"
+        },
+        {
+          "custom_id": "s_80d99f2475df_21",
+          "thread_idx": 21,
+          "thread_info": {
+            "topic": "太平洋島嶼国との外交と気候変動対応",
+            "topicTag": "島嶼外交",
+            "topicColor": "#06b6d4",
+            "summary": "太平洋島嶼国訪問で気候変動による渇水被害を確認、支援の必要性を強調",
+            "contextDescription": "外務大臣による太平洋島嶼国サミット（PALM）関連会合への参加と気候変動問題への対応。",
+            "legislationName": null,
+            "speechOrders": [
+              101
+            ]
+          },
+          "speechOrders": [
+            101
+          ],
+          "input_hash": "sha256:64b10236a23c717d62b04c58cc936ef041f200a97784e392ae32f790cc69c165"
+        },
+        {
+          "custom_id": "s_80d99f2475df_22",
+          "thread_idx": 22,
+          "thread_info": {
+            "topic": "海水温上昇による北方漁業の魚種交代",
+            "topicTag": "漁業変化",
+            "topicColor": "#22c55e",
+            "summary": "海水温上昇でサケ・サンマが激減、魚種交代に対応した流通加工支援が必要",
+            "contextDescription": "根室など北方地域で海洋環境変化により主力魚種が変化し、漁業・加工業に影響が出ている問題。",
+            "legislationName": null,
+            "speechOrders": [
+              102,
+              103,
+              104,
+              105,
+              106
+            ]
+          },
+          "speechOrders": [
+            102,
+            103,
+            104,
+            105,
+            106
+          ],
+          "input_hash": "sha256:62be0302b5f30acd9df2694b6db89cbda64c571805ba160d38425fe740e4f05f"
+        },
+        {
+          "custom_id": "s_80d99f2475df_23",
+          "thread_idx": 23,
+          "thread_info": {
+            "topic": "沖縄のPFAS汚染と水道水安全対策",
+            "topicTag": "PFAS",
+            "topicColor": "#dc2626",
+            "summary": "米軍施設への立入り調査が進まない中、水道水安全確保へ活性炭更新費用支援を要望",
+            "contextDescription": "沖縄の米軍基地周辺で検出されるPFAS汚染問題と、水道水の安全確保のための浄水対策。",
+            "legislationName": null,
+            "speechOrders": [
+              107,
+              108,
+              109,
+              110
+            ]
+          },
+          "speechOrders": [
+            107,
+            108,
+            109,
+            110
+          ],
+          "input_hash": "sha256:e44aae4005efe29a2e77af393df274e0c39569b59cd0dee2d37e7567704a9eda"
+        },
+        {
+          "custom_id": "s_80d99f2475df_24",
+          "thread_idx": 24,
+          "thread_info": {
+            "topic": "北方領土元島民のオーラルヒストリー収集",
+            "topicTag": "証言収集",
+            "topicColor": "#06b6d4",
+            "summary": "高齢化する元島民の証言をデジタルアーカイブ化、令和9年度中完了を目指す",
+            "contextDescription": "平均年齢90歳を超える元島民の記憶を後世に残すための証言収集・デジタル化事業。",
+            "legislationName": null,
+            "speechOrders": [
+              112,
+              115,
+              116,
+              117
+            ]
+          },
+          "speechOrders": [
+            112,
+            115,
+            116,
+            117
+          ],
+          "input_hash": "sha256:3915c94b796c1cd1e616c3ca4cacc31bae54d31125d0abf6eb3ee3d25adbc86a"
+        },
+        {
+          "custom_id": "s_80d99f2475df_25",
+          "thread_idx": 25,
+          "thread_info": {
+            "topic": "日ロ漁業協定と安全操業の再開",
+            "topicTag": "日ロ漁業",
+            "topicColor": "#06b6d4",
+            "summary": "枠組み協定下の操業再開をロシア側に働きかけるも肯定的反応得られず",
+            "contextDescription": "日本とロシア間の漁業に関する政府間協定（安全操業協定等）の運用状況と再開交渉。",
+            "legislationName": null,
+            "speechOrders": [
+              118,
+              119,
+              120,
+              121,
+              122
+            ]
+          },
+          "speechOrders": [
+            118,
+            119,
+            120,
+            121,
+            122
+          ],
+          "input_hash": "sha256:f83fbc6e37991619f00ba4e9beccaaea757299c10b54fe38722303908bd3e963"
+        },
+        {
+          "custom_id": "s_80d99f2475df_26",
+          "thread_idx": 26,
+          "thread_info": {
+            "topic": "択捉島における中国の進出動向",
+            "topicTag": "第三国進出",
+            "topicColor": "#ef4444",
+            "summary": "中国関係者の択捉島訪問・事業進出が報じられ、北方領土隣接地域振興の重要性を指摘",
+            "contextDescription": "中国黒竜江省関係者が択捉島でホテル事業等に関与しているとされる報道を受けた懸念。",
+            "legislationName": null,
+            "speechOrders": [
+              123,
+              124
+            ]
+          },
+          "speechOrders": [
+            123,
+            124
+          ],
+          "input_hash": "sha256:7ba24c358270c632c619430589cab8d9b83eacff2f7f75e51f62476093174203"
+        },
+        {
+          "custom_id": "s_80d99f2475df_27",
+          "thread_idx": 27,
+          "thread_info": {
+            "topic": "令和9年度沖縄振興予算の確保",
+            "topicTag": "振興予算",
+            "topicColor": "#3b82f6",
+            "summary": "県・市町村の合同要請を受け、額ありきでなく真に必要な予算の積み上げを確認",
+            "contextDescription": "古謝知事ら沖縄県・市町村が合同で政府に要請した令和9年度沖縄関係予算の編成方針。",
+            "legislationName": null,
+            "speechOrders": [
+              125
+            ]
+          },
+          "speechOrders": [
+            125
+          ],
+          "input_hash": "sha256:019dc8c0aa25d5de7265aa8b56fb2b9ef8fa6ea7d7e1592c587b37fccb416a75"
+        },
+        {
+          "custom_id": "s_80d99f2475df_28",
+          "thread_idx": 28,
+          "thread_info": {
+            "topic": "沖縄県民の先住民族認定をめぐる国際的動き",
+            "topicTag": "先住民論",
+            "topicColor": "#06b6d4",
+            "summary": "国連の場での中国発言に対し、沖縄県民は先住民族でないと明確に反論する方針",
+            "contextDescription": "国連人権理事会等で中国が沖縄県民を先住民族と位置づける発言を行ったことへの日本政府の反論。",
+            "legislationName": null,
+            "speechOrders": [
+              129,
+              130,
+              131
+            ]
+          },
+          "speechOrders": [
+            129,
+            130,
+            131
+          ],
+          "input_hash": "sha256:c1dbb094c9ee4773bbb7d7f9c2645ff40beddbfc37d62890f882c80e36c84426"
+        },
+        {
+          "custom_id": "s_80d99f2475df_29",
+          "thread_idx": 29,
+          "thread_info": {
+            "topic": "沖縄子供の居場所でのAI学習環境整備",
+            "topicTag": "AI学習",
+            "topicColor": "#f59e0b",
+            "summary": "子供の居場所でのオンライン学習支援は2割程度に留まり、予算拡充による普及を要望",
+            "contextDescription": "沖縄こどもの貧困緊急対策事業における学習支援拠点でのICT・オンライン教材活用状況。",
+            "legislationName": null,
+            "speechOrders": [
+              133,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141
+            ]
+          },
+          "speechOrders": [
+            133,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141
+          ],
+          "input_hash": "sha256:a8988fb63615f67f913d855685e89c6336473716169ea275f658a6fa354ce55c"
+        },
+        {
+          "custom_id": "s_80d99f2475df_30",
+          "thread_idx": 30,
+          "thread_info": {
+            "topic": "離島教育環境のICT活用",
+            "topicTag": "離島教育",
+            "topicColor": "#f59e0b",
+            "summary": "高校のない離島でICTを活用した教育環境向上策を新規事業で推進",
+            "contextDescription": "高校のない沖縄離島における教育機会確保のためのICT活用事業「沖縄離島活性化推進事業」。",
+            "legislationName": null,
+            "speechOrders": [
+              142,
+              143,
+              144,
+              145
+            ]
+          },
+          "speechOrders": [
+            142,
+            143,
+            144,
+            145
+          ],
+          "input_hash": "sha256:2fee279d8d1d0ee998d65407b52e55fc767df7cca9264f6aa0cf66a7cdfadcb8"
+        },
+        {
+          "custom_id": "s_80d99f2475df_31",
+          "thread_idx": 31,
+          "thread_info": {
+            "topic": "琉球泡盛産業の振興と酒税軽減措置",
+            "topicTag": "泡盛振興",
+            "topicColor": "#3b82f6",
+            "summary": "酒税軽減措置の段階的廃止を前に、泡盛のブランディングと産業支援を要望",
+            "contextDescription": "沖縄の伝統産業である泡盛への酒税軽減措置が令和14年に終了予定で、地場産業支援が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              147,
+              149,
+              150,
+              151,
+              152,
+              153
+            ]
+          },
+          "speechOrders": [
+            147,
+            149,
+            150,
+            151,
+            152,
+            153
+          ],
+          "input_hash": "sha256:04235c075c2a018991815d0a5642e9910f63ec34d39e9e0ab1daf346aeb0cff6"
+        }
+      ]
+    }
+  ]
+}
