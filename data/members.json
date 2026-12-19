@@ -34902,5 +34902,292 @@
         "url": "https://www.google.com/search?q=%E6%B0%B8%E4%BA%95%E9%9B%85%E8%A6%8F+%E5%86%85%E9%96%A3%E5%BA%9C"
       }
     ]
+  },
+  "matsushitahideki": {
+    "id": "matsushitahideki",
+    "name": "松下英樹",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E6%9D%BE%E4%B8%8B%E8%8B%B1%E6%A8%B9"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E6%9D%BE%E4%B8%8B%E8%8B%B1%E6%A8%B9+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E6%9D%BE%E4%B8%8B%E8%8B%B1%E6%A8%B9+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "m_3f007213": {
+    "id": "m_3f007213",
+    "name": "江原一太朗",
+    "party": null,
+    "role": "海上保安庁交通部長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "海上保安庁の発言者一覧",
+        "url": "/gov/jcg"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%B1%9F%E5%8E%9F%E4%B8%80%E5%A4%AA%E6%9C%97+%E6%B5%B7%E4%B8%8A%E4%BF%9D%E5%AE%89%E5%BA%81"
+      }
+    ]
+  },
+  "m_9bcfa9ad": {
+    "id": "m_9bcfa9ad",
+    "name": "浦上",
+    "party": null,
+    "role": "室長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%B5%A6%E4%B8%8A+%E5%AE%A4%E9%95%B7"
+      }
+    ]
+  },
+  "m_fb333486": {
+    "id": "m_fb333486",
+    "name": "小宮 暁",
+    "party": null,
+    "role": "議長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%B0%8F%E5%AE%AE+%E6%9A%81+%E8%AD%B0%E9%95%B7"
+      }
+    ]
+  },
+  "m_7460158e": {
+    "id": "m_7460158e",
+    "name": "中司 宏内閣府特命担当",
+    "party": "政府",
+    "role": "大臣",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "minister",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E4%B8%AD%E5%8F%B8+%E5%AE%8F%E5%86%85%E9%96%A3%E5%BA%9C%E7%89%B9%E5%91%BD%E6%8B%85%E5%BD%93+%E5%A4%A7%E8%87%A3"
+      }
+    ]
+  },
+  "m_73ce7534": {
+    "id": "m_73ce7534",
+    "name": "石山 アンジュ",
+    "party": null,
+    "role": "委員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E7%9F%B3%E5%B1%B1+%E3%82%A2%E3%83%B3%E3%82%B8%E3%83%A5+%E5%A7%94%E5%93%A1"
+      }
+    ]
+  },
+  "m_eb926580": {
+    "id": "m_eb926580",
+    "name": "伊藤 由希子",
+    "party": null,
+    "role": "委員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E4%BC%8A%E8%97%A4+%E7%94%B1%E5%B8%8C%E5%AD%90+%E5%A7%94%E5%93%A1"
+      }
+    ]
+  },
+  "m_32d58c09": {
+    "id": "m_32d58c09",
+    "name": "大橋 弘",
+    "party": null,
+    "role": "委員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%A4%A7%E6%A9%8B+%E5%BC%98+%E5%A7%94%E5%93%A1"
+      }
+    ]
+  },
+  "m_f8cfe043": {
+    "id": "m_f8cfe043",
+    "name": "小笠原",
+    "party": null,
+    "role": "委員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%B0%8F%E7%AC%A0%E5%8E%9F+%E5%A7%94%E5%93%A1"
+      }
+    ]
+  },
+  "m_434c64c3": {
+    "id": "m_434c64c3",
+    "name": "高島 宗一郎",
+    "party": null,
+    "role": "委員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E9%AB%98%E5%B3%B6+%E5%AE%97%E4%B8%80%E9%83%8E+%E5%A7%94%E5%93%A1"
+      }
+    ]
+  },
+  "m_b57ab1cd": {
+    "id": "m_b57ab1cd",
+    "name": "細川 珠生",
+    "party": null,
+    "role": "委員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E7%B4%B0%E5%B7%9D+%E7%8F%A0%E7%94%9F+%E5%A7%94%E5%93%A1"
+      }
+    ]
+  },
+  "m_ab08d7ad": {
+    "id": "m_ab08d7ad",
+    "name": "森下",
+    "party": null,
+    "role": "委員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%A3%AE%E4%B8%8B+%E5%A7%94%E5%93%A1"
+      }
+    ]
+  },
+  "m_3f8571c8": {
+    "id": "m_3f8571c8",
+    "name": "秋葉一彦",
+    "party": null,
+    "role": "農林水産省大臣官房生産振興審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "農林水産省の発言者一覧",
+        "url": "/gov/maff"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E7%A7%8B%E8%91%89%E4%B8%80%E5%BD%A6+%E8%BE%B2%E6%9E%97%E6%B0%B4%E7%94%A3%E7%9C%81"
+      }
+    ]
+  },
+  "itoukeisuke": {
+    "id": "itoukeisuke",
+    "name": "伊藤恵介",
+    "party": "参政党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E4%BC%8A%E8%97%A4%E6%81%B5%E4%BB%8B"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E4%BC%8A%E8%97%A4%E6%81%B5%E4%BB%8B+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E4%BC%8A%E8%97%A4%E6%81%B5%E4%BB%8B+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "ishiihiroo": {
+    "id": "ishiihiroo",
+    "name": "石井浩郎",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E7%9F%B3%E4%BA%95%E6%B5%A9%E9%83%8E"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E7%9F%B3%E4%BA%95%E6%B5%A9%E9%83%8E+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E7%9F%B3%E4%BA%95%E6%B5%A9%E9%83%8E+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
   }
 }
