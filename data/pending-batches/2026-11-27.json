@@ -1,0 +1,163 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-27",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_012UNAULBeUrpbA7mmaiZZf6",
+      "submitted_at": "2026-12-19T00:24:13Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "council_kisei_2026-11-27",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_e58da170bf83_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "議長選出と開会手続き",
+            "topicTag": "開会",
+            "topicColor": "#6b7280",
+            "summary": "新体制発足に伴い委員互選により小宮氏が議長に選任された",
+            "contextDescription": "規制改革推進会議の新体制発足に際し、議長を委員の互選により選任する手続き。",
+            "legislationName": null,
+            "speechOrders": [
+              1,
+              3,
+              5,
+              6,
+              8
+            ]
+          },
+          "speechOrders": [
+            1,
+            3,
+            5,
+            6,
+            8
+          ],
+          "input_hash": "sha256:739a871ad99374d0b57197f65a3a3b1684c2eb00499ca5c0da6355eb2ea14070"
+        },
+        {
+          "custom_id": "s_e58da170bf83_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "大臣就任挨拶と成長戦略の方向性",
+            "topicTag": "大臣挨拶",
+            "topicColor": "#3b82f6",
+            "summary": "中司担当大臣が国内投資・技術革新促進による成長戦略の具体化を表明",
+            "contextDescription": "規制改革を担当する内閣府特命担当大臣による新体制発足時の挨拶と方針表明。",
+            "legislationName": null,
+            "speechOrders": [
+              2
+            ]
+          },
+          "speechOrders": [
+            2
+          ],
+          "input_hash": "sha256:44b3fe69d53e7724ddd2c9f0b8dfe3341f4b046cfc705a950821ab2a0d4f2f41"
+        },
+        {
+          "custom_id": "s_e58da170bf83_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "今後の検討課題とワーキング・グループ体制",
+            "topicTag": "検討課題",
+            "topicColor": "#f97316",
+            "summary": "令和9年夏までのサイクルで審議を進め、ワーキング・グループの座長構成員を指名",
+            "contextDescription": "規制改革推進会議の今後の審議スケジュールと、分野別ワーキング・グループの体制整備について。",
+            "legislationName": null,
+            "speechOrders": [
+              10,
+              11
+            ]
+          },
+          "speechOrders": [
+            10,
+            11
+          ],
+          "input_hash": "sha256:f7993b93e269ce6d1a510acc7eaadb3d45c7c6e87e3c78d2bf4a21489cad009d"
+        },
+        {
+          "custom_id": "s_e58da170bf83_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "規制・制度改革の取組の方向性と委員意見表明",
+            "topicTag": "改革方針",
+            "topicColor": "#f97316",
+            "summary": "暮らしの不便や挑戦の意思を起点に改革を進める方針に沿い各委員が所信表明",
+            "contextDescription": "各委員が担当ワーキング・グループの分野（AI・デジタル、医療介護、地域活性化等）での課題認識を表明。",
+            "legislationName": null,
+            "speechOrders": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28
+            ]
+          },
+          "speechOrders": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "input_hash": "sha256:176a1b9d0c46e6a4b860a1e97b3bcad584a577f6544804e6e34fe33881ff5f5b"
+        },
+        {
+          "custom_id": "s_e58da170bf83_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "総理からの会議への期待表明",
+            "topicTag": "総理挨拶",
+            "topicColor": "#3b82f6",
+            "summary": "高市総理が国内投資実現に向けた規制・制度改革の重要性と優先的議論を要請",
+            "contextDescription": "新体制での規制改革推進会議初回に際し、内閣総理大臣が委員に向けて行った挨拶。",
+            "legislationName": null,
+            "speechOrders": [
+              29
+            ]
+          },
+          "speechOrders": [
+            29
+          ],
+          "input_hash": "sha256:40b8b334a7ac8420c53ecbbe6ab12b2807a1edbff8f0a50e7547367bea56c642"
+        }
+      ]
+    }
+  ]
+}
