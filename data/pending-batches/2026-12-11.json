@@ -1,0 +1,110 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-11",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01AAABR2eNSWnkKdxKaxFaER",
+      "submitted_at": "2026-12-19T00:36:07Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_決算委員会_2026-12-11_第1号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_c632a1369db4_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "決算委員会の開会・委員異動・理事選任",
+            "topicTag": "委員会運営",
+            "topicColor": "#6b7280",
+            "summary": "委員長挨拶、委員の異動報告、理事の補欠選任を行った",
+            "contextDescription": "国会の決算委員会の冒頭手続き。委員長挨拶、委員交代の報告、欠員理事の選任を行う。",
+            "legislationName": null,
+            "speechOrders": [
+              1,
+              2,
+              3
+            ]
+          },
+          "speechOrders": [
+            1,
+            2,
+            3
+          ],
+          "input_hash": "sha256:1564ca988afec911e94da921beae19e3ffd2146e0048bba2267d04050d8d0b48"
+        },
+        {
+          "custom_id": "s_c632a1369db4_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "令和七年度決算の概要説明",
+            "topicTag": "決算説明",
+            "topicColor": "#3b82f6",
+            "summary": "財務大臣が令和七年度の国の決算・国有財産の概要を説明した",
+            "contextDescription": "国の一年間の歳入歳出等をまとめた令和七年度決算について、財務大臣が国会に概要を報告する審議。",
+            "legislationName": null,
+            "speechOrders": [
+              7,
+              8
+            ]
+          },
+          "speechOrders": [
+            7,
+            8
+          ],
+          "input_hash": "sha256:2308b0d5f70eabb2d92d44ff5f1fb4d96c1dc609164bc7b1c8341b43c9f8fbd1"
+        },
+        {
+          "custom_id": "s_c632a1369db4_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "会計検査院による決算検査報告",
+            "topicTag": "検査報告",
+            "topicColor": "#3b82f6",
+            "summary": "会計検査院長が決算検査報告の誤り訂正と万博経費の検査結果を報告した",
+            "contextDescription": "会計検査院が国の決算や大阪・関西万博の経費執行状況を検査し、その結果を国会に報告する手続き。",
+            "legislationName": null,
+            "speechOrders": [
+              10,
+              13
+            ]
+          },
+          "speechOrders": [
+            10,
+            13
+          ],
+          "input_hash": "sha256:31f8d905bf95f3b47c2d2ab655d4192117fa6de99473452f4db991c581698f2b"
+        },
+        {
+          "custom_id": "s_c632a1369db4_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "国有財産管理に関する委員派遣報告",
+            "topicTag": "委員派遣",
+            "topicColor": "#6b7280",
+            "summary": "国家財政・国有財産管理の実情調査のため北海道へ派遣した委員団の視察結果を報告した",
+            "contextDescription": "決算委員会が国有財産管理の実態を調査するため北海道へ委員を派遣し、その視察内容を報告するもの。",
+            "legislationName": null,
+            "speechOrders": [
+              16
+            ]
+          },
+          "speechOrders": [
+            16
+          ],
+          "input_hash": "sha256:8fa701fd834cb9af1d5f1a8ce849892dcf9109b6e217103b7541c76aea602af2"
+        }
+      ]
+    }
+  ]
+}
