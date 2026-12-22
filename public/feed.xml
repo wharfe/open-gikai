@@ -5,7 +5,7 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:24:18 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 02:48:55 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>2026-W51 国会まとめ — 3件の議論</title>
@@ -16,19 +16,19 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W50 国会まとめ — 43件の議論</title>
+      <title>2026-W50 国会まとめ — 44件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W50</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W50</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>43件のスレッド、6委員会の議論をまとめました。Ｇ２０マイアミ・サミット出席等についての会見、｢安保関連三文書策定｣に向けた今後の対応についての会見、議院運営委員会ほか。</description>
+      <description>44件のスレッド、7委員会の議論をまとめました。Ｇ２０マイアミ・サミット出席等についての会見、｢安保関連三文書策定｣に向けた今後の対応についての会見、議院運営委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W49 国会まとめ — 43件の議論</title>
+      <title>2026-W49 国会まとめ — 67件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W49</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W49</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>43件のスレッド、6委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
+      <description>67件のスレッド、8委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -142,6 +142,14 @@
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <description>国家財政・国有財産管理の実情調査のため北海道へ派遣した委員団の視察結果を報告した（国会会議録・2026.12.11・1発言）</description>
       <category>決算委員会</category>
+    </item>
+    <item>
+      <title>会期延長案への反対討論 — 本会議</title>
+      <link>https://open-gikai.net/t/t_20261211_c6b50e_10</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261211_c6b50e_10</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>会期を11日間延長する議案に各会派が反対の立場から討論した（国会会議録・2026.12.11・3発言）</description>
+      <category>本会議</category>
     </item>
     <item>
       <title>ロシアで拘束された今井裕紀記者の勾留延長と政府対応 — ロシアにおける邦人拘束事案についての会見</title>
@@ -429,14 +437,6 @@
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_03</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
       <description>三文書改定を控え防衛費の所要額が未公表で与党にも示されず、財源確保も議論に（国会会議録・2026.12.04・7発言）</description>
-      <category>安全保障委員会</category>
-    </item>
-    <item>
-      <title>防衛省のAI活用と技術的自律性 — 安全保障委員会</title>
-      <link>https://open-gikai.net/t/t_20261204_29c858_04</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_04</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>ディフェンスAIビジョンで海外AI依存からの脱却と主体的な運用継続能力確保を議論（国会会議録・2026.12.04・4発言）</description>
       <category>安全保障委員会</category>
     </item>
   </channel>

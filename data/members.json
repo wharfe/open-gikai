@@ -35189,5 +35189,51 @@
         "url": "https://www.google.com/search?q=%E7%9F%B3%E4%BA%95%E6%B5%A9%E9%83%8E+site%3Ax.com+OR+site%3Atwitter.com"
       }
     ]
+  },
+  "m_5899dbc4": {
+    "id": "m_5899dbc4",
+    "name": "古川大輔",
+    "party": null,
+    "role": "海上保安庁警備救難部長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "海上保安庁の発言者一覧",
+        "url": "/gov/jcg"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%8F%A4%E5%B7%9D%E5%A4%A7%E8%BC%94+%E6%B5%B7%E4%B8%8A%E4%BF%9D%E5%AE%89%E5%BA%81"
+      }
+    ]
+  },
+  "hosakayasushi": {
+    "id": "hosakayasushi",
+    "name": "穂坂泰",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E7%A9%82%E5%9D%82%E6%B3%B0"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E7%A9%82%E5%9D%82%E6%B3%B0+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E7%A9%82%E5%9D%82%E6%B3%B0+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
   }
 }
