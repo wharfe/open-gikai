@@ -1,0 +1,434 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-03",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01MxiGB2wNKg4sFUEQSPuqTR",
+      "submitted_at": "2026-12-22T02:41:35Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_経済産業委員会_2026-12-03_第8号",
+      "outcome": {
+        "result": null,
+        "resolution": "附帯決議あり",
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_4853ecda225c_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "ナフサの安定供給と備蓄体制",
+            "topicTag": "ナフサ",
+            "topicColor": "#3b82f6",
+            "summary": "中東依存の高いナフサ供給網の多角化と、揮発性ゆえ困難な備蓄制度の在り方を議論",
+            "contextDescription": "石油化学製品原料ナフサは中東依存度が高く、ホルムズ海峡危機で供給途絶リスクが顕在化した。",
+            "legislationName": null,
+            "speechOrders": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "speechOrders": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "input_hash": "sha256:24672c8d63a75a11505461435a34c77e5ab160d4e158e1440df9fe4c05af698b"
+        },
+        {
+          "custom_id": "s_4853ecda225c_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "石油国家備蓄基地の老朽化と機能",
+            "topicTag": "石油備蓄",
+            "topicColor": "#3b82f6",
+            "summary": "中東情勢対応で機能した国家備蓄制度の老朽化対策と基地更新の必要性を質疑",
+            "contextDescription": "石油危機対応のため国が保有する国家備蓄基地は建設から約40年が経過し老朽化が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25
+            ]
+          },
+          "speechOrders": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "input_hash": "sha256:9476d1f51265666e9119deeed5c62ede8058fa4ea2836e4c9b8d7b7181138471"
+        },
+        {
+          "custom_id": "s_4853ecda225c_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "高レベル放射性廃棄物の最終処分地選定",
+            "topicTag": "核廃棄物",
+            "topicColor": "#ef4444",
+            "summary": "フィンランドの処分場稼働を参考に、日本の処分地選定の遅れと搬出期限遵守を議論",
+            "contextDescription": "原発の使用済み核燃料から出る高レベル放射性廃棄物の最終処分地選定は地域理解が得られず難航している。",
+            "legislationName": "特定放射性廃棄物の最終処分に関する法律",
+            "speechOrders": [
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43
+            ]
+          },
+          "speechOrders": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ],
+          "input_hash": "sha256:9cad7f27bf919b6c892e1e80c1c7c7096b2a95dff1c3e99b6af2e23cfa11570c"
+        },
+        {
+          "custom_id": "s_4853ecda225c_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "消費税率引下げに伴うPOSレジ改修支援",
+            "topicTag": "レジ改修",
+            "topicColor": "#3b82f6",
+            "summary": "飲食料品の消費税引下げに伴うレジ改修の期間確保・補助・価格転嫁の在り方を議論",
+            "contextDescription": "飲食料品の消費税率を臨時的に引き下げる施策に伴い、小売店のレジ・POSシステム改修が急務となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56
+            ]
+          },
+          "speechOrders": [
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ],
+          "input_hash": "sha256:c255b6b29c455ebbdd4aa6884e45682bcf03b990ce0d1c5b98a6b3c19f42e2c6"
+        },
+        {
+          "custom_id": "s_4853ecda225c_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "エアコン新省エネ基準による価格上昇の影響",
+            "topicTag": "エアコン",
+            "topicColor": "#22c55e",
+            "summary": "2027年度エアコン新省エネ基準による価格上昇が低所得世帯や国内メーカーに与える影響を懸念",
+            "contextDescription": "2027年度から適用される家庭用エアコンの新たな省エネ基準（トップランナー制度）が価格上昇を招くとされる。",
+            "legislationName": null,
+            "speechOrders": [
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66
+            ]
+          },
+          "speechOrders": [
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ],
+          "input_hash": "sha256:e943357a4f3907f67fd05af6592959355d1b59ef1d1b96963cad4a6b5fda5e4e"
+        },
+        {
+          "custom_id": "s_4853ecda225c_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "フィジカルAI・ロボットの産業活用",
+            "topicTag": "フィジカルAI",
+            "topicColor": "#3b82f6",
+            "summary": "フィジカルAIの実装支援、成長資金、サービスロボット普及と事故責任の明確化を議論",
+            "contextDescription": "現実世界で作動するフィジカルAIは介護・製造など人手不足分野での活用が期待される成長戦略の柱。",
+            "legislationName": null,
+            "speechOrders": [
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83
+            ]
+          },
+          "speechOrders": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83
+          ],
+          "input_hash": "sha256:dbb3239749a39a6b9e1e0bc9a0bd1951afddaae8ee9521f94eee0e84e4a7e274"
+        },
+        {
+          "custom_id": "s_4853ecda225c_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "バイオ燃料の輸入依存とカーボンニュートラル評価",
+            "topicTag": "バイオ燃料",
+            "topicColor": "#22c55e",
+            "summary": "バイオエタノールの全量輸入依存と製造過程のCO2排出を踏まえ、脱炭素効果に疑問を呈す",
+            "contextDescription": "ガソリンに混合するバイオエタノールはカーボンニュートラル燃料とされるが、製造・輸送過程の排出や輸入依存が課題。",
+            "legislationName": null,
+            "speechOrders": [
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94
+            ]
+          },
+          "speechOrders": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94
+          ],
+          "input_hash": "sha256:b21e3e93b2a2901832dc9facbef1e3467885487e1e812d67a2f7ac14b3bbfc58"
+        },
+        {
+          "custom_id": "s_4853ecda225c_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "電気料金の国際比較とエネルギー基本計画見直し",
+            "topicTag": "電気料金",
+            "topicColor": "#22c55e",
+            "summary": "アジア諸国と比べ高い日本の電気料金を踏まえ、再エネ比率見直しと第8次エネルギー基本計画を議論",
+            "contextDescription": "日本の産業用電気料金は近隣アジア諸国より高く、再エネ拡大とのコスト関係が論点となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105
+            ]
+          },
+          "speechOrders": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105
+          ],
+          "input_hash": "sha256:f54c84be3cb731c4e6a7dd901733d9189fa203093a3ae41c3f2006f08467be8f"
+        },
+        {
+          "custom_id": "s_4853ecda225c_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "最低賃金の地域間格差と介護職員の処遇改善",
+            "topicTag": "最低賃金",
+            "topicColor": "#8b5cf6",
+            "summary": "最低賃金の地域間格差や介護職員の賃金水準の低さとその改善策を質疑",
+            "contextDescription": "最低賃金は地域ごとに決定され格差が存在し、介護職員は全産業平均より賃金が低い状況が続く。",
+            "legislationName": null,
+            "speechOrders": [
+              106,
+              107,
+              108,
+              109
+            ]
+          },
+          "speechOrders": [
+            106,
+            107,
+            108,
+            109
+          ],
+          "input_hash": "sha256:acf2e0fca0be4e11d14bb063b55a315a48d8a2a45064e7c939165c5f6162b490"
+        },
+        {
+          "custom_id": "s_4853ecda225c_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "原油等調達多角化法等の附帯決議履行と情報公開",
+            "topicTag": "附帯決議",
+            "topicColor": "#6366f1",
+            "summary": "可決された原油調達多角化関連法の附帯決議履行、価格転嫁影響や実績公表の期限明確化を求める",
+            "contextDescription": "原油等の調達先多角化とリスク低減を図る法案が可決され、附帯決議に基づく国民への説明責任が問われている。",
+            "legislationName": "原油等の調達の多角化を図るための石油備蓄の確保等に関する法律及び貿易保険法の一部を改正する法律",
+            "speechOrders": [
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122
+            ]
+          },
+          "speechOrders": [
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122
+          ],
+          "input_hash": "sha256:3017e41427d11a0ad4dbd8739b56778a8c53d5b122265e31d600f49994bc5dd7"
+        }
+      ]
+    }
+  ]
+}
