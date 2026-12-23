@@ -83,6 +83,15 @@
         "家族や関係者と緊密に連携しながら全力で取り組む"
       ],
       "status": "ongoing"
-    }
+    },
+    "relatedThreads": [
+      {
+        "threadId": "t_20261202_f3cf74_11",
+        "relationship": "関連議論",
+        "topic": "権威主義国家による邦人拘束問題",
+        "committee": "外務委員会",
+        "date": "2026.12.02"
+      }
+    ]
   }
 ]

@@ -8200,6 +8200,13 @@
         "topic": "再保険市場の構造と国際連携の必要性",
         "committee": "経済産業委員会",
         "date": "2026.11.26"
+      },
+      {
+        "threadId": "t_20261203_4853ec_02",
+        "relationship": "関連議論",
+        "topic": "石油国家備蓄基地の老朽化と機能",
+        "committee": "経済産業委員会",
+        "date": "2026.12.03"
       }
     ]
   },
@@ -10185,6 +10192,13 @@
         "topic": "パワーGXとアジア連携（AZEC・パワー・アジア）による強靱化",
         "committee": "経済産業委員会",
         "date": "2026.11.19"
+      },
+      {
+        "threadId": "t_20261203_4853ec_07",
+        "relationship": "関連議論",
+        "topic": "バイオ燃料の輸入依存とカーボンニュートラル評価",
+        "committee": "経済産業委員会",
+        "date": "2026.12.03"
       }
     ]
   },
@@ -10791,6 +10805,13 @@
         "topic": "関文科大臣のパーティー券・政治資金問題",
         "committee": "消費税・支援金法案に関する特別委員会",
         "date": "2026.11.16"
+      },
+      {
+        "threadId": "t_20261203_4853ec_06",
+        "relationship": "関連議論",
+        "topic": "フィジカルAI・ロボットの産業活用",
+        "committee": "経済産業委員会",
+        "date": "2026.12.03"
       }
     ]
   },
@@ -10969,6 +10990,13 @@
         "topic": "石油代替燃料・省エネ政策の地域性と展開",
         "committee": "経済産業委員会",
         "date": "2026.11.25"
+      },
+      {
+        "threadId": "t_20261203_4853ec_07",
+        "relationship": "関連議論",
+        "topic": "バイオ燃料の輸入依存とカーボンニュートラル評価",
+        "committee": "経済産業委員会",
+        "date": "2026.12.03"
       }
     ]
   },
@@ -11329,6 +11357,148 @@
         "topic": "労働環境改善章とEPAの総括評価",
         "committee": "外務委員会",
         "date": "2026.11.04"
+      },
+      {
+        "threadId": "t_20261203_4853ec_06",
+        "relationship": "関連議論",
+        "topic": "フィジカルAI・ロボットの産業活用",
+        "committee": "経済産業委員会",
+        "date": "2026.12.03"
+      }
+    ]
+  },
+  {
+    "id": "t_20261125_048b93_49",
+    "date": "2026.11.25",
+    "committee": "本会議",
+    "house": "参議院",
+    "topic": "元内閣総理大臣福田康夫氏への弔詞",
+    "topicTag": "弔詞",
+    "topicColor": "#6b7280",
+    "summary": "元首相福田康夫氏の逝去に際し、院議で弔詞をささげることを決定",
+    "source": "ndl",
+    "sourceLabel": "国会会議録",
+    "context": {
+      "description": "2025年10月に逝去した元内閣総理大臣福田康夫氏に対する哀悼の意を表す国会の儀礼的手続き。",
+      "links": [
+        {
+          "label": "会議録全文（NDL）",
+          "url": "https://kokkai.ndl.go.jp/txt/122215254X00720261125"
+        }
+      ],
+      "news": [
+        {
+          "title": "福田康夫元首相が90歳で死去「あなたとは違うんです」発言に透けて見えた“オールド・シティボーイ”の素顔",
+          "url": "https://news.livedoor.com/article/detail/32678189/",
+          "source": "livedoor ニュース",
+          "pubDate": "Wed, 28 Oct 2026 01:40:00 GMT",
+          "image": "https://image.news.livedoor.com/newsimage/stf/5/1/51347_1581_b08056b0_a1d288aa.jpg"
+        }
+      ]
+    },
+    "speeches": [
+      {
+        "memberId": "sekiguchimasakazu",
+        "tension": "割込み",
+        "keywords": [
+          "弔詞"
+        ],
+        "quote": "元内閣総理大臣福田康夫君は、去る十月二十二日逝去されました。",
+        "raw": "○議長（関口昌一君）　これより会議を開きます。\r\n　元内閣総理大臣福田康夫君は、去る十月二十二日逝去されました。誠に痛惜の極みであり、哀悼の念に堪えません。\r\n　つきましては、この際、院議をもって同君に対し弔詞をささげることにいたしたいと存じますが、御異議ございませんか。\r\n　　　〔「異議なし」と呼ぶ者あり〕",
+        "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215254X00720261125/1",
+        "summaries": {
+          "easy": "元総理大臣の福田康夫さんが亡くなった。議長が院全体で弔いの言葉を贈ると提案した。",
+          "teen": "元内閣総理大臣の福田康夫氏が10月22日に逝去。議長が院議として弔詞（お悔やみの言葉）を贈ることを提案し、異議なしで了承された。",
+          "adult": "元内閣総理大臣福田康夫氏の逝去を受け、議長が院議による弔詞贈呈を提案、異議なく了承。"
+        }
+      }
+    ],
+    "outcome": {
+      "result": null,
+      "resolution": null,
+      "commitments": [],
+      "status": "ongoing"
+    }
+  },
+  {
+    "id": "t_20261125_048b93_50",
+    "date": "2026.11.25",
+    "committee": "本会議",
+    "house": "参議院",
+    "topic": "商法及び国際海上物品運送法改正案（電子船荷証券等の制度創設）",
+    "topicTag": "電子船荷証券",
+    "topicColor": "#6366f1",
+    "summary": "電子商取引拡大に対応し、電子倉荷証券・船荷証券等の制度を創設する法案を可決",
+    "source": "ndl",
+    "sourceLabel": "国会会議録",
+    "context": {
+      "description": "電子商取引の拡大に対応するため、紙の倉荷証券・船荷証券に代わる電磁的記録制度を設ける法案。",
+      "links": [
+        {
+          "label": "会議録全文（NDL）",
+          "url": "https://kokkai.ndl.go.jp/txt/122215254X00720261125"
+        },
+        {
+          "label": "商法及び国際海上物品運送法（法令検索）",
+          "url": "https://www.google.com/search?q=%E5%95%86%E6%B3%95%E5%8F%8A%E3%81%B3%E5%9B%BD%E9%9A%9B%E6%B5%B7%E4%B8%8A%E7%89%A9%E5%93%81%E9%81%8B%E9%80%81%E6%B3%95+site%3Alaws.e-gov.go.jp"
+        }
+      ],
+      "news": [
+        {
+          "title": "船貨物の受け渡し証明を電子化、改正商法が成立 貿易手続き円滑に",
+          "url": "https://www.nikkei.com/article/DGXZQOUA243LG0U6A121C2000000/",
+          "source": "日本経済新聞",
+          "pubDate": "Wed, 25 Nov 2026 03:54:00 GMT",
+          "image": "https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO3923079024112026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;h=630&amp;w=1200&amp;s=c4a1e89d3537cf853f4697e06008a495"
+        },
+        {
+          "title": "「船荷証券」を電子データでやり取りへ 貨物の先着防いで貿易円滑に 改正法成立",
+          "url": "https://www.sankei.com/article/20261125-FL6XTYUW3FMEZKTY7UQMRFNZHA/",
+          "source": "産経新聞",
+          "pubDate": "Wed, 25 Nov 2026 06:47:00 GMT",
+          "image": "https://www.sankei.com/resizer/v2/2DULDRP4J5NALGCXZUWMCJ2S7Y.jpg?auth=c5b7f5186845691824f19168498b0fc220f9ce51873dcbc6516d0d201ff317df&amp;quality=50&amp;focal=2658%2C831&amp;width=1200&amp;height=675"
+        },
+        {
+          "title": "海上貿易の書類デジタル化へ 商法改正案を閣議決定",
+          "url": "https://www.jiji.com/jc/article?k=2026102300213&g=pol",
+          "source": "時事ドットコム",
+          "pubDate": "Thu, 22 Oct 2026 16:40:00 GMT",
+          "image": "https://www.jiji.com/news2/kiji_photos/202610/20261023at53S_o.jpg"
+        }
+      ]
+    },
+    "speeches": [
+      {
+        "memberId": "takeuchishinji",
+        "tension": "確認",
+        "keywords": [
+          "電子船荷証券",
+          "サイバーセキュリティ",
+          "電子倉荷証券"
+        ],
+        "quote": "質疑を終局し、採決の結果、本法律案は全会一致をもって原案どおり可決すべきものと決定いたしました。",
+        "raw": "○竹内真二君　ただいま議題となりました法律案につきまして、法務委員会における審査の経過と結果を御報告申し上げます。\r\n　本法律案は、近年の情報通信技術の進展に伴う電子商取引の拡大に対応するため、倉荷証券、船荷証券及び複合運送証券に代わる電磁的記録である電子倉荷証券記録、電子船荷証券記録及び電子複合運送証券記録に関する制度の創設等の措置を講じようとするものであります。\r\n　委員会におきましては、本法律案提出に至る経緯、本法律案の意義と効果、電子船荷証券記録を作成、管理する情報処理システムのサイバーセキュリティー対策等について質疑が行われましたが、その詳細は会議録によって御承知願います。\r\n　質疑を終局し、採決の結果、本法律案は全会一致をもって原案どおり可決すべきものと決定いたしました。\r\n　なお、本法律案に対し附帯決議が付されております。\r\n　以上、御報告申し上げます。（拍手）\r\n　　　　─────────────",
+        "sourceUrl": "https://kokkai.ndl.go.jp/txt/122215254X00720261125/4",
+        "summaries": {
+          "easy": "船荷証券などを電子化する新しい制度を作る法律。委員会は全員賛成で可決した。",
+          "teen": "倉荷証券・船荷証券・複合運送証券を電子記録に置き換える制度を新設する法案。情報システムのサイバーセキュリティー対策なども審議し、全会一致で可決。",
+          "adult": "電子船荷証券記録等の制度創設に関する法案。情報処理システムのサイバーセキュリティー対策を審議し、全会一致で可決、附帯決議付き。"
+        }
+      }
+    ],
+    "outcome": {
+      "result": null,
+      "resolution": null,
+      "commitments": [],
+      "status": "ongoing"
+    },
+    "relatedThreads": [
+      {
+        "threadId": "t_20261119_013876_27",
+        "relationship": "関連議論",
+        "topic": "電子船荷証券のセキュリティとプラットフォーム連携",
+        "committee": "法務委員会",
+        "date": "2026.11.19"
       }
     ]
   }

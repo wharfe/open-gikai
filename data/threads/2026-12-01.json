@@ -2678,6 +2678,27 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122213950X00720261201"
         }
+      ],
+      "news": [
+        {
+          "title": "AI、軍事利用は「人間に責任」 防衛省が活用推進基本方針見直し",
+          "url": "https://news.livedoor.com/article/detail/32913983/",
+          "source": "livedoor ニュース",
+          "pubDate": "Thu, 26 Nov 2026 17:29:00 GMT",
+          "image": "https://image.news.livedoor.com/newsimage/stf/4/b/4bd74_1675_d020edae356d90c098071ffaf083f343.jpg"
+        },
+        {
+          "title": "自衛隊、指揮統制に国産AI初導入へ 中国製モデルは“排除”し、情報分析や作戦判断を支援",
+          "url": "https://www.msn.com/ja-jp/news/other/%E8%87%AA%E8%A1%9B%E9%9A%8A-%E6%8C%87%E6%8F%AE%E7%B5%B1%E5%88%B6%E3%81%AB%E5%9B%BD%E7%94%A3ai%E5%88%9D%E5%B0%8E%E5%85%A5%E3%81%B8-%E4%B8%AD%E5%9B%BD%E8%A3%BD%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AF-%E6%8E%92%E9%99%A4-%E3%81%97-%E6%83%85%E5%A0%B1%E5%88%86%E6%9E%90%E3%82%84%E4%BD%9C%E6%88%A6%E5%88%A4%E6%96%AD%E3%82%92%E6%94%AF%E6%8F%B4/ar-AA29Oi93",
+          "source": "MSN",
+          "pubDate": "Mon, 10 Aug 2026 20:30:00 GMT"
+        },
+        {
+          "title": "自衛隊指揮に米AI導入へ 意思決定を支援、国産活用も",
+          "url": "https://news.livedoor.com/article/detail/32086758/",
+          "source": "livedoor ニュース",
+          "pubDate": "Mon, 17 Aug 2026 08:48:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -3102,6 +3123,29 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122213950X00720261201"
+        }
+      ],
+      "news": [
+        {
+          "title": "アップフロントグループ・山 直樹会長が小泉進次郎に550万円献金、ステマ騒動会社に600万円…小泉進次郎防衛相「政治とカネ ...",
+          "url": "https://bunshun.jp/articles/-/94721",
+          "source": "文春オンライン",
+          "pubDate": "Thu, 17 Dec 2026 14:00:00 GMT",
+          "image": "https://bunshun.jp/mwimgs/2/a/1200wm/img_2a11be99da70b8f18b86be953904d2f4847150.jpg"
+        },
+        {
+          "title": "小泉防衛大臣ら3閣僚「公職選挙法に違反しない」 衆院選めぐり国の事業請負企業から“献金”一部報道 「契約を承知せず」企業 ...",
+          "url": "https://newsdig.tbs.co.jp/articles/-/3116153",
+          "source": "TBS NEWS DIG",
+          "pubDate": "Fri, 27 Nov 2026 03:52:00 GMT",
+          "image": "https://newsdig.ismcdn.jp/mwimgs/c/d/1200w/img_cd574a4cb6bc4d82fa1096af720d0afb480140.jpg"
+        },
+        {
+          "title": "延長国会、「政治とカネ」で野党攻勢 17日特別委 関文科相を追及へ",
+          "url": "https://news.yahoo.co.jp/articles/56c1ac3e21ee5b6765b60ddc0f61dd20d6499881",
+          "source": "Yahoo!ニュース",
+          "pubDate": "Wed, 16 Dec 2026 22:00:00 GMT",
+          "image": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-00010000-doshin-000-1-view.jpg?exp=10800"
         }
       ]
     },
@@ -4893,6 +4937,13 @@
         "topic": "衆議院選挙制度改革法案（定数削減・比例配分見直し）に関する各会派意見表明",
         "committee": "政治改革に関する特別委員会",
         "date": "2026.11.18"
+      },
+      {
+        "threadId": "t_20261211_c6b50e_10",
+        "relationship": "関連議論",
+        "topic": "会期延長案への反対討論",
+        "committee": "本会議",
+        "date": "2026.12.11"
       }
     ]
   },

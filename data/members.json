@@ -35235,5 +35235,160 @@
         "url": "https://www.google.com/search?q=%E7%A9%82%E5%9D%82%E6%B3%B0+site%3Ax.com+OR+site%3Atwitter.com"
       }
     ]
+  },
+  "yamadamotoyasu": {
+    "id": "yamadamotoyasu",
+    "name": "山田基靖",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E7%94%B0%E5%9F%BA%E9%9D%96"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E5%B1%B1%E7%94%B0%E5%9F%BA%E9%9D%96+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E5%B1%B1%E7%94%B0%E5%9F%BA%E9%9D%96+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "ichitaniyuuichirou": {
+    "id": "ichitaniyuuichirou",
+    "name": "一谷勇一郎",
+    "party": "日本維新の会",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E4%B8%80%E8%B0%B7%E5%8B%87%E4%B8%80%E9%83%8E"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E4%B8%80%E8%B0%B7%E5%8B%87%E4%B8%80%E9%83%8E+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E4%B8%80%E8%B0%B7%E5%8B%87%E4%B8%80%E9%83%8E+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "m_c2b0bc21": {
+    "id": "m_c2b0bc21",
+    "name": "盛谷幸一郎",
+    "party": null,
+    "role": "厚生労働省大臣官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "厚生労働省の発言者一覧",
+        "url": "/gov/mhlw"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E7%9B%9B%E8%B0%B7%E5%B9%B8%E4%B8%80%E9%83%8E+%E5%8E%9A%E7%94%9F%E5%8A%B4%E5%83%8D%E7%9C%81"
+      }
+    ]
+  },
+  "kadahiroyuki": {
+    "id": "kadahiroyuki",
+    "name": "加田裕之",
+    "party": "自由民主党",
+    "role": "議員",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "Wikipedia",
+        "url": "https://ja.wikipedia.org/wiki/%E5%8A%A0%E7%94%B0%E8%A3%95%E4%B9%8B"
+      },
+      {
+        "label": "公式サイト検索",
+        "url": "https://www.google.com/search?q=%E5%8A%A0%E7%94%B0%E8%A3%95%E4%B9%8B+%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88"
+      },
+      {
+        "label": "X (Twitter) 検索",
+        "url": "https://www.google.com/search?q=%E5%8A%A0%E7%94%B0%E8%A3%95%E4%B9%8B+site%3Ax.com+OR+site%3Atwitter.com"
+      }
+    ]
+  },
+  "m_4fe960a5": {
+    "id": "m_4fe960a5",
+    "name": "中野宏和",
+    "party": null,
+    "role": "経済産業省大臣官房審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "経済産業省の発言者一覧",
+        "url": "/gov/meti"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E4%B8%AD%E9%87%8E%E5%AE%8F%E5%92%8C+%E7%B5%8C%E6%B8%88%E7%94%A3%E6%A5%AD%E7%9C%81"
+      }
+    ]
+  },
+  "m_942979b2": {
+    "id": "m_942979b2",
+    "name": "光地壱朗",
+    "party": null,
+    "role": "参議院事務局議事部長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E5%85%89%E5%9C%B0%E5%A3%B1%E6%9C%97+%E5%8F%82%E8%AD%B0%E9%99%A2%E4%BA%8B%E5%8B%99%E5%B1%80%E8%AD%B0%E4%BA%8B%E9%83%A8%E9%95%B7"
+      }
+    ]
+  },
+  "m_6b5bb122": {
+    "id": "m_6b5bb122",
+    "name": "佐野究一郎",
+    "party": null,
+    "role": "デジタル庁審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "デジタル庁の発言者一覧",
+        "url": "/gov/digital"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E4%BD%90%E9%87%8E%E7%A9%B6%E4%B8%80%E9%83%8E+%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E5%BA%81"
+      }
+    ]
   }
 }

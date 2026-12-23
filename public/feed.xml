@@ -5,7 +5,7 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 22 Dec 2026 02:48:55 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 01:37:10 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>2026-W51 国会まとめ — 3件の議論</title>
@@ -16,27 +16,27 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W50 国会まとめ — 44件の議論</title>
+      <title>2026-W50 国会まとめ — 77件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W50</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W50</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>44件のスレッド、7委員会の議論をまとめました。Ｇ２０マイアミ・サミット出席等についての会見、｢安保関連三文書策定｣に向けた今後の対応についての会見、議院運営委員会ほか。</description>
+      <description>77件のスレッド、9委員会の議論をまとめました。Ｇ２０マイアミ・サミット出席等についての会見、｢安保関連三文書策定｣に向けた今後の対応についての会見、議院運営委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W49 国会まとめ — 67件の議論</title>
+      <title>2026-W49 国会まとめ — 116件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W49</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W49</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>67件のスレッド、8委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
+      <description>116件のスレッド、10委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W48 国会まとめ — 132件の議論</title>
+      <title>2026-W48 国会まとめ — 134件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W48</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W48</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>132件のスレッド、10委員会の議論をまとめました。議院運営委員会、規制改革推進会議、外交防衛委員会ほか。</description>
+      <description>134件のスレッド、10委員会の議論をまとめました。議院運営委員会、規制改革推進会議、外交防衛委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -416,28 +416,28 @@
       <category>沖縄及び北方問題に関する特別委員会</category>
     </item>
     <item>
-      <title>豪雪地帯対策特別措置法改正案の提案趣旨説明 — 災害対策及び東日本大震災復興特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261204_571924_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_571924_01</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>豪雪地帯における除排雪支援のため特例地方債創設等を盛り込んだ改正案の趣旨説明（国会会議録・2026.12.04・1発言）</description>
-      <category>災害対策及び東日本大震災復興特別委員会</category>
+      <title>JOGMEC法改正の趣旨とパワーGX・地熱発電支援 — 経済産業委員会</title>
+      <link>https://open-gikai.net/t/t_20261208_be85f9_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261208_be85f9_01</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>中東情勢緊迫化を受け資源安定供給強化のためJOGMEC機能拡充の背景を議論（国会会議録・2026.12.08・5発言）</description>
+      <category>経済産業委員会</category>
     </item>
     <item>
-      <title>豪雪地帯対策特別措置法改正案への反対討論 — 災害対策及び東日本大震災復興特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261204_571924_02</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_571924_02</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>恒久的支援制度の必要性を訴え、特例地方債創設による改正案に反対（国会会議録・2026.12.04・1発言）</description>
-      <category>災害対策及び東日本大震災復興特別委員会</category>
+      <title>パイプライン出資とリスク管理 — 経済産業委員会</title>
+      <link>https://open-gikai.net/t/t_20261208_be85f9_02</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261208_be85f9_02</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原油パイプライン等出資・債務保証拡大に伴うリスク管理とガバナンスの徹底を議論（国会会議録・2026.12.08・4発言）</description>
+      <category>経済産業委員会</category>
     </item>
     <item>
-      <title>戦略三文書改定と防衛費の積算・財源 — 安全保障委員会</title>
-      <link>https://open-gikai.net/t/t_20261204_29c858_03</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261204_29c858_03</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>三文書改定を控え防衛費の所要額が未公表で与党にも示されず、財源確保も議論に（国会会議録・2026.12.04・7発言）</description>
-      <category>安全保障委員会</category>
+      <title>金属再生資源の製錬事業支援と経済安保 — 経済産業委員会</title>
+      <link>https://open-gikai.net/t/t_20261208_be85f9_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261208_be85f9_03</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>ブラックマス流出問題を踏まえ金属再生資源の製錬事業支援と経済安保上の意義を議論（国会会議録・2026.12.08・2発言）</description>
+      <category>経済産業委員会</category>
     </item>
   </channel>
 </rss>
