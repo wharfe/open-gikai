@@ -1,0 +1,113 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-26",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_012dXofV5aNPV3MvU7dHV8Nb",
+      "submitted_at": "2026-12-24T01:20:23Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_憲法審査会_2026-11-26_第6号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_f6ca9fa27d40_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "各会派からの質問への回答（自衛権・自衛隊明記）",
+            "topicTag": "質疑応答",
+            "topicColor": "#ef4444",
+            "summary": "自民・公明・維新・国民民主が前回質問に回答し自衛権行使の範囲等を説明",
+            "contextDescription": "憲法審査会で各会派が前回提示された質問に順次回答する形式の討議。",
+            "legislationName": null,
+            "speechOrders": [
+              1,
+              2,
+              4,
+              6,
+              8
+            ]
+          },
+          "speechOrders": [
+            1,
+            2,
+            4,
+            6,
+            8
+          ],
+          "input_hash": "sha256:2a233c4a6fc16449c7db9f70fa5856ff558b7d47c1b9ebafbe3ce654be90a9aa"
+        },
+        {
+          "custom_id": "s_f6ca9fa27d40_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "九条・自衛隊明記に関する各会派発言（一巡目）",
+            "topicTag": "九条明記",
+            "topicColor": "#ef4444",
+            "summary": "九条改正や自衛隊明記について各会派が立場を表明し論点を整理",
+            "contextDescription": "憲法9条に自衛隊の存在を明記するか等を巡る各党の立場表明と議論整理。",
+            "legislationName": null,
+            "speechOrders": [
+              9,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22
+            ]
+          },
+          "speechOrders": [
+            9,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22
+          ],
+          "input_hash": "sha256:8590e898b76ab3f2fbd84fd9c840f521fa0fa2b4fedcc543323b5652bf9e2730"
+        },
+        {
+          "custom_id": "s_f6ca9fa27d40_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "九条・自衛隊位置づけに関する委員自由討議",
+            "topicTag": "自由討議",
+            "topicColor": "#ef4444",
+            "summary": "委員各位が九条と自衛隊の位置づけについて具体的論点を深掘りし質問",
+            "contextDescription": "各委員が名乗りを上げて発言する自由討議形式で、専守防衛や自衛権の範囲等を議論。",
+            "legislationName": null,
+            "speechOrders": [
+              23,
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "speechOrders": [
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "input_hash": "sha256:27b0761d2bed0c15998b5f991dbd0b2078a63707b24aa8faf44aa29f57055a87"
+        }
+      ]
+    }
+  ]
+}
