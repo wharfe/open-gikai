@@ -1,0 +1,418 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-08",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_01BeqzDnzSAjEcTCk1kqakor",
+      "submitted_at": "2026-12-24T01:26:57Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "参議院_環境委員会_2026-12-08_第5号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_d532f6db85e0_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "COP31（気候変動枠組条約締約国会議）の成果と評価",
+            "topicTag": "COP31",
+            "topicColor": "#22c55e",
+            "summary": "合意文書不採択に終わったCOP31の評価、米中露会談の影響、緩和策の遅れを議論",
+            "contextDescription": "トルコで開催された国連気候変動枠組条約第31回締約国会議。合意文書採択に至らなかった異例の会合。",
+            "legislationName": null,
+            "speechOrders": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "speechOrders": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16
+          ],
+          "input_hash": "sha256:95d467d7e4303b35eb508abfd4edc89ff03d5cc9a95333eddb2d81308aabed9a"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "生物多様性条約COP17とネイチャーポジティブ",
+            "topicTag": "生物多様性",
+            "topicColor": "#22c55e",
+            "summary": "生物多様性条約COP17での日本の貢献とネイチャーポジティブ思想の浸透度を議論",
+            "contextDescription": "アルメニアで開催された生物多様性条約第17回締約国会議。昆明・モントリオール枠組の中間評価が焦点。",
+            "legislationName": null,
+            "speechOrders": [
+              17,
+              18,
+              19,
+              20,
+              21
+            ]
+          },
+          "speechOrders": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "input_hash": "sha256:1ba06f422e85d75642dfe26f53d571d5a085e3c7d74cbd4d44cf99193e3029f7"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "電力需要増加に伴う電源・送配電網整備",
+            "topicTag": "電力整備",
+            "topicColor": "#3b82f6",
+            "summary": "データセンター等の電力需要急増に対応する人材・設備・資金確保策を質疑",
+            "contextDescription": "COP31での電化目標やDX進展を背景に、将来の電力安定供給に向けたインフラ整備の課題。",
+            "legislationName": "電気事業法",
+            "speechOrders": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32
+            ]
+          },
+          "speechOrders": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "input_hash": "sha256:fbfe30cb3a8bd38e60ad53b55b6fa6cabb806d5f90d853d40faa2601ac0c72c2"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "環境大臣への政治資金寄附問題",
+            "topicTag": "政治資金",
+            "topicColor": "#6b7280",
+            "summary": "環境大臣の自民党支部が選挙直前に国事業請負企業から寄附を受けた問題を追及",
+            "contextDescription": "笹川環境大臣が代表を務める自民党支部が公示直前に企業献金を受けたとする報道に関する質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              33,
+              34,
+              35,
+              36
+            ]
+          },
+          "speechOrders": [
+            33,
+            34,
+            35,
+            36
+          ],
+          "input_hash": "sha256:4e3a2e3ea3a93b696b3e360a48bf733db65ee5c40b4e092f239ec87866c16fb9"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "プラスチック資源循環と再生材利用",
+            "topicTag": "プラ循環",
+            "topicColor": "#22c55e",
+            "summary": "再生プラスチックの7割が海外輸出される現状と国内市場整備、目標見直しを議論",
+            "contextDescription": "プラスチック資源循環戦略に基づく再生利用目標（マイルストーン）の達成状況と国内市場育成策。",
+            "legislationName": "プラスチック資源循環促進法",
+            "speechOrders": [
+              37,
+              38,
+              39,
+              40,
+              41
+            ]
+          },
+          "speechOrders": [
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "input_hash": "sha256:f7a238e807ad3ecf24e499a548186bcd671e2c7fca08c15b1ae7337dbdc5a687"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "学校ビオトープの設置と維持管理",
+            "topicTag": "ビオトープ",
+            "topicColor": "#f59e0b",
+            "summary": "学校ビオトープの意義と維持管理を担う人材・専門性の課題を質疑",
+            "contextDescription": "子どもが自然と触れ合う場として学校に設置されるビオトープの整備・維持管理体制の在り方。",
+            "legislationName": null,
+            "speechOrders": [
+              41,
+              42,
+              43,
+              44
+            ]
+          },
+          "speechOrders": [
+            41,
+            42,
+            43,
+            44
+          ],
+          "input_hash": "sha256:daa1dde2bb079f85a8991c2ffb1c27267a04b7d122211796c3a2b597dc6f56fc"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "石綿健康被害救済制度の運用",
+            "topicTag": "石綿救済",
+            "topicColor": "#8b5cf6",
+            "summary": "石綿健康被害救済制度の医療費請求期限や続発症への給付対応を確認",
+            "contextDescription": "労災対象外のアスベスト（石綿）健康被害者を救済する制度。医療費・療養手当等を支給。",
+            "legislationName": "石綿による健康被害の救済に関する法律",
+            "speechOrders": [
+              45,
+              46,
+              47
+            ]
+          },
+          "speechOrders": [
+            45,
+            46,
+            47
+          ],
+          "input_hash": "sha256:1a8f3792e8e2c54ede641ec27eabff92c73996d5d61df65830dd4182c2bf74ef"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "COP31での脱化石燃料をめぐる各国対立",
+            "topicTag": "脱化石",
+            "topicColor": "#22c55e",
+            "summary": "脱化石燃料方針を巡る各国対立と日本政府の消極姿勢との指摘を議論",
+            "contextDescription": "COP28で決定された化石燃料からの移行方針について、COP31での各国対応と日本の姿勢。",
+            "legislationName": null,
+            "speechOrders": [
+              48,
+              49,
+              50,
+              51,
+              52
+            ]
+          },
+          "speechOrders": [
+            48,
+            49,
+            50,
+            51,
+            52
+          ],
+          "input_hash": "sha256:2d6c1e58d6b0b54ccaff13a8dde59e884b77a77310a271a76c9f39b3ce17ee11"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "外国人労働者増加と鳥獣保護・ごみ問題",
+            "topicTag": "外国人対応",
+            "topicColor": "#6b7280",
+            "summary": "外国人材増加に伴う鳥獣保護規制違反やごみ出し問題への多言語対応の実効性を追及",
+            "contextDescription": "技能実習生等の外国人材増加地域で生じる鳥獣保護法違反やごみ出しルール未徹底の問題。",
+            "legislationName": null,
+            "speechOrders": [
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ]
+          },
+          "speechOrders": [
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "input_hash": "sha256:ed72358a545018eabeb534aff5cf738a392a2ff25208c39903b95c1922a1cdcb"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "水俣病被害者救済と農業廃棄物資源循環",
+            "topicTag": "水俣/廃棄物",
+            "topicColor": "#8b5cf6",
+            "summary": "水俣病被害者救済新法案の背景と、宮古島等の農業廃棄物再資源化支援策を議論",
+            "contextDescription": "水俣病被害者救済に関する新法案提出を受けた質疑と、農業系廃棄物の地域資源循環支援策。",
+            "legislationName": "水俣病被害者救済新法案",
+            "speechOrders": [
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67
+            ]
+          },
+          "speechOrders": [
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67
+          ],
+          "input_hash": "sha256:abaa0052c2c6a9ca53ab9123bafdd770d4e662524e7b83343b6a65a7a8187bca"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "沖縄米軍基地由来のPFOS汚染と水の安全",
+            "topicTag": "PFOS",
+            "topicColor": "#ef4444",
+            "summary": "嘉手納基地等でのPFOS検出と米軍廃水対応、日本政府の健康保護責任を追及",
+            "contextDescription": "在日米軍施設周辺で検出される有機フッ素化合物（PFOS）による水質汚染と住民の健康影響問題。",
+            "legislationName": null,
+            "speechOrders": [
+              68,
+              69,
+              70,
+              71
+            ]
+          },
+          "speechOrders": [
+            68,
+            69,
+            70,
+            71
+          ],
+          "input_hash": "sha256:1f8afa5da675acd49e5ddc13e15f91a4ca5b3862e776fe62851b86ab8604cdd0"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "水俣病公健法認定と政治解決の補償格差",
+            "topicTag": "水俣補償",
+            "topicColor": "#8b5cf6",
+            "summary": "公健法認定と政治解決における水俣病補償額の大きな格差と国の責任を追及",
+            "contextDescription": "公害健康被害補償法に基づく水俣病患者認定と、政治解決による被害者認定の補償額の違い。",
+            "legislationName": "公害健康被害の補償等に関する法律",
+            "speechOrders": [
+              72,
+              73,
+              74,
+              75,
+              76
+            ]
+          },
+          "speechOrders": [
+            72,
+            73,
+            74,
+            75,
+            76
+          ],
+          "input_hash": "sha256:8b0f93f54c758e4de974241bcd2f6eeabb44ce043e3f753bef5cf7d53895392c"
+        },
+        {
+          "custom_id": "s_d532f6db85e0_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "SAF（持続可能な航空燃料）製造投資と林業活性化",
+            "topicTag": "SAF/林業",
+            "topicColor": "#3b82f6",
+            "summary": "ENEOS和歌山のSAF製造投資決定と木材利用拡大、J-クレジットによる林業振興を議論",
+            "contextDescription": "航空分野脱炭素化に必要なSAF（持続可能な航空燃料）の国内製造拡大と、森林資源活用策。",
+            "legislationName": null,
+            "speechOrders": [
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86
+            ]
+          },
+          "speechOrders": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "input_hash": "sha256:b99e8de7bb3423771efb57639445f5a3cbec71c43c2eafb343c146f1c2da5a51"
+        }
+      ]
+    },
+    {
+      "meeting_id": "衆議院_議院運営委員会国会法改正等及び国会改革に関する小委員会_2026-12-08_第8号",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": []
+    }
+  ]
+}
