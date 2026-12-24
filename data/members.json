@@ -35390,5 +35390,47 @@
         "url": "https://www.google.com/search?q=%E4%BD%90%E9%87%8E%E7%A9%B6%E4%B8%80%E9%83%8E+%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E5%BA%81"
       }
     ]
+  },
+  "m_e7f823af": {
+    "id": "m_e7f823af",
+    "name": "蔵持京治",
+    "party": null,
+    "role": "観光庁次長",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "観光庁の発言者一覧",
+        "url": "/gov/jta"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E8%94%B5%E6%8C%81%E4%BA%AC%E6%B2%BB+%E8%A6%B3%E5%85%89%E5%BA%81"
+      }
+    ]
+  },
+  "m_ef00607f": {
+    "id": "m_ef00607f",
+    "name": "梶山正司",
+    "party": null,
+    "role": "文化庁審議官",
+    "district": null,
+    "since": null,
+    "bio": "",
+    "stance": [],
+    "rank": "member",
+    "links": [
+      {
+        "label": "文化庁の発言者一覧",
+        "url": "/gov/bunka"
+      },
+      {
+        "label": "所属・経歴を検索",
+        "url": "https://www.google.com/search?q=%E6%A2%B6%E5%B1%B1%E6%AD%A3%E5%8F%B8+%E6%96%87%E5%8C%96%E5%BA%81"
+      }
+    ]
   }
 }
