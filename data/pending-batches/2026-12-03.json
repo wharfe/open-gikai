@@ -1,0 +1,701 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-03",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_013C1T7HjDVJuQRA8Dra6jq3",
+      "submitted_at": "2026-12-25T01:16:14Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "衆議院_東日本大震災復興及び原子力問題調査特別委員会_2026-12-03_第4号",
+      "outcome": {
+        "result": null,
+        "resolution": "附帯決議あり",
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_f489145c9b08_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "原子力規制庁検査官の不適切言動と審査プロセスの独立性",
+            "topicTag": "規制独立",
+            "topicColor": "#6366f1",
+            "summary": "検査官の不適切発言問題を踏まえ、規制庁の行動規範や相談窓口、審査の独立性確保を追及",
+            "contextDescription": "原子力規制庁検査官が事業者に不適切な言動をした問題を受け、検査・審査の適正性や独立性確保の在り方が議論に。",
+            "legislationName": null,
+            "speechOrders": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          "speechOrders": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "input_hash": "sha256:2b5d59efd7d36109c997c420dcd09bc51307b078f8eeba1ba4c4a3dd6d1aecd8"
+        },
+        {
+          "custom_id": "s_f489145c9b08_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "政治とカネに関する質疑",
+            "topicTag": "政治資金",
+            "topicColor": "#6b7280",
+            "summary": "復興大臣に政治資金パーティー開催や官僚招待の有無を確認",
+            "contextDescription": "政治資金パーティーをめぐる政治と金の問題が国民の注目を集める中、大臣自身の関与を確認する質疑。",
+            "legislationName": null,
+            "speechOrders": [
+              20,
+              21
+            ]
+          },
+          "speechOrders": [
+            20,
+            21
+          ],
+          "input_hash": "sha256:1f57e7a677500f51b7554c425d20f3e00a48f62c8e8bd4a7e37874609d5c93de"
+        },
+        {
+          "custom_id": "s_f489145c9b08_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "福島第一原発の燃料デブリ取り出しと廃炉ロードマップ",
+            "topicTag": "廃炉工程",
+            "topicColor": "#dc2626",
+            "summary": "デブリ試験的取り出しの進捗と2051年廃炉完了目標の実現可能性を議論",
+            "contextDescription": "福島第一原発の廃炉作業で最難関とされる燃料デブリ取り出しの進捗と、2051年までの廃止措置終了目標の見通し。",
+            "legislationName": null,
+            "speechOrders": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32
+            ]
+          },
+          "speechOrders": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ],
+          "input_hash": "sha256:b53b0135d7da197b371f43138d98c3a03e8f03c2cb48f5963f0148b3d7202fac"
+        },
+        {
+          "custom_id": "s_f489145c9b08_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "原子力規制庁職員のノーリターンルール",
+            "topicTag": "人事独立",
+            "topicColor": "#6366f1",
+            "summary": "規制庁職員の出身省庁復帰禁止ルール見直し議論と独立性確保の両立を追及",
+            "contextDescription": "原子力規制委員会・規制庁は独立性確保のため職員が出身省庁に戻らない「ノーリターンルール」を採用しているが、人材確保の観点から見直しが検討されている。",
+            "legislationName": null,
+            "speechOrders": [
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          },
+          "speechOrders": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48
+          ],
+          "input_hash": "sha256:bda806a5ba98545aa8bf3462c99209bfd9efac4df3ebb4f50a52d7db23b26644"
+        },
+        {
+          "custom_id": "s_f489145c9b08_04",
+          "thread_idx": 4,
+          "thread_info": {
+            "topic": "防災庁の災害関連死防止と被災者の心のケア",
+            "topicTag": "心のケア",
+            "topicColor": "#8b5cf6",
+            "summary": "避難生活のストレス軽減策と長期的な心のケア体制の重要性を議論",
+            "contextDescription": "防災庁発足を受け、災害関連死防止や避難生活での健康・尊厳確保、被災者への長期的な心理的ケア体制の整備が論点に。",
+            "legislationName": null,
+            "speechOrders": [
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58
+            ]
+          },
+          "speechOrders": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ],
+          "input_hash": "sha256:936b4492aab91f2f27f31921481a67396fee5577fdbe13824653f55efcb9ccc3"
+        },
+        {
+          "custom_id": "s_f489145c9b08_05",
+          "thread_idx": 5,
+          "thread_info": {
+            "topic": "除去土壌の県外最終処分と特定帰還居住区域",
+            "topicTag": "除染土壌",
+            "topicColor": "#dc2626",
+            "summary": "2045年県外最終処分の法的約束の実現可能性と帰還困難区域の将来像を追及",
+            "contextDescription": "福島の除染で生じた土壌は中間貯蔵後30年（2045年）までに県外で最終処分することが法律で定められているが、実現への道筋が課題。",
+            "legislationName": "中間貯蔵・環境安全事業株式会社法",
+            "speechOrders": [
+              59,
+              60,
+              61
+            ]
+          },
+          "speechOrders": [
+            59,
+            60,
+            61
+          ],
+          "input_hash": "sha256:d856b868f4ccdab1dfc258640db1fe603de4b19429080e0c306b804c8d8995ac"
+        },
+        {
+          "custom_id": "s_f489145c9b08_06",
+          "thread_idx": 6,
+          "thread_info": {
+            "topic": "福島ロボットテストフィールドの産業化",
+            "topicTag": "ロボット",
+            "topicColor": "#3b82f6",
+            "summary": "実証実験の実績を踏まえた産業転換・商品化の推進状況を確認",
+            "contextDescription": "福島浜通りに整備されたロボット実証拠点の、研究から商用化・産業化への橋渡しの進捗状況。",
+            "legislationName": null,
+            "speechOrders": [
+              62,
+              63,
+              64
+            ]
+          },
+          "speechOrders": [
+            62,
+            63,
+            64
+          ],
+          "input_hash": "sha256:dd6150a492c6c2b2cfbb5f6687fb039f729d399ce6917791d74d2ca00f2a7dad"
+        },
+        {
+          "custom_id": "s_f489145c9b08_07",
+          "thread_idx": 7,
+          "thread_info": {
+            "topic": "核融合エネルギーの安全規制整備",
+            "topicTag": "核融合",
+            "topicColor": "#3b82f6",
+            "summary": "開発中の核融合装置に対する規制の在り方と企業への相談体制を議論",
+            "contextDescription": "核融合エネルギーは従来原子炉と異なる安全特性を持つため、原子力規制委員会が新たな規制枠組みを検討している。",
+            "legislationName": null,
+            "speechOrders": [
+              66,
+              67,
+              68,
+              69,
+              70
+            ]
+          },
+          "speechOrders": [
+            66,
+            67,
+            68,
+            69,
+            70
+          ],
+          "input_hash": "sha256:2e92cb7c6da6d056ebbb1258a5c2ac739a5d2887d981e315fc80d21d4ba655d2"
+        },
+        {
+          "custom_id": "s_f489145c9b08_08",
+          "thread_idx": 8,
+          "thread_info": {
+            "topic": "F-REIの研究開発と産業化・医療応用",
+            "topicTag": "F-REI",
+            "topicColor": "#3b82f6",
+            "summary": "創薬・医療分野を含むF-REIの研究成果の実用化・産業化の進捗を確認",
+            "contextDescription": "福島国際研究教育機構（F-REI）は東北復興と科学技術力強化を目的とする創造的復興の中核拠点。",
+            "legislationName": null,
+            "speechOrders": [
+              71,
+              72,
+              73,
+              74,
+              75,
+              76
+            ]
+          },
+          "speechOrders": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76
+          ],
+          "input_hash": "sha256:a20c8850283970144bfaac9fc3107e1aa25b739e4360ae78c36aa57e02b216d8"
+        },
+        {
+          "custom_id": "s_f489145c9b08_09",
+          "thread_idx": 9,
+          "thread_info": {
+            "topic": "高レベル放射性廃棄物の地層処分",
+            "topicTag": "地層処分",
+            "topicColor": "#22c55e",
+            "summary": "幌延の国際研究拠点の意義と最終処分地選定プロセスの停滞を議論",
+            "contextDescription": "原子力発電で生じる高レベル放射性廃棄物の最終処分方法として地層処分が検討され、処分地選定が進められている。",
+            "legislationName": null,
+            "speechOrders": [
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92
+            ]
+          },
+          "speechOrders": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92
+          ],
+          "input_hash": "sha256:be36a03136cdc4b9fb8e551083d0a3fe77921ab4cdd3ddc981467edf97b19c2e"
+        },
+        {
+          "custom_id": "s_f489145c9b08_10",
+          "thread_idx": 10,
+          "thread_info": {
+            "topic": "半島地域の原子力防災とインフラ整備",
+            "topicTag": "原子力防災",
+            "topicColor": "#ef4444",
+            "summary": "能登半島地震の教訓を踏まえた避難道路整備と複合災害対応体制を追及",
+            "contextDescription": "能登半島地震では道路寸断等が発生し、半島特有の地理的制約を踏まえた原子力防災体制の強化が課題に。",
+            "legislationName": "原子力発電施設等立地地域の振興に関する特別措置法",
+            "speechOrders": [
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100
+            ]
+          },
+          "speechOrders": [
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "input_hash": "sha256:3aa2988a5fa9642d23857971f58a8b2720e3d2499d3fc9baa1c18e2dcff29331"
+        },
+        {
+          "custom_id": "s_f489145c9b08_11",
+          "thread_idx": 11,
+          "thread_info": {
+            "topic": "除去土壌の再生利用と最終処分場選定",
+            "topicTag": "再生利用",
+            "topicColor": "#22c55e",
+            "summary": "除去土壌の再生利用拡大と最終処分候補地選定プロセスの具体化を議論",
+            "contextDescription": "除染で生じた土壌を公共工事等で再利用する取組と、将来の最終処分場候補地選定の仕組みづくりが課題。",
+            "legislationName": null,
+            "speechOrders": [
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112
+            ]
+          },
+          "speechOrders": [
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112
+          ],
+          "input_hash": "sha256:2a4fcfa0695242d5a8a065a27c93d18add15ce5a5f0abca19a9ca46fa24fb321"
+        },
+        {
+          "custom_id": "s_f489145c9b08_12",
+          "thread_idx": 12,
+          "thread_info": {
+            "topic": "次世代革新炉と浮体式原子力発電",
+            "topicTag": "革新炉",
+            "topicColor": "#3b82f6",
+            "summary": "浮体式原子力発電の実用化に向けた規制整備の必要性を提起",
+            "contextDescription": "次世代革新炉開発の一環として浮体式原子力発電が国際的に注目されており、規制の枠組み整備が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              113,
+              114,
+              115,
+              116,
+              117,
+              118
+            ]
+          },
+          "speechOrders": [
+            113,
+            114,
+            115,
+            116,
+            117,
+            118
+          ],
+          "input_hash": "sha256:034d25cd016630cc5edd139659c99cf1ca831d9ece8da1c5d17c73d7272f480b"
+        },
+        {
+          "custom_id": "s_f489145c9b08_13",
+          "thread_idx": 13,
+          "thread_info": {
+            "topic": "被災地コミュニティ支援と漁業復興",
+            "topicTag": "漁業支援",
+            "topicColor": "#3b82f6",
+            "summary": "災害公営住宅の高齢者支援と不漁に苦しむ三陸漁業への対策を議論",
+            "contextDescription": "震災からの復興過程で、災害公営住宅の孤立防止やサケ・サンマ不漁に対する漁業者支援が課題となっている。",
+            "legislationName": null,
+            "speechOrders": [
+              121,
+              122,
+              123,
+              124,
+              125
+            ]
+          },
+          "speechOrders": [
+            121,
+            122,
+            123,
+            124,
+            125
+          ],
+          "input_hash": "sha256:ece8d10493648ff09919a1d42cd18c072b60fb4eaf4d49399eba366065c02a49"
+        },
+        {
+          "custom_id": "s_f489145c9b08_14",
+          "thread_idx": 14,
+          "thread_info": {
+            "topic": "風評対策と観光振興",
+            "topicTag": "風評対策",
+            "topicColor": "#3b82f6",
+            "summary": "ALPS処理水に伴う風評対策としての情報発信と観光誘客施策の成果を確認",
+            "contextDescription": "ALPS処理水海洋放出に伴う風評被害対策として、農林水産物PRや沿岸観光振興策が進められている。",
+            "legislationName": null,
+            "speechOrders": [
+              126,
+              127,
+              128,
+              129,
+              130,
+              131
+            ]
+          },
+          "speechOrders": [
+            126,
+            127,
+            128,
+            129,
+            130,
+            131
+          ],
+          "input_hash": "sha256:053f4df39f63ffcfad943e8b9006abf3f309fca6002fdff09f61b9aa1e2abfba"
+        },
+        {
+          "custom_id": "s_f489145c9b08_15",
+          "thread_idx": 15,
+          "thread_info": {
+            "topic": "除去土壌の県内外処分の進捗と法的約束",
+            "topicTag": "県外処分",
+            "topicColor": "#dc2626",
+            "summary": "2045年までの県外最終処分という国の法的約束の履行状況を確認",
+            "contextDescription": "福島県内外の除去土壌について、国は法律で定めた期限内の県外最終処分の実現が求められている。",
+            "legislationName": "中間貯蔵・環境安全事業株式会社法",
+            "speechOrders": [
+              132,
+              133,
+              134,
+              135
+            ]
+          },
+          "speechOrders": [
+            132,
+            133,
+            134,
+            135
+          ],
+          "input_hash": "sha256:1183a9c24b4129f1915c4aeeeee5c305a243030221160382aaff5545de471f57"
+        },
+        {
+          "custom_id": "s_f489145c9b08_16",
+          "thread_idx": 16,
+          "thread_info": {
+            "topic": "津波避難対策と罹災証明コーディネーター制度",
+            "topicTag": "津波避難",
+            "topicColor": "#dc2626",
+            "summary": "津波避難道路整備と罹災証明コーディネーターの派遣実績、防災庁への人材継承を議論",
+            "contextDescription": "日本海溝・千島海溝地震に備えた津波避難対策と、罹災証明発行を支援する専門人材制度の運用状況。",
+            "legislationName": null,
+            "speechOrders": [
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145
+            ]
+          },
+          "speechOrders": [
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145
+          ],
+          "input_hash": "sha256:1590a1de8188341226acbcbd854da73ac7f80422b0e7db57b81a5a52ffca0853"
+        },
+        {
+          "custom_id": "s_f489145c9b08_17",
+          "thread_idx": 17,
+          "thread_info": {
+            "topic": "F-REIロボット拠点とAI研究基盤の整備",
+            "topicTag": "F-REI研究",
+            "topicColor": "#3b82f6",
+            "summary": "ロボットテストフィールドの次期計画とAI・フォー・サイエンス研究環境整備を議論",
+            "contextDescription": "F-REIの研究拠点としての機能強化に向け、ロボット実証やAI研究基盤整備の方向性が議論されている。",
+            "legislationName": null,
+            "speechOrders": [
+              147,
+              148,
+              149,
+              150,
+              151
+            ]
+          },
+          "speechOrders": [
+            147,
+            148,
+            149,
+            150,
+            151
+          ],
+          "input_hash": "sha256:7fea449a320642194e105a0d1116a641ced574607242866bf6c65c207008fa00"
+        },
+        {
+          "custom_id": "s_f489145c9b08_18",
+          "thread_idx": 18,
+          "thread_info": {
+            "topic": "企業立地補助金の運用と漁業人材確保事業",
+            "topicTag": "産業復興",
+            "topicColor": "#3b82f6",
+            "summary": "データセンター等への立地補助金の要件や漁業人材確保事業の継続的支援を議論",
+            "contextDescription": "原子力災害被災地の産業・雇用回復のための企業立地補助金や、次世代漁業人材確保の支援事業の運用状況。",
+            "legislationName": null,
+            "speechOrders": [
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161
+            ]
+          },
+          "speechOrders": [
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161
+          ],
+          "input_hash": "sha256:428a6370ff77e0e765667aed575b51239c98934ece56573620681c498500e8ba"
+        },
+        {
+          "custom_id": "s_f489145c9b08_19",
+          "thread_idx": 19,
+          "thread_info": {
+            "topic": "特定重大事故対処施設の経過措置延長問題",
+            "topicTag": "特重施設",
+            "topicColor": "#ef4444",
+            "summary": "特重施設設置期限の経過措置延長の妥当性と浜岡原発の地震動データ不正を追及",
+            "contextDescription": "テロ対策施設「特定重大事故対処施設」の設置期限が複数回延長されており、その妥当性や中部電力浜岡原発の基準地震動データ不正問題が焦点に。",
+            "legislationName": null,
+            "speechOrders": [
+              163,
+              164,
+              165,
+              166,
+              167,
+              169,
+              171,
+              172
+            ]
+          },
+          "speechOrders": [
+            163,
+            164,
+            165,
+            166,
+            167,
+            169,
+            171,
+            172
+          ],
+          "input_hash": "sha256:c6f25d5034f195637b85d3be48b51e2edfdd315900874c8adf1985a169fe22a4"
+        },
+        {
+          "custom_id": "s_f489145c9b08_20",
+          "thread_idx": 20,
+          "thread_info": {
+            "topic": "政府広報におけるインフルエンサー起用問題",
+            "topicTag": "広報起用",
+            "topicColor": "#6b7280",
+            "summary": "陰謀論者的ユーチューバーを政府広報に起用した問題の責任を追及",
+            "contextDescription": "都市伝説・陰謀論を扱うユーチューバーが政府広報に起用されたことの是非が問題視されている。",
+            "legislationName": null,
+            "speechOrders": [
+              173,
+              174,
+              175
+            ]
+          },
+          "speechOrders": [
+            173,
+            174,
+            175
+          ],
+          "input_hash": "sha256:e8e681bb53d0f9dac8d3c7424418fd273ab05f22e6e7cc142a174b0c2890cbd9"
+        }
+      ]
+    }
+  ]
+}
