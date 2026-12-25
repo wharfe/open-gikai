@@ -5,14 +5,14 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 01:36:19 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 01:29:17 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>2026-W51 国会まとめ — 3件の議論</title>
+      <title>2026-W51 国会まとめ — 25件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W51</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W51</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <description>3件のスレッド、1委員会の議論をまとめました。安全保障関連「三文書」閣議決定等についての会見ほか。</description>
+      <description>25件のスレッド、2委員会の議論をまとめました。安全保障関連「三文書」閣議決定等についての会見、農林水産委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -24,11 +24,11 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W49 国会まとめ — 135件の議論</title>
+      <title>2026-W49 国会まとめ — 156件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W49</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W49</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>135件のスレッド、11委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
+      <description>156件のスレッド、12委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -62,6 +62,182 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
       <description>自衛官死亡事件の総理への報告遅延を巡り、情報伝達の適否と責任が問われた（首相記者会見・2026.12.18・4発言）</description>
       <category>安全保障関連「三文書」閣議決定等についての会見</category>
+    </item>
+    <item>
+      <title>生乳需給緩和と加工原料乳補給金・畜安法 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_01</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>生乳需給緩和下での補給金単価維持や指定・非指定団体間の負担格差、畜安法改正の是非を議論（国会会議録・2026.12.15・16発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>国産飼料・堆肥利用と長命連産性牛群の推進 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_02</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_02</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>飼料自給率向上に向けた子実トウモロコシ・牛ふん堆肥活用、長命連産性牛群への転換支援を議論（国会会議録・2026.12.15・10発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>離島畜産における循環システム構築 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_03</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>離島の畜産経営持続のため、未利用資源飼料化など島内循環システム構築を支援する施策を確認（国会会議録・2026.12.15・3発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>新たな水田政策と畜産・酪農の連関、農地集約 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_04</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>新水田政策による飼料供給強化、農地集約化、畜産クラスター事業の当初予算化を議論（国会会議録・2026.12.15・8発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>食料システム法によるコスト指標と牛乳減税 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_05</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_05</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>飲用牛乳のコスト指標公表と消費税減税の価格転嫁バランス、消費拡大策を議論（国会会議録・2026.12.15・5発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>和牛生産基盤と家畜市場再編 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_06</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_06</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>和牛繁殖農家減少への対応と家畜市場の統合・再編支援、WCS用稲支援を議論（国会会議録・2026.12.15・8発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>米輸送における重量物荷役の省力化 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_07</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_07</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>米袋の重量規格が招く物流現場の負担を軽減するためパレット化等の対策を議論（国会会議録・2026.12.15・5発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>高病原性鳥インフルエンザ防疫対策 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_08</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_08</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>鳥インフル発生時の殺処分資材確保や埋却負担の在り方、鶏卵・鶏肉の安定供給策を議論（国会会議録・2026.12.15・8発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>生乳・脱脂粉乳の需要喚起と価格交渉環境 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_09</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_09</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>生乳需要低迷と脱脂粉乳在庫過多への対応、食料システム法を活用した価格交渉促進を議論（国会会議録・2026.12.15・6発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>九州北部豪雨による農林漁業被害と災害対策 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_10</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_10</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>九州北部大雨による農地・養殖被害の実態把握と収入保険等の支援制度の在り方を議論（国会会議録・2026.12.15・5発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>ランピースキン病の侵入経路と蔓延防止 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_11</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_11</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>吸血昆虫媒介とされるランピースキン病の発生状況と侵入経路調査、蔓延防止対策を議論（国会会議録・2026.12.15・4発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>産業動物獣医師の確保と診療体制 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_12</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_12</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>産業動物獣医師不足への修学資金支援や家畜診療所経営支援、遠隔診療普及を議論（国会会議録・2026.12.15・5発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>配合飼料原料の商品先物取引活用 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_13</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_13</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>輸入依存の配合飼料コスト変動対策として商品先物取引活用の検討を要望（国会会議録・2026.12.15・3発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>農業高校の魅力化と人材育成 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_14</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_14</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>農業高校での最先端農業教育推進と人材育成に向けた省の取組を議論（国会会議録・2026.12.15・3発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>飼料用米の生産振興と新水田政策の目標 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_15</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_15</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>飼料用米生産量急減への対応策と新水田政策下での安定供給・目標設定を議論（国会会議録・2026.12.15・4発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>中山間地域の農業維持と生産性向上の両立 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_16</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_16</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>新水田政策の生産性向上要求が中山間地農業に与える影響と単収設定の細分化対応を議論（国会会議録・2026.12.15・7発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>米国産ジャガイモの植物検疫協議 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_17</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_17</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>病害虫侵入リスクを踏まえた米国産ジャガイモ輸入検疫協議への毅然とした対応を要望（国会会議録・2026.12.15・3発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>有明海のごみ・流木被害とノリ養殖復旧 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_18</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_18</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>大雨で有明海に流入した大量のごみ・流木がノリ網を損壊、回収作業の迅速化を議論（国会会議録・2026.12.15・4発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>牛乳・乳製品の消費動向と高齢者向け需要開拓 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_19</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_19</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>牛乳消費減少の要因分析と輸出戦略、高齢者向け栄養訴求による新規需要開拓を議論（国会会議録・2026.12.15・10発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>スマート畜産・フィジカルAI技術の普及 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_20</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_20</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>人手不足解消に向けたスマート畜産技術・フィジカルAIの開発普及と実証支援を議論（国会会議録・2026.12.15・7発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>行政手続のオンライン化と一斉通知システム — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_21</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_21</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>畜産農家の事務負担軽減に向けたeMAFF申請2.0や一斉通知システムの活用状況を議論（国会会議録・2026.12.15・4発言）</description>
+      <category>農林水産委員会</category>
+    </item>
+    <item>
+      <title>令和九年度畜産物価格等に関する決議 — 農林水産委員会</title>
+      <link>https://open-gikai.net/t/t_20261215_3c82d7_22</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261215_3c82d7_22</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>生産基盤弱体化やコスト高騰を踏まえた畜産・酪農支援強化を求める決議案を採択（国会会議録・2026.12.15・2発言）</description>
+      <category>農林水産委員会</category>
     </item>
     <item>
       <title>G20マイアミ・サミットへの出席目的と成果 — Ｇ２０マイアミ・サミット出席等についての会見</title>
@@ -262,182 +438,6 @@
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
       <description>大臣の政治資金規正法該当パーティー開催の有無を確認（国会会議録・2026.12.09・4発言）</description>
       <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>ロシアでの邦人拘束事件 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_13</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_13</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>サハリンで拘束された邦人の領事対応と政府の断固たる対応姿勢を確認（国会会議録・2026.12.09・4発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>JTロシア現地法人の接収問題 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_14</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_14</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>ロシア大統領令によるJT現地法人の一時管理下移行に抗議、撤回を要求（国会会議録・2026.12.09・3発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>北方墓参の再開 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_15</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_15</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>高齢化する元島民のため、北方四島への墓参再開を人道問題として働きかけ（国会会議録・2026.12.09・7発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>北方対策融資制度の拡充 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_16</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_16</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>元島民後継者育成のための北対協融資、対象拡大と担い手確保が課題（国会会議録・2026.12.09・2発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>北方領土学習・修学旅行の推進 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_17</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_17</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>北方領土隣接地域への修学旅行支援を拡充し若年層の関心喚起を図る（国会会議録・2026.12.09・7発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>沖縄北部地域のインフラ整備（道路・鉄路） — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_18</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_18</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>北部への道路ネットワーク整備進展、鉄路導入は費用対効果の課題が残る（国会会議録・2026.12.09・7発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>OISTの成果と役割 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_19</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_19</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>沖縄科学技術大学院大学が研究成果とスタートアップ創出で地域貢献を拡大（国会会議録・2026.12.09・7発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>米軍人による強盗殺人事件と再発防止 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_20</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_20</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>沖縄で発生した米軍人強盗殺人事件を受け、日米四者協議で再発防止策を検討（国会会議録・2026.12.09・4発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>沖縄の認可外保育施設・放課後児童クラブ支援 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_21</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_21</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>認可外保育施設の役割評価と閉鎖施設の放課後児童クラブへの転用支援を検討（国会会議録・2026.12.09・7発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>太平洋島嶼国との外交と気候変動対応 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_22</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_22</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>太平洋島嶼国訪問で気候変動による渇水被害を確認、支援の必要性を強調（国会会議録・2026.12.09・1発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>海水温上昇による北方漁業の魚種交代 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_23</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_23</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>海水温上昇でサケ・サンマが激減、魚種交代に対応した流通加工支援が必要（国会会議録・2026.12.09・5発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>沖縄のPFAS汚染と水道水安全対策 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_24</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_24</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>米軍施設への立入り調査が進まない中、水道水安全確保へ活性炭更新費用支援を要望（国会会議録・2026.12.09・4発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>北方領土元島民のオーラルヒストリー収集 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_25</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_25</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>高齢化する元島民の証言をデジタルアーカイブ化、令和9年度中完了を目指す（国会会議録・2026.12.09・4発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>日ロ漁業協定と安全操業の再開 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_26</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_26</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>枠組み協定下の操業再開をロシア側に働きかけるも肯定的反応得られず（国会会議録・2026.12.09・5発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>択捉島における中国の進出動向 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_27</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_27</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>中国関係者の択捉島訪問・事業進出が報じられ、北方領土隣接地域振興の重要性を指摘（国会会議録・2026.12.09・2発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>令和9年度沖縄振興予算の確保 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_28</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_28</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>県・市町村の合同要請を受け、額ありきでなく真に必要な予算の積み上げを確認（国会会議録・2026.12.09・1発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>沖縄県民の先住民族認定をめぐる国際的動き — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_29</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_29</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>国連の場での中国発言に対し、沖縄県民は先住民族でないと明確に反論する方針（国会会議録・2026.12.09・3発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>沖縄子供の居場所でのAI学習環境整備 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_30</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_30</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>子供の居場所でのオンライン学習支援は2割程度に留まり、予算拡充による普及を要望（国会会議録・2026.12.09・8発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>離島教育環境のICT活用 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_31</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_31</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>高校のない離島でICTを活用した教育環境向上策を新規事業で推進（国会会議録・2026.12.09・4発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>琉球泡盛産業の振興と酒税軽減措置 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_32</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_32</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>酒税軽減措置の段階的廃止を前に、泡盛のブランディングと産業支援を要望（国会会議録・2026.12.09・6発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>JOGMEC法改正の趣旨とパワーGX・地熱発電支援 — 経済産業委員会</title>
-      <link>https://open-gikai.net/t/t_20261208_be85f9_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261208_be85f9_01</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>中東情勢緊迫化を受け資源安定供給強化のためJOGMEC機能拡充の背景を議論（国会会議録・2026.12.08・5発言）</description>
-      <category>経済産業委員会</category>
-    </item>
-    <item>
-      <title>パイプライン出資とリスク管理 — 経済産業委員会</title>
-      <link>https://open-gikai.net/t/t_20261208_be85f9_02</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261208_be85f9_02</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>原油パイプライン等出資・債務保証拡大に伴うリスク管理とガバナンスの徹底を議論（国会会議録・2026.12.08・4発言）</description>
-      <category>経済産業委員会</category>
     </item>
   </channel>
 </rss>

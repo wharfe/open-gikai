@@ -3421,6 +3421,13 @@
         "topic": "COP31の評価と化石燃料・気候変動対策の後退",
         "committee": "外交防衛委員会",
         "date": "2026.11.26"
+      },
+      {
+        "threadId": "t_20261208_d532f6_34",
+        "relationship": "同一法案",
+        "topic": "COP31（気候変動枠組条約締約国会議）の成果と評価",
+        "committee": "環境委員会",
+        "date": "2026.12.08"
       }
     ]
   },
@@ -3538,6 +3545,13 @@
         "topic": "COP31の評価と化石燃料・気候変動対策の後退",
         "committee": "外交防衛委員会",
         "date": "2026.11.26"
+      },
+      {
+        "threadId": "t_20261208_d532f6_34",
+        "relationship": "関連議論",
+        "topic": "COP31（気候変動枠組条約締約国会議）の成果と評価",
+        "committee": "環境委員会",
+        "date": "2026.12.08"
       }
     ]
   },
@@ -5379,6 +5393,13 @@
         "topic": "日中関係悪化と台湾を巡る立場",
         "committee": "外務委員会",
         "date": "2026.12.02"
+      },
+      {
+        "threadId": "t_20261208_d532f6_34",
+        "relationship": "同一法案",
+        "topic": "COP31（気候変動枠組条約締約国会議）の成果と評価",
+        "committee": "環境委員会",
+        "date": "2026.12.08"
       }
     ]
   },
@@ -5578,6 +5599,13 @@
         "topic": "COP31の交渉状況と日本の対応",
         "committee": "経済産業委員会",
         "date": "2026.11.20"
+      },
+      {
+        "threadId": "t_20261208_d532f6_34",
+        "relationship": "同一法案",
+        "topic": "COP31（気候変動枠組条約締約国会議）の成果と評価",
+        "committee": "環境委員会",
+        "date": "2026.12.08"
       }
     ]
   },
@@ -6257,6 +6285,20 @@
         "relationship": "関連議論",
         "topic": "エネルギー安保の歴史的重要性とCCS・繰越欠損金の懸念",
         "committee": "経済産業委員会",
+        "date": "2026.12.08"
+      },
+      {
+        "threadId": "t_20261208_d532f6_34",
+        "relationship": "同一法案",
+        "topic": "COP31（気候変動枠組条約締約国会議）の成果と評価",
+        "committee": "環境委員会",
+        "date": "2026.12.08"
+      },
+      {
+        "threadId": "t_20261208_d532f6_46",
+        "relationship": "関連議論",
+        "topic": "SAF（持続可能な航空燃料）製造投資と林業活性化",
+        "committee": "環境委員会",
         "date": "2026.12.08"
       }
     ]
@@ -10877,6 +10919,13 @@
         "topic": "電気料金の国際比較とエネルギー基本計画見直し",
         "committee": "経済産業委員会",
         "date": "2026.12.03"
+      },
+      {
+        "threadId": "t_20261208_d532f6_36",
+        "relationship": "同一法案",
+        "topic": "電力需要増加に伴う電源・送配電網整備",
+        "committee": "環境委員会",
+        "date": "2026.12.08"
       }
     ]
   },
@@ -11728,6 +11777,13 @@
         "relationship": "関連議論",
         "topic": "エネルギー安保の歴史的重要性とCCS・繰越欠損金の懸念",
         "committee": "経済産業委員会",
+        "date": "2026.12.08"
+      },
+      {
+        "threadId": "t_20261208_d532f6_36",
+        "relationship": "同一法案",
+        "topic": "電力需要増加に伴う電源・送配電網整備",
+        "committee": "環境委員会",
         "date": "2026.12.08"
       }
     ]
@@ -13705,6 +13761,13 @@
         "relationship": "関連議論",
         "topic": "エネルギー安保の歴史的重要性とCCS・繰越欠損金の懸念",
         "committee": "経済産業委員会",
+        "date": "2026.12.08"
+      },
+      {
+        "threadId": "t_20261208_d532f6_36",
+        "relationship": "同一法案",
+        "topic": "電力需要増加に伴う電源・送配電網整備",
+        "committee": "環境委員会",
         "date": "2026.12.08"
       }
     ]
@@ -18311,6 +18374,13 @@
         "topic": "原油等調達多角化法等の附帯決議履行と情報公開",
         "committee": "経済産業委員会",
         "date": "2026.12.03"
+      },
+      {
+        "threadId": "t_20261208_d532f6_36",
+        "relationship": "同一法案",
+        "topic": "電力需要増加に伴う電源・送配電網整備",
+        "committee": "環境委員会",
+        "date": "2026.12.08"
       }
     ]
   },
@@ -18496,6 +18566,13 @@
         "topic": "介護職員の処遇改善と全産業平均との格差",
         "committee": "厚生労働委員会",
         "date": "2026.11.05"
+      },
+      {
+        "threadId": "t_20261201_9302cd_37",
+        "relationship": "関連議論",
+        "topic": "建設業の担い手確保と道路陥没防止調査",
+        "committee": "国土交通委員会",
+        "date": "2026.12.01"
       }
     ]
   },
@@ -19701,6 +19778,13 @@
         "date": "2026.11.20"
       },
       {
+        "threadId": "t_20261201_9302cd_30",
+        "relationship": "関連議論",
+        "topic": "マンション等の浸水対策支援制度",
+        "committee": "国土交通委員会",
+        "date": "2026.12.01"
+      },
+      {
         "threadId": "t_20261203_4853ec_10",
         "relationship": "関連議論",
         "topic": "原油等調達多角化法等の附帯決議履行と情報公開",
@@ -19975,6 +20059,13 @@
         "topic": "核兵器禁止条約(TPNW)へのオブザーバー参加と非核三原則",
         "committee": "外交防衛委員会",
         "date": "2026.12.01"
+      },
+      {
+        "threadId": "t_20261210_9d8e94_02",
+        "relationship": "同一法案",
+        "topic": "フュージョンエネルギー研究開発推進法案の審議・採決",
+        "committee": "経済産業委員会",
+        "date": "2026.12.10"
       }
     ]
   },
@@ -20080,6 +20171,21 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204183X00620261126"
+        }
+      ],
+      "news": [
+        {
+          "title": "公明、憲法への自衛隊明記に「必要性乏しい」と疑義 衆院憲法審、3週連続で9条討議",
+          "url": "https://www.sankei.com/article/20261126-TR4KCTKILFMRVPGDQDDH7U4TSQ/?outputType=asynd",
+          "source": "産経新聞",
+          "pubDate": "Thu, 26 Nov 2026 05:32:00 GMT",
+          "image": "https://www.sankei.com/resizer/v2/MURLWF76DNMYTCGAMUPHHWBYEM.jpg?auth=008f3dc5a5155350d20bb4afd052aa1f9bea0fa584964b0a0dc17983f68f3222&amp;quality=50&amp;focal=2561%2C1428&amp;width=1200&amp;height=675"
+        },
+        {
+          "title": "自民「自衛隊を明確に規定」 衆院憲法審で9条改正と自衛隊討議",
+          "url": "https://mainichi.jp/articles/20261113/k00/00m/010/051000c",
+          "source": "毎日新聞",
+          "pubDate": "Thu, 12 Nov 2026 17:34:00 GMT"
         }
       ]
     },
@@ -20458,6 +20564,29 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122204183X00620261126"
+        }
+      ],
+      "news": [
+        {
+          "title": "公明、憲法への自衛隊明記に「必要性乏しい」と疑義 衆院憲法審、3週連続で9条討議",
+          "url": "https://www.sankei.com/article/20261126-TR4KCTKILFMRVPGDQDDH7U4TSQ/?outputType=asynd",
+          "source": "産経新聞",
+          "pubDate": "Thu, 26 Nov 2026 05:32:00 GMT",
+          "image": "https://www.sankei.com/resizer/v2/MURLWF76DNMYTCGAMUPHHWBYEM.jpg?auth=008f3dc5a5155350d20bb4afd052aa1f9bea0fa584964b0a0dc17983f68f3222&amp;quality=50&amp;focal=2561%2C1428&amp;width=1200&amp;height=675"
+        },
+        {
+          "title": "自民「改憲で憲法完成」 衆院審査会、9条集中討議",
+          "url": "https://www.jiji.com/jc/article?k=2026112600117&g=pol",
+          "source": "時事ドットコム",
+          "pubDate": "Wed, 25 Nov 2026 19:12:00 GMT",
+          "image": "https://www.jiji.com/news2/kiji_photos/202611/20261126at33S_o.jpg"
+        },
+        {
+          "title": "衆院憲法審、9条に自衛隊明記「共有できる」と迫る自民…野党は意見集約をけん制",
+          "url": "https://www.tokyo-np.co.jp/article/532516",
+          "source": "東京新聞",
+          "pubDate": "Thu, 03 Dec 2026 03:07:00 GMT",
+          "image": "https://static.tokyo-np.co.jp/image/article/size1/b/9/4/3/b9435d1e7e707fcf4be9b83d113dd127_1.jpg"
         }
       ]
     },

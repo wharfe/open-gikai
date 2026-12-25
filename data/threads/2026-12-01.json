@@ -3869,6 +3869,13 @@
         "date": "2026.12.08"
       },
       {
+        "threadId": "t_20261208_d532f6_37",
+        "relationship": "同一法案",
+        "topic": "環境大臣への政治資金寄附問題",
+        "committee": "環境委員会",
+        "date": "2026.12.08"
+      },
+      {
         "threadId": "t_20261209_80d99f_12",
         "relationship": "同一法案",
         "topic": "政治資金パーティーに関する確認",
@@ -3894,6 +3901,26 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122213950X00720261201"
+        }
+      ],
+      "news": [
+        {
+          "title": "国家安全保障戦略の記述案、非核三原則の「例外」明確化…緊急事態に限り「厳正に決断」",
+          "url": "https://www.yomiuri.co.jp/politics/20261210-GYT1T00432/",
+          "source": "読売新聞",
+          "pubDate": "Thu, 10 Dec 2026 14:24:00 GMT"
+        },
+        {
+          "title": "長崎市の鈴木史朗市長が国連本部で演説「核兵器禁止条約は核廃絶への希望の光」「日本は非核三原則を堅持」",
+          "url": "https://www.yomiuri.co.jp/local/kyushu/news/20261203-GYS1T00070/",
+          "source": "読売新聞",
+          "pubDate": "Thu, 03 Dec 2026 03:52:00 GMT"
+        },
+        {
+          "title": "「核の傘か」「核武装か」の二択脱却を 非核コーディネーターの提言",
+          "url": "https://www.asahi.com/articles/ASVCZ4JDXVCZPTIL00YM.html",
+          "source": "朝日新聞社",
+          "pubDate": "Mon, 30 Nov 2026 20:00:00 GMT"
         }
       ]
     },
@@ -5950,6 +5977,13 @@
         "topic": "インターネット広告・政治資金と選挙の公正性",
         "committee": "総務委員会",
         "date": "2026.12.08"
+      },
+      {
+        "threadId": "t_20261208_d532f6_37",
+        "relationship": "同一法案",
+        "topic": "環境大臣への政治資金寄附問題",
+        "committee": "環境委員会",
+        "date": "2026.12.08"
       }
     ]
   },
@@ -7157,6 +7191,14 @@
         {
           "label": "自然公園法（法令検索）",
           "url": "https://www.google.com/search?q=%E8%87%AA%E7%84%B6%E5%85%AC%E5%9C%92%E6%B3%95+site%3Alaws.e-gov.go.jp"
+        }
+      ],
+      "news": [
+        {
+          "title": "富士山「5合目ホテル構想」見直しか",
+          "url": "https://news.livedoor.com/article/detail/27650821/",
+          "source": "livedoor ニュース",
+          "pubDate": "Fri, 28 Nov 2025 00:54:00 GMT"
         }
       ]
     },
