@@ -1,0 +1,126 @@
+{
+  "schema_version": 4,
+  "date": "2026-12-25",
+  "model": "claude-sonnet-5",
+  "retry_count": 0,
+  "attempts": [
+    {
+      "batch_id": "msgbatch_018ZdttrqCg5EgHJ16AN9HCR",
+      "submitted_at": "2026-12-26T01:09:20Z",
+      "terminal_status": null,
+      "terminal_at": null
+    }
+  ],
+  "meetings": [
+    {
+      "meeting_id": "kantei_2026-12-25",
+      "outcome": {
+        "result": null,
+        "resolution": null,
+        "status": "ongoing"
+      },
+      "threads": [
+        {
+          "custom_id": "s_c58744df29ef_00",
+          "thread_idx": 0,
+          "thread_info": {
+            "topic": "令和9年度予算案・2次補正予算の規模と脱補正方針",
+            "topicTag": "予算案",
+            "topicColor": "#3b82f6",
+            "summary": "予算総額が前年度比25兆円以上増加した理由と、脱補正方針の実現状況を問う",
+            "contextDescription": "令和9年度当初予算案と令和8年度第2次補正予算案が閣議決定され、歳出規模の妥当性や補正予算依存からの脱却方針が焦点に。",
+            "legislationName": "令和9年度予算案、令和8年度第2次補正予算案",
+            "speechOrders": [
+              1,
+              2,
+              3
+            ]
+          },
+          "speechOrders": [
+            1,
+            2,
+            3
+          ],
+          "input_hash": "sha256:509fd5161e222ab894df2cbba05037292a90b41aeae939a80a956bfb4766d3ca"
+        },
+        {
+          "custom_id": "s_c58744df29ef_01",
+          "thread_idx": 1,
+          "thread_info": {
+            "topic": "日本版DOGEによる歳出改革の継続性",
+            "topicTag": "DOGE",
+            "topicColor": "#f97316",
+            "summary": "基金返納3.5兆円を達成した歳出改革を、単年度で終わらせず継続できるかが争点",
+            "contextDescription": "日本版DOGEは基金の滞留資金点検や補助金見直しを通じて財源を捻出する行政改革の取組み。",
+            "legislationName": null,
+            "speechOrders": [
+              4,
+              5
+            ]
+          },
+          "speechOrders": [
+            4,
+            5
+          ],
+          "input_hash": "sha256:b37de34f2ec041b3da859ab5e4d4e34960919097136f7ba742d774c4e24e51fc"
+        },
+        {
+          "custom_id": "s_c58744df29ef_02",
+          "thread_idx": 2,
+          "thread_info": {
+            "topic": "陸上自衛隊員死亡事件と情報伝達の遅れ",
+            "topicTag": "自衛隊",
+            "topicColor": "#ef4444",
+            "summary": "隊員死亡の報告遅延を巡り、政府の情報収集機能や小泉防衛相の責任・適性が問われた",
+            "contextDescription": "9月に発生した陸上自衛隊員の死亡事件で、総理への報告が12月まで遅れたことが問題視されている。",
+            "legislationName": null,
+            "speechOrders": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "speechOrders": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "input_hash": "sha256:363524dbb1c473851afeea1c002d65ba8e49ac7aec8dbdb370082e3207a404be"
+        },
+        {
+          "custom_id": "s_c58744df29ef_03",
+          "thread_idx": 3,
+          "thread_info": {
+            "topic": "関大臣の進退問題",
+            "topicTag": "閣僚進退",
+            "topicColor": "#6b7280",
+            "summary": "様々な批判を受ける関大臣の続投可否と、総理との面会内容が焦点に",
+            "contextDescription": "関大臣を巡る問題で批判が高まる中、総理が続投させる考えかどうかが注目されている。",
+            "legislationName": null,
+            "speechOrders": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "speechOrders": [
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "input_hash": "sha256:acaaa0a5f410ef0d314c799e8f7736938b94cb08fee7ca01fcf74fa91540d7b1"
+        }
+      ]
+    }
+  ]
+}
