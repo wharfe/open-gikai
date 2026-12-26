@@ -2062,6 +2062,13 @@
         "topic": "中小企業向け基金・補助金の見直しと賃上げ税制",
         "committee": "経済産業委員会",
         "date": "2026.11.26"
+      },
+      {
+        "threadId": "t_20261215_3c82d7_05",
+        "relationship": "関連議論",
+        "topic": "食料システム法によるコスト指標と牛乳減税",
+        "committee": "農林水産委員会",
+        "date": "2026.12.15"
       }
     ]
   },
@@ -9281,6 +9288,14 @@
         {
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122205387X00420261203"
+        }
+      ],
+      "news": [
+        {
+          "title": "25年調査 県外企業立地34件1位 9年連続 「補助金など成果」",
+          "url": "https://www.yomiuri.co.jp/local/ibaraki/news/20260713-GYTNT00141/",
+          "source": "読売新聞",
+          "pubDate": "Mon, 13 Jul 2026 22:00:00 GMT"
         }
       ]
     },

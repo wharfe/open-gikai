@@ -273,6 +273,21 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122203895X00320261209"
         }
+      ],
+      "news": [
+        {
+          "title": "古謝知事、辺野古を初訪問 地元区長らと意見交換「さらなる負担、心苦しい」【動画】",
+          "url": "https://news.yahoo.co.jp/articles/01b4ec004f10fd6ff55060c2dc726f9ddeec603e",
+          "source": "Yahoo!ニュース",
+          "pubDate": "Fri, 16 Oct 2026 19:10:00 GMT",
+          "image": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261017-00000001-ryu-000-2-view.jpg?exp=10800"
+        },
+        {
+          "title": "辺野古地区に追加補助 防衛省",
+          "url": "https://www.asahi.com/articles/DA3S12242109.html",
+          "source": "朝日新聞社",
+          "pubDate": "Fri, 04 Mar 2016 16:02:00 GMT"
+        }
       ]
     },
     "speeches": [

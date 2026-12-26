@@ -3908,6 +3908,15 @@
           "label": "経済上の連携に関する日本国とバングラデシュ人民共和国との間の協定（法令検索）",
           "url": "https://www.google.com/search?q=%E7%B5%8C%E6%B8%88%E4%B8%8A%E3%81%AE%E9%80%A3%E6%90%BA%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E6%97%A5%E6%9C%AC%E5%9B%BD%E3%81%A8%E3%83%90%E3%83%B3%E3%82%B0%E3%83%A9%E3%83%87%E3%82%B7%E3%83%A5%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E3%81%A8%E3%81%AE%E9%96%93%E3%81%AE%E5%8D%94%E5%AE%9A+site%3Alaws.e-gov.go.jp"
         }
+      ],
+      "news": [
+        {
+          "title": "Diesel Exhaust Fluid",
+          "url": "https://www.epa.gov/regulations-emissions-vehicles-and-engines/diesel-exhaust-fluid",
+          "source": "US Environmental Protection Agency",
+          "pubDate": "Thu, 17 Dec 2026 16:00:00 GMT",
+          "image": "https://www.epa.gov/system/files/images/2022-03/epa-standard-twitter.jpg"
+        }
       ]
     },
     "speeches": [
@@ -10926,6 +10935,13 @@
         "topic": "電力需要増加に伴う電源・送配電網整備",
         "committee": "環境委員会",
         "date": "2026.12.08"
+      },
+      {
+        "threadId": "t_20261215_3c82d7_05",
+        "relationship": "関連議論",
+        "topic": "食料システム法によるコスト指標と牛乳減税",
+        "committee": "農林水産委員会",
+        "date": "2026.12.15"
       }
     ]
   },

@@ -5,8 +5,16 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 25 Dec 2026 01:29:17 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 01:12:26 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2026-W52 国会まとめ — 4件の議論</title>
+      <link>https://open-gikai.net/digest/weekly/2026-W52</link>
+      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W52</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>4件のスレッド、1委員会の議論をまとめました。令和９年度予算案等閣議決定等についての会見ほか。</description>
+      <category>週次ダイジェスト</category>
+    </item>
     <item>
       <title>2026-W51 国会まとめ — 25件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W51</link>
@@ -24,20 +32,44 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W49 国会まとめ — 156件の議論</title>
+      <title>2026-W49 国会まとめ — 161件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W49</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W49</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>156件のスレッド、12委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
+      <description>161件のスレッド、13委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W48 国会まとめ — 137件の議論</title>
-      <link>https://open-gikai.net/digest/weekly/2026-W48</link>
-      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W48</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>137件のスレッド、11委員会の議論をまとめました。議院運営委員会、規制改革推進会議、外交防衛委員会ほか。</description>
-      <category>週次ダイジェスト</category>
+      <title>令和9年度予算案・2次補正予算の規模と脱補正方針 — 令和９年度予算案等閣議決定等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261225_c58744_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261225_c58744_01</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>予算総額が前年度比25兆円以上増加した理由と、脱補正方針の実現状況を問う（首相記者会見・2026.12.25・3発言）</description>
+      <category>令和９年度予算案等閣議決定等についての会見</category>
+    </item>
+    <item>
+      <title>日本版DOGEによる歳出改革の継続性 — 令和９年度予算案等閣議決定等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261225_c58744_02</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261225_c58744_02</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>基金返納3.5兆円を達成した歳出改革を、単年度で終わらせず継続できるかが争点（首相記者会見・2026.12.25・2発言）</description>
+      <category>令和９年度予算案等閣議決定等についての会見</category>
+    </item>
+    <item>
+      <title>陸上自衛隊員死亡事件と情報伝達の遅れ — 令和９年度予算案等閣議決定等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261225_c58744_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261225_c58744_03</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>隊員死亡の報告遅延を巡り、政府の情報収集機能や小泉防衛相の責任・適性が問われた（首相記者会見・2026.12.25・6発言）</description>
+      <category>令和９年度予算案等閣議決定等についての会見</category>
+    </item>
+    <item>
+      <title>関大臣の進退問題 — 令和９年度予算案等閣議決定等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261225_c58744_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261225_c58744_04</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>様々な批判を受ける関大臣の続投可否と、総理との面会内容が焦点に（首相記者会見・2026.12.25・5発言）</description>
+      <category>令和９年度予算案等閣議決定等についての会見</category>
     </item>
     <item>
       <title>安全保障関連三文書の改定（防衛費・原潜導入・非核三原則） — 安全保障関連「三文書」閣議決定等についての会見</title>
@@ -405,38 +437,6 @@
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_08</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
       <description>那覇空港と駐留軍用地跡地を活用した先端医療・航空宇宙等の新産業創出戦略（国会会議録・2026.12.09・2発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>沖縄の子供の貧困対策 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_09</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_09</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>高い出生率の一方で深刻な子供の貧困率、支援員配置や居場所づくりの拡充を議論（国会会議録・2026.12.09・2発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>分蜜糖製糖工場への支援拡充 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_10</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_10</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>離島のサトウキビ産業を支える製糖工場の老朽化対策に高補助率を適用（国会会議録・2026.12.09・2発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>沖縄の揮発油税軽減措置延長 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_11</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_11</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>物価高騰下での沖縄ガソリン税軽減措置、来年の期限延長を強く要望（国会会議録・2026.12.09・3発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>政治資金パーティーに関する確認 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_12</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_12</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>大臣の政治資金規正法該当パーティー開催の有無を確認（国会会議録・2026.12.09・4発言）</description>
       <category>沖縄及び北方問題に関する特別委員会</category>
     </item>
   </channel>
