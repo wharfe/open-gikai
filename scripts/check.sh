@@ -60,8 +60,6 @@ fi
 PATH="$VENV/bin:$PATH"
 export PATH
 
-npx playwright install chromium >&2 || die "Playwright could not install Chromium"
-
 # An inherited E2E_BASE_URL would test a deployed site instead of this build.
 unset E2E_BASE_URL
 export FORCE_COLOR=0
@@ -92,6 +90,17 @@ cleanup() {
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM
+
+# Bounded, and after the trap that stops children: this download has hung for hours.
+npx playwright install chromium >&2 &
+installing=$!
+waited=0
+while kill -0 "$installing" 2>/dev/null; do
+  [ "$waited" -lt "${CHECK_BROWSER_TIMEOUT:-300}" ] || die "the Chromium download did not finish in time"
+  sleep 1
+  waited=$((waited + 1))
+done
+wait "$installing" || die "Playwright could not install Chromium"
 
 rm -rf "$CACHE"
 mkdir -p "$CACHE" || die "cannot create $CACHE"
