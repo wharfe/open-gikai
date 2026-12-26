@@ -199,7 +199,7 @@ class KanteiAdapter(SourceAdapter):
             log.warning("No speeches parsed from %s", url)
             return None
 
-        meeting_id = f"kantei_{conf_date}"
+        meeting_id = self._meeting_id(conf_date, url)
         return RawMeeting(
             meeting_id=meeting_id,
             source=self.source_id,
@@ -209,6 +209,28 @@ class KanteiAdapter(SourceAdapter):
             meeting_url=url,
             speeches=speeches,
         )
+
+    @staticmethod
+    def _meeting_id(conf_date: str, url: str) -> str:
+        """``kantei_<date>``, plus the page's own marker when it has one (#168).
+
+        A date can carry two conferences (2026-12-23: ``1223kaiken.html`` and
+        ``1223kaiken2.html``); a date-only id gave both the same id, and the
+        summary batch was refused for duplicate ``custom_id``s. The suffix comes
+        from the URL, not from how many conferences were listed, so it is the
+        same on every run: ``MMDDkaiken.html`` keeps the bare id that published
+        conferences already have, and ``MMDDkaiken2.html`` is ``-2`` whether or
+        not the other page is in the window. No "_" in the suffix: the abandon
+        gate's re-fetch reads the source back out of the id.
+        """
+        base = f"kantei_{conf_date}"
+        mmdd = conf_date[5:7] + conf_date[8:10]
+        stem = url.rsplit("/", 1)[-1].split(".", 1)[0]
+        if stem == f"{mmdd}kaiken":
+            return base
+        marker = stem[len(mmdd):] if stem.startswith(mmdd) else stem
+        marker = re.sub(r"[^A-Za-z0-9]+", "-", marker.replace("kaiken", "", 1))
+        return f"{base}-{marker.strip('-') or stem}"
 
     def _parse_conference(self, html: str, url: str = "") -> list[RawSpeech]:
         """Parse press conference HTML into speech turns.

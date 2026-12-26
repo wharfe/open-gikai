@@ -17,6 +17,7 @@ new CouncilConfig entries.
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import re
 import time
@@ -535,7 +536,7 @@ class CouncilAdapter(SourceAdapter):
             log.warning("No speeches parsed from %s", pdf_url)
             return None
 
-        meeting_id = f"council_{self.config.council_id}_{entry['date']}"
+        meeting_id = self._meeting_id(entry["date"], pdf_url)
         return RawMeeting(
             meeting_id=meeting_id,
             source=self.source_id,
@@ -546,6 +547,23 @@ class CouncilAdapter(SourceAdapter):
             pdf_url=pdf_url,
             speeches=speeches,
         )
+
+    def _meeting_id(self, date: str, pdf_url: str) -> str:
+        """``council_<council_id>_<date>-<hash of the minutes URL>`` (#168).
+
+        One council can hold several meetings on one date (2026-12-02: three
+        規制改革推進会議 working groups), and a date-only id gave them all the
+        same id, so the summary batch was refused for duplicate ``custom_id``s.
+        The hash comes from this meeting's own minutes, so the id is the same on
+        every run whatever else was listed that day — an id that changed when a
+        second meeting appeared would re-key a published meeting or a batch in
+        flight. Threads published under the old date-only id are recognised by
+        their speeches' ``sourceUrl`` (summarize's auto-resume), not by id. No
+        "_" in the suffix: the abandon gate's re-fetch reads the council back
+        out of the id by splitting on the last "_".
+        """
+        h = hashlib.sha256(pdf_url.encode("utf-8")).hexdigest()[:8]
+        return f"council_{self.config.council_id}_{date}-{h}"
 
     @staticmethod
     def _extract_pdf_text(pdf_bytes: bytes) -> str:

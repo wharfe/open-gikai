@@ -99,6 +99,7 @@ class SourceAdapter(ABC):
         os.makedirs(output_dir, exist_ok=True)
 
         prefix = self.source_id
+        meetings = _drop_repeated_meetings(result.meetings)
         if result.date_from == result.date_until:
             filename = f"{prefix}-{result.date_from}.json"
         else:
@@ -111,10 +112,15 @@ class SourceAdapter(ABC):
                 "fetchedAt": result.fetched_at,
                 "dateFrom": result.date_from,
                 "dateUntil": result.date_until,
-                "totalSpeeches": result.total_speeches,
-                "totalMeetings": len(result.meetings),
+                "totalSpeeches": (result.total_speeches
+                                  if len(meetings) == len(result.meetings)
+                                  else sum(len(m.speeches) for m in meetings)),
+                "totalMeetings": len(meetings),
             },
-            "meetings": [_meeting_to_dict(m) for m in result.meetings],
+            "meetings": [
+                _meeting_to_dict(m, mid)
+                for m, mid in zip(meetings, _unique_meeting_ids(meetings))
+            ],
         }
 
         filepath = os.path.join(output_dir, filename)
@@ -157,16 +163,73 @@ class SourceAdapter(ABC):
         return written
 
 
-def _meeting_to_dict(m: RawMeeting) -> dict:
+def _drop_repeated_meetings(meetings: list[RawMeeting]) -> list[RawMeeting]:
+    """The same meeting listed twice (same id, same URL) is written once.
+
+    An index page can link one conference or minutes PDF twice (a thumbnail and
+    a text link). Those are one meeting; giving the copies distinct ids below
+    would publish it twice. A meeting with no URL cannot be told from another,
+    so it is kept.
+    """
+    seen = set()
+    kept = []
+    for m in meetings:
+        url = m.pdf_url or m.meeting_url
+        key = (m.meeting_id, url)
+        if url and key in seen:
+            continue
+        seen.add(key)
+        kept.append(m)
+    return kept
+
+
+def _unique_meeting_ids(meetings: list[RawMeeting]) -> list[str]:
+    """Each meeting's id, made unique within one output file (#168).
+
+    A safety net, not the id scheme. Every downstream key is the meetingId —
+    the summary batch's ``custom_id`` (a duplicate fails the whole date with a
+    400), the thread-id hash, the resume path's meetings-by-id map — and the
+    adapters are what make it unique (kantei from the page URL, council from
+    the minutes URL). Ids that still collide here get ``-`` plus a hash of their
+    own URL, so one adapter's mistake costs a re-keyed meeting instead of a
+    refused date. That id depends on what else was fetched, so it is not stable
+    across runs; an adapter that ever trips this should get its own scheme. No
+    "_" in the suffix: ``_refetch_commands`` splits the id on its last "_".
+    """
+    from collections import Counter
+    import hashlib
+
+    counts = Counter(m.meeting_id for m in meetings)
+    ids = []
+    for m in meetings:
+        mid = m.meeting_id
+        if counts[mid] > 1:
+            key = m.pdf_url or m.meeting_url or ""
+            mid = f"{mid}-{hashlib.sha256(key.encode('utf-8')).hexdigest()[:8]}"
+        ids.append(mid)
+    # No URL to tell them apart (repeats of one URL were dropped before this):
+    # fall back to position, which is the best that is left — a duplicate id is
+    # a refused batch.
+    taken = Counter(ids)
+    seen: Counter = Counter()
+    for i, mid in enumerate(ids):
+        if taken[mid] > 1:
+            seen[mid] += 1
+            ids[i] = f"{mid}-{seen[mid]}"
+    return ids
+
+
+def _meeting_to_dict(m: RawMeeting, meeting_id: Optional[str] = None) -> dict:
     """Convert RawMeeting to the dict format expected by the pipeline.
 
     Maps from the common dataclass format to the existing pipeline's
     expected field names for backward compatibility.
     """
+    meeting_id = meeting_id or m.meeting_id
     return {
-        "meetingId": m.meeting_id,
+        "meetingId": meeting_id,
         "source": m.source,
-        "issueID": m.meeting_id,  # pipeline uses issueID as key
+        "issueID": meeting_id,  # pipeline uses issueID as key
         "house": m.house,
         "meeting": m.meeting_name,
         "issue": "",
@@ -176,7 +239,7 @@ def _meeting_to_dict(m: RawMeeting) -> dict:
         "pdfURL": m.pdf_url or "",
         "speeches": [
             {
-                "speechID": f"{m.meeting_id}_{s.order}",
+                "speechID": f"{meeting_id}_{s.order}",
                 "speechOrder": s.order,
                 "speaker": s.speaker,
                 "speakerYomi": s.speaker_yomi or "",
