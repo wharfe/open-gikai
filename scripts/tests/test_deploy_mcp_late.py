@@ -304,7 +304,9 @@ def _run_job(tree, scenario, served=None, env=None, deploy_run=None):
         "GITHUB_RUN_ATTEMPT": ATTEMPT,
         "MCP_DEPLOY_POLL_INTERVAL_SECONDS": "0.05",
         "MCP_DEPLOY_INSPECT_TIMEOUT_SECONDS": "3",
-        "MCP_DEPLOY_POLL_BUDGET_SECONDS": "1.5",
+        # The helper drops the fraction of the deadline, so this leaves 2 to 3s.
+        # Less, and a loaded machine cannot start one read before it ends.
+        "MCP_DEPLOY_POLL_BUDGET_SECONDS": "3",
         "MCP_DEPLOY_CREATE_TIMEOUT_SECONDS": "5",
         "MCP_DEPLOY_LIST_TIMEOUT_SECONDS": "5",
         "MCP_DEPLOY_SNAPSHOT_TIMEOUT_SECONDS": "5",
@@ -468,8 +470,10 @@ def test_one_slow_read_at_the_end_does_not_turn_building_into_unknown(tree):
     or a still-building deploy goes to the served-data judge and reds."""
     r = _run_job(tree, {**_created(),
                         "inspect": ["BUILDING", "HANG", "HANG", "BUILDING"]},
-                 env={"MCP_DEPLOY_INSPECT_TIMEOUT_SECONDS": "0.6",
-                      "MCP_DEPLOY_POLL_BUDGET_SECONDS": "1"})
+                 # The helper drops the fraction of the deadline: 3 leaves 2 to 3s,
+                 # enough for the first read, and two hangs still reach its end.
+                 env={"MCP_DEPLOY_INSPECT_TIMEOUT_SECONDS": "1.5",
+                      "MCP_DEPLOY_POLL_BUDGET_SECONDS": "3"})
     assert r["outputs"]["state"] == "pending", r["deploy_out"]
     assert r["green"]
 
@@ -615,7 +619,10 @@ def test_a_hanging_create_is_stopped_and_the_list_consulted(tree):
                         "list_own": _list(_dep("dpl_found", "READY", 0,
                                                run=RUN_ID, attempt=ATTEMPT)),
                         "inspect": ["READY"]},
-                 env={"MCP_DEPLOY_CREATE_TIMEOUT_SECONDS": "0.5"})
+                 # The first read is READY, so a wide budget costs no time,
+                 # and two processes have to start before it.
+                 env={"MCP_DEPLOY_CREATE_TIMEOUT_SECONDS": "0.5",
+                      "MCP_DEPLOY_POLL_BUDGET_SECONDS": "20"})
     assert r["green"], r["all_out"]
 
 
@@ -633,8 +640,10 @@ def test_the_job_start_pulls_the_deadline_in(tree):
     start = time.monotonic()
     r = _run_job(tree, {**_created(), "inspect": ["BUILDING"]},
                  env={"MCP_DEPLOY_POLL_BUDGET_SECONDS": "60",
+                      # int() drops up to a second, so "101" could leave no time
+                      # to create the deployment at all. 4 to 5 seconds are left.
                       "MCP_JOB_STARTED_EPOCH": str(int(time.time()) - 100),
-                      "MCP_DEPLOY_JOB_DEADLINE_SECONDS": "101"})
+                      "MCP_DEPLOY_JOB_DEADLINE_SECONDS": "105"})
     assert time.monotonic() - start < 20
     assert r["outputs"]["state"] == "pending"
 

@@ -829,7 +829,8 @@ Anything requiring a runtime belongs under `apps/`.
   timeout 3600 claude -p "/goal /code-gate を実行し critical 0 を達成する。5回で打ち切り" \
     --permission-mode acceptEdits
   ```
-- 受け入れ基準（機械判定）: `npm run lint && npm run validate`。
+- 受け入れ基準（機械判定）: `scripts/check.sh`（CI の lint・Python テスト・build・E2E に `npm run validate` と `tests/unit` を足して並列で実行）。
+  動かして確かめる手順は `.claude/skills/verify/SKILL.md`、レビューの観点は `REVIEW.md`。個別に回すなら `npm run lint && npm run validate`。
   `scripts/` の Python を触ったら `python -m pytest scripts/tests`（resume/batch_state の
   ユニットテストがある — フロントには無い）。表示に影響する変更は `npm run test:e2e` を追加実行。
   **依存は `requirements-dev.lock` から入れる**（`pip install --no-deps --only-binary=:all: -r requirements-dev.lock && pip check`）。
