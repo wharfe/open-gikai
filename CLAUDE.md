@@ -33,7 +33,7 @@ Summaries must express the **content of the speech itself**, not report on it.
 
 The summary pipeline (`scripts/summarize.py` + `scripts/pipeline/grouper.py` + `scripts/pipeline/summarizer.py` + `scripts/pipeline/prompts.py`) is the core of OpenGIKAI's political-neutrality guarantee. The following are **non-negotiable**:
 
-1. **Stateless**: No Memory tool, no carrying state across runs. A speech summarized today must produce the same *prompt* if re-summarized tomorrow on the same model — nothing about a previous run may reach it. (This used to read "the same output". It no longer can: see invariant 2 on why identical output is not something the API lets us pin. Do not resolve the wording back the other way — reading "same output" as a promise is what produced the #47 → #51 loop.)
+1. **Stateless**: No Memory tool, no carrying state across runs. A speech summarized today must produce the same *prompt* if re-summarized tomorrow on the same model — nothing about a previous run may reach it. (The promise is the same prompt, not the same output: the API does not let us pin output, see invariant 2. Do not reword it to "same output" — that reading produced the #47 → #51 loop.)
 2. **Deterministic**: no agent loops, no tool calls that branch on intermediate results, and **a fixed
    request shape** — the *set* of params a summary-layer request may carry is pinned, and adding one is a
    deliberate, tested act (`test_determinism.py`'s param allowlist — since #58 it covers the synchronous
@@ -62,8 +62,8 @@ The summary pipeline (`scripts/summarize.py` + `scripts/pipeline/grouper.py` + `
    by hand and that guarantee is gone. `scripts/tests/test_determinism.py` guards both halves: it calls the
    builders for real values, and separately AST-sweeps every summary-layer module for a hand-rolled request
    that bypassed them. The recurring failure is a sibling script drifting from the rule, so it also *imports*
-   `batch.py` / `bulk_batch.py` — they had been dead on import for months while a source-reading test
-   reported them compliant. Since #137 `scripts/tests/test_batch_requests.py` also drives both scripts' `run`
+   `batch.py` / `bulk_batch.py`, because a test that only reads source cannot see an import failure.
+   `scripts/tests/test_batch_requests.py` also drives both scripts' `run`
    up to each phase's submit against conftest's fake client, whose `batches.create` refuses any param outside
    the allowlist (and, since #168, duplicate `custom_id`s, as the API does) — the AST sweep cannot follow a param added to a builder's output after the call
    (`req["params"]["temperature"] = 0`), the wire check can.
@@ -106,7 +106,7 @@ it stages into `apps/mcp/.data-staging-<pid>/`, verifies the staged copy, and on
 aside into `.data-retired-<pid>/`, staged in, old removed. It also writes a `.bundle-manifest.json`
 **inside** the bundle recording every file's size, and the "already bundled, skip the copy" path
 (the CLI-deploy case, where there is no source to copy from) verifies against it instead of testing
-that the entries exist. Existence was the whole check before, and a wrecked directory passes it.
+that the entries exist, because a wrecked directory passes an existence check.
 
 The verification is four checks, and **which one catches what is the whole design** — none of them
 subsumes another, so do not collapse them:
@@ -244,8 +244,7 @@ The checker exits 0 even having found something (a non-zero exit would abort the
 publish nothing). A non-zero exit therefore means the *checker* broke, which is reported as
 `broken_json_check_failed` and reds the run in the last step — publishing continues, but "nobody
 looked" never passes silently. `data/members.json` is unreachable for a syntax error today because an earlier step dies on it
-first (deliberately); it is kept because `HEAD`-side corruption is still its to see. (`data/pending-batches/*.json`
-was the second such path until #76 made Collect hold an unreadable sidecar instead of dying on it.) An entry's presence is not a claim of protection.
+first (deliberately); it is kept because `HEAD`-side corruption is still its to see. An entry's presence is not a claim of protection.
 
 `scripts/pipeline/batch_state.py` is auxiliary persistence, not summary logic: it records an in-flight summary batch's id + grouping manifest (with per-thread `input_hash`) to a committed sidecar (`data/pending-batches/{date}.json`) so a timed-out batch resumes on a later run and assembles **without re-grouping** — same input → same request, so it upholds the invariants above rather than affecting them. The hash covers the content params only (`max_tokens` is excluded via `HASH_EXCLUDED_PARAMS`): the model is not told the ceiling, and excluding it is what lets a truncated request be re-issued at a higher one. Be precise about what that costs now that sampling cannot be pinned — a re-issue at `SUMMARY_RETRY_MAX_TOKENS` is the same *request* minus the ceiling, not a guaranteed-identical response. Anything that steers generation must stay hashed. **Bump `SCHEMA_VERSION` whenever `compute_input_hash` or the set of params fed to it changes** — pinning `temperature` took it to v3 and removing it again (#51) took it to v4, since each older version's hashes cover a param set ours no longer matches. `test_summary_request_param_set_is_pinned` keys the expected param set off `SCHEMA_VERSION` and keeps the per-version history, so the two are edited in the same place — but it cannot stop someone who edits both rows, so treat it as a prompt, not a fence. That matters because forgetting the bump does not surface as a version error: it surfaces as per-thread `input_hash mismatch — raw/prompt changed`, which sends the investigator to the raw data. Since #59/#61 that mismatch reds the run on the **first** morning (the reason is named in the annotation). Since #65 it is also *held*: no resubmit, no retry spent, and the sidecar is kept so the batch stays rescuable. It is a decision to make, not one to defer: the results expire ~29 days after submission, and since #69 the hold itself ends — past `ABANDON_AGE_DAYS`, **on a run where none of its manifest's meetings are in the raw on disk**, the sidecar is written off as a permanent loss (`abandoned_dates`) and deleted, because by then it is provably uncollectable. So deferring does not preserve the option; it spends it, loudly. (That absence is observed, never inferred from the age: widening `lookback_days` is how a human rescues a held sidecar, and that run re-fetches the raw, so a rescue must not be the thing that triggers the delete. Since #78 Collect also re-fetches the date itself before a write-off, but only for a sidecar that could still be resubmitted — a hash-mismatch hold carries a `blocked` marker, so it is not re-fetched and the write-off still lands on the default lookback. `_reason_not_to_abandon` judges what is on disk, `_refetch_then_reason_not_to_abandon` what a re-fetch brought back, and both fail closed to "keep"; see the `--collect-pending` section below.) The annotation names the choices; **do not simply `git rm` the sidecar** — outside the lookback window the date is not re-summarized, which converts a recoverable batch into the permanent loss the hold was preventing.
 
@@ -313,9 +312,7 @@ code cannot say which one failed. It reports through `systemic_dates` / `suspect
 `held_dates` / `abandoned_dates` step outputs plus annotations, and **exits 1 only on a crash**.
 A sidecar that needs a human — an older schema, exhausted retries, a hash that no longer
 verifies — is *held*: reported, red in the final step, and left on disk, without taking the
-morning's publish down with it. That changed in #65: exit 1 used to be justified by "a sidecar
-skips Summarize for every date anyway, so a green run would process nothing", and the per-date
-gate removed that premise. A hold is bounded for a sidecar this code can still identify, on a
+morning's publish down with it: a sidecar blocks only its own date (the per-date gate). A hold is bounded for a sidecar this code can still identify, on a
 run using the default lookback — not unconditionally: since #69 one gate at the top
 of `collect_pending_batches` writes off a sidecar — whatever regime it is held under —
 whose current attempt is older than `ABANDON_AGE_DAYS` **and** none of whose manifest meetings
@@ -371,11 +368,9 @@ were never lost, has had their morning taken.
 `askable_request_kinds`, which answers with the *set* — `{"grouping"}`, `{"outcome"}`, both, or
 neither — by delegating to the real request builders. (`has_question_for_the_api` is `bool()` of it
 and survives as the readable predicate; edit the set-returning one.) A meeting counts as asked when
-it sends at least one request — grouping *or* outcome. Since #60 that is
-literal; before it, the pre-check looked at grouping only, as a workaround for
-`extract_meeting_outcome` swallowing its own failures silently. The hole that closed: a date whose
-only meeting is procedural-with-a-附帯決議 sends just an outcome request, so every request could be
-rejected all morning and the run exited 0 with `attempted == 0`.
+it sends at least one request — grouping *or* outcome. Both count,
+because a date whose only meeting is procedural-with-a-附帯決議 sends just an outcome request:
+counting grouping alone would exit 0 with every request rejected.
 An outcome failure is still **not** raised — an outcome enriches a pattern-matched result, and a
 meeting whose speeches summarised fine must not be failed over a 附帯決議 blurb no reader can see.
 It is *counted* instead (`outcome_stats`), and folded into the per-meeting `api_stats` only when
@@ -625,7 +620,7 @@ The repo deploys to **two hosts**:
   `wrangler deploy` uploads `out/` as static assets. Pushes that touch only
   `data/pending-batches/` are skipped by the build watch paths. Build/deploy
   commands and variables live in the Cloudflare dashboard — the table in
-  `docs/cloudflare-cutover.md` is their record. Moved off Vercel in #102.
+  `docs/cloudflare-cutover.md` is their record.
 - `apps/mcp` → dynamic MCP server on Vercel. A `prebuild` script
   (`apps/mcp/scripts/copy-data.mjs`) copies `data/threads/` and
   `data/members.json` from the repo root into `apps/mcp/data/` so they ship
@@ -635,12 +630,10 @@ The repo deploys to **two hosts**:
   Vercel double-prefixes such absolute paths during deploy.
 
 **Only the frontend deploys itself.** Cloudflare Workers Builds is wired to git and
-rebuilds the site on every push to main that touches more than sidecars; `apps/mcp` is not, and was deployed by hand until #85 —
-which is to say it stopped. Its last deploy was 2026-05-22 and it served data
-ending 2026-05-19 while the site was three months ahead, and nothing noticed,
-because the endpoint answers 200 and `tools/list` works. **It was never broken,
-only old** — which is the failure mode uptime checks structurally cannot see,
-and `uptime.yml` never touched it anyway.
+rebuilds the site on every push to main that touches more than sidecars; `apps/mcp` is not.
+An out-of-date MCP server still answers 200 and `tools/list` works, so an uptime
+check cannot see it, and `uptime.yml` does not cover it. Deployed by hand, it once
+served data three months old before anyone noticed (#85).
 
 So `daily-batch.yml`'s **`deploy-mcp`** job publishes it, right after the data
 commit, on every morning whose commit step pushed. Read what a green
@@ -811,7 +804,7 @@ Anything requiring a runtime belongs under `apps/`.
 - Code comments in English
 - User-facing text in Japanese
 - Use Tailwind CSS for styling (no CSS modules)
-- Data types follow the schema defined in HANDOFF.md (see `Thread`, `Speech`, `Member` types)
+- Data types are defined in `src/types/index.ts` (see `Thread`, `Speech`, `Member`)
 
 ## API Notes
 
@@ -824,15 +817,12 @@ Anything requiring a runtime belongs under `apps/`.
 ## 品質ゲート（Gate3 — 実装完了時の標準フロー）
 
 - 非自明な変更（複数ファイル・設計判断・データ取得アダプタ / ビルドパイプラインに触れる変更）の
-  完了時は `/code-gate` を実行し **critical 0 まで**ループする。標準起動は headless `/goal` 経由:
-  ```bash
-  timeout 3600 claude -p "/goal /code-gate を実行し critical 0 を達成する。5回で打ち切り" \
-    --permission-mode acceptEdits
-  ```
+  完了時は、変更したセッションの中で `/code-gate` を実行する。回数の上限と省略の条件はグローバル
+  CLAUDE.md の「ゲート枠組み」に従う。
 - 受け入れ基準（機械判定）: `scripts/check.sh`（CI の lint・Python テスト・build・E2E に `npm run validate` と `tests/unit` を足して並列で実行）。
   動かして確かめる手順は `.claude/skills/verify/SKILL.md`、レビューの観点は `REVIEW.md`。個別に回すなら `npm run lint && npm run validate`。
-  `scripts/` の Python を触ったら `python -m pytest scripts/tests`（resume/batch_state の
-  ユニットテストがある — フロントには無い）。表示に影響する変更は `npm run test:e2e` を追加実行。
+  `scripts/` の Python を触ったら `python -m pytest scripts/tests`、`src/lib/ministry.mjs` を触ったら
+  `node --test tests/unit/*.test.mjs`。表示に影響する変更は `npm run test:e2e` を追加実行。
   **依存は `requirements-dev.lock` から入れる**（`pip install --no-deps --only-binary=:all: -r requirements-dev.lock && pip check`）。
   ci.yml が走らせるのと同じ1行で、推移依存まで含めた閉包を固定した lock なので、`--no-deps` でも
   欠けがあれば `pip check` で落ちる。dev の lock は本番の `requirements.lock` を制約にして生成
@@ -852,5 +842,5 @@ Anything requiring a runtime belongs under `apps/`.
   フォーク元）を import した時点で、1.0 以上を許さない上限を要求する。#80 で `scripts/` は
   `httpx2` に移り `anthropic` は 1.x に上がったので、今その要求は空回りで、旧ライブラリの
   import を戻すと赤になる。
-- 単発の小修正（数十行以下）は Gate 省略可。ただしスクレイパーのレート制御・公開データの
-  生成ロジックに触れる diff はサイズによらず Gate 対象。
+- この repo の追加条件: スクレイパーのレート制御・公開データの生成ロジックに触れる diff は、
+  サイズによらず Gate 対象。

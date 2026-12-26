@@ -28,8 +28,8 @@ Go through the changed behaviour as a user would, then try something that should
 
 ```bash
 npx serve out -l 3211 --no-clipboard & SERVER=$!
-npx playwright screenshot --viewport-size=1280,900 --wait-for-timeout=1500 http://localhost:3211/ /tmp/desktop.png
-npx playwright screenshot --viewport-size=390,844 --wait-for-timeout=1500 http://localhost:3211/ /tmp/mobile.png
+./node_modules/.bin/playwright screenshot --viewport-size=1280,900 --wait-for-timeout=1500 http://localhost:3211/ /tmp/desktop.png
+./node_modules/.bin/playwright screenshot --viewport-size=390,844 --wait-for-timeout=1500 http://localhost:3211/ /tmp/mobile.png
 kill "$SERVER"
 ```
 
@@ -41,7 +41,7 @@ Try: a page with little data, a long name, a URL that does not exist (404).
 
 ```bash
 cd apps/mcp && npm ci && npm run build
-npx next start -p 3111 & SERVER=$!
+./node_modules/.bin/next start -p 3111 & SERVER=$!
 curl -s --retry 10 --retry-connrefused localhost:3111/api/mcp
 curl -s localhost:3111/api/mcp -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_dates","arguments":{}}}'
