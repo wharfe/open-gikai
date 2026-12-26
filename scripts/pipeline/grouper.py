@@ -18,7 +18,11 @@ from .prompts import (
 # synchronous messages.create() in this package. See the comment above its
 # definition for why omitting a timeout is a ValueError, not a slow request.
 # summarizer imports only .prompts, so this direction adds no cycle.
-from .summarizer import sync_call_kwargs
+from .summarizer import (
+    STOP_REASON_NOT_PASSED,
+    describe_unparseable,
+    sync_call_kwargs,
+)
 
 log = logging.getLogger("pipeline.grouper")
 
@@ -228,8 +232,14 @@ def _format_speech_for_grouping(speech: dict) -> str:
     return f"[{order}] {speaker}（{group}、{position}）\n{snippet}"
 
 
-def _parse_json_response(text: str) -> dict:
-    """Extract JSON from Claude's response, handling markdown fences."""
+def _parse_json_response(
+    text: str, stop_reason: Optional[str] = STOP_REASON_NOT_PASSED,
+) -> dict:
+    """Extract JSON from Claude's response, handling markdown fences.
+
+    ``stop_reason`` only labels the error; it never affects parsing.
+    """
+    raw = text
     # Try direct parse first
     text = text.strip()
     try:
@@ -251,7 +261,7 @@ def _parse_json_response(text: str) -> dict:
             return json.loads(text[start:end + 1])
         except json.JSONDecodeError:
             pass
-    raise ValueError(f"Could not parse JSON from response: {text[:200]}...")
+    raise ValueError(describe_unparseable(raw, stop_reason))
 
 
 def group_meeting(
@@ -308,7 +318,7 @@ def group_meeting(
 
     _log_cache_usage(response, "grouping")
 
-    result = _parse_json_response(response.content[0].text)
+    result = _parse_json_response(response.content[0].text, response.stop_reason)
     threads = result.get("threads", [])
 
     log.info("Found %d threads in %s", len(threads), meeting.get("meetingId", "?"))
@@ -423,7 +433,7 @@ def extract_meeting_outcome(
                     messages=messages,
                     **sync_call_kwargs(OUTCOME_MAX_TOKENS),
                 )
-                api_result = _parse_json_response(response.content[0].text)
+                api_result = _parse_json_response(response.content[0].text, response.stop_reason)
                 # Parsing is not the same as answering. An empty object parses,
                 # every .get() below succeeds, and the request would be filed as
                 # a success having contributed nothing — the same fail-open

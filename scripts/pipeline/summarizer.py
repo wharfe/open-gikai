@@ -67,8 +67,35 @@ def sync_call_kwargs(max_tokens: int) -> dict:
     return {"timeout": httpx2.Timeout(read, connect=5.0)}
 
 
-def _parse_json_response(text: str) -> dict:
-    """Extract JSON from Claude's response, handling markdown fences."""
+# Reported when a caller hands over the text alone. Not None, which would read
+# as something the API answered.
+STOP_REASON_NOT_PASSED = "(not passed by caller)"
+
+
+def describe_unparseable(raw: str, stop_reason: Optional[str]) -> str:
+    """Error message for a response that is not readable JSON (#169).
+
+    The head alone cannot tell a response cut off at the ceiling from one that
+    ended normally with broken JSON inside. These fields come before the head
+    because the head contains newlines, and a grep for ERROR shows only the
+    first line; the tail is a repr for the same reason, and so that trailing
+    whitespace is visible. ``raw`` is the text before any stripping.
+    """
+    return (
+        f"Could not parse JSON from response "
+        f"(length={len(raw)}, stop_reason={stop_reason}, tail={raw[-200:]!r}): "
+        f"{raw.strip()[:200]}..."
+    )
+
+
+def _parse_json_response(
+    text: str, stop_reason: Optional[str] = STOP_REASON_NOT_PASSED,
+) -> dict:
+    """Extract JSON from Claude's response, handling markdown fences.
+
+    ``stop_reason`` only labels the error; it never affects parsing.
+    """
+    raw = text
     text = text.strip()
     try:
         return json.loads(text)
@@ -87,16 +114,18 @@ def _parse_json_response(text: str) -> dict:
             return json.loads(text[start:end + 1])
         except json.JSONDecodeError:
             pass
-    raise ValueError(f"Could not parse JSON from response: {text[:200]}...")
+    raise ValueError(describe_unparseable(raw, stop_reason))
 
 
-def parse_summary_text(text: str) -> dict:
+def parse_summary_text(
+    text: str, stop_reason: Optional[str] = STOP_REASON_NOT_PASSED,
+) -> dict:
     """Parse one summary response body into the shape callers store.
 
     Shared by the batch collector and the repair path so a re-issued request is
     normalized exactly like a batched one.
     """
-    parsed = _parse_json_response(text)
+    parsed = _parse_json_response(text, stop_reason)
     return {
         "speeches": parsed.get("speeches", []),
         "commitments": parsed.get("commitments", []),
@@ -181,7 +210,7 @@ def summarize_thread(
 
     _log_cache_usage(response)
 
-    result = _parse_json_response(response.content[0].text)
+    result = _parse_json_response(response.content[0].text, response.stop_reason)
     return {
         "speeches": result.get("speeches", []),
         "commitments": result.get("commitments", []),
@@ -356,18 +385,19 @@ def fetch_summary_results(client, batch_id: str) -> Dict[str, Optional[dict]]:
 
         message = result.message
         text = message.content[0].text if message.content else ""
+        stop_reason = getattr(message, "stop_reason", None)
         try:
-            results[custom_id] = parse_summary_text(text)
+            results[custom_id] = parse_summary_text(text, stop_reason)
             succeeded += 1
         except Exception as e:
             # Name truncation explicitly: it is the one unparseable cause that a
             # re-issue at a higher ceiling actually fixes, and "could not parse
             # JSON" alone sent past investigations looking at the prompt.
-            if getattr(message, "stop_reason", None) == "max_tokens":
+            if stop_reason == "max_tokens":
                 log.error(
                     "Batch result %s truncated at max_tokens (%d output tokens) "
-                    "— needs re-issue at a higher ceiling",
-                    custom_id, getattr(message.usage, "output_tokens", -1),
+                    "— needs re-issue at a higher ceiling: %s",
+                    custom_id, getattr(message.usage, "output_tokens", -1), e,
                 )
             else:
                 log.error("Failed to parse batch result %s: %s", custom_id, e)
