@@ -1,5 +1,17 @@
+import pytest
+
 from pipeline import batch_state as bs
 import summarize
+
+
+@pytest.fixture(autouse=True)
+def _no_annotations_by_default(monkeypatch):
+    """Keep fake ``::error::`` lines out of a real CI run (#67).
+
+    A fixture, not a delenv inside ``_run_collect``: it runs before the test
+    body, so a test that sets GITHUB_ACTIONS itself keeps its value.
+    """
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
 
 
 def _prep(meeting_id, threads):
@@ -1051,6 +1063,33 @@ def test_resume_annotates_the_verdict_as_it_is_reached(
     assert len(errors) == 1
     assert "2026-05-14" in errors[0]
     assert "missing_result" in errors[0]
+
+
+def test_resume_annotates_nothing_unless_the_test_asks_for_it(
+        fake_client, tmp_path, monkeypatch, capsys):
+    """#67: these failures are staged, so on Actions they must not print a real
+    annotation. Only a run with GITHUB_ACTIONS=true can turn this red."""
+    result = _run_collect(fake_client, tmp_path, monkeypatch,
+                          sidecars=[_sidecar_with_one_thread(_correct_hash())],
+                          results={}, existing_threads=0)
+    assert result["systemic_dates"] == ["2026-05-14"]
+    assert "::error::" not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("diagnostic, expected", [
+    (summarize._diagnostic("raw_date_missing"),
+     "could not produce threads: raw_date_missing (scope=date"),
+    (summarize._diagnostic("missing_result", "M1", "s_abc_00"),
+     "assembly failed: missing_result (scope=thread"),
+])
+def test_resume_says_assembly_failed_only_when_assembly_ran(
+        monkeypatch, capsys, diagnostic, expected):
+    """#67: a date with no raw never reaches assembly."""
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    summarize._record_resume_verdict("2026-05-14", 1, 0, diagnostic, [], [], [])
+    out = capsys.readouterr().out
+    assert expected in out
+    assert out.count("assembly failed") == expected.count("assembly failed")
 
 
 def test_resume_flags_a_finished_batch_whose_date_lost_its_raw(

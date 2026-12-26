@@ -1558,6 +1558,21 @@ def _existing_thread_count(threads_dir: str, date_str: str) -> int:
     return len(existing) if isinstance(existing, list) else 0
 
 
+def _blocked_line(diagnostic: Optional[dict]) -> str:
+    """The annotation line for trigger 2: why the date published nothing.
+
+    A date-scope observation (``raw_date_missing``) is made by the caller before
+    assembly starts (see ``_diagnostic``), so it must not say assembly failed.
+    The other wording is quoted in daily-batch.yml's help text: keep them in step.
+    """
+    d = diagnostic or {}
+    prefix = ("could not produce threads" if d.get("scope") == "date"
+              else "assembly failed")
+    return (f"{prefix}: {d.get('reason', 'unknown')} "
+            f"(scope={d.get('scope')}, meeting={d.get('meeting_id')}, "
+            f"custom_id={d.get('custom_id')})")
+
+
 def _record_resume_verdict(date_str: str, summary_attempted: int,
                            published_threads: int, diagnostic: Optional[dict],
                            systemic_dates: list, suspect_dates: list,
@@ -1598,10 +1613,7 @@ def _record_resume_verdict(date_str: str, summary_attempted: int,
         lines.append(f"all {api_stats['attempted']} meeting(s) asked about "
                      f"this resume produced no usable summary")
     if blocked:
-        d = diagnostic or {}
-        lines.append(f"assembly failed: {d.get('reason', 'unknown')} "
-                     f"(scope={d.get('scope')}, meeting={d.get('meeting_id')}, "
-                     f"custom_id={d.get('custom_id')})")
+        lines.append(_blocked_line(diagnostic))
     if verdict == EXIT_SYSTEMIC_FAILURE:
         systemic_dates.append(date_str)
         _annotate("error", " — ".join(lines))
@@ -2898,13 +2910,20 @@ def count_meetings_with_no_usable_result(
 
     The summary phase does not fail by raising. ``fetch_summary_results`` turns
     every errored entry into ``None``, repair swallows a deterministic 4xx, and
-    ``assemble_from_manifest`` answers ``ok=False`` — which the caller reports
-    as ``pending=True`` and the run exits 0 with the sidecar kept. So a date on
-    which *every* summary request was rejected looked exactly like a date whose
-    batch merely needs another day, and the counters actively asserted the API
-    was healthy (``failed`` stayed 0). That is the same fail-open shape as
-    2026-08-05, relocated to the phase that carries the bulk of the spend and
-    the #47/#51 regression surface — see ``systemic_failure``.
+    ``assemble_from_manifest`` answers ``ok=False``. The caller keeps the
+    sidecar and reports ``pending=True``, as for a slow batch, but also
+    ``publication_blocked=True``, so ``publication_blocked_verdict`` makes the
+    run exit 3, or 4 when one meeting was asked about and the date already has
+    threads. Only a batch that has not ended, or could not be collected, still
+    exits 0 as pending.
+
+    It used to exit 0 here too, with ``failed`` left at 0: a date on which
+    *every* summary request was rejected looked exactly like one whose batch
+    merely needs another day. That was the same fail-open shape as 2026-08-05,
+    relocated to the phase that carries the bulk of the spend and the #47/#51
+    regression surface — see ``systemic_failure``. This count is what lets
+    ``rejection_verdict`` report the rejection itself, next to the assembly
+    failure it causes.
 
     Per meeting, not per request: one oversized thread out of twenty is
     ordinary breakage. A meeting counts as failed only when it asked at least
@@ -3644,11 +3663,7 @@ def run_pipeline(
                     f"request at all — their only question was the 附帯決議 "
                     f"outcome one ({', '.join(sorted(outcome_only_failed))})")
         if blocked:
-            d = assembly_diagnostic or {}
-            lines.append(
-                f"assembly failed: {d.get('reason', 'unknown')} "
-                f"(scope={d.get('scope')}, meeting={d.get('meeting_id')}, "
-                f"custom_id={d.get('custom_id')})")
+            lines.append(_blocked_line(assembly_diagnostic))
         if verdict == EXIT_SUSPECT_FAILURE:
             lines.append("on its own this is one bad meeting, but several in "
                          "one run is an outage")

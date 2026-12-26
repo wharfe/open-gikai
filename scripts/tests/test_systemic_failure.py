@@ -666,6 +666,24 @@ def test_a_fully_rejected_batch_fires_both_triggers_and_says_so(
     )
 
 
+def test_a_date_scope_block_is_not_reported_as_an_assembly_failure(
+        fake_client, tmp_path, monkeypatch, capsys):
+    """#67: a date with no raw never reaches assembly, so the annotation must
+    not say assembly failed. The single-date twin of the check in test_resume."""
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setattr(
+        summarize, "run_batch_phase",
+        lambda *args, **kwargs: summarize._batch_phase_result(
+            [], 0, [], True, 1, publication_blocked=True,
+            diagnostic=summarize._diagnostic("raw_date_missing")))
+    exit_code = _run_pipeline(tmp_path, fake_client, monkeypatch,
+                              [_meeting("M1")], batch=True)
+    assert exit_code == summarize.EXIT_SYSTEMIC_FAILURE
+    out = capsys.readouterr().out
+    assert "could not produce threads: raw_date_missing (scope=date" in out
+    assert "assembly failed" not in out
+
+
 def test_run_pipeline_stays_green_on_a_quiet_date(fake_client, tmp_path, monkeypatch):
     _stub_grouping(monkeypatch, thread_infos=[])
     assert _run_pipeline(tmp_path, fake_client, monkeypatch,
