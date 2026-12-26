@@ -1,0 +1,156 @@
+"""Two meetings of one source on one date must not share a meetingId (#168).
+
+kantei and the council adapters built the id from (source, date) alone, so a
+date with two press conferences (2026-12-23: ``1223kaiken.html`` and
+``1223kaiken2.html``) or three working-group meetings of one council
+(2026-12-02, 規制改革推進会議) wrote the same ``meetingId`` twice. Everything
+downstream keys on it — ``make_batch_custom_id`` hashes it, so the summary batch
+carried duplicate ``custom_id``s and the Batches API refused the whole date with a
+400, three mornings running. These tests pin the id at the adapter (where the
+collision is made) and drive the raw an adapter writes through the real batch
+path, against a fake that refuses duplicate ``custom_id``s the way the API does.
+"""
+
+import json
+
+import pytest
+
+import summarize
+from sources.base import FetchResult, RawMeeting, RawSpeech, SourceAdapter
+from sources.kantei import KanteiAdapter
+
+from .test_systemic_failure import _stub_grouping
+
+DATE = "2026-05-14"
+
+
+def _speech(order=1):
+    return RawSpeech(speaker="X", speaker_group="G", speaker_position="P",
+                     text="実質的な質疑です", order=order, source_url="http://x")
+
+
+def _raw_meeting(meeting_id, url, pdf_url=None, date=DATE):
+    return RawMeeting(meeting_id=meeting_id, source="council-kisei", house="審議会",
+                      meeting_name="規制改革推進会議", date=date, meeting_url=url,
+                      pdf_url=pdf_url, speeches=[_speech()])
+
+
+class _Adapter(SourceAdapter):
+    source_id = "council-kisei"
+    source_label = "test"
+
+    def fetch(self, date_from, date_until, **kwargs):  # pragma: no cover
+        raise NotImplementedError
+
+
+def _write(tmp_path, meetings):
+    result = FetchResult(source="council-kisei", fetched_at="now", date_from=DATE,
+                         date_until=DATE, total_speeches=len(meetings),
+                         meetings=meetings)
+    raw_dir = tmp_path / "raw"
+    path = _Adapter().write_output(result, output_dir=str(raw_dir))
+    with open(path, encoding="utf-8") as f:
+        return str(raw_dir), json.load(f)["meetings"]
+
+
+def _wg(name):
+    base = "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg"
+    return _raw_meeting(f"council_kisei_{DATE}", f"{base}/{name}/agenda.html",
+                        pdf_url=f"{base}/{name}/minutes.pdf")
+
+
+# ---------------------------------------------------------------------------
+# The fake must refuse what the API refuses, or the e2e test below proves nothing
+# ---------------------------------------------------------------------------
+
+def test_the_fake_batches_endpoint_refuses_duplicate_custom_ids(fake_client):
+    req = {"custom_id": "s_abc_00", "params": {}}
+    with pytest.raises(Exception, match="custom_id"):
+        fake_client.messages.batches.create(requests=[req, dict(req)])
+
+
+# ---------------------------------------------------------------------------
+# Adapter level
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("filename, expected", [
+    ("1223kaiken.html", "kantei_2026-12-23"),
+    ("1223kaiken2.html", "kantei_2026-12-23-2"),
+])
+def test_kantei_id_comes_from_the_conference_url(monkeypatch, filename, expected):
+    """From the URL, not from what else was listed that day: the canonical page
+    keeps the id every published conference already has, and a second one gets
+    the same id on every run whether or not the first is in the window."""
+    adapter = KanteiAdapter()
+    monkeypatch.setattr(adapter, "_get", lambda url: "")
+    monkeypatch.setattr(adapter, "_parse_conference", lambda html, url="": [_speech()])
+    url = f"https://www.kantei.go.jp/jp/105/statement/2026/{filename}"
+    meeting = adapter._fetch_conference(url, "2026-12-23", "会見")
+    assert meeting.meeting_id == expected
+
+
+def test_colliding_ids_are_made_unique_when_written(tmp_path):
+    _, meetings = _write(tmp_path, [_wg("2611_01ai"), _wg("2611_02medical"),
+                                    _wg("2611_03ig")])
+    ids = [m["meetingId"] for m in meetings]
+    assert len(set(ids)) == 3
+    for m in meetings:
+        assert m["issueID"] == m["meetingId"]
+        assert m["meetingId"].startswith(f"council_kisei_{DATE}-")
+        assert all(s["speechID"].startswith(m["meetingId"] + "_")
+                   for s in m["speeches"])
+
+
+def test_the_suffix_depends_on_the_meeting_not_on_its_position(tmp_path):
+    _, a = _write(tmp_path / "a", [_wg("2611_01ai"), _wg("2611_02medical")])
+    _, b = _write(tmp_path / "b", [_wg("2611_02medical"), _wg("2611_01ai")])
+    by_url = lambda ms: {m["pdfURL"]: m["meetingId"] for m in ms}  # noqa: E731
+    assert by_url(a) == by_url(b)
+
+
+def test_a_meeting_alone_on_its_date_keeps_its_id(tmp_path):
+    """Published threads are keyed by a hash of this id (auto-resume reads it
+    back out of the thread id), so changing it re-summarizes the meeting."""
+    _, meetings = _write(tmp_path, [_wg("2611_01ai")])
+    assert [m["meetingId"] for m in meetings] == [f"council_kisei_{DATE}"]
+
+
+def test_the_refetch_still_names_the_council_of_a_suffixed_id(tmp_path):
+    """_refetch_commands recovers the council from the id by rsplit on "_"; a
+    suffix containing "_" would make it fetch a council that does not exist."""
+    _, meetings = _write(tmp_path, [_wg("2611_01ai"), _wg("2611_02medical")])
+    cmds = summarize._refetch_commands(DATE, str(tmp_path),
+                                       [m["meetingId"] for m in meetings])
+    assert len(cmds) == 1
+    assert cmds[0][cmds[0].index("--council") + 1] == "kisei"
+    kantei = summarize._refetch_commands("2026-12-23", str(tmp_path),
+                                         ["kantei_2026-12-23-2"])
+    assert [c[1].endswith("fetch_kantei.py") for c in kantei] == [True]
+
+
+# ---------------------------------------------------------------------------
+# End to end: the raw an adapter writes, through the real batch submission
+# ---------------------------------------------------------------------------
+
+def test_a_date_with_two_meetings_of_one_source_reaches_the_batch_api(
+    fake_client, tmp_path, monkeypatch,
+):
+    """The 2026-12-24..26 failure: the batch was refused with a 400 and the date
+    exited 3 (EXIT_SYSTEMIC_FAILURE). Now it submits, and with a zero timeout
+    the batch is left pending — exit 0."""
+    _stub_grouping(monkeypatch)
+    raw_dir, _ = _write(tmp_path, [_wg("2611_01ai"), _wg("2611_02medical")])
+    monkeypatch.setattr(summarize.anthropic, "Anthropic", lambda *a, **k: fake_client)
+
+    code = summarize.run_pipeline(
+        date_str=DATE, raw_dir=raw_dir,
+        output_dir=str(tmp_path / "threads"),
+        members_path=str(tmp_path / "members.json"),
+        batch=True, batch_timeout_seconds=0, batch_poll_seconds=0,
+        pending_dir=str(tmp_path / "pending"),
+    )
+
+    assert code == 0
+    [requests] = fake_client.messages.batches.created_requests
+    ids = [r["custom_id"] for r in requests]
+    assert len(ids) == 2 and len(set(ids)) == 2

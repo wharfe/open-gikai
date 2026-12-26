@@ -114,7 +114,11 @@ class SourceAdapter(ABC):
                 "totalSpeeches": result.total_speeches,
                 "totalMeetings": len(result.meetings),
             },
-            "meetings": [_meeting_to_dict(m) for m in result.meetings],
+            "meetings": [
+                _meeting_to_dict(m, mid)
+                for m, mid in zip(result.meetings,
+                                  _unique_meeting_ids(result.meetings))
+            ],
         }
 
         filepath = os.path.join(output_dir, filename)
@@ -157,16 +161,57 @@ class SourceAdapter(ABC):
         return written
 
 
-def _meeting_to_dict(m: RawMeeting) -> dict:
+def _unique_meeting_ids(meetings: list[RawMeeting]) -> list[str]:
+    """Each meeting's id, made unique within one output file (#168).
+
+    The council adapters build the id from (council, date) alone, so three
+    working groups of one council meeting on one day shared it — and every
+    downstream key is that id: the summary batch's ``custom_id`` (refused by
+    the API as a duplicate, failing the whole date), the thread-id hash that
+    auto-resume reads back, and the resume path's meetings-by-id map.
+
+    Only ids that actually collide change, so a meeting alone on its date keeps
+    the id its published threads were made under (changing it would make
+    auto-resume summarize it again). A colliding meeting gets ``-`` plus a hash
+    of its own URL, so the id does not depend on listing order. What it cannot
+    avoid: a meeting published alone under the bare id is re-summarized under
+    a suffixed one if a second meeting of the same date appears on a later
+    run. No "_" in the suffix: ``_refetch_commands`` recovers the council by
+    splitting the id on its last "_".
+    """
+    from collections import Counter
+    import hashlib
+
+    counts = Counter(m.meeting_id for m in meetings)
+    ids = []
+    for m in meetings:
+        mid = m.meeting_id
+        if counts[mid] > 1:
+            key = m.pdf_url or m.meeting_url or ""
+            mid = f"{mid}-{hashlib.sha256(key.encode('utf-8')).hexdigest()[:8]}"
+        ids.append(mid)
+    # Same URL twice (or no URL at all): fall back to position, which is the
+    # best that is left — a duplicate id is a refused batch.
+    taken = Counter(ids)
+    seen: Counter = Counter()
+    for i, mid in enumerate(ids):
+        if taken[mid] > 1:
+            seen[mid] += 1
+            ids[i] = f"{mid}-{seen[mid]}"
+    return ids
+
+
+def _meeting_to_dict(m: RawMeeting, meeting_id: Optional[str] = None) -> dict:
     """Convert RawMeeting to the dict format expected by the pipeline.
 
     Maps from the common dataclass format to the existing pipeline's
     expected field names for backward compatibility.
     """
+    meeting_id = meeting_id or m.meeting_id
     return {
-        "meetingId": m.meeting_id,
+        "meetingId": meeting_id,
         "source": m.source,
-        "issueID": m.meeting_id,  # pipeline uses issueID as key
+        "issueID": meeting_id,  # pipeline uses issueID as key
         "house": m.house,
         "meeting": m.meeting_name,
         "issue": "",
@@ -176,7 +221,7 @@ def _meeting_to_dict(m: RawMeeting) -> dict:
         "pdfURL": m.pdf_url or "",
         "speeches": [
             {
-                "speechID": f"{m.meeting_id}_{s.order}",
+                "speechID": f"{meeting_id}_{s.order}",
                 "speechOrder": s.order,
                 "speaker": s.speaker,
                 "speakerYomi": s.speaker_yomi or "",

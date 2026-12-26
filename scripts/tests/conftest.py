@@ -82,6 +82,21 @@ def _bad_request(param: str):
     )
 
 
+def _duplicate_custom_ids(dupes):
+    """The 400 the real Batches API answers duplicate custom_ids with (#168)."""
+    import anthropic
+    return anthropic.BadRequestError(
+        message=("requests: `custom_id`s must be unique within a batch. "
+                 f"Duplicate `custom_id`s found: {', '.join(sorted(dupes))}"),
+        response=httpx2.Response(
+            400,
+            request=httpx2.Request(
+                "POST", "https://api.anthropic.com/v1/messages/batches"),
+        ),
+        body=None,
+    )
+
+
 class _Batch:
     def __init__(self, batch_id, status, counts=None):
         self.id = batch_id
@@ -130,6 +145,15 @@ class FakeBatches:
             if unknown:
                 self.rejected_requests.append(req)
                 raise _unvetted_param(req["params"], unknown, batch=True)
+        # Uniqueness is checked across the whole batch, before anything is
+        # accepted: one duplicate refuses every request in it (#168).
+        seen, dupes = set(), set()
+        for req in requests:
+            cid = req.get("custom_id")
+            (dupes if cid in seen else seen).add(cid)
+        if dupes:
+            self.rejected_requests.extend(requests)
+            raise _duplicate_custom_ids(dupes)
         self.created_requests.append(requests)
         bid = self.next_id
         self.statuses.setdefault(bid, "in_progress")

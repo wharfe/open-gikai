@@ -1996,7 +1996,9 @@ def _refetch_commands(date_str: str, raw_dir: str, meeting_ids) -> List[list]:
     One day only, and only the sources the manifest's meetings came from — the
     source adapters' meetingId shapes say which: ``kantei_<date>``,
     ``council_<council_id>_<date>`` (council_id may itself contain "_"), and
-    anything else is an NDL id. A single-day window writes ``<source>-<date>.json``
+    anything else is an NDL id. Either may end in a ``-<suffix>`` that keeps two
+    meetings of one date apart (#168); it never contains "_", so the rsplit
+    below still finds the council. A single-day window writes ``<source>-<date>.json``
     (SourceAdapter.write_output), i.e. exactly where the gate then looks.
     """
     ndl = kantei = False
