@@ -3230,33 +3230,55 @@ def collect_processed_meeting_ids(threads_path: str) -> set[str]:
     return hashes
 
 
-def collect_published_speech_urls(threads_path: str) -> set[str]:
-    """Every speech ``sourceUrl`` in a threads file (#168).
+def collect_published_speech_urls(threads_path: str) -> dict[str, set[str]]:
+    """Speech ``sourceUrl``s in a threads file, by thread-id meeting hash (#168).
 
-    The second half of auto-resume's "already represented" test. The thread-id
-    hash only recognises a meeting whose meetingId has not changed since it was
-    published, and #168 changed the id of every council meeting and of
-    non-canonical kantei pages. A thread's speeches keep the raw ``speechURL``
-    they came from, which is per meeting (an NDL speech, a council's minutes
-    PDF, a kantei conference page), so a meeting whose URL is already on the
-    date is published whatever id it was published under. Read under the same
-    guard as ``collect_processed_meeting_ids`` and for the same reason: the
-    refusal downstream decides, this only seeds.
+    The other half of auto-resume's "already represented" test. The thread-id
+    hash recognises a meeting only while its meetingId is unchanged, and #168
+    changed the id of every council meeting and of non-canonical kantei pages.
+    A thread's speeches keep the raw ``speechURL`` they came from, which is per
+    meeting (an NDL speech, a council's minutes PDF, a kantei conference page),
+    so the URL says which meeting a thread came from whatever id it was
+    published under — and, keyed by hash, it also says when a hash match is
+    the wrong meeting (see ``_already_published``). Read under the same guard
+    as ``collect_processed_meeting_ids`` and for the same reason: the refusal
+    downstream decides, this only seeds.
     """
     if not os.path.exists(threads_path):
-        return set()
+        return {}
     try:
         with open(threads_path, "r", encoding="utf-8") as f:
             threads = _as_thread_list(json.load(f), threads_path)
-        urls = set()
+        by_hash: dict[str, set[str]] = {}
         for t in threads:
+            parts = (t.get("id") or "").split("_")
+            urls = by_hash.setdefault(parts[2] if len(parts) >= 3 else "", set())
             for s in t.get("speeches") or []:
                 if isinstance(s, dict) and s.get("sourceUrl"):
                     urls.add(s["sourceUrl"])
-        return urls
+        return by_hash
     except _RAW_READ_ERRORS as e:
         log.warning("Could not read %s for resume: %s", threads_path, e)
-        return set()
+        return {}
+
+
+def _already_published(meeting: dict, existing_hashes: set[str],
+                       urls_by_hash: dict[str, set[str]]) -> bool:
+    """Is this meeting already in the date's threads file?
+
+    By URL first: any of its speech URLs on a published speech. A hash match
+    counts only when URLs cannot answer — the meeting has none, or the threads
+    under that hash carry none. Where both sides have URLs and they differ, the
+    hash belongs to another meeting: before #168 ``1223kaiken2.html`` could be
+    published as ``kantei_<date>``, the id ``1223kaiken.html`` keeps, and taking
+    the hash at its word would leave that conference unpublished for good.
+    """
+    mid = meeting.get("meetingId", "")
+    urls = _speech_urls(meeting)
+    if any(urls & published for published in urls_by_hash.values()):
+        return True
+    h = hashlib.sha256(mid.encode("utf-8")).hexdigest()[:6]
+    return h in existing_hashes and not (urls and urls_by_hash.get(h))
 
 
 def _speech_urls(meeting: dict) -> set[str]:
@@ -3358,8 +3380,9 @@ def run_pipeline(
     if resume or auto_resume:
         progress = load_progress(progress_path)
         progress["failed"] = []
-        # Seed completed list from existing threads when the progress file does
-        # not say (it is deleted on clean completion).
+        # Seed completed list from existing threads (the progress file is
+        # deleted on clean completion, and is merged with below, not trusted
+        # instead).
         #
         # This used to run only under auto_resume, and moving it is part of
         # #74's guard rather than a tidy-up: once load_progress answers an
@@ -3369,20 +3392,26 @@ def run_pipeline(
         # threads file already holds, and APPEND them. Duplicate threads on a
         # published date is a worse outcome than the exit 1 the guard removed,
         # and unlike exit 1 it is silent.
-        if not progress["completed"] and os.path.exists(output_path):
+        #
+        # Merged into whatever the progress file says rather than used only when
+        # it is empty (#168): a meeting the threads file holds is published no
+        # matter what an interrupted run's progress remembers, and skipping the
+        # check there re-summarised meetings published under a pre-#168 id.
+        if os.path.exists(output_path):
             existing_hashes = collect_processed_meeting_ids(output_path)
-            published_urls = collect_published_speech_urls(output_path)
+            urls_by_hash = collect_published_speech_urls(output_path)
+            seeded = 0
             for m in meetings:
                 mid = m.get("meetingId", "")
-                if not mid:
+                if not mid or mid in progress["completed"]:
                     continue
-                h = hashlib.sha256(mid.encode("utf-8")).hexdigest()[:6]
-                if h in existing_hashes or _speech_urls(m) & published_urls:
+                if _already_published(m, existing_hashes, urls_by_hash):
                     progress["completed"].append(mid)
-            if progress["completed"]:
+                    seeded += 1
+            if seeded:
                 log.info(
                     "Auto-resume: %d meeting(s) already represented in %s",
-                    len(progress["completed"]), output_path,
+                    seeded, output_path,
                 )
     else:
         progress = {"completed": [], "failed": []}

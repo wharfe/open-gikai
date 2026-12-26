@@ -230,3 +230,78 @@ def test_a_meeting_published_under_its_old_id_is_not_summarized_again(
     [requests] = fake_client.messages.batches.created_requests
     asked = {r["custom_id"] for r in requests}
     assert asked == {summarize.make_batch_custom_id(raw[1]["meetingId"], 0)}
+
+
+def _run_batch(fake_client, tmp_path, monkeypatch, raw_dir, threads_dir, date):
+    monkeypatch.setattr(summarize.anthropic, "Anthropic", lambda *a, **k: fake_client)
+    code = summarize.run_pipeline(
+        date_str=date, raw_dir=raw_dir, output_dir=str(threads_dir),
+        members_path=str(tmp_path / "members.json"),
+        batch=True, batch_timeout_seconds=0, batch_poll_seconds=0,
+        pending_dir=str(tmp_path / "pending"),
+    )
+    [requests] = fake_client.messages.batches.created_requests
+    return code, {r["custom_id"] for r in requests}
+
+
+def _published(threads_dir, date, meeting_id, source_url):
+    h = summarize.hashlib.sha256(meeting_id.encode("utf-8")).hexdigest()[:6]
+    threads_dir.mkdir(exist_ok=True)
+    (threads_dir / f"{date}.json").write_text(json.dumps([{
+        "id": f"t_{date.replace('-', '')}_{h}_01", "date": date, "source": "x",
+        "speeches": [{"sourceUrl": source_url}],
+    }]), encoding="utf-8")
+
+
+def test_a_hash_that_belongs_to_another_page_does_not_mark_a_conference_published(
+    fake_client, tmp_path, monkeypatch,
+):
+    """Before #168 a lone 1223kaiken2.html was published as kantei_<date>. The
+    canonical 1223kaiken.html now owns that id, so a hash match alone would
+    skip it forever; the URL says the published threads are the other page's."""
+    date = "2026-03-11"
+    page = "https://www.kantei.go.jp/jp/105/statement/2026/0311kaiken{}.html"
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    meetings = []
+    for marker in ("", "2"):
+        url = page.format(marker)
+        mid = KanteiAdapter._meeting_id(date, url)
+        meetings.append({"meetingId": mid, "house": "内閣", "meeting": "会見",
+                         "date": date, "source": "kantei", "speeches": [{
+                             "speechOrder": 1, "speech": "実質的な質疑です",
+                             "speaker": "X", "speakerGroup": "G",
+                             "speakerPosition": "P", "speechURL": url}]})
+    (raw_dir / f"kantei-{date}.json").write_text(
+        json.dumps({"meetings": meetings}, ensure_ascii=False), encoding="utf-8")
+    threads_dir = tmp_path / "threads"
+    _published(threads_dir, date, f"kantei_{date}", page.format("2"))
+    _stub_grouping(monkeypatch)
+
+    code, asked = _run_batch(fake_client, tmp_path, monkeypatch, str(raw_dir),
+                             threads_dir, date)
+
+    assert code == 0
+    assert asked == {summarize.make_batch_custom_id(f"kantei_{date}", 0)}
+
+
+def test_a_progress_file_does_not_hide_what_the_threads_file_holds(
+    fake_client, tmp_path, monkeypatch,
+):
+    """An interrupted run's progress listing some other meeting used to skip the
+    threads-file check entirely, re-summarizing a meeting published under its
+    pre-#168 id."""
+    _stub_grouping(monkeypatch)
+    raw_dir, raw = _write(tmp_path, [_wg("2611_01ai"), _wg("2611_02medical")])
+    threads_dir = tmp_path / "threads"
+    _published(threads_dir, DATE, f"council_kisei_{DATE}",
+               raw[0]["speeches"][0]["speechURL"])
+    (threads_dir / f"{DATE}.progress.json").write_text(
+        json.dumps({"completed": ["some_other_meeting"], "failed": []}),
+        encoding="utf-8")
+
+    code, asked = _run_batch(fake_client, tmp_path, monkeypatch, raw_dir,
+                             threads_dir, DATE)
+
+    assert code == 0
+    assert asked == {summarize.make_batch_custom_id(raw[1]["meetingId"], 0)}
