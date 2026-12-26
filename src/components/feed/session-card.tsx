@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ThreadSummary } from "@/lib/data";
 import { isDietThread } from "@/lib/data";
 import type { SessionInfo } from "@/lib/data";
+import { isSessionClosed, jstDate } from "@/lib/session.mjs";
 
 type SessionCardProps = {
   threads: ThreadSummary[];
@@ -24,17 +25,25 @@ export function SessionCard({ threads, session }: SessionCardProps) {
   const kanteiCount = threads.filter((t) => t.source === "kantei").length;
   const councilCount = threads.filter((t) => t.source === "council").length;
 
+  // Server component: this is the build date, and the site is rebuilt daily.
+  const closed = isSessionClosed(session, jstDate());
+
   // Latest data date
   const dates = threads.map((t) => t.date).sort();
   const latestDate = dates.length > 0 ? dates[dates.length - 1] : null;
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-x-surface">
+    <div data-testid="session-card" className="overflow-hidden rounded-2xl bg-x-surface">
       {/* Session header */}
       <div className="flex items-start justify-between px-4 pt-4">
         <div>
-          <div className="text-[15px] font-bold text-x-text">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-bold text-x-text">
             {session.name}
+            {closed && (
+              <span className="rounded-full bg-x-hover px-2 py-0.5 text-[11px] text-x-text">
+                閉会
+              </span>
+            )}
           </div>
           <div className="mt-0.5 text-[13px] text-x-secondary">
             {session.period}
