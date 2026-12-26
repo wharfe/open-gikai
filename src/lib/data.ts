@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { COMMITTEE_SUFFIX_RE, TREND_ALIASES, TREND_STOPWORDS } from "@/lib/utils";
 import { getMemberMinistry } from "@/lib/ministry.mjs";
+import { currentSession, jstDate } from "@/lib/session.mjs";
 import { isThreadFile } from "@/lib/thread-files.mjs";
 
 const THREADS_DIR = path.join(process.cwd(), "data", "threads");
@@ -716,7 +717,8 @@ export type SessionInfo = {
 // --- Diet sessions (data/sessions.json) ---
 // The single source of session data. It keeps every session that has a
 // /session/[number] page, so an indexed URL keeps resolving after the next
-// session starts; the current session is the one that started last.
+// session starts; the current session is the one that started last (by the build
+// date in Japan), so a session can be added before its first day.
 
 export function getSessions(): SessionInfo[] {
   const p = path.join(process.cwd(), "data", "sessions.json");
@@ -728,7 +730,7 @@ export function getSessions(): SessionInfo[] {
 }
 
 export function getSessionInfo(): SessionInfo {
-  return getSessions().reduce((a, b) => (b.startDate > a.startDate ? b : a));
+  return currentSession(getSessions(), jstDate());
 }
 
 export type SessionCommitteeGroup = {
