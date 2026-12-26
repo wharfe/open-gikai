@@ -99,6 +99,7 @@ class SourceAdapter(ABC):
         os.makedirs(output_dir, exist_ok=True)
 
         prefix = self.source_id
+        meetings = _drop_repeated_meetings(result.meetings)
         if result.date_from == result.date_until:
             filename = f"{prefix}-{result.date_from}.json"
         else:
@@ -111,13 +112,14 @@ class SourceAdapter(ABC):
                 "fetchedAt": result.fetched_at,
                 "dateFrom": result.date_from,
                 "dateUntil": result.date_until,
-                "totalSpeeches": result.total_speeches,
-                "totalMeetings": len(result.meetings),
+                "totalSpeeches": (result.total_speeches
+                                  if len(meetings) == len(result.meetings)
+                                  else sum(len(m.speeches) for m in meetings)),
+                "totalMeetings": len(meetings),
             },
             "meetings": [
                 _meeting_to_dict(m, mid)
-                for m, mid in zip(result.meetings,
-                                  _unique_meeting_ids(result.meetings))
+                for m, mid in zip(meetings, _unique_meeting_ids(meetings))
             ],
         }
 
@@ -161,6 +163,26 @@ class SourceAdapter(ABC):
         return written
 
 
+def _drop_repeated_meetings(meetings: list[RawMeeting]) -> list[RawMeeting]:
+    """The same meeting listed twice (same id, same URL) is written once.
+
+    An index page can link one conference or minutes PDF twice (a thumbnail and
+    a text link). Those are one meeting; giving the copies distinct ids below
+    would publish it twice. A meeting with no URL cannot be told from another,
+    so it is kept.
+    """
+    seen = set()
+    kept = []
+    for m in meetings:
+        url = m.pdf_url or m.meeting_url
+        key = (m.meeting_id, url)
+        if url and key in seen:
+            continue
+        seen.add(key)
+        kept.append(m)
+    return kept
+
+
 def _unique_meeting_ids(meetings: list[RawMeeting]) -> list[str]:
     """Each meeting's id, made unique within one output file (#168).
 
@@ -185,8 +207,9 @@ def _unique_meeting_ids(meetings: list[RawMeeting]) -> list[str]:
             key = m.pdf_url or m.meeting_url or ""
             mid = f"{mid}-{hashlib.sha256(key.encode('utf-8')).hexdigest()[:8]}"
         ids.append(mid)
-    # Same URL twice (or no URL at all): fall back to position, which is the
-    # best that is left — a duplicate id is a refused batch.
+    # No URL to tell them apart (repeats of one URL were dropped before this):
+    # fall back to position, which is the best that is left — a duplicate id is
+    # a refused batch.
     taken = Counter(ids)
     seen: Counter = Counter()
     for i, mid in enumerate(ids):

@@ -143,6 +143,14 @@ def test_the_suffix_depends_on_the_meeting_not_on_its_position(tmp_path):
     assert by_url(a) == by_url(b)
 
 
+def test_one_meeting_listed_twice_is_written_once(tmp_path):
+    """Distinct ids for the copies would publish one conference twice."""
+    _, meetings = _write(tmp_path, [_wg("2611_01ai"), _wg("2611_01ai"),
+                                    _wg("2611_02medical")])
+    assert len(meetings) == 2
+    assert len({m["meetingId"] for m in meetings}) == 2
+
+
 def test_a_meeting_alone_on_its_date_keeps_its_id(tmp_path):
     """Published threads are keyed by a hash of this id (auto-resume reads it
     back out of the thread id), so changing it re-summarizes the meeting."""

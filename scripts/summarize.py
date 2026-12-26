@@ -822,7 +822,10 @@ def make_batch_custom_id(meeting_id: str, thread_idx: int) -> str:
 
     Meeting IDs contain Japanese characters; the Batches API requires
     ``custom_id`` to match ``^[a-zA-Z0-9_-]{1,64}$``. We use a 12-hex-char
-    SHA256 prefix which is collision-safe for any plausible batch size.
+    SHA256 prefix which is collision-safe for any plausible batch size —
+    provided the meeting ids are unique, which the source adapters guarantee
+    since #168 (two same-date meetings once shared an id here, and the API
+    refused the whole batch).
     """
     h = hashlib.sha256(meeting_id.encode("utf-8")).hexdigest()[:12]
     return f"s_{h}_{thread_idx:02d}"
