@@ -3227,6 +3227,40 @@ def collect_processed_meeting_ids(threads_path: str) -> set[str]:
     return hashes
 
 
+def collect_published_speech_urls(threads_path: str) -> set[str]:
+    """Every speech ``sourceUrl`` in a threads file (#168).
+
+    The second half of auto-resume's "already represented" test. The thread-id
+    hash only recognises a meeting whose meetingId has not changed since it was
+    published, and #168 changed the id of every council meeting and of
+    non-canonical kantei pages. A thread's speeches keep the raw ``speechURL``
+    they came from, which is per meeting (an NDL speech, a council's minutes
+    PDF, a kantei conference page), so a meeting whose URL is already on the
+    date is published whatever id it was published under. Read under the same
+    guard as ``collect_processed_meeting_ids`` and for the same reason: the
+    refusal downstream decides, this only seeds.
+    """
+    if not os.path.exists(threads_path):
+        return set()
+    try:
+        with open(threads_path, "r", encoding="utf-8") as f:
+            threads = _as_thread_list(json.load(f), threads_path)
+        urls = set()
+        for t in threads:
+            for s in t.get("speeches") or []:
+                if isinstance(s, dict) and s.get("sourceUrl"):
+                    urls.add(s["sourceUrl"])
+        return urls
+    except _RAW_READ_ERRORS as e:
+        log.warning("Could not read %s for resume: %s", threads_path, e)
+        return set()
+
+
+def _speech_urls(meeting: dict) -> set[str]:
+    return {s.get("speechURL") for s in meeting.get("speeches") or []
+            if isinstance(s, dict) and s.get("speechURL")}
+
+
 def run_pipeline(
     date_str: str,
     meeting_filter: Optional[str] = None,
@@ -3334,12 +3368,13 @@ def run_pipeline(
         # and unlike exit 1 it is silent.
         if not progress["completed"] and os.path.exists(output_path):
             existing_hashes = collect_processed_meeting_ids(output_path)
+            published_urls = collect_published_speech_urls(output_path)
             for m in meetings:
                 mid = m.get("meetingId", "")
                 if not mid:
                     continue
                 h = hashlib.sha256(mid.encode("utf-8")).hexdigest()[:6]
-                if h in existing_hashes:
+                if h in existing_hashes or _speech_urls(m) & published_urls:
                     progress["completed"].append(mid)
             if progress["completed"]:
                 log.info(

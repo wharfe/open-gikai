@@ -17,6 +17,7 @@ import pytest
 
 import summarize
 from sources.base import FetchResult, RawMeeting, RawSpeech, SourceAdapter
+from sources.council import CouncilAdapter
 from sources.kantei import KanteiAdapter
 
 from .test_systemic_failure import _stub_grouping
@@ -24,15 +25,16 @@ from .test_systemic_failure import _stub_grouping
 DATE = "2026-05-14"
 
 
-def _speech(order=1):
+def _speech(order=1, source_url="http://x"):
     return RawSpeech(speaker="X", speaker_group="G", speaker_position="P",
-                     text="実質的な質疑です", order=order, source_url="http://x")
+                     text="実質的な質疑です", order=order, source_url=source_url)
 
 
 def _raw_meeting(meeting_id, url, pdf_url=None, date=DATE):
     return RawMeeting(meeting_id=meeting_id, source="council-kisei", house="審議会",
                       meeting_name="規制改革推進会議", date=date, meeting_url=url,
-                      pdf_url=pdf_url, speeches=[_speech()])
+                      pdf_url=pdf_url,
+                      speeches=[_speech(source_url=pdf_url or url)])
 
 
 class _Adapter(SourceAdapter):
@@ -87,6 +89,39 @@ def test_kantei_id_comes_from_the_conference_url(monkeypatch, filename, expected
     url = f"https://www.kantei.go.jp/jp/105/statement/2026/{filename}"
     meeting = adapter._fetch_conference(url, "2026-12-23", "会見")
     assert meeting.meeting_id == expected
+
+
+def _council_meeting(monkeypatch, pdf_url, date="2026-12-02"):
+    adapter = CouncilAdapter("kisei")
+    monkeypatch.setattr(adapter, "_get_bytes", lambda url: b"")
+    monkeypatch.setattr(adapter, "_extract_pdf_text", lambda b: "text")
+    monkeypatch.setattr(adapter, "_parse_attendees", lambda text: {})
+    monkeypatch.setattr(adapter, "_build_fullname_map", lambda text: {})
+    monkeypatch.setattr(adapter, "_parse_speeches_brackets",
+                        lambda text, source_url=None: [_speech()])
+    monkeypatch.setattr(adapter, "_parse_speeches",
+                        lambda text, role_map, fullname_map=None, source_url=None:
+                        [_speech()])
+    return adapter._fetch_meeting({"date": date, "pdf_url": pdf_url,
+                                   "page_url": pdf_url})
+
+
+def test_a_council_id_comes_from_its_own_minutes_not_from_its_neighbours(
+    monkeypatch,
+):
+    """Collision-only suffixes re-keyed a meeting whenever a second meeting of
+    the same date came or went between runs — a published meeting summarized
+    again, or a batch in flight whose manifest no longer matched raw. The id
+    must be a function of the meeting alone."""
+    base = "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg"
+    ai = _council_meeting(monkeypatch, f"{base}/2611_01ai/261202/ai01_minutes.pdf")
+    medical = _council_meeting(
+        monkeypatch, f"{base}/2611_02medical/261202/medical01_minutes.pdf")
+    again = _council_meeting(monkeypatch, f"{base}/2611_01ai/261202/ai01_minutes.pdf")
+    assert ai.meeting_id != medical.meeting_id
+    assert ai.meeting_id == again.meeting_id
+    assert ai.meeting_id.startswith("council_kisei_2026-12-02-")
+    assert "_" not in ai.meeting_id[len("council_kisei_2026-12-02"):]
 
 
 def test_colliding_ids_are_made_unique_when_written(tmp_path):
@@ -154,3 +189,36 @@ def test_a_date_with_two_meetings_of_one_source_reaches_the_batch_api(
     [requests] = fake_client.messages.batches.created_requests
     ids = [r["custom_id"] for r in requests]
     assert len(ids) == 2 and len(set(ids)) == 2
+
+
+def test_a_meeting_published_under_its_old_id_is_not_summarized_again(
+    fake_client, tmp_path, monkeypatch,
+):
+    """The ids #168 changed: a meeting published under the date-only id is
+    still recognised by its speeches' sourceUrl, so it is not summarized a
+    second time; the meeting that was never published still is."""
+    _stub_grouping(monkeypatch)
+    published, new = _wg("2611_01ai"), _wg("2611_02medical")
+    raw_dir, raw = _write(tmp_path, [published, new])
+    old_hash = summarize.hashlib.sha256(
+        f"council_kisei_{DATE}".encode("utf-8")).hexdigest()[:6]
+    threads_dir = tmp_path / "threads"
+    threads_dir.mkdir()
+    (threads_dir / f"{DATE}.json").write_text(json.dumps([{
+        "id": f"t_{DATE.replace('-', '')}_{old_hash}_01", "date": DATE,
+        "source": "council",
+        "speeches": [{"sourceUrl": raw[0]["speeches"][0]["speechURL"]}],
+    }]), encoding="utf-8")
+    monkeypatch.setattr(summarize.anthropic, "Anthropic", lambda *a, **k: fake_client)
+
+    code = summarize.run_pipeline(
+        date_str=DATE, raw_dir=raw_dir, output_dir=str(threads_dir),
+        members_path=str(tmp_path / "members.json"),
+        batch=True, batch_timeout_seconds=0, batch_poll_seconds=0,
+        pending_dir=str(tmp_path / "pending"),
+    )
+
+    assert code == 0
+    [requests] = fake_client.messages.batches.created_requests
+    asked = {r["custom_id"] for r in requests}
+    assert asked == {summarize.make_batch_custom_id(raw[1]["meetingId"], 0)}
