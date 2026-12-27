@@ -56,6 +56,10 @@ The summary pipeline (`scripts/summarize.py` + `scripts/pipeline/grouper.py` + `
    both eats the `max_tokens` budget and reintroduces run-to-run variation. Be honest about the residual:
    given the same prompt, run-to-run identity of the *output* is the model's behavior, not something the API
    lets us pin any more.
+   **Every request also carries `output_config`**, the JSON schema of its answer (#169), kept next to the
+   prompts in `prompts.py`. It repeats the shape the prompt shows and nothing else: a rule about content
+   (allowed labels, lengths, counts) goes in the prompt text, never in the schema
+   (`test_output_schemas.py`).
    Every request goes through one of three builders — `grouper.build_grouping_request` /
    `build_outcome_request` and `summarizer.build_summary_request` — and the synchronous paths reuse the same
    message builders, so the daily run and a manual recovery run send byte-identical prompts. Build a request

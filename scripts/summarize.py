@@ -666,6 +666,16 @@ def assemble_thread(
     if not assembled_speeches:
         return None
 
+    # The answer decides which speeches are published, and a short one is valid
+    # JSON that ends normally. Say so; see _repair_unusable_results for why it is
+    # reported and not rejected.
+    asked = {o for o in thread_info.get("speechOrders") or [] if o in raw_lookup}
+    left_out = asked - {s.get("speechOrder") for s in ai_speeches}
+    if left_out:
+        log.warning("Thread %s ('%s') publishes %d of the %d speeches it was asked "
+                    "about; left out: %s", thread_id, thread_info.get("topic", "?"),
+                    len(asked) - len(left_out), len(asked), sorted(left_out))
+
     date_str = meeting.get("date", "")
     display_date = date_str.replace("-", ".")
 
@@ -1465,7 +1475,8 @@ def _repair_unusable_results(
             continue
         try:
             parsed = parse_summary_text(
-                response.content[0].text if response.content else ""
+                response.content[0].text if response.content else "",
+                response.stop_reason,
             )
         except Exception as e:
             log.error("Repair: could not parse re-issued %s: %s", custom_id, e)

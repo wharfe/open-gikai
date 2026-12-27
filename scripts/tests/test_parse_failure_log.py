@@ -99,7 +99,7 @@ def test_batch_logs_the_unreadable_response(
 
 @pytest.mark.parametrize("parse", [parse_grouping, parse_summary, parse_summary_text])
 def test_a_caller_without_a_stop_reason_says_so(parse):
-    """batch.py, bulk_batch.py and the repair path pass the text alone. "None"
+    """batch.py and bulk_batch.py pass the text alone. "None"
     would read as an answer from the API."""
     with pytest.raises(ValueError) as e:
         parse(BROKEN)

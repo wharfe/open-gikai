@@ -182,3 +182,69 @@ OUTCOME_PROMPT = """\
   "status": "resolved" または "ongoing"
 }}
 ```"""
+
+
+# ---------------------------------------------------------------------------
+# Output schemas — sent as ``output_config`` with every request above
+# ---------------------------------------------------------------------------
+# The prompts ask for JSON, but asking does not make it parse: on 2026-12-27 a
+# summary ended normally (stop_reason=end_turn) with broken JSON inside, its
+# re-issue broke the same way, and three meetings stayed unpublished (#169).
+# With a schema the API constrains the answer to JSON of this shape.
+#
+# These repeat the shape the prompts already show and nothing else. A rule about
+# content (allowed labels, lengths, counts) belongs in the prompt text, so there
+# are no enums and no descriptions here: test_output_schemas.py fails on one.
+# Every property is required and in the prompt's order: Sonnet 5 writes them in
+# the schema's order, and one it skipped cannot be added later. A schema does not stop
+# truncation: the max_tokens retries are still needed.
+
+def _object(**properties) -> dict:
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
+def _list_of(items: dict) -> dict:
+    return {"type": "array", "items": items}
+
+
+def _json_output(schema: dict) -> dict:
+    return {"format": {"type": "json_schema", "schema": schema}}
+
+
+_STRING = {"type": "string"}
+_STRING_OR_NULL = {"type": ["string", "null"]}
+_INTEGER = {"type": "integer"}
+
+GROUPING_OUTPUT_CONFIG = _json_output(_object(
+    threads=_list_of(_object(
+        topic=_STRING,
+        topicTag=_STRING,
+        topicColor=_STRING,
+        summary=_STRING,
+        contextDescription=_STRING,
+        legislationName=_STRING_OR_NULL,
+        speechOrders=_list_of(_INTEGER),
+    )),
+))
+
+SUMMARY_OUTPUT_CONFIG = _json_output(_object(
+    speeches=_list_of(_object(
+        speechOrder=_INTEGER,
+        tension=_STRING,
+        keywords=_list_of(_STRING),
+        quote=_STRING,
+        summaries=_object(easy=_STRING, teen=_STRING, adult=_STRING),
+    )),
+    commitments=_list_of(_STRING),
+))
+
+OUTCOME_OUTPUT_CONFIG = _json_output(_object(
+    result=_STRING_OR_NULL,
+    resolution=_STRING_OR_NULL,
+    status=_STRING,
+))

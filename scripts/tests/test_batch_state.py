@@ -54,6 +54,8 @@ def test_is_current_schema_rejects_older_and_missing_versions():
     # their hashes mismatch just like v1's.
     assert bs.is_current_schema({"schema_version": 2}) is False
     assert bs.is_current_schema({"schema_version": 3}) is False
+    # v4 has no output_config (#169).
+    assert bs.is_current_schema({"schema_version": 4}) is False
     assert bs.is_current_schema({}) is False
 
 

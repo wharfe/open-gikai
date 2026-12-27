@@ -11,8 +11,10 @@ from .prompts import (
     GROUPING_SYSTEM,
     GROUPING_INSTRUCTIONS,
     GROUPING_INPUT_TEMPLATE,
+    GROUPING_OUTPUT_CONFIG,
     OUTCOME_SYSTEM,
     OUTCOME_PROMPT,
+    OUTCOME_OUTPUT_CONFIG,
 )
 # Not summary-specific despite living there: it is the rule for every
 # synchronous messages.create() in this package. See the comment above its
@@ -144,6 +146,7 @@ def build_grouping_request(meeting: dict, custom_id: str, model: str) -> Optiona
             "thinking": {"type": "disabled"},
             "system": GROUPING_SYSTEM,
             "messages": messages,
+            "output_config": GROUPING_OUTPUT_CONFIG,
         },
     }
 
@@ -191,6 +194,7 @@ def build_outcome_request(meeting: dict, custom_id: str, model: str) -> Optional
             "thinking": {"type": "disabled"},
             "system": OUTCOME_SYSTEM,
             "messages": messages,
+            "output_config": OUTCOME_OUTPUT_CONFIG,
         },
     }
 
@@ -296,6 +300,7 @@ def group_meeting(
         thinking={"type": "disabled"},
         system=GROUPING_SYSTEM,
         messages=messages,
+        output_config=GROUPING_OUTPUT_CONFIG,
         **sync_call_kwargs(GROUPING_MAX_TOKENS),
     )
 
@@ -309,6 +314,7 @@ def group_meeting(
             thinking={"type": "disabled"},
             system=GROUPING_SYSTEM,
             messages=messages,
+            output_config=GROUPING_OUTPUT_CONFIG,
             # Without this the SDK refuses this call outright under an opus-4.x
             # model id (per-model non-streaming cap is 8192) — a bare ValueError
             # before any request is sent, on the retry path that exists to
@@ -431,6 +437,7 @@ def extract_meeting_outcome(
                     thinking={"type": "disabled"},
                     system=OUTCOME_SYSTEM,
                     messages=messages,
+                    output_config=OUTCOME_OUTPUT_CONFIG,
                     **sync_call_kwargs(OUTCOME_MAX_TOKENS),
                 )
                 api_result = _parse_json_response(response.content[0].text, response.stop_reason)

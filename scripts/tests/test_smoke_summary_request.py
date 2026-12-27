@@ -163,7 +163,7 @@ def test_smoke_passes_on_the_real_sdk_with_the_current_params():
     seen = []
     assert smoke.run(_sdk_client(seen)) == smoke.EXIT_ACCEPTED
     assert [set(body) for body in seen] == [
-        {"max_tokens", "messages", "model", "system", "thinking"}] * 3
+        {"max_tokens", "messages", "model", "output_config", "system", "thinking"}] * 3
 
 
 def test_smoke_counts_a_spend_limit_400_as_a_rejection(

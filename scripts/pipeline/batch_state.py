@@ -21,21 +21,23 @@ from .jsonio import write_json_atomic
 PENDING_DIR = os.path.join("data", "pending-batches")
 # v2 narrowed compute_input_hash to the content-determining params, so v1 hashes
 # are not comparable with ours. v3 pinned temperature=0 on summary requests, and
-# v4 removed it again (#51: claude-sonnet-5 rejects it with a 400). The hash
+# v4 removed it again (#51: claude-sonnet-5 rejects it with a 400). v5 added
+# output_config, the JSON schema of the answer (#169). The hash
 # *function* is unchanged across all of these, but each changed the set of params
 # fed to it, so an older sidecar's hashes mismatch just as surely as if the
 # function had changed. Bumping alone would be inert — the guard that gives this
 # number teeth is is_current_schema(), which callers must consult before trusting
 # a sidecar's input_hashes.
 # Bump this whenever compute_input_hash OR the set of params fed to it changes.
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 # Params excluded from the input hash. The bar is deliberately narrow: a param
 # belongs here ONLY if it cannot change a single token the model emits before the
 # cap is reached. ``max_tokens`` qualifies (the model is not told the ceiling) and
 # excluding it is what lets a truncated request be re-issued at a higher ceiling
 # without invalidating the whole manifest.
-# Anything that steers generation — model, system, messages, thinking, and any
+# Anything that steers generation — model, system, messages, thinking,
+# output_config, and any
 # future stop_sequences — MUST stay hashed, or a resume could assemble a result
 # that a re-run would not reproduce. Enforced by
 # test_hash_excluded_params_stays_narrow. (Sampling params are not listed as
