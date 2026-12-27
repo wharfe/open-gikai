@@ -783,6 +783,22 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122214103X00120261211"
         }
+      ],
+      "news": [
+        {
+          "title": "令和7年度都道府県普通会計決算の概要（速報）",
+          "url": "https://www.soumu.go.jp/menu_news/s-news/01zaisei07_02000459.html",
+          "source": "soumu.go",
+          "pubDate": "Tue, 29 Sep 2026 01:08:00 GMT",
+          "image": "https://www.soumu.go.jp/main_content/000372150.jpg"
+        },
+        {
+          "title": "令和7年度市町村普通会計決算の概要（速報）",
+          "url": "https://www.soumu.go.jp/menu_news/s-news/01zaisei07_02000458.html",
+          "source": "soumu.go",
+          "pubDate": "Tue, 29 Sep 2026 01:08:00 GMT",
+          "image": "https://www.soumu.go.jp/main_content/000372150.jpg"
+        }
       ]
     },
     "speeches": [
