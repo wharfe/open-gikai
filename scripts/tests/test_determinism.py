@@ -535,6 +535,7 @@ def test_sync_grouping_survives_a_low_per_model_cap(fake_client, max_tokens_hit)
     parametrization drives the 16384 retry, which is the one over every cap.
     """
     from pipeline.grouper import group_meeting
+    from pipeline.prompts import GROUPING_OUTPUT_CONFIG
 
     fake_client.messages.create_text = '{"threads": []}'
     fake_client.messages.create_stop_reason = "max_tokens" if max_tokens_hit else "end_turn"
@@ -542,6 +543,10 @@ def test_sync_grouping_survives_a_low_per_model_cap(fake_client, max_tokens_hit)
     assert group_meeting(fake_client, MEETING, model="claude-opus-4-1-20250805") == []
     assert len(fake_client.messages.create_calls) == (2 if max_tokens_hit else 1)
     assert all("timeout" in c for c in fake_client.messages.create_calls)
+    # The retry too: with another kind's schema, every retried meeting would
+    # answer without "threads" and read as having none (#169).
+    assert all(c["output_config"] is GROUPING_OUTPUT_CONFIG
+               for c in fake_client.messages.create_calls)
 
 
 def test_sync_outcome_call_survives_a_low_per_model_cap(fake_client):

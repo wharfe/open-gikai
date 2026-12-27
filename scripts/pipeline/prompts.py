@@ -195,8 +195,8 @@ OUTCOME_PROMPT = """\
 # These repeat the shape the prompts already show and nothing else. A rule about
 # content (allowed labels, lengths, counts) belongs in the prompt text, so there
 # are no enums and no descriptions here: test_output_schemas.py fails on one.
-# Every property is required and in the prompt's order, because Sonnet 5 can
-# skip an optional property it has already passed. A schema does not stop
+# Every property is required and in the prompt's order: Sonnet 5 writes them in
+# the schema's order, and one it skipped cannot be added later. A schema does not stop
 # truncation: the max_tokens retries are still needed.
 
 def _object(**properties) -> dict:
