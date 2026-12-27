@@ -850,6 +850,28 @@ def test_repair_falls_back_to_resubmit_when_reissue_also_truncates(fake_client, 
     assert bs.current_batch_id(sc) == "msgbatch_resub_1"
 
 
+def test_repair_logs_how_an_unreadable_reissue_ended(fake_client, tmp_path, caplog):
+    """On 2026-12-27 the re-issue broke too, and its log line said only that the
+    caller had not passed a stop_reason (#169)."""
+    pending_dir, raw_dir = _pending_with_truncated_result(fake_client, tmp_path)
+    fake_client.messages.create_text = '{"speeches": [{"quote": "a"b"}]}'
+    b = fake_client.messages.batches
+    b.next_id = "msgbatch_resub_1"
+    b.statuses["msgbatch_resub_1"] = "in_progress"
+
+    with caplog.at_level("ERROR"):
+        summarize.collect_pending_batches(
+            fake_client, members={}, model="claude-x",
+            pending_dir=pending_dir, threads_dir=str(tmp_path / "t"), raw_dir=raw_dir,
+            budget_seconds=0, poll_seconds=0, ci_commit=False,
+        )
+
+    lines = [r.getMessage() for r in caplog.records
+             if "could not parse re-issued" in r.getMessage()]
+    assert len(lines) == 1
+    assert "stop_reason=end_turn" in lines[0]
+
+
 def test_repair_refuses_to_reissue_on_hash_mismatch(fake_client, tmp_path):
     """Raw revised since submission: nothing may be re-issued.
 

@@ -14,7 +14,12 @@ import re
 import time
 from typing import Any, Dict, List, Optional
 
-from .prompts import SUMMARY_SYSTEM, SUMMARY_INSTRUCTIONS, SUMMARY_INPUT_TEMPLATE
+from .prompts import (
+    SUMMARY_SYSTEM,
+    SUMMARY_INSTRUCTIONS,
+    SUMMARY_INPUT_TEMPLATE,
+    SUMMARY_OUTPUT_CONFIG,
+)
 
 log = logging.getLogger("pipeline.summarizer")
 
@@ -186,6 +191,7 @@ def summarize_thread(
             thinking={"type": "disabled"},
             system=SUMMARY_SYSTEM,
             messages=messages,
+            output_config=SUMMARY_OUTPUT_CONFIG,
             **sync_call_kwargs(max_tokens),
         )
 
@@ -304,6 +310,7 @@ def build_summary_request(
             "thinking": {"type": "disabled"},
             "system": SUMMARY_SYSTEM,
             "messages": build_summary_messages(meeting, thread_info, speeches),
+            "output_config": SUMMARY_OUTPUT_CONFIG,
         },
     }
 

@@ -91,13 +91,15 @@ PARAM_SET_BY_SCHEMA_VERSION = {
     2: ["max_tokens", "messages", "model", "system", "thinking"],
     3: ["max_tokens", "messages", "model", "system", "temperature", "thinking"],
     4: ["max_tokens", "messages", "model", "system", "thinking"],
+    5: ["max_tokens", "messages", "model", "output_config", "system", "thinking"],
 }
 
 # The grouping/outcome builders' param set. Not schema-versioned — their output
 # is not hashed into a sidecar — but pinned for the same reason: an allowlist
 # catches the *next* param Claude 5 starts rejecting, which a denylist of the
 # three known-bad names cannot.
-BUILDER_PARAM_SET = ["max_tokens", "messages", "model", "system", "thinking"]
+BUILDER_PARAM_SET = [
+    "max_tokens", "messages", "model", "output_config", "system", "thinking"]
 
 # Resolved from the modules under test, so an AST site written as a Name is
 # checked by VALUE. Checking only for the literal 8192 is what made the original
@@ -754,14 +756,17 @@ def _check_module(tree, name, declared, opaque):
 _CLEAN_SITE = '''
 def site(client, model, s, m):
     client.messages.create(model=model, max_tokens=GROUPING_MAX_TOKENS,
-                           thinking={"type": "disabled"}, system=s, messages=m)
+                           thinking={"type": "disabled"}, system=s, messages=m,
+                           output_config=c)
 '''
 # Each escape maps to the diagnostic it must fail WITH, so a red for some other
 # reason (a neighbouring check) cannot stand in for the guard under test.
 _FULL_KWARGS = ('model=model, max_tokens=GROUPING_MAX_TOKENS, '
-                'thinking={"type": "disabled"}, system=s, messages=m')
+                'thinking={"type": "disabled"}, system=s, messages=m, '
+                'output_config=c')
 _FULL_ITEMS = ('"model": model, "max_tokens": GROUPING_MAX_TOKENS, '
-               '"thinking": {"type": "disabled"}, "system": s, "messages": m')
+               '"thinking": {"type": "disabled"}, "system": s, "messages": m, '
+               '"output_config": c')
 _ESCAPES = {
     "dict_call_params": ("    r = dict(model=model, temperature=0)\n",
                          r"\(dict\(\.\.\.\) params\) sends \['temperature'\]"),

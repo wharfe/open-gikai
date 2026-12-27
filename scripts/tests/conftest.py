@@ -40,7 +40,7 @@ SAMPLING_PARAMS = frozenset({"temperature", "top_p", "top_k"})
 # test_determinism.BUILDER_PARAM_SET pins the same set for the batch builders,
 # and a test there fails if the two drift apart.
 SUMMARY_LAYER_API_PARAMS = frozenset(
-    {"max_tokens", "messages", "model", "system", "thinking"}
+    {"max_tokens", "messages", "model", "output_config", "system", "thinking"}
 )
 # CLIENT_ONLY_PARAMS are consumed by the SDK and never sent: sync_call_kwargs()
 # splats `timeout` into every synchronous call. Folding it into the API set

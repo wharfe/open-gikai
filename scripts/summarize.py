@@ -1465,7 +1465,8 @@ def _repair_unusable_results(
             continue
         try:
             parsed = parse_summary_text(
-                response.content[0].text if response.content else ""
+                response.content[0].text if response.content else "",
+                response.stop_reason,
             )
         except Exception as e:
             log.error("Repair: could not parse re-issued %s: %s", custom_id, e)
