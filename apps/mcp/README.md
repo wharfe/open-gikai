@@ -42,8 +42,8 @@ npm install
 npm run dev   # serves on http://localhost:3100
 ```
 
-Smoke test (assumes you ran `npm install` once at the repo root so the
-`data/` directory has content):
+Smoke test (needs no `npm install` at the repo root: `data/` is committed,
+and `npm run dev` copies it into `apps/mcp/data/` before starting):
 
 ```bash
 # Discovery
