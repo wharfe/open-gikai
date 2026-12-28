@@ -5,14 +5,14 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 27 Dec 2026 00:36:58 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 01:11:25 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>2026-W52 国会まとめ — 4件の議論</title>
+      <title>2026-W52 国会まとめ — 9件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W52</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W52</guid>
       <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
-      <description>4件のスレッド、1委員会の議論をまとめました。令和９年度予算案等閣議決定等についての会見ほか。</description>
+      <description>9件のスレッド、3委員会の議論をまとめました。令和９年度予算案等閣議決定等についての会見、第２２２回臨時国会閉会等についての会見、令和９年度予算案についての会見ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -32,11 +32,11 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W49 国会まとめ — 161件の議論</title>
+      <title>2026-W49 国会まとめ — 180件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W49</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W49</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>161件のスレッド、13委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
+      <description>180件のスレッド、13委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
@@ -70,6 +70,46 @@
       <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
       <description>様々な批判を受ける関大臣の続投可否と、総理との面会内容が焦点に（首相記者会見・2026.12.25・5発言）</description>
       <category>令和９年度予算案等閣議決定等についての会見</category>
+    </item>
+    <item>
+      <title>臨時国会閉会と今国会の成果評価 — 第２２２回臨時国会閉会等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261223_c99664_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261223_c99664_01</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>消費税減税法成立など提出法案全てが成立したことへの総理の所感（首相記者会見・2026.12.23・4発言）</description>
+      <category>第２２２回臨時国会閉会等についての会見</category>
+    </item>
+    <item>
+      <title>関文部科学大臣の説明責任と進退 — 第２２２回臨時国会閉会等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261223_c99664_02</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261223_c99664_02</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>野党の批判を受ける関文科相の説明責任と続投について総理の見解（首相記者会見・2026.12.23・4発言）</description>
+      <category>第２２２回臨時国会閉会等についての会見</category>
+    </item>
+    <item>
+      <title>自衛官死亡事件の報告体制 — 第２２２回臨時国会閉会等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261223_c99664_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261223_c99664_03</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>幹部自衛官死亡事件の官邸への報告遅れと再発防止、特別防衛監察の行方（首相記者会見・2026.12.23・8発言）</description>
+      <category>第２２２回臨時国会閉会等についての会見</category>
+    </item>
+    <item>
+      <title>記者会見形式のあり方 — 第２２２回臨時国会閉会等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261223_c99664_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261223_c99664_04</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>国会閉会日の会見をぶら下がり形式とした理由と今後の着座会見実施への姿勢（首相記者会見・2026.12.23・6発言）</description>
+      <category>第２２２回臨時国会閉会等についての会見</category>
+    </item>
+    <item>
+      <title>令和9年度予算編成の方向性 — 令和９年度予算案についての会見</title>
+      <link>https://open-gikai.net/t/t_20261223_12651c_05</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261223_12651c_05</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>高市内閣が初めて概算要求段階から編成した「責任ある積極財政」元年予算の狙いを説明（首相記者会見・2026.12.23・2発言）</description>
+      <category>令和９年度予算案についての会見</category>
     </item>
     <item>
       <title>安全保障関連三文書の改定（防衛費・原潜導入・非核三原則） — 安全保障関連「三文書」閣議決定等についての会見</title>
@@ -397,46 +437,6 @@
       <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_03</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
       <description>基地問題と地域振興が一体であるべきとし、セクショナリズム解消と北部振興を要望（国会会議録・2026.12.09・4発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>沖縄の医療人材不足（歯科医師・薬剤師） — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_04</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_04</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>歯学部・薬学部不在により歯科医師・薬剤師が地域偏在、離島医療の深刻な課題（国会会議録・2026.12.09・4発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>首里城復元の意義 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_05</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_05</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>2019年焼失の首里城正殿が復元完成、沖縄の歴史文化の象徴として式典開催（国会会議録・2026.12.09・2発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>普天間飛行場の返還時期と地盤改良工事 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_06</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_06</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>返還時期の明確化を求める声に対し、辺野古代替施設工事は地盤改良が遅延、総工費も超過懸念（国会会議録・2026.12.09・17発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>古謝沖縄県知事誕生と国県連携 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_07</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_07</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>新知事誕生を機に国と県の建設的対話・協調関係の構築に期待（国会会議録・2026.12.09・2発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>跡地利用による新産業創出（ゲートウェー2050） — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_08</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_08</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>那覇空港と駐留軍用地跡地を活用した先端医療・航空宇宙等の新産業創出戦略（国会会議録・2026.12.09・2発言）</description>
       <category>沖縄及び北方問題に関する特別委員会</category>
     </item>
   </channel>
