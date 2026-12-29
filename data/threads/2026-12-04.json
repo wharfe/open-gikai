@@ -6280,6 +6280,15 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122205124X00620261204"
         }
+      ],
+      "news": [
+        {
+          "title": "令和8年の国会質疑から",
+          "url": "https://www.kyoiku-press.com/post-series/series-319935/",
+          "source": "日本教育新聞電子版 NIKKYOWEB",
+          "pubDate": "Mon, 28 Dec 2026 15:59:00 GMT",
+          "image": "https://www.kyoiku-press.com/wp-content/uploads/2018/09/nikkyoweb_logo.jpg"
+        }
       ]
     },
     "speeches": [
@@ -17450,6 +17459,15 @@
         {
           "label": "原文",
           "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_06human/261204/human01_agenda.html"
+        }
+      ],
+      "news": [
+        {
+          "title": "中司大臣「腰据え規制改革」 維新から初入閣1カ月",
+          "url": "https://www.toonippo.co.jp/articles/-/2386410",
+          "source": "Too Nippo",
+          "pubDate": "Mon, 19 Oct 2026 20:01:00 GMT",
+          "image": "https://toonippo.ismcdn.jp/mwimgs/f/6/1200wm/img_f66a4e4a19301db6da13db7976641fcb21305.jpg"
         }
       ]
     },

@@ -5,8 +5,16 @@
     <link>https://open-gikai.net</link>
     <description>議会の審議内容をAIで要約・構造化するオープンソースの公共メディア</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 28 Dec 2026 01:11:25 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 03:48:45 GMT</lastBuildDate>
     <atom:link href="https://open-gikai.net/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2026-W53 国会まとめ — 6件の議論</title>
+      <link>https://open-gikai.net/digest/weekly/2026-W53</link>
+      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W53</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>6件のスレッド、2委員会の議論をまとめました。米国によるキューバへの攻撃等についての会見、関文部科学大臣の辞任等についての会見ほか。</description>
+      <category>週次ダイジェスト</category>
+    </item>
     <item>
       <title>2026-W52 国会まとめ — 9件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W52</link>
@@ -24,20 +32,60 @@
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W50 国会まとめ — 91件の議論</title>
+      <title>2026-W50 国会まとめ — 100件の議論</title>
       <link>https://open-gikai.net/digest/weekly/2026-W50</link>
       <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W50</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>91件のスレッド、10委員会の議論をまとめました。Ｇ２０マイアミ・サミット出席等についての会見、｢安保関連三文書策定｣に向けた今後の対応についての会見、議院運営委員会ほか。</description>
+      <description>100件のスレッド、11委員会の議論をまとめました。Ｇ２０マイアミ・サミット出席等についての会見、｢安保関連三文書策定｣に向けた今後の対応についての会見、議院運営委員会ほか。</description>
       <category>週次ダイジェスト</category>
     </item>
     <item>
-      <title>2026-W49 国会まとめ — 180件の議論</title>
-      <link>https://open-gikai.net/digest/weekly/2026-W49</link>
-      <guid isPermaLink="true">https://open-gikai.net/digest/weekly/2026-W49</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>180件のスレッド、13委員会の議論をまとめました。災害対策及び東日本大震災復興特別委員会、安全保障委員会、文部科学委員会ほか。</description>
-      <category>週次ダイジェスト</category>
+      <title>米国によるキューバ攻撃への対応 — 米国によるキューバへの攻撃等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261228_fd7622_01</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261228_fd7622_01</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>米軍のキューバ攻撃を受け情報収集中とし、国際法上の評価や支持・非難は明言を避ける（首相記者会見・2026.12.28・6発言）</description>
+      <category>米国によるキューバへの攻撃等についての会見</category>
+    </item>
+    <item>
+      <title>キューバ在留邦人の安全確認 — 米国によるキューバへの攻撃等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261228_fd7622_02</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261228_fd7622_02</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>キューバ在留邦人約50人の被害情報はなく、安全確保を最優先に情報収集を継続（首相記者会見・2026.12.28・3発言）</description>
+      <category>米国によるキューバへの攻撃等についての会見</category>
+    </item>
+    <item>
+      <title>イスラエル首相との電話会談と中東情勢 — 米国によるキューバへの攻撃等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261228_fd7622_03</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261228_fd7622_03</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>アイゼンコット首相と電話会談し、イラン・レバノン情勢やパレスチナ入植地問題について議論（首相記者会見・2026.12.28・2発言）</description>
+      <category>米国によるキューバへの攻撃等についての会見</category>
+    </item>
+    <item>
+      <title>関文部科学大臣の辞任経緯 — 関文部科学大臣の辞任等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261228_9b289b_04</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261228_9b289b_04</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>政治資金問題で批判を受けた関文科相の辞任を首相が受け入れた理由を説明（首相記者会見・2026.12.28・3発言）</description>
+      <category>関文部科学大臣の辞任等についての会見</category>
+    </item>
+    <item>
+      <title>裏金事件処分閣僚の相次ぐ辞任と任命責任 — 関文部科学大臣の辞任等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261228_9b289b_05</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261228_9b289b_05</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>派閥裏金事件で処分を受けた2閣僚が辞任、首相は任命責任を認めつつ人選方針は変えず（首相記者会見・2026.12.28・8発言）</description>
+      <category>関文部科学大臣の辞任等についての会見</category>
+    </item>
+    <item>
+      <title>後任文科大臣・髙階氏の起用理由 — 関文部科学大臣の辞任等についての会見</title>
+      <link>https://open-gikai.net/t/t_20261228_9b289b_06</link>
+      <guid isPermaLink="true">https://open-gikai.net/t/t_20261228_9b289b_06</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>初入閣の髙階氏を文科相に起用した理由と旧安倍派出身であることへの説明（首相記者会見・2026.12.28・2発言）</description>
+      <category>関文部科学大臣の辞任等についての会見</category>
     </item>
     <item>
       <title>令和9年度予算案・2次補正予算の規模と脱補正方針 — 令和９年度予算案等閣議決定等についての会見</title>
@@ -390,54 +438,6 @@
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <description>国家財政・国有財産管理の実情調査のため北海道へ派遣した委員団の視察結果を報告した（国会会議録・2026.12.11・1発言）</description>
       <category>決算委員会</category>
-    </item>
-    <item>
-      <title>会期延長案への反対討論 — 本会議</title>
-      <link>https://open-gikai.net/t/t_20261211_c6b50e_10</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261211_c6b50e_10</guid>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-      <description>会期を11日間延長する議案に各会派が反対の立場から討論した（国会会議録・2026.12.11・3発言）</description>
-      <category>本会議</category>
-    </item>
-    <item>
-      <title>ロシアで拘束された今井裕紀記者の勾留延長と政府対応 — ロシアにおける邦人拘束事案についての会見</title>
-      <link>https://open-gikai.net/t/t_20261210_b465a8_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261210_b465a8_01</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>モスクワ地裁の勾留延長決定を受け、総理が遺憾の意と早期解放への決意を表明（首相記者会見・2026.12.10・2発言）</description>
-      <category>ロシアにおける邦人拘束事案についての会見</category>
-    </item>
-    <item>
-      <title>フュージョンエネルギー研究開発推進法案の審議・採決 — 経済産業委員会</title>
-      <link>https://open-gikai.net/t/t_20261210_9d8e94_02</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261210_9d8e94_02</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>核融合エネルギーの研究開発推進法案を可決し、附帯決議を付した（国会会議録・2026.12.10・4発言）</description>
-      <category>経済産業委員会</category>
-    </item>
-    <item>
-      <title>沖縄不発弾等処理交付金の予算確保 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_01</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_01</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>住宅開発での磁気探査申請が想定超過し交付金予算が不足、追加支援が課題に（国会会議録・2026.12.09・3発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>辺野古ゲート周辺テント占拠問題 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_02</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_02</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>基地建設反対派のテントが道路法違反の状態にあり、法に基づく厳格対応を求める（国会会議録・2026.12.09・2発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
-    </item>
-    <item>
-      <title>久辺三区・北部地域の振興 — 沖縄及び北方問題に関する特別委員会</title>
-      <link>https://open-gikai.net/t/t_20261209_80d99f_03</link>
-      <guid isPermaLink="true">https://open-gikai.net/t/t_20261209_80d99f_03</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>基地問題と地域振興が一体であるべきとし、セクショナリズム解消と北部振興を要望（国会会議録・2026.12.09・4発言）</description>
-      <category>沖縄及び北方問題に関する特別委員会</category>
     </item>
   </channel>
 </rss>
