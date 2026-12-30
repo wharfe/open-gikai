@@ -66,6 +66,7 @@ See [`apps/mcp/README.md`](./apps/mcp/README.md) for MCP deployment details.
 │   ├── sources/          # Source adapters (NDL, kantei, council, …)
 │   └── pipeline/         # AI pipeline (grouping, summarization, news ranker)
 ├── tools/
+│   ├── wrangler-cli/     # Locked wrangler that deploys the site (Workers Builds)
 │   └── vercel-cli/       # Locked Vercel CLI used to deploy the MCP server
 ├── data/                 # Generated JSON consumed by both frontend SSG and MCP server
 │   ├── threads/          # Per-date thread files

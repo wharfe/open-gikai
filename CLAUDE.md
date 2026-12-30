@@ -199,6 +199,7 @@ into a fresh clone from the saved files alone.
 ├── scripts/          Python batch processing scripts
 │   └── sources/      Source adapters (NDL, kantei, council, etc.)
 ├── tools/
+│   ├── wrangler-cli/ Locked wrangler that Cloudflare Workers Builds runs (`run.sh`)
 │   └── vercel-cli/   Locked Vercel CLI that `deploy-mcp` runs (package.json + lockfile only)
 ├── data/             Generated JSON data (consumed by both frontend SSG and MCP server)
 └── public/           Static assets
@@ -209,7 +210,9 @@ The repo deploys to **two hosts**:
 - Root → frontend SSG (open-gikai.net). `next.config.ts` sets `output: "export"`;
   Cloudflare Workers Builds runs `npm run build` plus
   `scripts/write_deploy_manifest.py` (writes `out/__deployment.json`) and
-  `wrangler deploy` uploads `out/` as static assets. Pushes that touch only
+  `wrangler deploy` uploads `out/` as static assets. Wrangler comes from the lock in
+  `tools/wrangler-cli/`, through its `run.sh` (#154): the dashboard names that path, so
+  moving it stops the deploys. Pushes that touch only
   `data/pending-batches/` are skipped by the build watch paths. Build/deploy
   commands and variables live in the Cloudflare dashboard — the table in
   `docs/cloudflare-cutover.md` is their record.

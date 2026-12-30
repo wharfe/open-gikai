@@ -16,15 +16,33 @@ Git 連携は **PR1 をマージする直前**に作る。早く作ると、main
 | リポジトリルート | `/` |
 | 本番ブランチ | `main` |
 | ビルドコマンド | `npm run build && (python3 scripts/write_deploy_manifest.py \|\| true)`（マニフェストは公開を止めない。python3 が無い日でも） |
-| デプロイコマンド | `npx --yes wrangler@4.158.0 deploy` |
-| 非本番ブランチのデプロイコマンド | `npx --yes wrangler@4.158.0 preview`（既定の `wrangler preview` を版固定）。wrangler.jsonc の `"previews": {}` が必要 |
+| デプロイコマンド | `bash tools/wrangler-cli/run.sh deploy` |
+| 非本番ブランチのデプロイコマンド | `bash tools/wrangler-cli/run.sh preview`。wrangler.jsonc の `"previews": {}` が必要 |
 | Build watch paths: include | `*` |
 | Build watch paths: exclude | `data/pending-batches/**` |
 | ビルド変数 | `NEXT_PUBLIC_GA_ID`（Vercel の open-gikai の環境変数と同じ値）、`NODE_VERSION` = `22`（ci.yml / daily-batch.yml と同じ） |
 
 設定したら、画面の値がこの表と一致することをもう一度読み合わせる。
 
-wrangler は repo の依存に入れない（daily-batch / CI の `npm ci` にネイティブバイナリを乗せないため）。版はデプロイコマンドで固定する。上げるときはここと手元の確認コマンドを同時に変える。
+wrangler は repo ルートの依存に入れない（daily-batch / CI の `npm ci` にネイティブバイナリを乗せないため）。版と依存は `tools/wrangler-cli/` の lock で固定し、`run.sh` が `npm ci` してから導入済みの wrangler を動かす（#154）。`npx wrangler@X` に戻さない: 固定されるのは wrangler 本体だけで、その依存はビルドのたびに解決し直される。
+
+`npx --yes wrangler@4.158.0 …` からの切り替え（#154。管理画面の変更は人が行う）:
+
+1. `run.sh` が main に入ってから始める。先に管理画面を変えると、ファイルが無いので本番の公開が止まる。
+2. 非本番ブランチのコマンドだけを変え、main から切ったブランチの push でビルドが成功することを見る。`run.sh` より前に切ったブランチは、main を取り込むまで非本番ビルドが失敗する。
+3. デプロイコマンドを変え、次の main への push で Workers Builds と verify-site が緑になることを見る。失敗したら元のコマンドに戻す（公開中のサイトは前のまま残る）。
+
+版を上げるとき（管理画面は変えなくてよい）:
+
+```bash
+cd tools/wrangler-cli
+rm -rf node_modules
+npm install --package-lock-only --ignore-scripts --save-exact wrangler@X.Y.Z
+git diff package-lock.json   # 導入する前に、増えたパッケージを見る
+cd ../.. && scripts/check.sh   # lock のテストも含む。out/ もできる
+bash tools/wrangler-cli/run.sh deploy --dry-run   # 何も公開しない
+bash tools/wrangler-cli/run.sh preview --help
+```
 
 watch paths の意味: Batches の sidecar だけを触る `chore(pipeline): persist pending batch` の push では、**通常は**ビルドしない。
 公式の例外（2026-11-06 に文書で確認）: 変更 0 ファイルの push、3,000 ファイル以上か 20 commit 以上の push は、watch paths によらずビルドされる。
