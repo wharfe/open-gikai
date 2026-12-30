@@ -17,7 +17,7 @@ Git 連携は **PR1 をマージする直前**に作る。早く作ると、main
 | 本番ブランチ | `main` |
 | ビルドコマンド | `npm run build && (python3 scripts/write_deploy_manifest.py \|\| true)`（マニフェストは公開を止めない。python3 が無い日でも） |
 | デプロイコマンド | `bash tools/wrangler-cli/run.sh deploy` |
-| 非本番ブランチのデプロイコマンド | `bash tools/wrangler-cli/run.sh preview`。wrangler.jsonc の `"previews": {}` が必要 |
+| 非本番ブランチのデプロイコマンド | `bash tools/wrangler-cli/run.sh preview`。管理画面での名前は「バージョン コマンド」（2026-12-30 時点）。wrangler.jsonc の `"previews": {}` が必要 |
 | Build watch paths: include | `*` |
 | Build watch paths: exclude | `data/pending-batches/**` |
 | ビルド変数 | `NEXT_PUBLIC_GA_ID`（Vercel の open-gikai の環境変数と同じ値）、`NODE_VERSION` = `22`（ci.yml / daily-batch.yml と同じ） |
