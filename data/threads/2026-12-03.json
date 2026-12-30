@@ -2064,6 +2064,13 @@
         "date": "2026.11.26"
       },
       {
+        "threadId": "t_20261207_fcdeb8_03",
+        "relationship": "同一法案",
+        "topic": "公共ライドシェアと地域交通の課題（別府市の事例）",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
         "threadId": "t_20261215_3c82d7_05",
         "relationship": "関連議論",
         "topic": "食料システム法によるコスト指標と牛乳減税",
@@ -9862,6 +9869,14 @@
           "label": "原文",
           "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_04local/261203/local01_agenda.html"
         }
+      ],
+      "news": [
+        {
+          "title": "国と自治体が連携する“全国初”の取り組み 「大規模災害時における外国人観光客の超広域避難具体化研究会」を山梨県が ...",
+          "url": "https://prtimes.jp/main/html/rd/p/000000507.000078927.html",
+          "source": "PR TIMES",
+          "pubDate": "Fri, 03 Jul 2026 13:01:00 GMT"
+        }
       ]
     },
     "speeches": [
@@ -10027,6 +10042,21 @@
         {
           "label": "原文",
           "url": "https://www8.cao.go.jp/kisei-kaikaku/kisei/meeting/wg/2611_04local/261203/local01_agenda.html"
+        }
+      ],
+      "news": [
+        {
+          "title": "【クマ被害対策】全国で相次ぐクマ出没、企業・自治体から対策相談が…",
+          "url": "https://news.livedoor.com/pr_topics/detail/31418225/",
+          "source": "livedoor ニュース",
+          "pubDate": "Thu, 28 May 2026 16:30:00 GMT"
+        },
+        {
+          "title": "関東甲信越 クマ対策最前線 命と暮らしをどう守る",
+          "url": "https://www.nhk.or.jp/shutoken/info/articles/310/074/57/",
+          "source": "NHK",
+          "pubDate": "Tue, 27 Oct 2026 01:17:00 GMT",
+          "image": "https://www.nhk.or.jp/shutoken/info/articles/310/074/57/img/og.jpg"
         }
       ]
     },
@@ -12487,6 +12517,20 @@
         "topic": "総理からの会議への期待表明",
         "committee": "規制改革推進会議",
         "date": "2026.11.27"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_01",
+        "relationship": "関連議論",
+        "topic": "自動運転・モビリティ政策の全体像と開会挨拶",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_05",
+        "relationship": "関連議論",
+        "topic": "都市部データの地方展開と審査迅速化の課題",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
       }
     ]
   },
@@ -12761,6 +12805,27 @@
         "topic": "総理からの会議への期待表明",
         "committee": "規制改革推進会議",
         "date": "2026.11.27"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_01",
+        "relationship": "関連議論",
+        "topic": "自動運転・モビリティ政策の全体像と開会挨拶",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_02",
+        "relationship": "関連議論",
+        "topic": "自動車業界・自動運転企業による取組紹介",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_05",
+        "relationship": "関連議論",
+        "topic": "都市部データの地方展開と審査迅速化の課題",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
       }
     ]
   },
@@ -12892,6 +12957,20 @@
         "topic": "自動運転技術の普及促進と事故責任の整理",
         "committee": "国土交通委員会",
         "date": "2026.12.01"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_03",
+        "relationship": "関連議論",
+        "topic": "公共ライドシェアと地域交通の課題（別府市の事例）",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_07",
+        "relationship": "関連議論",
+        "topic": "地方における公共ライドシェア拡大とSPCモデル",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
       }
     ]
   },
@@ -13379,6 +13458,34 @@
         "topic": "自動運転技術の普及促進と事故責任の整理",
         "committee": "国土交通委員会",
         "date": "2026.12.01"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_01",
+        "relationship": "関連議論",
+        "topic": "自動運転・モビリティ政策の全体像と開会挨拶",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_05",
+        "relationship": "関連議論",
+        "topic": "都市部データの地方展開と審査迅速化の課題",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_07",
+        "relationship": "続き",
+        "topic": "地方における公共ライドシェア拡大とSPCモデル",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_09",
+        "relationship": "関連議論",
+        "topic": "レベル4とレベル2++の制度差異・安全性確保",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
       }
     ]
   },
@@ -13539,6 +13646,13 @@
         "topic": "規制・制度改革の取組の方向性と委員意見表明",
         "committee": "規制改革推進会議",
         "date": "2026.11.27"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_05",
+        "relationship": "関連議論",
+        "topic": "都市部データの地方展開と審査迅速化の課題",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
       }
     ]
   },
@@ -13910,6 +14024,41 @@
         "topic": "総理からの会議への期待表明",
         "committee": "規制改革推進会議",
         "date": "2026.11.27"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_01",
+        "relationship": "関連議論",
+        "topic": "自動運転・モビリティ政策の全体像と開会挨拶",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_02",
+        "relationship": "関連議論",
+        "topic": "自動車業界・自動運転企業による取組紹介",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_03",
+        "relationship": "関連議論",
+        "topic": "公共ライドシェアと地域交通の課題（別府市の事例）",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_05",
+        "relationship": "関連議論",
+        "topic": "都市部データの地方展開と審査迅速化の課題",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_09",
+        "relationship": "関連議論",
+        "topic": "レベル4とレベル2++の制度差異・安全性確保",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
       },
       {
         "threadId": "t_20261209_80d99f_01",
@@ -14383,6 +14532,27 @@
         "date": "2026.12.02"
       },
       {
+        "threadId": "t_20261207_fcdeb8_01",
+        "relationship": "関連議論",
+        "topic": "自動運転・モビリティ政策の全体像と開会挨拶",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_05",
+        "relationship": "関連議論",
+        "topic": "都市部データの地方展開と審査迅速化の課題",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_07",
+        "relationship": "続き",
+        "topic": "地方における公共ライドシェア拡大とSPCモデル",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
         "threadId": "t_20261209_80d99f_01",
         "relationship": "同一法案",
         "topic": "沖縄不発弾等処理交付金の予算確保",
@@ -14563,6 +14733,27 @@
         "topic": "総理からの会議への期待表明",
         "committee": "規制改革推進会議",
         "date": "2026.11.27"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_01",
+        "relationship": "関連議論",
+        "topic": "自動運転・モビリティ政策の全体像と開会挨拶",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_05",
+        "relationship": "関連議論",
+        "topic": "都市部データの地方展開と審査迅速化の課題",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
+      },
+      {
+        "threadId": "t_20261207_fcdeb8_09",
+        "relationship": "関連議論",
+        "topic": "レベル4とレベル2++の制度差異・安全性確保",
+        "committee": "規制改革推進会議",
+        "date": "2026.12.07"
       }
     ]
   }
