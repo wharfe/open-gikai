@@ -866,6 +866,22 @@
           "label": "会議録全文（NDL）",
           "url": "https://kokkai.ndl.go.jp/txt/122205007X00320261215"
         }
+      ],
+      "news": [
+        {
+          "title": "新水田政策、単価出そろう 収量に応じ増額 平均比1キロ増で飼料米200円、加工用133円",
+          "url": "https://www.agrinews.co.jp/news/index/420248",
+          "source": "日本農業新聞",
+          "pubDate": "Thu, 19 Nov 2026 16:00:00 GMT",
+          "image": "https://www.agrinews.co.jp/media/2026/11/19/20261119_66n1yemooqglhhnpagth.jpg"
+        },
+        {
+          "title": "農水省、新水田政策の制度案示す 来月に単価提示、議論佳境に",
+          "url": "https://www.agrinews.co.jp/news/index/415615",
+          "source": "日本農業新聞",
+          "pubDate": "Wed, 28 Oct 2026 17:00:00 GMT",
+          "image": "https://www.agrinews.co.jp/media/2026/10/28/20261028_i8ugg5dx6afhsaefajza.jpg"
+        }
       ]
     },
     "speeches": [
